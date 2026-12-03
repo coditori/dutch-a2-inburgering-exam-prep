@@ -826,7 +826,7 @@ window.FA = {
 "more / less": "بیشتر، کمتر",
 "more and more / all the time": "هر چه بیشتر، مدام",
 "more words": "کلمه‌های بیشتر",
-"more words known on this step": "کلمه‌های بیشتری در این پله بلدید",
+"more words known": "کلمه‌های بیشتری بلدید",
 "morning": "صبح",
 "morning / in the morning": "صبح، صبح‌ها",
 "mortgage": "وام مسکن",
