@@ -164,7 +164,10 @@ window.Woordspel = (() => {
     }
     // wat de leerling ziet, per soort
     const vraagTekst = metBeeld ? ['Welk plaatje past?', 'Which picture fits?'] : ['Wat betekent dit?', 'What does it mean?'];
-    if (s === 'A') doos.append(el('div', { class: 'spel-woord' }, el('span', {}, r[1]), luister(r[1])), el('p', { class: 'zacht', en: vraagTekst[1] }, vraagTekst[0]));
+    if (s === 'A') {
+      doos.append(el('div', { class: 'spel-woord' }, el('span', {}, r[1]), luister(r[1])), el('p', { class: 'zacht', en: vraagTekst[1] }, vraagTekst[0]));
+      setTimeout(() => zeg(r[1]), 150); // u hoort het woord ook, net als bij B (C en D niet: daar zou het geluid het antwoord geven)
+    }
     if (s === 'B') {
       doos.append(el('div', { class: 'spel-woord' }, el('button', { type: 'button', class: 'rond groot-geluid', title: 'luister', 'aria-label': 'luister naar het woord', onclick: () => zeg(r[1]) }, teken('luid'))),
         metBeeld ? el('p', { class: 'zacht', en: 'Listen. Which picture fits?' }, 'Luister. Welk plaatje past?') : el('p', { class: 'zacht', en: 'Listen. What does it mean?' }, 'Luister. Wat betekent dit?'),
