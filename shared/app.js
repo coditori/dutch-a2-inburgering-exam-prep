@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.35.2';
+  const VERSIE = '1.35.3';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -242,23 +242,24 @@ window.App = (() => {
   // de betekenis van een woord op de pagina, met de zin eromheen
   const betekenisBij = (span) => { const ctx = contextBij(span); return Object.assign(betekenis(vormVan(span.textContent), ctx), { ctx }); };
 
-  // 'de koffie' -> nummer van de regel 'de koffie / de thee'
-  let lemmas = null;
+  // Het nummer van een regel van de woordenlijst. Eerst de hele regel ("dag / doei": zo bewaart de ladder een kaart),
+  // anders een deel ervan ('de koffie' -> de regel 'de koffie / de thee'). Niet gevonden: -1.
+  // Zonder de hele regel vond de ladder 116 woorden nooit terug: die bleven "nieuw", kwamen elk spel terug en telden nooit mee.
+  let lemmas = null, regelNrs = null;
   function lemmaNr(nl) {
+    if (typeof nl !== 'string') return -1; // een kaart zonder woord
     if (!lemmas) {
-      lemmas = {};
-      W.lijst.forEach((r, i) => r[1].split(/\s+\/\s+|,\s+/).forEach((s) => { const k = kaal(s).replace(/[.?!]/g, '').trim(); if (!(k in lemmas)) lemmas[k] = i; }));
+      lemmas = {}; regelNrs = new Map();
+      W.lijst.forEach((r, i) => {
+        if (!regelNrs.has(r[1])) regelNrs.set(r[1], i);
+        r[1].split(/\s+\/\s+|,\s+/).forEach((s) => { const k = kaal(s).replace(/[.?!]/g, '').trim(); if (!(k in lemmas)) lemmas[k] = i; });
+      });
     }
-    const nr = lemmas[kaal(nl).trim()];
+    if (regelNrs.has(nl)) return regelNrs.get(nl);
+    const nr = lemmas[kaal(nl).replace(/[.?!]/g, '').trim()];
     return nr == null ? -1 : nr;
   }
-
-  // Het nummer van een regel van de woordenlijst. Eerst de hele regel ("duur / goedkoop"), anders een deel ervan ("de koffie").
-  let regelNrs = null;
-  function lijstNr(nl) {
-    if (!regelNrs) { regelNrs = new Map(); W.lijst.forEach((r, i) => { if (!regelNrs.has(r[1])) regelNrs.set(r[1], i); }); }
-    return regelNrs.has(nl) ? regelNrs.get(nl) : lemmaNr(nl);
-  }
+  const lijstNr = lemmaNr;
 
   // tekst -> stukjes met klikbare woorden. nieuw = Set met regelnummers van de nieuwe woorden van de les
   // Oranje (nieuw) als een betekenis die bij de zin past een nieuw woord is; een streep (bewaard) als de betekenis hier bewaard is.

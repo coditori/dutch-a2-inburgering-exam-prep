@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=890f8f6c">
-<script src="shared/thema.js?v=890f8f6c"></script>
+<link rel="stylesheet" href="shared/app.css?v=9ec5ac9d">
+<script src="shared/thema.js?v=9ec5ac9d"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -28,15 +28,15 @@
   <p class="zacht klein uitleg" data-en="Click the name for the lessons, from zero to exam level. Or click A, B, C or D for a practice exam: like the real exam, with a clock and your mark (up to 10) at the end. You do not need to do the lessons first.">Klik op de naam voor de lessen: van nul tot het examen. Of klik op A, B, C of D voor een oefenexamen: net als het echte examen, met een klok en aan het einde uw cijfer (tot 10). U hoeft niet eerst de lessen te doen.</p>
   <div class="examens" id="examens"></div>
   <h3 class="klaar-kop" id="klaar-kop" data-en="done" hidden>Klaar</h3>
-  <div class="examens" id="klaar"></div>
+  <div class="examens" id="klaar" hidden></div>
   <h2 id="woorden" data-en="your words: the ladder has the same 5 steps in every exam">Uw woorden: de ladder</h2>
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Every right answer counts, and the step fills up.">Kies een trede en speel: vijf woorden per keer. Elk goed antwoord telt mee, en de trede loopt vol.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=890f8f6c"></script>
-<script src="shared/srs.js?v=890f8f6c"></script>
-<script src="shared/audio.js?v=890f8f6c"></script>
-<script src="shared/app.js?v=890f8f6c"></script>
+<script src="shared/woorden.js?v=9ec5ac9d"></script>
+<script src="shared/srs.js?v=9ec5ac9d"></script>
+<script src="shared/audio.js?v=9ec5ac9d"></script>
+<script src="shared/app.js?v=9ec5ac9d"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -164,7 +164,8 @@
   document.getElementById('examens').append(...EXAMENS.filter((x) => !isKlaar(x)).map(kaartVan));
   const klaarLijst = EXAMENS.filter(isKlaar);
   document.getElementById('klaar').append(...klaarLijst.map(kaartVan));
-  document.getElementById('klaar-kop').hidden = !klaarLijst.length;
+  // leeg vak = grijze blokken die laden (app.css, skelet): zonder klare examens staat het vak dus verborgen
+  document.getElementById('klaar-kop').hidden = document.getElementById('klaar').hidden = !klaarLijst.length;
 
   // ---------- de ladder: een trap van vijf treden, met op elke trede een spel van vijf woorden ----------
   // Het spel gebruikt de kaarten van Herhalen (SRS): een goed antwoord zet het woord een vak verder, een fout antwoord terug naar het begin.
