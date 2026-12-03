@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreken: lessen en oefenexamens | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=a081a01f">
+<script src="../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="../spreken/spreken.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Spreken: lessen en oefenexamens | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/spreken/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="lessons" id="lessen">Lessen</h2>
+  <div id="ladder"></div>
+  <h2 data-en="practice exams: 16 questions, 35 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
+  <p class="zacht klein toets-info">16 vragen | 35 min</p>
+  <div id="toetsen"></div>
+  <h2 data-en="learn by heart and practise">Uit het hoofd leren</h2>
+  <div class="tegels">
+    <a class="tegel" href="patronen.html"><b data-en="the 7 sentence patterns">De 7 patronen</b><span data-en="answer almost every question">antwoord op bijna elke vraag</span></a>
+  </div>
+  <div class="kaart" id="techniek"></div>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 random part-1 questions with two correct sentences each, and a full run inside 35 minutes with both halves answered every time.">Klaar voor het examen: 20 vragen van onderdeel 1 met twee goede zinnen, en een hele toets binnen 35 minuten met op elke vraag twee antwoorden.</p>
+  <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> (Chrome of Firefox)</p>
+</main>
+<script src="../shared/woorden.js?v=a081a01f"></script>
+<script src="../shared/srs.js?v=a081a01f"></script>
+<script src="../shared/audio.js?v=a081a01f"></script>
+<script src="../shared/app.js?v=a081a01f"></script>
+<script src="../spreken/spreken.js?v=a081a01f"></script>
+<script>
+(async () => {
+  const { el } = App;
+  App.kop('Spreken', '../index.html');
+  const TREDE = { 1: 'Trede 1: klanken en zinnen', 2: 'Trede 2: vraag en antwoord', 3: 'Trede 3: plaatjes', 4: 'Trede 4: examen' };
+  const [lessen, toetsen] = await Promise.all([Spreken.json('lessons/index.json'), Spreken.json('toets/index.json').catch(() => [])]);
+  const P = Spreken.P;
+  const eerste = lessen.find((l, i) => !Spreken.gehaald(l.id) && Spreken.isOpen(lessen, i));
+  const terug = Spreken.terug.nu().length;
+  const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('spreken', r, t.vragen) : null }; });
+  const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
+  // bovenaan één knop: de volgende les (alle lessen gedaan: het volgende oefenexamen). Komen er vandaag vragen terug, dan die knop erbij.
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('spreken'), // het teken en de naam van dit examen: zo ziet u waar u bent
+    el('p', {}, `${lessen.filter((l) => Spreken.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null,
+      terug ? el('a', { class: 'knop licht', href: 'les.html?terug=1', en: 'questions that come back today' }, `Terug vandaag: ${terug} ${terug === 1 ? 'vraag' : 'vragen'}`) : null));
+
+  // De spraakserver: alleen te zien als hij op uw eigen computer draait (voor wie de site zelf draait). Leerlingen zien hier
+  // niets: zonder server luistert de browser zelf mee, en de les zegt het zelf als de computer uw opname niet kon lezen.
+  const techniek = document.getElementById('techniek');
+  if (await Spreken.server()) {
+    techniek.append(el('h3', { en: 'speech check' }, 'Controle van uw spraak'),
+      el('p', { en: 'The local speech server is running (faster-whisper).' }, 'De spraakserver op uw computer draait.'));
+  } else techniek.remove();
+
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+    items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
+      return { label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Spreken.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+  document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

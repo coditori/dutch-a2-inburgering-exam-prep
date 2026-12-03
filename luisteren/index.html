@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luisteren: lessen en oefenexamens | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=a081a01f">
+<script src="../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="luisteren.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Luisteren: lessen en oefenexamens | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/luisteren/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="lessons" id="lessen">Lessen</h2>
+  <div id="ladder"></div>
+  <h2 data-en="practice exams: 25 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
+  <ol class="uitleg" style="margin:0 0 10px;padding-left:1.2em">
+      <li data-en="Read the question and the answers before the audio starts.">Lees de vraag en de antwoorden vóór het geluid begint.</li>
+      <li data-en="Listen only for that answer: numbers, times, days, niet / geen.">Luister alleen naar dat antwoord: getallen, tijden, dagen, niet / geen.</li>
+      <li data-en="People change their mind. The last thing they agree on is usually the answer.">Mensen veranderen van idee. Het laatste wat zij afspreken is meestal het antwoord.</li>
+    </ol>
+  <p class="zacht klein toets-info">25 vragen | 45 min</p>
+  <div id="toetsen"></div>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 19 of 25 or better on two tests here and on two DUO practice exams. From trede 3 on, also listen to real people every day: the DUO practice exams, netinnederland.nl, NOS Jeugdjournaal.">Klaar voor het examen: 19 van de 25 of meer op twee toetsen hier én op twee oefenexamens van DUO. Luister vanaf trede 3 ook elke dag naar echte mensen: de oefenexamens van DUO, netinnederland.nl, het NOS Jeugdjournaal.</p>
+  <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="https://www.netinnederland.nl" target="_blank" rel="noopener">netinnederland.nl</a></p>
+</main>
+<script src="../shared/woorden.js?v=a081a01f"></script>
+<script src="../shared/srs.js?v=a081a01f"></script>
+<script src="../shared/audio.js?v=a081a01f"></script>
+<script src="../shared/app.js?v=a081a01f"></script>
+<script src="../lezen/lezen.js?v=a081a01f"></script>
+<script src="luisteren.js?v=a081a01f"></script>
+<script>
+(async () => {
+  const { el } = App;
+  App.kop('Luisteren', '../index.html');
+  const TREDE = { 1: 'Trede 1: woorden, getallen, tijden', 2: 'Trede 2: één zin, twee zinnen', 3: 'Trede 3: een gesprek', 4: 'Trede 4: examen' };
+  const TRAINERS = [
+    { id: 'getallen', titel: 'Getallen', uitleg: 'vijfenveertig = 45', na: 'U05' },
+    { id: 'paren', titel: 'Bijna hetzelfde', uitleg: 'man of maan? zon of zoon?', na: 'U09' },
+    { id: 'nietwel', titel: 'Niet of wel', uitleg: 'Hoort u niet of geen?', na: 'U16' },
+  ];
+  const [lessen, toetsen] = await Promise.all([Lezen.json('lessons/index.json'), Lezen.json('toets/index.json').catch(() => [])]);
+  const P = Luister.P;
+  const eerste = lessen.find((l, i) => !Luister.gehaald(l.id) && Luister.isOpen(lessen, i));
+  const klaar = lessen.filter((l) => Luister.gehaald(l.id)).length;
+  const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('luisteren', r, t.vragen) : null }; });
+  const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
+  // bovenaan één knop: de volgende les; alle lessen gedaan, dan het volgende oefenexamen. De woordkaarten staan op de startpagina.
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('luisteren'), // het teken en de naam van dit examen: zo ziet u waar u bent
+    el('p', {}, `${klaar} van ${lessen.length} lessen gehaald.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
+  // de lessen per trede; een trainer staat na zijn les
+  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+    items: lessen.filter((l) => l.trede === t).flatMap((l) => { const r = P.lessen[l.id];
+      return [{ label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Luister.gehaald(l.id), nu: !!eerste && eerste.id === l.id },
+        ...TRAINERS.filter((x) => x.na === l.id).map(trainer)]; }) }))));
+  document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

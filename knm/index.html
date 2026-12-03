@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNM: thema's en oefenexamens | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=a081a01f">
+<script src="../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="knm.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="KNM: thema&#x27;s en oefenexamens | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/knm/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="lessons" id="lessen">Lessen</h2>
+  <p class="zacht uitleg" data-knop="Wat is KNM?" data-knop-en="what is KNM?" data-en="Knowledge of Dutch society: 8 themes. Each theme: words, facts, situations, and more facts from your own lesson material.">Kennis van de Nederlandse Maatschappij: 8 thema's. Elk thema: woorden, weetjes, situaties en meer weetjes uit uw eigen lesmateriaal.</p>
+  <div id="themas"></div>
+  <h2 data-en="practice exams: 40 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
+  <p class="zacht klein toets-info">40 vragen | 45 min</p>
+  <div id="toetsen"></div>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word. Ready when: 32 of 40 or better on all four tests and on both DUO practice exams.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord. Klaar voor het examen: 32 van de 40 of meer op de vier toetsen hier én op de twee oefenexamens van DUO.</p>
+  <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="BRONNEN.md">Bronnen van de feiten</a></p>
+</main>
+<script src="../shared/woorden.js?v=a081a01f"></script>
+<script src="../shared/srs.js?v=a081a01f"></script>
+<script src="../shared/audio.js?v=a081a01f"></script>
+<script src="../shared/app.js?v=a081a01f"></script>
+<script src="../lezen/lezen.js?v=a081a01f"></script>
+<script src="knm.js?v=a081a01f"></script>
+<script>
+(async () => {
+  const { el } = App;
+  App.kop('KNM', '../index.html');
+  const TRAINERS = [
+    { id: 'instantie', titel: 'Instantie-trainer', uitleg: 'Waar moet u zijn? Gemeente, UWV, DUO ...', na: '5-instanties-c' },
+    { id: 'kaart', titel: 'Kaart-trainer', uitleg: 'Provincies, steden en buurlanden', na: '8-geschiedenis-a' },
+    { id: 'lezen', pagina: 'oefen.html?t=lezen', titel: 'De vraag lezen', uitleg: 'Kleine woorden: niet, hoeft niet, alleen als, uiterlijk ...', na: null },
+    { id: 'verwar', pagina: 'oefen.html?t=verwar', titel: 'Verwarparen', uitleg: 'WW of bijstand? Eigen risico of premie?', na: '8-geschiedenis-c' },
+  ];
+  const [themas, toetsen] = await Promise.all([Lezen.json('themes/index.json'), Lezen.json('toets/index.json').catch(() => [])]);
+  const P = KNM.P;
+  const alle = KNM.rij(themas);
+  const eerste = alle.find((id) => !KNM.gehaald(id) && KNM.isOpen(themas, id));
+  const nu = KNM.Kaarten.aanDeBeurt().length;
+  const naam = (id) => { const t = themas.find((x) => id.startsWith(x.id + '-')); const s = KNM.STAPPEN.find((x) => x[0] === id.slice(-1)); return `${t.titel}: ${s[1]}`; };
+  const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('knm', r, t.vragen) : null }; });
+  const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
+  // bovenaan één knop: de volgende les (alles gedaan: het volgende oefenexamen); zijn er weetjes om te herhalen, dan die knop erbij
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('knm'), // het teken en de naam van dit examen: zo ziet u waar u bent
+    el('p', {}, `${alle.filter(KNM.gehaald).length} van ${alle.length} lessen gehaald. ${KNM.Kaarten.bekend()} weetjes gekend.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `thema.html?t=${eerste.slice(0, -2)}&stap=${eerste.slice(-1)}`, en: 'next lesson' }, naam(eerste))
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null,
+      nu ? el('a', { class: 'knop licht', href: 'herhaal.html', en: 'review facts' }, `Weetjes herhalen: ${nu}`) : null));
+
+  // de lessen per thema (vier stappen); een trainer staat na de stap waar hij bij hoort, De vraag lezen bij het eerste thema
+  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.pagina || t.id + '.html'}`, score: r ? `${r.beste}/${r.totaal}` : null }; };
+  document.getElementById('themas').append(App.lesPlan(themas.map((t, i) => ({ nr: i + 1, naam: t.titel,
+    items: [...KNM.STAPPEN.flatMap(([s, label, en]) => { const id = `${t.id}-${s}`, r = P.lessen[id];
+      return [{ titel: label, en, href: `thema.html?t=${t.id}&stap=${s}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: KNM.gehaald(id), nu: id === eerste },
+        ...TRAINERS.filter((x) => x.na === id).map(trainer)]; }),
+      ...(i === 0 ? TRAINERS.filter((x) => !x.na).map(trainer) : [])] }))));
+  document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

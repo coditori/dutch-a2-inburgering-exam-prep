@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiel | Taal Klim</title>
+<link rel="stylesheet" href="shared/app.css?v=a081a01f">
+<script src="shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Profiel | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/profiel.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="pagina"></main>
+<script src="shared/woorden.js?v=a081a01f"></script>
+<script src="shared/srs.js?v=a081a01f"></script>
+<script src="shared/audio.js?v=a081a01f"></script>
+<script src="shared/app.js?v=a081a01f"></script>
+<script>
+// Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
+// Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
+// Ingelogd met Google (shared/account.js): de voortgang staat bij uw account, en de link (#u=) laat altijd de nieuwste kaart zien.
+(async () => {
+  const { el, teken } = App;
+  const kop = App.kop('Profiel', 'index.html');
+  kop.querySelector('.deel').remove(); // delen gaat hier met de grote knop: die deelt de kaart, niet deze pagina
+  const pagina = document.getElementById('pagina');
+
+  // ---------- de kaart in een link: #p=... ----------
+  const naarLink = (p) => {
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(App.profielRij(p))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return new URL('profiel.html#p=' + b64, App.WORTEL).href;
+  };
+  const uitLink = (hash) => {
+    try {
+      const b64 = hash.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+      return App.profielUit(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)))));
+    } catch (e) { return null; }
+  };
+
+  // ---------- de kaart ----------
+  const NAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
+  const komma = (c10) => (c10 / 10).toFixed(1).replace('.', ',');
+  const besteVan = (x) => (x.cijfers.length ? Math.max(...x.cijfers.map((c) => c[1])) / 100 : null); // het beste oefenexamen van dit examen, van 0 tot 1
+  const procentVan = (p) => App.klaarProcent(p.examens.map((x) => ({ n: x.n, gedaan: x.gedaan, geslaagd: !!App.medaille(besteVan(x)) })));
+  function kaart(p, vanMij) {
+    const procent = procentVan(p);
+    return el('article', { class: 'pkaart' },
+      // op uw eigen kaart: een klik op de naam of het rondje zet de cursor in het naamveld
+      el('div', { class: 'pkaart-kop' + (vanMij ? ' kan' : ''), onclick: vanMij ? (e) => { if (!e.target.closest('.ring')) { const v = document.getElementById('naam'); if (v) { v.focus(); v.select(); } } } : null },
+        el('span', { class: 'avatar', 'aria-hidden': 'true' }, (p.naam || '?').slice(0, 1)),
+        el('div', {}, el('h2', {}, p.naam || (vanMij ? 'Uw naam' : 'Een vriend')), el('p', { en: 'is practising for the civic integration exam A2' }, 'oefent voor het inburgeringsexamen A2')),
+        el('div', { class: 'ring', style: `--p:${procent}`, role: 'img', 'aria-label': `${procent} procent klaar voor het examen` }, el('b', {}, `${procent}%`), el('span', { en: 'ready' }, 'klaar'))),
+      el('div', { class: 'pkaart-moed' }, App.aanmoediging(procent, p.examens.flatMap((x) => x.cijfers.map((c) => c[1] / 100)), vanMij)),
+      p.examens.map((x, i) => {
+        const map = App.EXAMENS[i], m = App.medaille(besteVan(x)); // m = de beste medaille van dit examen: die staat op het teken
+        const pct = x.n ? Math.round(100 * x.gedaan / x.n) : 0; // net als op de startpagina: het deel van de lessen dat gehaald is
+        // de hele regel is een link naar de lessen en oefenexamens van dat examen
+        return el('a', { class: `prij k-${map}`, href: `${map}/index.html`, 'aria-label': `${NAMEN[map]}: ${pct} procent, ${x.gedaan} van ${x.n} lessen. Ga naar ${NAMEN[map]}.` },
+          el('span', { class: 'ex-icoon' }, teken(map), m ? el('span', { class: 'ex-medaille', title: 'geslaagd: ' + m }, App.medailleTeken(m)) : null),
+          el('div', {},
+            el('div', { class: 'prij-naam' }, el('b', {}, NAMEN[map]), el('span', { class: 'klein zacht', en: 'lessons' }, `${x.gedaan} van ${x.n} lessen`)),
+            el('div', { class: 'ex-stand' }, el('div', { class: 'balk' }, el('i', { style: `width:${pct}%` })), el('span', {}, `${pct}%`))),
+          el('div', { class: 'pcijfers', 'aria-label': x.cijfers.length ? 'cijfers van de oefenexamens' : null },
+            x.cijfers.map(([id, c]) => el('span', { class: 'pcijfer' + (c >= 60 ? '' : ' niet'), title: `oefenexamen ${id}: ${komma(c)} van de 10` + (c >= 60 ? ', ' + App.medaille(c / 100) : '') }, App.medailleTeken(App.medaille(c / 100)), el('b', {}, komma(c)), el('span', {}, `examen ${id}`)))),
+          teken('pijl'));
+      }),
+      el('div', { class: 'pkaart-voet' },
+        el('a', { href: 'index.html#woorden', en: 'words known: see the words' }, `${p.woorden} van ${p.woordenTotaal} woorden gekend`),
+        el('span', {}, new Date(p.dag * 86400000).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))));
+  }
+
+  // ---------- het vak "account": inloggen met Google. Alleen als de site dat heeft (shared/config.json). ----------
+  const STATUS = {
+    bezig: ['Bezig met bewaren ...', 'saving'],
+    bewaard: ['Bewaard bij uw account', 'saved to your account'],
+    fout: ['Niet bewaard: geen verbinding. Uw voortgang staat nog in deze browser.', 'not saved: no connection. Your progress is still in this browser.'],
+  };
+  function accountVak() {
+    const A = window.Account, s = A && A.staat;
+    if (!s || !s.beschikbaar) return null;
+    const g = s.gebruiker;
+    if (!g) return el('div', { class: 'kaart acc' },
+      el('div', {},
+        el('h3', { en: 'keep your progress' }, 'Bewaar uw voortgang'),
+        s.fout ? el('p', { class: 'uitslag fout klein', en: s.fout === 'venster' ? 'The browser stopped the Google window. Allow pop-ups for this site and try again.' : 'Logging in did not work. Try again.' },
+          s.fout === 'venster' ? 'De browser hield het venster van Google tegen. Sta pop-ups toe voor deze site en probeer het opnieuw.' : 'Inloggen is niet gelukt. Probeer het opnieuw.') : null),
+      el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => A.login() }, 'Log in met Google'));
+    const [tekst, en] = STATUS[s.status] || STATUS.bezig;
+    return el('div', { class: 'kaart acc' },
+      el('span', { class: 'avatar', 'aria-hidden': 'true' }, (g.naam || g.email || '?').slice(0, 1)),
+      el('div', {},
+        el('h3', {}, g.naam || g.email),
+        g.naam && g.email ? el('p', { class: 'zacht klein' }, g.email) : null,
+        el('span', { class: 'acc-status ' + s.status, role: 'status', en }, tekst)),
+      el('div', { class: 'knoppen', style: 'margin:0' },
+        s.status === 'fout' ? el('button', { type: 'button', class: 'knop licht klein', en: 'try again', onclick: () => A.sync() }, 'Opnieuw') : null,
+        el('button', { type: 'button', class: 'knop rand klein', en: 'log out', onclick: logUit }, 'Log uit')));
+  }
+  // Uitloggen maakt deze browser leeg: de voortgang staat bij het account en komt terug als u weer inlogt.
+  async function logUit() {
+    const A = window.Account;
+    if (!await A.loguit()) {
+      if (!await App.bevestig({ titel: 'Niet alles is bewaard', tekst: 'Er is geen verbinding met uw account. Logt u nu uit, dan bent u de voortgang van vandaag in deze browser kwijt.',
+        en: 'There is no connection with your account. If you log out now, you lose today\'s progress in this browser.', ja: 'Toch uitloggen' })) return;
+      await A.loguit(true);
+    }
+    App.toast('✔ U bent uitgelogd', 'you are logged out');
+  }
+  async function verwijderAccount() {
+    if (!await App.bevestig({ titel: 'Gegevens bij uw account verwijderen?', tekst: 'Uw voortgang en uw kaart gaan weg bij uw account, en u bent uitgelogd. De link naar uw kaart werkt dan niet meer. Uw voortgang in deze browser blijft.',
+      en: 'Your progress and your card are deleted from your account, and you are logged out. The link to your card stops working. Your progress in this browser stays.', ja: 'Verwijder' })) return;
+    await window.Account.verwijder();
+    App.toast('✔ Verwijderd', 'deleted');
+  }
+
+  // Het vak "account" heeft een eigen plek op de pagina. Verandert alleen de status (bezig, bewaard), dan tekenen we alleen dit vak
+  // opnieuw: de rest van de pagina blijft staan. Weten we nog niet of de leerling is ingelogd, dan staat er een grijs vak van dezelfde hoogte.
+  let accVak = null, getekendVoor = null;
+  function vulAccount() {
+    if (!accVak) return;
+    const A = window.Account;
+    accVak.textContent = '';
+    if (!A || !A.staat.geladen) { if (App.lees('account-kan', null)) accVak.append(el('div', { class: 'kaart acc-skelet', 'aria-hidden': 'true' })); return; }
+    const vak = accountVak();
+    if (vak) accVak.append(vak);
+  }
+
+  let beurt = 0;
+  async function toon() {
+    const mijnBeurt = ++beurt; // een oudere toon() die nog wacht, tekent niets meer
+    const hash = location.hash;
+
+    // --- de kaart van iemand anders: #p= (de kaart staat in de link) of #u= (de nieuwste kaart, van het account) ---
+    if (hash.startsWith('#p=') || hash.startsWith('#u=')) {
+      let p = null;
+      if (hash.startsWith('#p=')) p = uitLink(hash);
+      else {
+        pagina.textContent = ''; // het grijze skelet, zolang de kaart laadt
+        try {
+          for (let i = 0; i < 100 && !window.Account; i++) await new Promise((af) => setTimeout(af, 50)); // account.js laadt na de pagina
+          p = App.profielUit(await window.Account.kaartVan(hash.slice(3)));
+        } catch (e) { p = null; }
+      }
+      if (mijnBeurt !== beurt) return;
+      pagina.textContent = '';
+      if (p) {
+        document.title = p.naam || 'Profiel'; // shared/thema.js zet de naam van de site erachter
+        pagina.append(kaart(p, false),
+          el('div', { class: 'kaart midden' },
+            el('h3', { en: 'do you also want to practise?' }, 'Wilt u ook oefenen?'),
+            el('p', { class: 'zacht', en: 'Free and without an account. Lessons from zero, and practice exams with a clock.' }, 'Gratis en zonder account. Lessen vanaf nul, en oefenexamens met een klok.'),
+            el('div', { class: 'knoppen', style: 'justify-content:center' },
+              el('a', { class: 'knop', href: 'index.html', en: 'start practising' }, 'Begin met oefenen'),
+              el('a', { class: 'knop licht', href: 'profiel.html', en: 'make your own profile', onclick: (e) => { e.preventDefault(); history.replaceState(null, '', 'profiel.html'); toon(); } }, 'Maak uw eigen profiel'))));
+        return;
+      }
+      pagina.append(el('p', { class: 'uitslag fout', en: 'This link does not work (any more). Ask for the link again.' }, 'Deze link werkt niet (meer). Vraag de link opnieuw.'));
+    }
+
+    // --- mijn eigen kaart: (inloggen,) naam typen, kaart zien, delen ---
+    const p = await App.profielNu();
+    if (mijnBeurt !== beurt) return;
+    const fout = pagina.querySelector('.uitslag.fout');
+    pagina.textContent = ''; if (fout) pagina.append(fout);
+    const A = window.Account, g = A && A.staat.gebruiker;
+    const vak = el('div', {}, kaart(p, true));
+    const invoer = el('input', { type: 'text', id: 'naam', maxlength: 30, autocomplete: 'given-name', enterkeyhint: 'done', placeholder: 'Uw naam', 'aria-label': 'uw naam', value: p.naam });
+    invoer.addEventListener('input', () => {
+      p.naam = App.schoneNaam(invoer.value);
+      App.schrijf('profiel', p.naam ? { naam: p.naam, zelf: true, t: Date.now() } : {}); // zelf getypt: het account vervangt deze naam niet
+      vak.textContent = ''; vak.append(kaart(p, true));
+    });
+    invoer.addEventListener('change', () => { if (g) A.sync(); }); // klaar met typen: de naam gaat naar het account
+    invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') invoer.blur(); });
+    const deel = async () => {
+      if (!p.naam) { App.toast('Typ eerst uw naam', 'type your name first'); invoer.focus(); return; }
+      const tekst = `${p.naam} oefent voor het inburgeringsexamen A2: ${procentVan(p)}% klaar voor het examen. Oefen ook!`;
+      // ingelogd en bewaard: de link naar de nieuwste kaart. Anders: de kaart van nu in de link zelf.
+      App.deel(g && A.staat.status === 'bewaard' ? new URL('profiel.html#u=' + g.uid, App.WORTEL).href : naarLink(p), tekst);
+    };
+    accVak = el('div', { id: 'accvak' }); getekendVoor = g ? g.uid : null;
+    vulAccount();
+    pagina.append(...[
+      accVak,
+      el('div', { class: 'pnaam' }, invoer, el('button', { type: 'button', class: 'knop', en: 'share with friends', onclick: deel }, teken('deel'), 'Deel met vrienden')),
+      vak,
+      g
+        ? el('p', { class: 'zacht klein uitleg', 'data-knop': 'Wie ziet mijn kaart?', 'data-knop-en': 'who sees my card?', en: 'Friends see this card only when you send them the link. The link always shows your newest card.' },
+          'Vrienden zien deze kaart alleen als u de link stuurt. De link laat altijd uw nieuwste kaart zien. ',
+          el('button', { type: 'button', class: 'knop tekst klein', en: 'delete my data from my account', onclick: verwijderAccount }, 'Verwijder mijn gegevens bij het account'))
+        : el('p', { class: 'zacht klein uitleg', 'data-knop': 'Wie ziet mijn kaart?', 'data-knop-en': 'who sees my card?', en: 'Your name stays in this browser. Friends see this card only when you send them the link. The link shows the card of today: after more lessons, share it again.' },
+          'Uw naam blijft in deze browser. Vrienden zien deze kaart alleen als u de link stuurt. De link laat de kaart van vandaag zien: deel hem opnieuw als u meer lessen deed.')].filter(Boolean));
+    App.uitleg(pagina);
+  }
+  window.addEventListener('hashchange', toon);
+  // het account verandert (ingelogd, bewaard, uitgelogd) of er kwam voortgang van het account: opnieuw tekenen, maar niet terwijl u typt
+  let wacht = 0;
+  const later = () => { clearTimeout(wacht); wacht = setTimeout(() => { if (document.activeElement && document.activeElement.id === 'naam') later(); else toon(); }, 150); };
+  // de hele pagina alleen opnieuw als er iemand anders is (ingelogd, uitgelogd); anders alleen het vak "account"
+  document.addEventListener('account', () => {
+    const g = window.Account.staat.gebruiker, uid = g ? g.uid : null;
+    if (accVak && accVak.isConnected && uid === getekendVoor) vulAccount(); else later();
+  });
+  document.addEventListener('account-gegevens', later);
+  toon();
+})();
+</script>
+</body>
+</html>

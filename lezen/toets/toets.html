@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezen: toets | Taal Klim</title>
+<link rel="stylesheet" href="../../shared/app.css?v=a081a01f">
+<script src="../../shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Lezen: toets | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/lezen/toets/toets.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
+<script src="../../shared/woorden.js?v=a081a01f"></script>
+<script src="../../shared/srs.js?v=a081a01f"></script>
+<script src="../../shared/audio.js?v=a081a01f"></script>
+<script src="../../shared/app.js?v=a081a01f"></script>
+<script src="../lezen.js?v=a081a01f"></script>
+<script>
+// Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
+// De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
+// toets.html?t=A laadt A.json. Antwoorden en de klok blijven bewaard als de pagina opnieuw laadt.
+(async () => {
+  const { el } = App;
+  const MINUTEN = 65;
+  const id = new URLSearchParams(location.search).get('t') || 'A';
+  const pagina = document.getElementById('pagina');
+  let toets;
+  try { toets = await Lezen.json(`${id}.json`); } catch (e) { pagina.textContent = 'Deze toets bestaat niet: ' + id; return; }
+  const kop = App.kop(`Lezen: ${toets.titel}`, '../index.html');
+  let klok = null;
+  const stopKlok = () => { if (klok) klok.stop(); klok = null; };
+  const vragen = toets.teksten.flatMap((t, ti) => t.vragen.map((v) => ({ ti, v })));
+
+  let stand = App.lees('lezen-toets-bezig', null);
+  if (!stand || stand.id !== id) stand = null;
+  const bewaar = () => App.schrijf('lezen-toets-bezig', stand);
+
+  function welkom() {
+    document.body.classList.remove('geen-woorden');
+    const eerder = Lezen.P.toets[id] || [];
+    pagina.textContent = '';
+    pagina.append(el('main', {}, App.toetsBegin({
+      titel: toets.titel,
+      feiten: [['vraag', `${vragen.length} vragen`], ['klok', `${MINUTEN} min`]],
+      uitleg: [['Net als het echte examen: lees eerst de vraag, dan de tekst. Er is geen hulp bij woorden. De uitslag ziet u aan het einde.', 'Like the real exam: read the question first, then the text. No word help during the test. You see the result at the end.']],
+      eerder: eerder.length ? 'Eerder: ' + eerder.map((r) => `${App.cijferVan('lezen', r.score, r.totaal)} (${r.datum})`).join('; ') : null,
+      start: () => {
+        stand = { id, start: Date.now(), nu: 0, antwoorden: {}, vlag: {}, volgorde: vragen.map((q) => App.volgorde(q.v.o)) };
+        bewaar(); examen();
+      } })));
+    stopKlok();
+  }
+
+  function examen() {
+    document.body.classList.add('geen-woorden');
+    stand.vlag = stand.vlag || {};
+    stopKlok();
+    klok = App.examenKlok({ kop, minuten: MINUTEN, start: stand.start, verborgen: true, op0: inleveren }); // de tijd achter de klok, zoals bij DUO
+    if (stand && !stand.klaar) tekenVraag();
+  }
+
+  function tekenVraag() {
+    const q = vragen[stand.nu];
+    const links = el('section'), rechts = el('section');
+    const vraagDoel = el('div');
+    pagina.textContent = '';
+    pagina.append(el('div', { class: 'examen twee' }, links, rechts),
+      el('div', { class: 'voet' },
+        el('button', { class: 'knop', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
+        el('span', {}, el('b', {}, `${stand.nu + 1} / ${vragen.length}`), ' ',
+          App.overzichtKnop(overzicht), ' ', App.vlagKnop(stand.vlag, stand.nu, bewaar, { map: 'lezen', toets: id, v: vragen[stand.nu].v.v })),
+        stand.nu < vragen.length - 1
+          ? el('button', { class: 'knop', onclick: () => ga(stand.nu + 1) }, 'Volgende')
+          : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
+    Lezen.tekst(links, toets.teksten[q.ti], { leesEerst: true });
+    rechts.append(vraagDoel);
+    const blok = Lezen.vraag(vraagDoel, q.v, {
+      volgorde: stand.volgorde[stand.nu],
+      gekozen: stand.antwoorden[stand.nu],
+      op: (keuze) => { stand.antwoorden[stand.nu] = keuze; bewaar(); blok.teken(keuze, false); },
+    });
+    window.scrollTo(0, 0);
+  }
+  function ga(n) { stand.nu = n; bewaar(); tekenVraag(); }
+
+  function overzicht() {
+    const open = vragen.filter((_, i) => stand.antwoorden[i] == null).length;
+    pagina.textContent = '';
+    pagina.append(el('main', {}, el('div', { class: 'kaart' },
+      el('h2', { style: 'margin-top:0', en: 'overview' }, 'Overzicht'),
+      el('p', {}, open ? `U hebt ${open} ${open === 1 ? 'vraag' : 'vragen'} nog niet beantwoord.` : 'U hebt alle vragen beantwoord.'),
+      Object.keys(stand.vlag).length ? el('p', { class: 'zacht klein', en: 'a dot = a question you marked' }, 'Een stip: een vraag die u markeerde.') : null,
+      el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: (stand.antwoorden[i] != null ? 'af' : '') + (stand.vlag[i] ? ' vlag' : ''), onclick: () => ga(i) }, String(i + 1)))),
+      el('div', { class: 'knoppen' },
+        el('button', { class: 'knop licht', onclick: tekenVraag }, 'Terug naar de vraag'),
+        el('button', { class: 'knop', en: 'hand in: you cannot change answers after this', onclick: inleveren }, 'Inleveren')))));
+  }
+
+  function inleveren() {
+    if (stand.klaar) return;
+    stopKlok();
+    stand.klaar = true;
+    stand.sec = Math.min(MINUTEN * 60, Math.floor((Date.now() - stand.start) / 1000));
+    stand.score = vragen.filter((_, i) => stand.antwoorden[i] === 0).length;
+    (Lezen.P.toets[id] = Lezen.P.toets[id] || []).push({ score: stand.score, totaal: vragen.length, datum: new Date().toISOString().slice(0, 10), sec: stand.sec });
+    // de gemarkeerde vragen gaan vanzelf naar Mijn vragen: daar vindt de leerling ze later terug
+    stand.gemarkeerd = Object.keys(stand.vlag || {}).map(Number).filter((i) => vragen[i]);
+    if (stand.gemarkeerd.length) App.MijnVragen.zetVeel('lezen', id, stand.gemarkeerd.map((i) => [i, vragen[i].v.v]));
+    Lezen.bewaar();
+    bewaar();
+    uitslag();
+    App.vier(App.cijferDeel('lezen', stand.score, vragen.length));
+  }
+
+  function uitslag(kijk) {
+    document.body.classList.remove('geen-woorden');
+    stopKlok();
+    const n = vragen.length;
+    const links = el('section'), rechts = el('section');
+    const raster = el('div', { class: 'raster' }, vragen.map((_, i) => el('button', {
+      class: (stand.antwoorden[i] === 0 ? 'goed' : 'fout') + (kijk === i ? ' nu' : ''), onclick: () => uitslag(i) }, String(i + 1))));
+    pagina.textContent = '';
+    pagina.append(el('main', {}, el('div', { class: 'kaart' },
+      ...App.cijferBlok(stand.score, n, null, { map: 'lezen', beantwoord: vragen.filter((_, i) => stand.antwoorden[i] != null).length,
+        eerder: (Lezen.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('lezen', r.score, r.totaal || vragen.length)) }),
+      perSoort(),
+      App.bewaarVragenRij('lezen', id, vragen.map((q, i) => [i, q.v.v]).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
+      el('p', { class: 'midden zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} minuten. Klik op een nummer: u ziet de vraag en de zin met het antwoord.`),
+      raster,
+      el('div', { class: 'knoppen' },
+        el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('lezen-toets-bezig', null); welkom(); } }, 'Nog een keer'),
+        el('a', { class: 'knop', href: '../index.html' }, 'Naar de lessen')))));
+    if (kijk != null) {
+      const q = vragen[kijk];
+      pagina.append(el('div', { class: 'examen', style: 'padding-bottom:20px' }, links, rechts));
+      Lezen.tekst(links, toets.teksten[q.ti], {});
+      Lezen.vraag(rechts, q.v, { volgorde: stand.volgorde[kijk], gekozen: stand.antwoorden[kijk], toonGoed: true });
+      rechts.prepend(el('div', { class: 'kijk-kop' }, el('p', { class: 'zacht klein' }, `Vraag ${kijk + 1}` + (stand.antwoorden[kijk] == null ? ', niet beantwoord' : '')), App.bewaarVraagKnop('lezen', id, kijk, q.v.v)));
+      Lezen.markeer(links, q.v.b);
+    }
+  }
+
+  // per soort vraag: hoeveel goed. De zwakste soort krijgt een knop naar de trainer die daarbij helpt.
+  function perSoort() {
+    const OEFEN = { tijd: 'snelzoeken', getal: 'snelzoeken', rest: 'valwoorden' };
+    const rijen = {};
+    vragen.forEach((q, i) => {
+      const s = App.vraagSoort(q.v.v);
+      const r = rijen[s.id] = rijen[s.id] || { naam: s.naam, en: s.en, goed: 0, totaal: 0, href: `../trainers/${OEFEN[s.id] || 'vraagwoorden'}.html`, hrefNaam: 'Oefen dit met een trainer' };
+      r.totaal++; if (stand.antwoorden[i] === 0) r.goed++;
+    });
+    return App.perSoort(Object.values(rijen));
+  }
+
+  if (!stand) welkom(); else if (stand.klaar) uitslag(); else examen();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezen: lessen en oefenexamens | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=a081a01f">
+<script src="../shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Lezen: lessen en oefenexamens | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/lezen/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="lessons" id="lessen">Lessen</h2>
+  <div id="ladder"></div>
+  <h2 data-en="practice exams: 25 questions, 65 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
+  <p class="zacht klein toets-info">25 vragen | 65 min</p>
+  <div id="toetsen"></div>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 of 25 or better on two tests here and on two DUO practice exams.">Klaar voor het examen: 20 van de 25 of meer op twee toetsen hier én op twee oefenexamens van DUO.</p>
+  <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a></p>
+</main>
+<script src="../shared/woorden.js?v=a081a01f"></script>
+<script src="../shared/srs.js?v=a081a01f"></script>
+<script src="../shared/audio.js?v=a081a01f"></script>
+<script src="../shared/app.js?v=a081a01f"></script>
+<script src="lezen.js?v=a081a01f"></script>
+<script>
+(async () => {
+  const { el } = App;
+  App.kop('Lezen', '../index.html');
+  const TREDE = { 1: 'Trede 1: één zin', 2: 'Trede 2: korte teksten', 3: 'Trede 3: brief en e-mail', 4: 'Trede 4: examen' };
+  const TRAINERS = [
+    { id: 'vraagwoorden', titel: 'Vraagwoorden', uitleg: 'Wanneer: een tijd', na: 'L10' },
+    { id: 'snelzoeken', titel: 'Snel zoeken', uitleg: 'Vind de prijs in 20 seconden', na: 'L24' },
+    { id: 'valwoorden', titel: 'Valwoorden', uitleg: 'niet, alleen, behalve', na: 'L32' },
+  ];
+  const [lessen, toetsen] = await Promise.all([Lezen.json('lessons/index.json'), Lezen.json('toets/index.json').catch(() => [])]);
+  const P = Lezen.P;
+  const eerste = lessen.find((l, i) => !Lezen.gehaald(l.id) && Lezen.isOpen(lessen, i));
+  const klaar = lessen.filter((l) => Lezen.gehaald(l.id)).length;
+  const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('lezen', r, t.vragen) : null }; });
+  const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
+  // bovenaan één knop: de volgende les; alle lessen gedaan, dan het volgende oefenexamen. De woordkaarten staan op de startpagina.
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('lezen'), // het teken en de naam van dit examen: zo ziet u waar u bent
+    el('p', {}, `${klaar} van ${lessen.length} lessen gehaald.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
+  // de lessen per trede; een trainer staat na zijn les
+  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+    items: lessen.filter((l) => l.trede === t).flatMap((l) => { const r = P.lessen[l.id];
+      return [{ label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Lezen.gehaald(l.id), nu: !!eerste && eerste.id === l.id },
+        ...TRAINERS.filter((x) => x.na === l.id).map(trainer)]; }) }))));
+  document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

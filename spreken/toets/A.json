@@ -1,0 +1,594 @@
+{
+ "id": "A",
+ "trede": 4,
+ "na": "P26",
+ "titel": "Toets A",
+ "namen": [
+  "Utrecht",
+  "Lisa",
+  "Emma",
+  "Bas",
+  "Anna",
+  "Ali",
+  "Tom",
+  "Mila",
+  "Smit"
+ ],
+ "items": [
+  {
+   "soort": "vraag",
+   "deel": 1,
+   "foto": "A woman of about 35 with short dark hair and a green cardigan, seen from the shoulders up, looks into the camera; behind her is a bright, empty classroom with tables, chairs and a blank whiteboard.",
+   "sit": "Ik leer Nederlands op school en thuis met de televisie.",
+   "vraag": "Hoe leert u Nederlands? Vertel ook wat u moeilijk vindt.",
+   "model": [
+    "Ik leer Nederlands op school en met een boek.",
+    "Ik vind spreken moeilijk."
+   ],
+   "sleutel": [
+    [
+     "school",
+     "cursus",
+     "les",
+     "boek",
+     "thuis",
+     "televisie",
+     "tv",
+     "computer",
+     "telefoon",
+     "online",
+     "internet"
+    ],
+    [
+     "moeilijk",
+     "spreken",
+     "schrijven",
+     "lezen",
+     "luisteren",
+     "woorden"
+    ]
+   ],
+   "les": "P11:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 1,
+   "foto": "A man of about 50 with a grey beard and a green work jacket, seen from the shoulders up, looks into the camera; behind him is a city park with tall trees, grass and a path.",
+   "sit": "Ik werk in een groot park. Ik werk graag buiten.",
+   "vraag": "Werkt u liever binnen of buiten? Vertel ook waarom.",
+   "model": [
+    "Ik werk liever binnen.",
+    "Buiten is het vaak koud en het regent veel."
+   ],
+   "sleutel": [
+    [
+     "binnen",
+     "buiten"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "koud",
+     "warm",
+     "regen",
+     "regent",
+     "zon",
+     "fijn",
+     "lekker"
+    ]
+   ],
+   "les": "P15:2"
+  },
+  {
+   "soort": "vraag",
+   "deel": 1,
+   "foto": "A young woman of about 25 with long curly hair and a yellow coat, seen from the shoulders up, looks into the camera; behind her is a busy shopping street with shop windows but no readable signs.",
+   "sit": "Ik ga graag met mijn zus winkelen in de stad.",
+   "vraag": "Waar gaat u het liefst winkelen? Vertel ook waarom.",
+   "model": [
+    "Ik ga het liefst naar de markt.",
+    "Daar is het goedkoop en gezellig."
+   ],
+   "sleutel": [
+    [
+     "centrum",
+     "stad",
+     "winkel",
+     "markt",
+     "online",
+     "winkelcentrum",
+     "supermarkt",
+     "internet"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "daar",
+     "goedkoop",
+     "gezellig",
+     "dichtbij",
+     "makkelijk"
+    ]
+   ],
+   "les": "P11:2"
+  },
+  {
+   "soort": "vraag",
+   "deel": 1,
+   "foto": "A man of about 65 with white hair and glasses, wearing a blue jumper, seen from the shoulders up, looks into the camera; behind him is a quiet village street with small brick houses.",
+   "sit": "Ik woon al vijf jaar in een klein dorp.",
+   "vraag": "In welke plaats woont u nu? Vertel ook wat u daar leuk vindt.",
+   "model": [
+    "Ik woon in Utrecht.",
+    "Ik vind het centrum mooi."
+   ],
+   "sleutel": [
+    [
+     "ik woon",
+     "woon in",
+     "wonen"
+    ],
+    [
+     "leuk",
+     "mooi",
+     "vind",
+     "rustig",
+     "gezellig",
+     "park",
+     "winkels",
+     "buren"
+    ]
+   ],
+   "les": "P14:5"
+  },
+  {
+   "soort": "vraag",
+   "deel": 2,
+   "beelden": [
+    "👩‍🦰👩📚✏️"
+   ],
+   "fotos": [
+    "Two young women of about 20 sit side by side at a wooden table in a public library; open books and notebooks lie in front of them, one points at a page while the other writes, and there are bookshelves behind them."
+   ],
+   "sit": "Dit zijn Lisa en Emma.",
+   "vraag": "Vertel wat over Lisa en Emma. Noem drie dingen.",
+   "model": [
+    "Lisa en Emma zitten in de bibliotheek.",
+    "Zij leren samen.",
+    "Ik denk dat zij een toets hebben."
+   ],
+   "drie": true,
+   "les": "P20:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 2,
+   "beelden": [
+    "🧑‍🍳🍲🔥"
+   ],
+   "fotos": [
+    "A man of about 30 in a white cook's jacket stirs a large pan on a gas stove in a busy restaurant kitchen; steam rises from the pan and plates stand ready on the counter."
+   ],
+   "sit": "Dit is Bas.",
+   "vraag": "Vertel waar Bas is. Vertel ook wat zijn werk is.",
+   "model": [
+    "Bas is in de keuken van een restaurant.",
+    "Hij kookt voor de klanten. Dat is zijn werk."
+   ],
+   "sleutel": [
+    [
+     "keuken",
+     "restaurant"
+    ],
+    [
+     "kookt",
+     "koken",
+     "eten",
+     "klanten",
+     "werk"
+    ]
+   ],
+   "les": "P17:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 2,
+   "beelden": [
+    "👩🚄⌚😟"
+   ],
+   "fotos": [
+    "A woman of about 40 with a backpack stands on a crowded train platform and looks worried at her wristwatch; many people are waiting and the track next to the platform is empty."
+   ],
+   "sit": "Anna staat op het station.",
+   "vraag": "Vertel wat het probleem is. Vertel ook wat Anna nu kan doen.",
+   "model": [
+    "De trein heeft vertraging.",
+    "Anna kan haar werk bellen."
+   ],
+   "sleutel": [
+    [
+     "vertraging",
+     "laat",
+     "trein",
+     "komt niet"
+    ],
+    [
+     "bellen",
+     "wachten",
+     "bus",
+     "kan",
+     "taxi"
+    ]
+   ],
+   "les": "P19:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 2,
+   "beelden": [
+    "👨🧒🏊💦"
+   ],
+   "fotos": [
+    "A father of about 35 and his son of about 7 swim together in an indoor swimming pool; the boy holds on to his father's shoulders and both are smiling."
+   ],
+   "vraag": "Wat doen de vader en zijn zoon? Vertel ook hoe vaak u dat doet.",
+   "model": [
+    "Zij zwemmen in het zwembad.",
+    "Ik zwem bijna nooit."
+   ],
+   "sleutel": [
+    [
+     "zwem",
+     "zwembad",
+     "water"
+    ],
+    [
+     "keer",
+     "elke",
+     "elk",
+     "vaak",
+     "soms",
+     "nooit"
+    ]
+   ],
+   "les": "P18:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 3,
+   "beelden": [
+    "👩‍💻🏫",
+    "🏊‍♀️🧑‍🏫"
+   ],
+   "fotos": [
+    "Five adults of different ages sit at computers in a classroom while a teacher bends over to help one of them.",
+    "A swimming teacher stands in the shallow end of an indoor pool and shows three adult beginners how to move their arms."
+   ],
+   "sit": "U wilt een cursus doen.",
+   "vraag": "Welke cursus doet u liever? Vertel ook waarom.",
+   "model": [
+    "Ik doe liever de computercursus.",
+    "Dat is handig voor mijn werk."
+   ],
+   "sleutel": [
+    [
+     "computer",
+     "zwem",
+     "zwemmen",
+     "zwemles"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "handig",
+     "gezond",
+     "werk",
+     "leuk"
+    ]
+   ],
+   "les": "P22:2"
+  },
+  {
+   "soort": "vraag",
+   "deel": 3,
+   "beelden": [
+    "🏠💻",
+    "🏢👥"
+   ],
+   "fotos": [
+    "A woman works on a laptop at the kitchen table in her home, with a cup of tea next to her.",
+    "Several colleagues work at desks with computers in a bright, open office."
+   ],
+   "sit": "U zoekt werk.",
+   "vraag": "Waar werkt u liever: thuis of op een kantoor? Vertel ook waarom.",
+   "model": [
+    "Ik werk liever op een kantoor.",
+    "Daar zie ik mijn collega's."
+   ],
+   "sleutel": [
+    [
+     "thuis",
+     "kantoor"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "daar",
+     "collega"
+    ]
+   ],
+   "les": "P22:3"
+  },
+  {
+   "soort": "vraag",
+   "deel": 3,
+   "beelden": [
+    "🧥❄️",
+    "🧥🌧️"
+   ],
+   "fotos": [
+    "A thick, warm winter coat with a hood hangs on a clothes rail in a clothes shop.",
+    "A thin rain jacket with a hood hangs on a clothes rail in a clothes shop."
+   ],
+   "sit": "U koopt een nieuwe jas.",
+   "vraag": "Welke jas koopt u liever? Vertel ook waarom.",
+   "model": [
+    "Ik koop liever de winterjas.",
+    "In de winter is het hier koud."
+   ],
+   "sleutel": [
+    [
+     "winterjas",
+     "regenjas",
+     "warm",
+     "warme",
+     "eerste",
+     "tweede",
+     "links",
+     "rechts",
+     "lang",
+     "lange",
+     "kort",
+     "korte"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "koud",
+     "regen",
+     "regent",
+     "warm",
+     "mooi",
+     "handig"
+    ]
+   ],
+   "les": "P16:3"
+  },
+  {
+   "soort": "vraag",
+   "deel": 3,
+   "beelden": [
+    "🦒🐘",
+    "🏖️☀️"
+   ],
+   "fotos": [
+    "A family walks along a path in a zoo and looks at giraffes behind a fence.",
+    "A wide sandy beach on a sunny summer day, with families sitting on towels and children playing near the sea."
+   ],
+   "sit": "U gaat een dag weg met uw familie.",
+   "vraag": "Waar gaat u liever naartoe? Vertel ook waarom.",
+   "model": [
+    "Ik ga liever naar de dierentuin.",
+    "Mijn kinderen vinden dieren heel leuk."
+   ],
+   "sleutel": [
+    [
+     "dierentuin",
+     "dieren",
+     "strand",
+     "zee"
+    ],
+    [
+     "omdat",
+     "want",
+     "dat is",
+     "dan kan",
+     "kan ik",
+     "ik vind",
+     "het is",
+     "leuk",
+     "mooi",
+     "warm",
+     "zon",
+     "kinderen"
+    ]
+   ],
+   "les": "P21:2"
+  },
+  {
+   "soort": "vraag",
+   "deel": 4,
+   "beelden": [
+    "🚲🧑‍🏫",
+    "🚲🐢",
+    "🚲😀"
+   ],
+   "fotos": [
+    "A man of about 40 sits on a bicycle on a quiet, empty square while a female cycling teacher holds the back of the bike.",
+    "The same man cycles slowly across the square while the teacher walks next to him.",
+    "The same man cycles alone on a quiet street and smiles."
+   ],
+   "sit": "Ali kan nog niet fietsen. Hij volgt een cursus.",
+   "vraag": "Vertel wat Ali doet.",
+   "model": [
+    "Ali stapt op de fiets. De docent houdt de fiets vast.",
+    "Ali fietst langzaam. De docent loopt mee.",
+    "Daarna fietst Ali alleen op straat."
+   ],
+   "sleutel": [
+    [
+     "stapt",
+     "zit",
+     "op de fiets",
+     "houdt",
+     "vast"
+    ],
+    [
+     "langzaam",
+     "loopt",
+     "mee",
+     "naast",
+     "helpt"
+    ],
+    [
+     "alleen",
+     "zelf",
+     "straat"
+    ]
+   ],
+   "les": "P25:2"
+  },
+  {
+   "soort": "vraag",
+   "deel": 4,
+   "beelden": [
+    "🛏️😴",
+    "⏰😱",
+    "🏃🚌"
+   ],
+   "fotos": [
+    "A man of about 30 sleeps in bed in a dim bedroom; an alarm clock stands on the bedside table.",
+    "The same man sits up in bed, holds the alarm clock and looks shocked.",
+    "The same man, now dressed and carrying a bag, runs along the pavement towards a city bus at a bus stop."
+   ],
+   "sit": "Tom moet om acht uur op zijn werk zijn.",
+   "vraag": "Vertel wat Tom doet.",
+   "model": [
+    "Tom slaapt nog.",
+    "Hij ziet dat het al laat is.",
+    "Hij rent naar de bus."
+   ],
+   "sleutel": [
+    [
+     "slaapt",
+     "bed",
+     "slapen"
+    ],
+    [
+     "laat",
+     "tijd",
+     "ziet",
+     "wekker",
+     "klok"
+    ],
+    [
+     "rent",
+     "bus",
+     "loopt",
+     "snel"
+    ]
+   ],
+   "les": "P25:0"
+  },
+  {
+   "soort": "vraag",
+   "deel": 4,
+   "beelden": [
+    "🧽🍽️",
+    "🧹🛋️",
+    "🪟✨"
+   ],
+   "fotos": [
+    "A woman of about 45 with her hair in a ponytail cleans the kitchen counter and the sink with a cloth.",
+    "The same woman sweeps the floor of her living room with a broom; a sofa and a low table stand behind her.",
+    "The same woman cleans a large living room window with a cloth."
+   ],
+   "sit": "Mila krijgt vanavond bezoek. Zij maakt haar huis schoon.",
+   "vraag": "Vertel wat Mila doet.",
+   "model": [
+    "Mila maakt de keuken schoon.",
+    "Zij veegt de woonkamer.",
+    "Daarna maakt zij de ramen schoon."
+   ],
+   "sleutel": [
+    [
+     "keuken",
+     "wast"
+    ],
+    [
+     "veegt",
+     "kamer",
+     "woonkamer"
+    ],
+    [
+     "ramen",
+     "raam"
+    ]
+   ],
+   "les": "P25:1"
+  },
+  {
+   "soort": "vraag",
+   "deel": 4,
+   "beelden": [
+    "🧳",
+    "🛂",
+    "🎫"
+   ],
+   "fotos": [
+    "A large dark blue travel bag with a shoulder strap on a plain light grey background.",
+    "Two closed passports with plain dark red covers on a plain light grey background; no country name or emblem is visible.",
+    "Two paper train tickets on a plain light grey background; the print is not readable."
+   ],
+   "sit": "De familie Smit gaat op vakantie. Dit nemen zij mee.",
+   "vraag": "Vertel welke spullen dat zijn. Vertel ook waarvoor zij die nodig hebben.",
+   "model": [
+    "Ik zie een grote tas. Daar doen zij hun kleren in.",
+    "Ik zie paspoorten. Die hebben zij nodig voor de reis.",
+    "Ik zie kaartjes. Daarmee gaan zij met de trein."
+   ],
+   "sleutel": [
+    [
+     "tas",
+     "koffer",
+     "kleren"
+    ],
+    [
+     "paspoort",
+     "paspoorten"
+    ],
+    [
+     "kaartje",
+     "kaartjes",
+     "trein"
+    ]
+   ],
+   "les": "P24:3"
+  }
+ ]
+}

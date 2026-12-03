@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezen: vraagwoorden | Taal Klim</title>
+<link rel="stylesheet" href="../../shared/app.css?v=a081a01f">
+<script src="../../shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Lezen: vraagwoorden | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/lezen/trainers/vraagwoorden.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main><div id="pagina"></div></main>
+<script src="../../shared/woorden.js?v=a081a01f"></script>
+<script src="../../shared/srs.js?v=a081a01f"></script>
+<script src="../../shared/audio.js?v=a081a01f"></script>
+<script src="../../shared/app.js?v=a081a01f"></script>
+<script src="../lezen.js?v=a081a01f"></script>
+<script>
+// Vraagwoorden-trainer: welke soort antwoord hoort bij de vraag? Inhoud: vraagwoorden.json
+(async () => {
+  const { el } = App;
+  const data = await Lezen.json('vraagwoorden.json');
+  Lezen.ronde({
+    id: 'vraagwoorden', titel: 'Vraagwoorden', na: data.na, items: data.items, n: 10,
+    uitleg: 'Lees de vraag. Kies: wat voor antwoord zoekt u in de tekst?', uitlegEn: 'Read the question. Choose what kind of answer you look for in the text.',
+    teken(doel, item, klaar) {
+      const knoppen = data.soorten.map((s) => el('button', { class: 'optie', onclick: () => {
+        knoppen.forEach((k, i) => { k.disabled = true; if (data.soorten[i].id === item.soort) k.classList.add('goed'); });
+        if (s.id !== item.soort) knoppen[data.soorten.indexOf(s)].classList.add('fout');
+        klaar(s.id === item.soort);
+      } }, el('span', { class: 'l' }, s.beeld), el('span', {}, App.woorden(s.naam))));
+      doel.append(el('div', { class: 'tekstvak soort-zin' }, App.woorden(item.v)), el('div', { class: 'opties' }, knoppen));
+    },
+  });
+})();
+</script>
+</body>
+</html>

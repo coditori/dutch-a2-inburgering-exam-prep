@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn woorden | Taal Klim</title>
+<link rel="stylesheet" href="shared/app.css?v=a081a01f">
+<script src="shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Mijn woorden | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/mijn-woorden.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="pagina"></main>
+<script src="shared/woorden.js?v=a081a01f"></script>
+<script src="shared/srs.js?v=a081a01f"></script>
+<script src="shared/audio.js?v=a081a01f"></script>
+<script src="shared/app.js?v=a081a01f"></script>
+<script>
+// Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
+// Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
+// Een samengesteld woord heeft de losse delen eronder: het ziekenhuis, zieken + huis (App.delenRegel).
+// De lijst staat in deze browser (App.Mijn in shared/app.js). Ingelogd met Google: ook bij het account (shared/account.js).
+(() => {
+  const { el, teken, Mijn, kaal } = App;
+  App.kop('Mijn woorden', 'index.html');
+  const pagina = document.getElementById('pagina');
+
+  // wat de leerling koos op deze pagina: zoektekst, filter (alle / de / het / notitie), volgorde, of de vertalingen open staan,
+  // en hoeveel woorden er staan. Een lange lijst is geen lange rol: eerst PER woorden, met "Meer woorden" komen er PER bij.
+  // Zoeken en de filters gaan altijd over alle woorden; ook dan komen de gevonden woorden PER tegelijk.
+  const PER = 25;
+  const keuze = { zoek: '', filter: 'alle', az: false, vertaling: false, aantal: PER };
+  const kop = el('div', { class: 'mw-kop' });
+  const filters = el('div', { class: 'mw-filters' });
+  const lijstDoel = el('div');
+  const accountDoel = el('p', { class: 'mw-account' });
+
+  // ---------- zoeken ----------
+  const veld = el('input', { type: 'search', placeholder: 'Zoek een woord', 'aria-label': 'zoek een woord', autocomplete: 'off', enterkeyhint: 'search' });
+  const wis = el('button', { type: 'button', class: 'rond', title: 'wis', 'aria-label': 'maak het zoekveld leeg', hidden: true, onclick: () => { veld.value = ''; keuze.zoek = ''; keuze.aantal = PER; wis.hidden = true; toon(); veld.focus(); } }, teken('kruis'));
+  veld.addEventListener('input', () => { keuze.zoek = veld.value.trim(); keuze.aantal = PER; wis.hidden = !veld.value; toon(); });
+  const balk = el('div', { class: 'mw-balk' }, el('div', { class: 'mw-zoek' }, teken('zoek'), veld, wis), filters);
+
+  // past het woord bij de zoektekst? Het Nederlands, het Engels, de eigen notitie, of de zin waar het woord bewaard werd.
+  const past = (x, q) => !q || kaal(x.nl).includes(q) || (x.regel && kaal(x.regel.en).includes(q)) || kaal(x.n).includes(q) || kaal(x.z || '').includes(q);
+  const kern = (nl) => kaal(App.lidwoord(nl)[1]); // voor A tot Z: zonder de of het
+
+  // ---------- één woord ----------
+  function rij(x) {
+    const r = x.regel, [lw] = App.lidwoord(x.nl);
+    const vertaling = r ? el('div', { class: 'mw-vertaling', hidden: !keuze.vertaling, hulp: r.en }) : null;
+    // de notitie bewaart zichzelf: even wachten na de laatste letter, en bij het verlaten van het veld
+    const stand = el('span', { class: 'stand', role: 'status' }, 'Bewaard');
+    const notitie = el('textarea', { rows: 1, maxlength: App.MAX_NOTITIE, placeholder: 'Schrijf een notitie', 'aria-label': 'uw notitie bij ' + x.nl });
+    notitie.value = x.n;
+    const pas = () => { if (!CSS.supports('field-sizing', 'content')) { notitie.style.height = 'auto'; notitie.style.height = notitie.scrollHeight + 2 + 'px'; } };
+    let tik = 0;
+    const bewaar = () => { clearTimeout(tik); if (notitie.value === x.n) return; x.n = notitie.value; Mijn.notitie(x.nl, x.n); stand.classList.add('aan'); setTimeout(() => stand.classList.remove('aan'), 1500); };
+    notitie.addEventListener('input', () => { pas(); clearTimeout(tik); tik = setTimeout(bewaar, 700); });
+    notitie.addEventListener('blur', bewaar);
+    requestAnimationFrame(pas);
+    // Het vak voor de notitie staat er alleen als er een notitie is. De knop met de pen zet het eronder (en de cursor erin).
+    const notitieVak = el('div', { class: 'mw-notitie', hidden: !x.n }, notitie, stand);
+    const pen = el('button', { type: 'button', class: 'rond', title: 'notitie', 'aria-label': 'schrijf een notitie bij ' + x.nl,
+      onclick: () => { notitieVak.hidden = false; pas(); notitie.focus(); } }, teken('schrijven'));
+    // de zin: waar de leerling het woord bewaarde (met dat woord vet), anders de voorbeeldzin uit de les.
+    // Een luisterknop alleen als er een opname van de zin is.
+    const zin = x.z || (r && r.zin) || '';
+    let zinRegel = null;
+    if (zin) {
+      const knop = App.luisterKnop(() => Spraak.zeg(zin), 'luister naar de zin');
+      zinRegel = el('p', { class: 'mw-zin' }, el('span', {}, App.woorden(zin)), knop);
+      if (x.z && x.v) { const hier = [...zinRegel.querySelectorAll('.w')].find((w) => kaal(w.textContent) === x.v); if (hier) hier.classList.add('hier'); }
+      Spraak.adres(zin).then((u) => { if (!u) knop.hidden = true; });
+    }
+    return el('li', { class: 'mw-rij' },
+      el('span', { class: 'beeld' + (r && r.beeld ? '' : ' leeg'), 'aria-hidden': 'true' }, (r && r.beeld) || lw || x.nl.slice(0, 1)),
+      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl)), App.delenRegel(x.nl), r ? el('span', { class: 'klein zacht' }, [r.extra, r.thema].filter(Boolean).join(', ')) : null),
+      el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(x.nl), 'luister naar ' + x.nl), vertaling ? App.vertaalKnop(vertaling) : null, pen, App.bewaarKnop(x.nl)),
+      el('div', { class: 'mw-meer' },
+        vertaling,
+        zinRegel,
+        notitieVak));
+  }
+
+  // ---------- nog geen woorden: uitleg hoe het werkt ----------
+  const leeg = () => el('div', { class: 'kaart mw-leeg' },
+    el('span', { class: 'mw-teken', 'aria-hidden': 'true' }, teken('bewaar')),
+    el('h3', { en: 'you have no words yet' }, 'U hebt nog geen woorden'),
+    el('p', { class: 'zacht', en: 'Keep the words you want to remember. This is how:' }, 'Bewaar de woorden die u wilt onthouden. Zo doet u dat:'),
+    el('ol', {},
+      el('li', { en: 'click a word in a text' }, 'Klik op een woord in een tekst.'),
+      el('li', { en: 'choose Save' }, 'Kies ', el('span', { class: 'mw-voorbeeld' }, teken('bewaar'), 'Bewaar'), '.'),
+      el('li', { en: 'the word is here, with de or het' }, 'Het woord staat hier, met de of het erbij.')),
+    el('div', { class: 'knoppen' },
+      el('a', { class: 'knop', href: 'lezen/index.html', en: 'go to reading' }, 'Ga naar Lezen'),
+      el('button', { type: 'button', class: 'knop licht', en: 'or search a word', onclick: () => veld.focus() }, 'Zoek een woord')));
+
+  // ---------- zoeken in de hele woordenlijst: een woord bewaren zonder dat u het in een tekst zag ----------
+  function uitDeLijst(q) {
+    if (q.length < 2) return null;
+    // eerst de woorden waar de zoektekst in het Nederlands staat, dan die met de zoektekst in de vertaling
+    const open = App.W.lijst.filter((r) => !Mijn.heeft(r[1]));
+    const inNl = open.filter((r) => kaal(r[1]).includes(q));
+    const gevonden = [...inNl, ...open.filter((r) => !inNl.includes(r) && kaal(r[2]).includes(q))].slice(0, 8);
+    if (!gevonden.length) return null;
+    return [el('h2', { en: 'from the word list' }, 'Uit de woordenlijst'),
+      el('ul', { class: 'mw-lijst' }, gevonden.map((r) => {
+        const [lw] = App.lidwoord(r[1]);
+        return el('li', { class: 'mw-rij' },
+          el('span', { class: 'beeld' + (r[4] ? '' : ' leeg'), 'aria-hidden': 'true' }, r[4] || lw || r[1].slice(0, 1)),
+          el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), el('span', { class: 'klein zacht', hulp: r[2] })),
+          el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(r[1]), 'luister naar ' + r[1]), App.bewaarKnop(r[1], true)));
+      }))];
+  }
+
+  // ---------- de pagina tekenen ----------
+  let getekend = '';
+  const afdruk = () => Mijn.lijst().map((x) => x.nl).join('|'); // welke woorden staan op de lijst? Verandert dat, dan tekenen we opnieuw.
+  function toon() {
+    const alle = Mijn.lijst(), q = kaal(keuze.zoek);
+    getekend = afdruk();
+    const telDe = alle.filter((x) => App.lidwoord(x.nl)[0] === 'de').length, telHet = alle.filter((x) => App.lidwoord(x.nl)[0] === 'het').length, telN = alle.filter((x) => x.n).length;
+    if (keuze.filter !== 'alle' && !{ de: telDe, het: telHet, notitie: telN }[keuze.filter]) keuze.filter = 'alle';
+    kop.textContent = '';
+    kop.append(el('h2', {}, alle.length === 1 ? '1 woord' : `${alle.length} woorden`));
+    if (alle.length) kop.append(el('a', { class: 'knop licht klein', href: 'lezen/herhaal.html', en: 'practise with cards' }, 'Oefen met kaarten'));
+
+    const chip = (k, naam, n, en) => el('button', { type: 'button', class: 'mw-chip', 'aria-pressed': String(keuze.filter === k), en, onclick: () => { keuze.filter = k; keuze.aantal = PER; toon(); } }, naam, n == null ? null : el('small', {}, String(n)));
+    filters.textContent = '';
+    filters.hidden = !alle.length;
+    filters.append(...[chip('alle', 'Alle', alle.length, 'all'),
+      telDe ? chip('de', el('span', { class: 'lw lw-de' }, 'de'), telDe) : null,
+      telHet ? chip('het', el('span', { class: 'lw lw-het' }, 'het'), telHet) : null,
+      telN ? chip('notitie', 'Met notitie', telN, 'with a note') : null,
+      el('div', { class: 'rechts' },
+        el('button', { type: 'button', class: 'mw-chip', 'aria-pressed': String(keuze.az), en: 'sort from A to Z', onclick: () => { keuze.az = !keuze.az; keuze.aantal = PER; toon(); } }, 'A tot Z'),
+        el('button', { type: 'button', class: 'mw-chip', 'aria-pressed': String(keuze.vertaling), en: 'show all translations', onclick: () => { keuze.vertaling = !keuze.vertaling; toon(); } }, teken('vertaal'), 'Vertaling'))].filter(Boolean));
+
+    let zichtbaar = alle.filter((x) => past(x, q) && (keuze.filter === 'alle' || (keuze.filter === 'notitie' ? !!x.n : App.lidwoord(x.nl)[0] === keuze.filter)));
+    if (keuze.az) zichtbaar = zichtbaar.slice().sort((a, b) => kern(a.nl).localeCompare(kern(b.nl), 'nl'));
+    const extra = uitDeLijst(q);
+    lijstDoel.textContent = '';
+    if (!alle.length && !q) lijstDoel.append(leeg());
+    else {
+      if (zichtbaar.length) {
+        // PER tegelijk; "Meer woorden" zet de volgende eronder, zonder de lijst opnieuw te tekenen (u blijft waar u was)
+        const ul = el('ul', { class: 'mw-lijst' }, zichtbaar.slice(0, keuze.aantal).map(rij));
+        const teller = el('span', { class: 'zacht klein' });
+        const meer = el('button', { type: 'button', class: 'knop licht', en: 'more words', onclick: () => {
+          const van = keuze.aantal;
+          keuze.aantal += PER;
+          ul.append(...zichtbaar.slice(van, keuze.aantal).map(rij));
+          zetTeller();
+        } }, 'Meer woorden');
+        const onder = el('div', { class: 'mw-meer-rij' }, teller, meer);
+        const zetTeller = () => { const n = Math.min(keuze.aantal, zichtbaar.length); teller.textContent = `${n} van ${zichtbaar.length}`; onder.hidden = n >= zichtbaar.length; };
+        zetTeller();
+        lijstDoel.append(ul, onder);
+      }
+      else if (alle.length && !extra) lijstDoel.append(el('p', { class: 'zacht midden', en: 'no word found' }, q ? `Geen woord gevonden met "${keuze.zoek}".` : 'Geen woord gevonden.'));
+      else if (!extra) lijstDoel.append(el('p', { class: 'zacht midden', en: 'this word is not in the word list' }, `"${keuze.zoek}" staat niet in de woordenlijst.`));
+      if (extra) lijstDoel.append(...extra);
+    }
+  }
+  // Een woord erbij of eraf: opnieuw tekenen. Alleen een notitie veranderd: niets doen, de leerling typt misschien nog.
+  document.addEventListener('mijn-woorden', () => { if (afdruk() !== getekend) toon(); });
+  // De lijst veranderde ergens anders (ander tabblad, of het account): opnieuw tekenen, maar niet midden in het typen van een notitie.
+  const vanBuiten = () => { if (!(document.activeElement && document.activeElement.closest('.mw-notitie'))) toon(); };
+  document.addEventListener('mijn-woorden-anders', vanBuiten);
+  document.addEventListener('account-gegevens', vanBuiten);
+  document.addEventListener('hulptaal', () => { /* de vertalingen wisselen vanzelf mee (data-hulp) */ });
+
+  // ---------- waar de lijst bewaard wordt ----------
+  document.addEventListener('account', () => {
+    const s = window.Account.staat;
+    accountDoel.textContent = '';
+    if (!s.geladen) return;
+    if (s.gebruiker) accountDoel.append(teken('mens'), el('span', { en: 'your words and notes are kept with your Google account' },
+      s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan in deze browser.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : 'Uw woorden en notities staan bij uw Google-account.'));
+    else if (s.beschikbaar) accountDoel.append(teken('mens'), el('span', { en: 'your words are in this browser only. Log in with Google to keep them and see them on your phone too' }, 'Uw woorden staan alleen in deze browser.'),
+      el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => window.Account.login() }, 'Log in met Google'));
+    else accountDoel.append(teken('info'), el('span', { en: 'your words are kept in this browser' }, 'Uw woorden staan in deze browser.'));
+  });
+
+  pagina.append(kop, balk, lijstDoel, accountDoel);
+  toon();
+})();
+</script>
+</body>
+</html>

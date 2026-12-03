@@ -1,0 +1,603 @@
+{
+ "id": "C",
+ "trede": 4,
+ "na": "8-geschiedenis",
+ "titel": "Toets C: zoals het echte examen",
+ "niveau": "examen",
+ "namen": [
+  "Elena",
+  "Ali",
+  "Nora",
+  "Yusuf",
+  "Omar",
+  "Kees",
+  "Sanne",
+  "Nadia",
+  "Tom",
+  "Karim",
+  "Lina",
+  "Jesse",
+  "Amira",
+  "Pedro",
+  "Fenna",
+  "Henk",
+  "Rob",
+  "Jetten",
+  "Dick",
+  "Schoof",
+  "Mark",
+  "Rutte",
+  "Ayse",
+  "Sara",
+  "Joris",
+  "Ruud",
+  "Lieke",
+  "Lotte",
+  "Bram",
+  "Daan",
+  "Yara",
+  "Mila",
+  "Willem-Alexander",
+  "BSN",
+  "DigiD",
+  "Machtigen",
+  "DUO",
+  "IND",
+  "SVB",
+  "UWV",
+  "Juridisch",
+  "Loket",
+  "Donorregister",
+  "MAP",
+  "Module",
+  "Arbeidsmarkt",
+  "Participatie",
+  "WW",
+  "WW-uitkering",
+  "KvK",
+  "EVC-certificaat",
+  "AOW",
+  "Huurcommissie",
+  "Nibud",
+  "Kamer",
+  "Koophandel",
+  "Tweede",
+  "Eerste",
+  "Wereldoorlog",
+  "Joden",
+  "Duitsers",
+  "Holocaust",
+  "Gouden",
+  "Eeuw",
+  "Tachtigjarige",
+  "Oorlog",
+  "Keti",
+  "Koti",
+  "Suriname",
+  "Antillen",
+  "Flevoland",
+  "Utrecht",
+  "Limburg",
+  "Zuiderzee",
+  "Turkije",
+  "Marokko",
+  "Turkse",
+  "Nederlander",
+  "Nederlanders",
+  "Nederlandse",
+  "Koningsdag",
+  "Bevrijdingsdag"
+ ],
+ "vragen": [
+  {
+   "thema": "instanties",
+   "sit": "Elena komt in Nederland wonen. Zij schrijft zich in bij de gemeente.",
+   "v": "Wat krijgt zij dan?",
+   "o": [
+    "Een burgerservicenummer (BSN).",
+    "Een DigiD.",
+    "Een verblijfsvergunning."
+   ],
+   "w": "Bij de inschrijving bij de gemeente krijgt u een burgerservicenummer. Een DigiD vraagt u daarna zelf aan.",
+   "beeld": "🔢",
+   "foto": "A young woman sits at a service desk in a modern town hall while a clerk behind a glass screen hands her a letter."
+  },
+  {
+   "thema": "instanties",
+   "sit": "De moeder van Ali spreekt weinig Nederlands. Ali regelt haar toeslag online.",
+   "v": "Hoe doet Ali dat op de goede manier?",
+   "o": [
+    "Met DigiD Machtigen.",
+    "Met de DigiD van zijn moeder.",
+    "Met het BSN van zijn moeder."
+   ],
+   "w": "Geef uw DigiD nooit aan een ander. Met DigiD Machtigen regelt iemand iets voor u met zijn eigen DigiD.",
+   "beeld": "🔐",
+   "foto": "A young man sits at a kitchen table next to his older mother and helps her with something on a laptop."
+  },
+  {
+   "thema": "instanties",
+   "sit": "Bij de gemeente staat een verkeerde geboortedatum van Nora.",
+   "v": "Mag Nora dat laten veranderen?",
+   "o": [
+    "Ja, dat is haar recht.",
+    "Alleen met een advocaat.",
+    "Nee, dat kan niet."
+   ],
+   "w": "U mag uw eigen gegevens bij de overheid altijd zien en laten verbeteren. Dat staat in de wet over privacy.",
+   "beeld": "🗂️",
+   "foto": "A woman at a town hall counter points at a sheet of paper while a clerk checks something on a computer."
+  },
+  {
+   "thema": "instanties",
+   "sit": "Yusuf heeft het inburgeringsexamen gehaald. Hij wil Nederlander worden.",
+   "v": "Waar vraagt hij dat aan?",
+   "o": [
+    "Bij de gemeente.",
+    "Bij DUO.",
+    "Bij het Juridisch Loket."
+   ],
+   "w": "Naturalisatie vraagt u aan bij de gemeente waar u woont. De IND beslist daarna.",
+   "beeld": "🇳🇱",
+   "foto": "A man in a neat shirt waits in the bright waiting area of a modern town hall with a folder of documents on his lap."
+  },
+  {
+   "thema": "instanties",
+   "sit": "Ouders met een kind tot 18 jaar krijgen kinderbijslag.",
+   "v": "Wie betaalt de kinderbijslag?",
+   "o": [
+    "De SVB.",
+    "De Belastingdienst.",
+    "De gemeente."
+   ],
+   "w": "De kinderbijslag komt van de SVB. Toeslagen komen van de Belastingdienst.",
+   "beeld": "👶",
+   "foto": "A mother and father sit on a sofa at home with a newborn baby and a toddler between them."
+  },
+  {
+   "thema": "instanties",
+   "sit": "Omar is het niet eens met een brief van de gemeente.",
+   "v": "Binnen welke tijd maakt hij bezwaar?",
+   "o": [
+    "Binnen zes weken.",
+    "Binnen een week.",
+    "Binnen een jaar."
+   ],
+   "w": "Bezwaar maakt u binnen zes weken na de datum van de brief. Dat geldt ook voor de Belastingdienst.",
+   "beeld": "✉️",
+   "foto": "A man stands in his hallway reading a letter with a frown, an open envelope in his other hand."
+  },
+  {
+   "thema": "instanties",
+   "sit": "De zoon van Kees speelt met een bal. Het raam van de buren gaat kapot.",
+   "v": "Welke verzekering van Kees betaalt?",
+   "o": [
+    "De aansprakelijkheidsverzekering.",
+    "De inboedelverzekering.",
+    "De reisverzekering."
+   ],
+   "w": "De aansprakelijkheidsverzekering betaalt schade die u of uw kind bij een ander maakt. Deze verzekering is niet verplicht, maar wel handig.",
+   "beeld": "🪟",
+   "foto": "A boy holding a football stands next to a neighbour's cracked window while his father walks over to look."
+  },
+  {
+   "thema": "gezondheid",
+   "sit": "Het is zaterdagavond. De dochter van Sanne heeft hoge koorts.",
+   "v": "Wie belt Sanne?",
+   "o": [
+    "De huisartsenpost.",
+    "De spoedeisende hulp.",
+    "De apotheek."
+   ],
+   "w": "'s Avonds, 's nachts en in het weekend belt u de huisartsenpost. Bel 112 alleen bij levensgevaar.",
+   "beeld": "🌙",
+   "foto": "A worried mother sits on the edge of her daughter's bed at night, holding a phone to her ear and a hand on the girl's forehead."
+  },
+  {
+   "thema": "gezondheid",
+   "v": "Waarvoor betaalt u geen eigen risico?",
+   "o": [
+    "Voor de huisarts.",
+    "Voor het ziekenhuis.",
+    "Voor medicijnen van de apotheek."
+   ],
+   "w": "Voor de huisarts betaalt u geen eigen risico. Voor het ziekenhuis en voor medicijnen wel.",
+   "beeld": "💶",
+   "foto": "A middle-aged man talks with a family doctor across a desk in a small, friendly consulting room."
+  },
+  {
+   "thema": "gezondheid",
+   "sit": "De zus van Nadia belt de huisarts. Zij wil weten wat Nadia heeft.",
+   "v": "Mag de huisarts dat vertellen?",
+   "o": [
+    "Alleen als Nadia het goedvindt.",
+    "Ja, aan familie mag dat.",
+    "Nee, nooit."
+   ],
+   "w": "De huisarts heeft beroepsgeheim. Hij vertelt alleen iets aan een ander als u daar toestemming voor geeft.",
+   "beeld": "🤐",
+   "foto": "A receptionist at a doctor's practice talks on the phone at the front desk, a closed folder in front of her."
+  },
+  {
+   "thema": "gezondheid",
+   "v": "Hoe vaak mag u een andere zorgverzekering kiezen?",
+   "o": [
+    "Eén keer per jaar.",
+    "Eén keer per maand.",
+    "Eén keer in vijf jaar."
+   ],
+   "w": "U mag elk jaar een andere zorgverzekering kiezen. De nieuwe verzekering begint op 1 januari.",
+   "beeld": "🔄",
+   "foto": "A woman sits at a desk at home in the evening, comparing two sheets of paper next to her laptop."
+  },
+  {
+   "thema": "gezondheid",
+   "sit": "Tom is 30 jaar. Hij heeft nooit iets ingevuld in het Donorregister.",
+   "v": "Wat staat er bij zijn naam?",
+   "o": [
+    "Geen bezwaar tegen orgaandonatie.",
+    "Geen orgaandonatie.",
+    "Zijn familie beslist."
+   ],
+   "w": "Wie niets invult, staat in het Donorregister met 'geen bezwaar'. Na de dood kunnen de organen dan naar een patiënt gaan.",
+   "beeld": "🫀",
+   "foto": "A young man sits on a sofa reading a letter with a thoughtful look, a laptop open on the coffee table beside him."
+  },
+  {
+   "thema": "gezondheid",
+   "sit": "Karim heeft al maanden pijn in zijn knie. Hij wil naar een specialist.",
+   "v": "Wat heeft hij nodig?",
+   "o": [
+    "Een verwijsbrief van de huisarts.",
+    "Een recept van de apotheek.",
+    "Een brief van de gemeente."
+   ],
+   "w": "Voor de specialist in het ziekenhuis hebt u een verwijsbrief van de huisarts nodig. Zonder verwijsbrief betaalt de verzekering meestal niet.",
+   "beeld": "🦵",
+   "foto": "A man sits on an examination table while a doctor gently bends and checks his knee."
+  },
+  {
+   "thema": "werk",
+   "sit": "Lina moet inburgeren. Zij doet ook de MAP: die gaat over werk.",
+   "v": "Waar doet zij de MAP?",
+   "o": [
+    "Bij de gemeente.",
+    "Bij het UWV.",
+    "Bij DUO."
+   ],
+   "w": "De MAP (Module Arbeidsmarkt en Participatie) is een verplicht deel van de inburgering. U doet de MAP bij de gemeente.",
+   "beeld": "🧭",
+   "foto": "A small group of adult learners sits around a table with a coach in a community centre room, talking about job ideas."
+  },
+  {
+   "thema": "werk",
+   "sit": "Het bedrijf van Jesse gaat dicht. Hij werkte daar vier jaar.",
+   "v": "Waar vraagt hij een uitkering aan?",
+   "o": [
+    "Bij het UWV.",
+    "Bij de gemeente.",
+    "Bij de SVB."
+   ],
+   "w": "Hebt u gewerkt en verliest u uw baan? Dan vraagt u WW aan bij het UWV.",
+   "beeld": "🏭",
+   "foto": "A man in work clothes carries a cardboard box out of a quiet factory hall where the machines are switched off."
+  },
+  {
+   "thema": "werk",
+   "sit": "Amira solliciteert bij een kantoor. Zij krijgt de baan niet, want zij draagt een hoofddoek.",
+   "v": "Mag dat?",
+   "o": [
+    "Nee, dat is discriminatie.",
+    "Ja, de werkgever kiest zelf.",
+    "Alleen bij een tijdelijk contract."
+   ],
+   "w": "Een werkgever mag niet kiezen op geloof. Dat is discriminatie en dat is verboden.",
+   "beeld": "🧕",
+   "foto": "A young woman wearing a headscarf sits across a desk from a manager in a modern office during a job interview."
+  },
+  {
+   "thema": "werk",
+   "v": "Wie maken samen de afspraken in een cao?",
+   "o": [
+    "Vakbonden en werkgevers.",
+    "De gemeente en het UWV.",
+    "De ondernemingsraad en de KvK."
+   ],
+   "w": "In een cao staan afspraken over loon en werktijden. De vakbonden maken die afspraken met de werkgevers.",
+   "beeld": "🤝",
+   "foto": "Two groups of people sit facing each other across a long meeting table with papers and water glasses, in a serious discussion."
+  },
+  {
+   "thema": "werk",
+   "sit": "Van het loon van een werknemer gaat belasting af.",
+   "v": "Wie betaalt die belasting aan de Belastingdienst?",
+   "o": [
+    "De werkgever.",
+    "De werknemer zelf.",
+    "Het UWV."
+   ],
+   "w": "De werkgever haalt de belasting en de premies van het bruto loon af. Hij betaalt die aan de Belastingdienst.",
+   "beeld": "🧾",
+   "foto": "A payroll administrator works at a computer in a small office, with a calculator and folders on the desk."
+  },
+  {
+   "thema": "werk",
+   "sit": "Pedro werkte tien jaar als kok. Hij heeft geen diploma.",
+   "v": "Waarmee laat hij zien wat hij kan?",
+   "o": [
+    "Met een EVC-certificaat.",
+    "Met een verwijsbrief.",
+    "Met een jaaropgaaf."
+   ],
+   "w": "Met een EVC-certificaat laat u zien welke werkervaring u hebt, ook zonder diploma.",
+   "beeld": "👨‍🍳",
+   "foto": "An experienced cook in a white jacket prepares vegetables at a steel counter in a busy restaurant kitchen."
+  },
+  {
+   "thema": "werk",
+   "sit": "Fenna heeft een WW-uitkering. Zij krijgt werk aangeboden in een winkel.",
+   "v": "Moet zij dat werk accepteren?",
+   "o": [
+    "Ja, dat moet.",
+    "Alleen als zij het leuk vindt.",
+    "Nee, zij kiest zelf."
+   ],
+   "w": "Met een uitkering moet u werk accepteren dat u krijgt aangeboden. Anders kan uw uitkering lager worden.",
+   "beeld": "🛍️",
+   "foto": "A woman shakes hands with a shop manager between clothing racks in a bright store."
+  },
+  {
+   "thema": "werk",
+   "sit": "Henk wordt 67 jaar. Hij stopt met werken.",
+   "v": "Van wie krijgt hij AOW?",
+   "o": [
+    "Van de SVB.",
+    "Van het UWV.",
+    "Van zijn werkgever."
+   ],
+   "w": "De AOW is het pensioen van de overheid voor oudere mensen. De SVB betaalt de AOW.",
+   "beeld": "👴",
+   "foto": "An older man in a cardigan receives a small farewell bouquet from smiling colleagues in an office."
+  },
+  {
+   "thema": "staat",
+   "v": "Hoe heet de minister-president van Nederland?",
+   "o": [
+    "Rob Jetten",
+    "Dick Schoof",
+    "Mark Rutte"
+   ],
+   "w": "Rob Jetten is minister-president vanaf februari 2026. Na nieuwe verkiezingen kan dat veranderen.",
+   "beeld": "👔",
+   "foto": "An empty wooden lectern with several microphones stands in a stately press room with tall windows and heavy curtains."
+  },
+  {
+   "thema": "staat",
+   "sit": "Ayse heeft de Turkse nationaliteit. Zij woont zes jaar met een verblijfsvergunning in Utrecht.",
+   "v": "Mag zij stemmen voor de gemeenteraad?",
+   "o": [
+    "Ja, dat mag.",
+    "Alleen met een Nederlands paspoort.",
+    "Nee, dat mag nooit."
+   ],
+   "w": "Woont u vijf jaar met een verblijfsvergunning in Nederland? Dan mag u stemmen voor de gemeenteraad, ook zonder Nederlands paspoort.",
+   "beeld": "🗳️",
+   "foto": "A woman in her thirties with short dark hair drops a folded ballot paper into a ballot box in a school gym used as a polling station."
+  },
+  {
+   "thema": "staat",
+   "sit": "In sommige geloven mag een man met twee vrouwen trouwen.",
+   "v": "Mag dat in Nederland?",
+   "o": [
+    "Nee, de wet gaat voor.",
+    "Ja, door de vrijheid van geloof.",
+    "Alleen als de eerste vrouw ja zegt."
+   ],
+   "w": "Iedereen mag zijn eigen geloof kiezen. Maar de Nederlandse wet gaat boven de regels van een geloof: u bent met één persoon getrouwd.",
+   "beeld": "⚖️",
+   "foto": "Two gold wedding rings lie on a thick closed law book on a wooden desk in soft window light."
+  },
+  {
+   "thema": "staat",
+   "sit": "Sara is 22 jaar. Zij wil alleen gaan wonen. Haar vader vindt dat niet goed.",
+   "v": "Wie beslist?",
+   "o": [
+    "Sara zelf.",
+    "Haar vader.",
+    "Haar vader en moeder samen."
+   ],
+   "w": "In Nederland beslissen vrouwen zelf over hun leven, hun werk en hun lichaam. Dat heet zelfbeschikking.",
+   "beeld": "🗝️",
+   "foto": "A young woman carries a cardboard moving box into a small, empty apartment filled with afternoon sunlight."
+  },
+  {
+   "thema": "staat",
+   "v": "Hoeveel leden heeft de Tweede Kamer?",
+   "o": [
+    "150",
+    "75",
+    "100"
+   ],
+   "w": "De Tweede Kamer heeft 150 leden. De Eerste Kamer heeft 75 leden.",
+   "beeld": "🏛️",
+   "foto": "A large semicircular parliament hall with rows of empty blue seats, seen from the public gallery."
+  },
+  {
+   "thema": "omgang",
+   "sit": "Joris en Ruud willen een geregistreerd partnerschap.",
+   "v": "Waar regelen zij dat?",
+   "o": [
+    "Bij de gemeente.",
+    "Bij de notaris.",
+    "Bij de rechter."
+   ],
+   "w": "Een geregistreerd partnerschap en een huwelijk regelt u bij de gemeente. Een samenlevingscontract maakt u bij de notaris.",
+   "beeld": "💞",
+   "foto": "Two men in neat suits sign a document at a table in a bright municipal ceremony room while a registrar looks on."
+  },
+  {
+   "thema": "omgang",
+   "v": "Op welke dag is Koningsdag?",
+   "o": [
+    "27 april",
+    "5 mei",
+    "5 december"
+   ],
+   "w": "Op 27 april viert Nederland de verjaardag van koning Willem-Alexander. 5 mei is Bevrijdingsdag.",
+   "beeld": "👑",
+   "foto": "A busy street market with people dressed in orange selling second-hand toys and books on blankets on the pavement."
+  },
+  {
+   "thema": "omgang",
+   "sit": "Lieke heeft morgen een afspraak bij de tandarts. Zij kan niet.",
+   "v": "Wat doet zij het beste?",
+   "o": [
+    "Vandaag bellen en afzeggen.",
+    "Niet gaan en niets zeggen.",
+    "Morgen een uur later komen."
+   ],
+   "w": "Kunt u niet komen? Zeg de afspraak dan op tijd af, anders moet u soms betalen.",
+   "beeld": "📅",
+   "foto": "A woman stands in her kitchen making a phone call with an apologetic expression."
+  },
+  {
+   "thema": "geschiedenis",
+   "v": "Hoe heet de moord op miljoenen Joden in de Tweede Wereldoorlog?",
+   "o": [
+    "De Holocaust",
+    "De Gouden Eeuw",
+    "De Tachtigjarige Oorlog"
+   ],
+   "w": "De Duitsers hebben in de oorlog miljoenen Joden vermoord, ook de meeste Joden uit Nederland. Dat heet de Holocaust.",
+   "beeld": "🕯️",
+   "foto": "Lit candles and small stones lie in front of a plain brick memorial wall at a quiet remembrance site."
+  },
+  {
+   "thema": "geschiedenis",
+   "sit": "Een man roept op straat slechte dingen over Joden.",
+   "v": "Mag dat?",
+   "o": [
+    "Nee, dat is strafbaar.",
+    "Ja, dat is vrijheid van mening.",
+    "Alleen op een demonstratie."
+   ],
+   "w": "Haat tegen Joden heet antisemitisme. Antisemitisme en discriminatie zijn in Nederland verboden door de wet.",
+   "beeld": "🚫",
+   "foto": "On a busy city square a man shouts angrily while passers-by turn away and look shocked."
+  },
+  {
+   "thema": "geschiedenis",
+   "v": "Wat herdenkt Nederland op 1 juli met Keti Koti?",
+   "o": [
+    "Het einde van de slavernij",
+    "Het einde van de oorlog",
+    "De onafhankelijkheid van Suriname"
+   ],
+   "w": "Op 1 juli 1863 stopte de slavernij in Suriname en op de Antillen. Met Keti Koti denkt Nederland daaraan.",
+   "beeld": "⛓️",
+   "foto": "People in colourful traditional Surinamese clothing walk in a festive procession through a city park on a sunny summer day."
+  },
+  {
+   "thema": "geschiedenis",
+   "v": "Welke provincie was vroeger water?",
+   "o": [
+    "Flevoland",
+    "Utrecht",
+    "Limburg"
+   ],
+   "w": "Flevoland is een polder: nieuw land dat vroeger een deel van de Zuiderzee was.",
+   "beeld": "🌾",
+   "foto": "A wide, flat polder landscape with straight canals, long rows of crops and wind turbines on the horizon."
+  },
+  {
+   "thema": "geschiedenis",
+   "sit": "Na 1960 kwamen veel mensen uit Turkije en Marokko naar Nederland.",
+   "v": "Waarom kwamen zij?",
+   "o": [
+    "Om te werken.",
+    "Om te studeren.",
+    "Voor een vakantie."
+   ],
+   "w": "Nederland had werknemers nodig in de fabrieken. Veel van deze gastarbeiders zijn in Nederland gebleven.",
+   "beeld": "🏭",
+   "foto": "A group of men in work overalls stands in front of a textile factory, in the style of a 1960s photograph."
+  },
+  {
+   "thema": "wonen",
+   "sit": "Lotte verhuist naar een ander huis.",
+   "v": "Wat geeft zij door aan haar energiebedrijf?",
+   "o": [
+    "De meterstanden.",
+    "Haar loonstrook.",
+    "Het aantal kamers."
+   ],
+   "w": "Bij een verhuizing geeft u de meterstanden van uw oude en uw nieuwe huis door. Dan betaalt u alleen wat u zelf hebt gebruikt.",
+   "beeld": "⚡",
+   "foto": "A woman crouches in a narrow hallway cupboard and photographs the energy meter with her phone, moving boxes behind her."
+  },
+  {
+   "thema": "wonen",
+   "sit": "Het dak van de huurwoning van Bram lekt. De verhuurder doet niets.",
+   "v": "Wie kan Bram helpen?",
+   "o": [
+    "De Huurcommissie.",
+    "Het Nibud.",
+    "De Kamer van Koophandel."
+   ],
+   "w": "De Huurcommissie helpt bij problemen tussen huurder en verhuurder, bijvoorbeeld bij slecht onderhoud of een te hoge huur.",
+   "beeld": "🏠",
+   "foto": "A man looks up at a damp stain on the ceiling of his rented living room while a bucket on the floor catches drips."
+  },
+  {
+   "thema": "wonen",
+   "v": "Waar brengt u oude batterijen naartoe?",
+   "o": [
+    "Naar de winkel.",
+    "Naar de container voor glas.",
+    "Naar de container voor papier."
+   ],
+   "w": "Batterijen zijn klein chemisch afval. U brengt ze terug naar de winkel of naar de milieustraat.",
+   "beeld": "🔋",
+   "foto": "A woman drops used batteries into a plain collection box near the entrance of a supermarket."
+  },
+  {
+   "thema": "onderwijs",
+   "sit": "Daan zit op een christelijke basisschool. De klas krijgt les over seksualiteit en seksuele diversiteit.",
+   "v": "Moet de school deze les geven?",
+   "o": [
+    "Ja, dat moet.",
+    "Alleen op een openbare school.",
+    "Nee, de school kiest zelf."
+   ],
+   "w": "Alle scholen moeten les geven over seksualiteit en seksuele diversiteit. Dat geldt ook voor scholen van een geloof.",
+   "beeld": "🏫",
+   "foto": "A primary school teacher talks with a class of about ten-year-old children sitting at their desks in a bright classroom."
+  },
+  {
+   "thema": "onderwijs",
+   "sit": "De klas van Yara gaat op schoolreis. Haar ouders kunnen de ouderbijdrage niet betalen.",
+   "v": "Mag Yara toch mee?",
+   "o": [
+    "Ja, dat mag.",
+    "Alleen als haar ouders later betalen.",
+    "Nee, dan blijft zij op school."
+   ],
+   "w": "De ouderbijdrage is niet verplicht. Alle kinderen mogen meedoen, ook als de ouders niet betalen.",
+   "beeld": "🚌",
+   "foto": "A group of excited school children with small backpacks lines up next to a coach in front of a school."
+  },
+  {
+   "thema": "onderwijs",
+   "sit": "Mila is 9 jaar. Haar ouders willen in juni een week naar familie. Het is geen schoolvakantie.",
+   "v": "Mag Mila mee?",
+   "o": [
+    "Alleen met toestemming van de school.",
+    "Ja, dat mag altijd.",
+    "Nee, dat mag nooit."
+   ],
+   "w": "Buiten de schoolvakanties mag een kind alleen vrij met toestemming van de school. Anders kunnen de ouders een boete krijgen.",
+   "beeld": "✈️",
+   "foto": "A mother talks with a head teacher across a desk in a small school office with a plant on the windowsill."
+  }
+ ]
+}

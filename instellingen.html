@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instellingen | Taal Klim</title>
+<link rel="stylesheet" href="shared/app.css?v=a081a01f">
+<script src="shared/thema.js?v=a081a01f"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Instellingen | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/instellingen.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <h2 data-en="look" style="margin-top:.4em">Uiterlijk</h2>
+  <div class="kaart">
+    <fieldset class="keuze" id="thema">
+      <legend class="zacht klein" data-en="theme">Thema</legend>
+      <div class="keuze-rij">
+        <label><input type="radio" name="thema" value="auto"><span data-en="like this device">Automatisch</span></label>
+        <label><input type="radio" name="thema" value="licht"><span data-en="light">Licht</span></label>
+        <label><input type="radio" name="thema" value="donker"><span data-en="dark">Donker</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <h2 data-en="voice" id="stem">Stem</h2>
+  <p class="zacht klein uitleg" data-en="Choose the voice that reads the words and the sentences. Click the speaker to hear a voice. The conversations in Luisteren and the questions in Spreken keep their own voices.">Kies de stem die de woorden en de zinnen voorleest. Klik op de luidspreker om een stem te horen. De gesprekken bij Luisteren en de vragen bij Spreken houden hun eigen stemmen.</p>
+  <div class="kaart">
+    <div id="stemmen" role="radiogroup" aria-label="stem"></div>
+  </div>
+
+  <h2 data-en="lessons">Lessen</h2>
+  <div class="kaart">
+    <label class="instelling"><input type="checkbox" id="door">
+      <span><b data-en="go on automatically after a right answer">Vanzelf verder na een goed antwoord</b><br>
+      <span class="zacht klein" data-en="After a right answer you see 'Goed antwoord!' and the next question comes by itself. After a wrong answer you click 'Verder' yourself.">Na een goed antwoord ziet u 'Goed antwoord!' en komt de volgende vraag vanzelf. Na een fout antwoord klikt u zelf op 'Verder'.</span></span></label>
+    <label class="instelling"><input type="checkbox" id="en">
+      <span><b data-en="show help in your language with the buttons">Hulp in uw taal bij de knoppen</b><br>
+      <span class="zacht klein" data-en="This is the same as the button EN or FA at the top of every page.">Dit is hetzelfde als de knop EN of FA boven aan elke pagina.</span></span></label>
+  </div>
+
+  <h2 data-en="my exams" id="examens">Mijn examens</h2>
+  <p class="zacht klein uitleg" data-en="Did you already pass an exam, or do you not need to take it? Switch it off: on the start page it moves down, under Klaar.">Hebt u een examen al gehaald, of hoeft u het niet te doen? Zet het uit: op de startpagina staat het dan onderaan, onder Klaar.</p>
+  <div class="kaart" id="mijn-examens" role="group" aria-label="de examens die u nog moet doen"></div>
+
+  <h2 data-en="text size" id="tekst-kop">Grootte van de tekst</h2>
+  <div class="kaart">
+    <fieldset class="keuze tekstkeuze" id="tekst">
+      <legend class="zacht klein" data-en="Bigger letters, pictures and buttons on every page. Choose what reads easily for you.">Grotere letters, plaatjes en knoppen op elke pagina. Kies wat u goed kunt lezen.</legend>
+      <div class="keuze-rij">
+        <label><input type="radio" name="tekst" value="klein"><span data-en="small"><b style="font-size:.9em" aria-hidden="true">Aa</b>Klein</span></label>
+        <label><input type="radio" name="tekst" value="gewoon"><span data-en="normal"><b style="font-size:1.1em" aria-hidden="true">Aa</b>Gewoon</span></label>
+        <label><input type="radio" name="tekst" value="groot"><span data-en="large"><b style="font-size:1.35em" aria-hidden="true">Aa</b>Groot</span></label>
+        <label><input type="radio" name="tekst" value="extra"><span data-en="extra large"><b style="font-size:1.6em" aria-hidden="true">Aa</b>Extra groot</span></label>
+      </div>
+    </fieldset>
+    <p class="tekstproef" id="tekstproef"><span aria-hidden="true">🚲</span> Zij gaat met de fiets naar de winkel.</p>
+  </div>
+
+  <h2 data-en="help language">Taal van de hulp</h2>
+  <div class="kaart">
+    <fieldset class="keuze" id="hulptaal">
+      <legend class="zacht klein" data-en="The lessons and the questions stay Dutch. This is the language of the help: with the buttons, in the explanation and behind the translation button with a word.">De lessen en de vragen blijven Nederlands. Dit is de taal van de hulp: bij de knoppen, bij de uitleg en achter de knop Vertaling bij een woord.</legend>
+      <div class="keuze-rij">
+        <label><input type="radio" name="hulptaal" value="en"><span>English</span></label>
+        <label><input type="radio" name="hulptaal" value="fa"><span>فارسی</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <h2 data-en="your progress" id="voortgang">Uw voortgang</h2>
+  <p class="zacht klein uitleg" data-en="Progress is saved in this browser, on this computer, for this address only. Another browser or another address (for example 127.0.0.1 instead of localhost) starts empty.">De voortgang staat in deze browser, op deze computer, alleen voor dit adres. Een andere browser of een ander adres (bijvoorbeeld 127.0.0.1 en niet localhost) begint leeg.</p>
+  <div class="kaart">
+    <table class="ladder" id="stand"></table>
+    <div class="knoppen">
+      <button class="knop licht" id="bewaar" data-en="save progress to a file">Bewaar in een bestand</button>
+      <label class="knop licht" data-en="load progress from a file">Lees uit een bestand<input type="file" id="lees" accept="application/json" hidden></label>
+    </div>
+  </div>
+
+  <h2 data-en="start again">Opnieuw beginnen</h2>
+  <p class="zacht klein uitleg" data-en="Start one exam again with 'Opnieuw' in the table above, or delete all progress here. Your settings stay. Tip: save your progress to a file first.">Begin één examen opnieuw met 'Opnieuw' in de tabel hierboven, of wis hier alle voortgang. Uw instellingen blijven. Tip: bewaar uw voortgang eerst in een bestand.</p>
+  <div class="kaart">
+    <div class="knoppen">
+      <button class="knop rood" id="wis" data-en="delete all progress and start again">Wis alle voortgang</button>
+    </div>
+    <p class="uitslag" id="melding"></p>
+  </div>
+  <p class="zacht klein midden" id="versie"></p>
+</main>
+<script src="shared/woorden.js?v=a081a01f"></script>
+<script src="shared/srs.js?v=a081a01f"></script>
+<script src="shared/audio.js?v=a081a01f"></script>
+<script src="shared/app.js?v=a081a01f"></script>
+<script>
+// Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
+(() => {
+  const { el } = App;
+  App.kop('Instellingen', 'index.html');
+  App.uitleg(); // de lange teksten staan achter de i naast de kop
+
+  // ---------- mijn examens: aan = dat moet ik nog doen (niets gekozen = alle vijf) ----------
+  const NAAM = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
+  const mijnVak = document.getElementById('mijn-examens');
+  mijnVak.append(App.el('p', { class: 'zacht klein', style: 'margin:0 0 4px', en: 'the exams you still have to take' }, 'Ik moet nog doen:'));
+  for (const map of App.EXAMENS) {
+    const keus = (App.instellingen().examens || []).filter((m) => App.EXAMENS.includes(m));
+    const vak = App.el('input', { type: 'checkbox', value: map, checked: !keus.length || keus.includes(map) });
+    vak.addEventListener('change', () => {
+      const aan = [...mijnVak.querySelectorAll('input:checked')].map((i) => i.value);
+      if (!aan.length) { vak.checked = true; return; } // minstens één examen
+      App.schrijf('instellingen', Object.assign(App.instellingen(), { examens: aan.length === App.EXAMENS.length ? [] : aan }));
+    });
+    mijnVak.append(App.el('label', { class: 'instelling' }, vak, App.el('span', {}, App.el('b', {}, NAAM[map]))));
+  }
+  const VOOR = 'dutch-exam:';
+  const melding = document.getElementById('melding');
+
+  const door = document.getElementById('door');
+  door.checked = App.instellingen().door;
+  door.addEventListener('change', () => App.schrijf('instellingen', Object.assign(App.instellingen(), { door: door.checked })));
+
+  const themaKeuze = () => document.querySelectorAll('#thema input').forEach((r) => { r.checked = r.value === App.thema(); });
+  themaKeuze();
+  document.addEventListener('thema', themaKeuze); // ook als de knop ☀ / 🌙 in de kop is gebruikt
+  document.getElementById('thema').addEventListener('change', (e) => App.zetThema(e.target.value));
+
+  // de stem van de verteller: de lijst staat in shared/stemmen.json, de keuze in Spraak (shared/audio.js)
+  const stemDoel = document.getElementById('stemmen');
+  const stemKeuze = () => stemDoel.querySelectorAll('input').forEach((r) => { r.checked = r.value === Spraak.stem(); });
+  fetch('shared/stemmen.json', { cache: 'no-cache' }).then((r) => r.json()).then((lijst) => {
+    for (const s of lijst.stemmen) {
+      stemDoel.append(el('div', { class: 'stemrij' },
+        el('label', {}, el('input', { type: 'radio', name: 'stem', value: s.id, onchange: () => Spraak.kiesStem(s.id) }),
+          el('span', {}, el('b', {}, s.naam), ' ', el('span', { class: 'zacht', en: s.soort === 'vrouw' ? 'woman' : 'man' }, s.soort))),
+        el('button', { type: 'button', class: 'rond', title: 'luister', 'aria-label': 'luister naar ' + s.naam, onclick: () => Spraak.proef(s.id) }, App.teken('luid'))));
+    }
+    stemKeuze();
+    if (location.hash === '#stem') document.getElementById('stem').scrollIntoView();
+  }).catch(() => { /* geen lijst: geen keuze */ });
+  document.addEventListener('account-gegevens', stemKeuze); // de keuze kwam van het account
+
+  const en = document.getElementById('en');
+  en.checked = App.lees('en', false);
+  en.addEventListener('change', () => App.kiesHulp(en.checked ? App.hulptaal() : 'uit'));
+
+  // taal van de hulp: Engels of Perzisch. Perzisch laadt shared/fa.js, daarom de pagina opnieuw laden.
+  document.querySelectorAll('#hulptaal input').forEach((r) => {
+    r.checked = r.value === App.hulptaal();
+    r.addEventListener('change', () => App.kiesHulp(r.value));
+  });
+  // de knop EN / FA in de kop verandert dezelfde keuze: houd de schakelaar en de taal hier gelijk
+  document.addEventListener('hulptaal', () => {
+    document.getElementById('en').checked = App.hulpAan();
+    document.querySelectorAll('#hulptaal input').forEach((r) => { r.checked = r.value === App.hulptaal(); });
+  });
+
+  // grootte van de tekst: meteen te zien, op deze pagina en daarna op alle andere
+  document.querySelectorAll('#tekst input').forEach((r) => {
+    r.checked = r.value === App.tekst();
+    r.addEventListener('change', () => App.zetTekst(r.value));
+  });
+
+  document.getElementById('versie').textContent = 'Versie ' + App.VERSIE;
+
+  const zeg = (soort, tekst) => { melding.className = 'uitslag ' + soort; melding.textContent = tekst; };
+  // knop "Opnieuw" achter een regel: eerst vragen, dan wissen
+  const opnieuw = (wat, naam, en) => el('button', { class: 'knop licht klein', en: 'start again', onclick: async () => {
+    if (!await App.bevestig({ titel: `${naam} opnieuw beginnen?`, tekst: `Alle scores en lessen van ${naam} worden gewist. Dit kan niet terug.`, en: `All scores and lessons of ${en} will be deleted. This cannot be undone.`, ja: 'Wis' })) return;
+    App.wis(wat); stand(); zeg('goed', `✔ ${naam} begint opnieuw.`);
+  } }, 'Opnieuw');
+  function stand() {
+    const t = document.getElementById('stand');
+    t.textContent = '';
+    for (const x of App.EXAMENS) {
+      const p = App.lees(x, {});
+      const lessen = Object.values(p.lessen || {});
+      const gehaald = lessen.filter((r) => r && r.beste / r.totaal >= 0.8).length;
+      const toetsen = Object.values(p.toets || {}).reduce((n, r) => n + (Array.isArray(r) ? r.length : 1), 0);
+      const naam = x === 'knm' ? 'KNM' : x[0].toUpperCase() + x.slice(1);
+      t.append(el('tr', {}, el('th', {}, naam),
+        el('td', {}, `${gehaald} ${gehaald === 1 ? 'les' : 'lessen'} gehaald`, el('br'), el('span', { class: 'zacht klein' }, `${toetsen} ${toetsen === 1 ? 'toets' : 'toetsen'} gedaan`)),
+        el('td', { style: 'text-align:right' }, opnieuw(x, naam, naam))));
+    }
+    const s = SRS.tel();
+    t.append(el('tr', {}, el('th', { en: 'word cards' }, 'Herhalen'), el('td', {}, `${s.totaal} kaarten`, el('br'), el('span', { class: 'zacht klein' }, `${s.bekend} gekend`)),
+      el('td', { style: 'text-align:right' }, opnieuw('herhalen', 'Herhalen', 'the word cards'))));
+  }
+  stand();
+
+  const alles = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(VOOR)) o[k] = localStorage.getItem(k); } return o; };
+
+  document.getElementById('bewaar').addEventListener('click', () => {
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(alles(), null, 1)], { type: 'application/json' })), download: `nederlands-a2-voortgang-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove();
+    melding.className = 'uitslag goed'; melding.textContent = '✔ Bewaard in een bestand.';
+  });
+
+  document.getElementById('lees').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const o = JSON.parse(await f.text());
+      const sleutels = Object.keys(o).filter((k) => k.startsWith(VOOR) && typeof o[k] === 'string');
+      if (!sleutels.length) throw new Error('leeg');
+      sleutels.forEach((k) => localStorage.setItem(k, o[k]));
+      melding.className = 'uitslag goed'; melding.textContent = `✔ Voortgang gelezen (${sleutels.length} delen).`;
+      door.checked = App.instellingen().door; en.checked = App.lees('en', false); document.body.classList.toggle('en', en.checked); App.zetThema(App.thema()); stand();
+    } catch (err) { melding.className = 'uitslag fout'; melding.textContent = '✘ Dit bestand is geen voortgang van deze site.'; }
+    e.target.value = '';
+  });
+
+  document.getElementById('wis').addEventListener('click', async () => {
+    if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen blijven. Dit kan niet terug.',
+      en: 'All scores, lessons, tests, word cards and your own form details will be deleted. Your settings stay. This cannot be undone.', ja: 'Wis alles' })) return;
+    App.wis(); stand(); zeg('goed', '✔ Alles is gewist. U begint opnieuw.');
+  });
+})();
+</script>
+</body>
+</html>

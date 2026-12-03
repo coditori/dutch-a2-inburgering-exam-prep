@@ -1,0 +1,19 @@
+{
+  "name": "Taal Klim: inburgering A2",
+  "short_name": "Taal Klim",
+  "description": "Oefen voor het inburgeringsexamen A2: Lezen, Luisteren, Schrijven, Spreken en KNM.",
+  "lang": "nl",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fa",
+  "theme_color": "#f5f6fa",
+  "icons": [
+    { "src": "shared/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "shared/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "shared/icoon-rond-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "shared/icoon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

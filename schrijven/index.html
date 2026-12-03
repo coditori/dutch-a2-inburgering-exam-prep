@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schrijven: lessen en oefenexamens | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=a081a01f">
+<script src="../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="schrijven.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Schrijven: lessen en oefenexamens | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/schrijven/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="lessons" id="lessen">Lessen</h2>
+  <div id="ladder"></div>
+  <h2 data-en="practice exams: 4 tasks, 40 minutes, pen and paper. You can do them at any time." id="examens">Oefenexamens</h2>
+  <p class="zacht klein toets-info">4 opdrachten | 40 min | pen en papier</p>
+  <div id="toetsen"></div>
+  <h2 data-en="learn by heart and practise">Uit het hoofd leren</h2>
+  <div class="tegels">
+    <a class="tegel" href="kaders.html"><b>De twee kaders</b>2 e-mails en 12 vaste zinnen</a>
+    <a class="tegel" href="formulier.html"><b>Formulier</b>uw eigen naam, adres, postcode</a>
+  </div>
+  <h2 data-en="the official DUO practice exams (PDF): do these last">Oefenexamens van DUO (pdf)</h2>
+  <div class="tegels" id="duo">
+    <a class="tegel" href="toets/schrijven1.pdf" target="_blank"><b>DUO 1</b>pdf</a>
+    <a class="tegel" href="toets/schrijven2.pdf" target="_blank"><b>DUO 2</b>pdf</a>
+    <a class="tegel" href="toets/schrijven3.pdf" target="_blank"><b>DUO 3</b>pdf</a>
+  </div>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: both e-mail frames from memory by hand, and a full set on paper in under 35 minutes with all points answered.">Klaar voor het examen: u schrijft de twee kaders uit het hoofd met de hand, en u maakt een set op papier in 35 minuten met alle punten.</p>
+</main>
+<script src="../shared/woorden.js?v=a081a01f"></script>
+<script src="../shared/srs.js?v=a081a01f"></script>
+<script src="../shared/audio.js?v=a081a01f"></script>
+<script src="../shared/app.js?v=a081a01f"></script>
+<script src="schrijven.js?v=a081a01f"></script>
+<script>
+(async () => {
+  const { el } = App;
+  App.kop('Schrijven', '../index.html');
+  // De pdf's van DUO staan niet in de repository (ze zijn van de overheid), dus ook niet op de online versie.
+  // Ontbreken ze, dan gaan de tegels naar de pagina van DUO zelf.
+  fetch('toets/schrijven1.pdf', { method: 'HEAD' }).then((r) => r.ok).catch(() => false).then((er) => {
+    if (er) return;
+    document.querySelectorAll('#duo a').forEach((a) => { a.href = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp'; a.rel = 'noopener'; a.lastChild.textContent = 'op inburgeren.nl'; });
+  });
+  const TREDE = { 1: 'Trede 1: woorden, zinnen, uw gegevens', 2: 'Trede 2: een zin bouwen', 3: 'Trede 3: e-mail en korte tekst', 4: 'Trede 4: examen op papier' };
+  const [lessen, toetsen] = await Promise.all([Schrijven.json('lessons/index.json'), Schrijven.json('toets/index.json').catch(() => [])]);
+  const P = Schrijven.P;
+  const eerste = lessen.find((l, i) => !Schrijven.gehaald(l.id) && Schrijven.isOpen(lessen, i));
+  const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('schrijven', r) : null }; });
+  const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
+  // bovenaan één knop: de volgende les; alle lessen gedaan, dan het volgende oefenexamen
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('schrijven'), // het teken en de naam van dit examen: zo ziet u waar u bent
+    el('p', {}, `${lessen.filter((l) => Schrijven.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+    items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
+      return { label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Schrijven.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+  document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

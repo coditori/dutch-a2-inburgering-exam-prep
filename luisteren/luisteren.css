@@ -1,0 +1,23 @@
+/* Alleen voor luisteren. De rest komt uit shared/app.css. */
+/* de speler: een grote ronde knop (spelen / stop, met de ring van shared/audio.js) en de schildpad (langzaam) */
+.speler { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.speler .rond { width: calc(48px * var(--schaal, 1)); height: calc(48px * var(--schaal, 1)); }
+.speler .rond .icoon { width: calc(24px * var(--schaal, 1)); height: calc(24px * var(--schaal, 1)); }
+.speler .groot-speel, .speler .groot-speel.gr-laadt, .speler .groot-speel.gr-speelt { width: calc(64px * var(--schaal, 1)); height: calc(64px * var(--schaal, 1)); background: var(--accent); color: var(--op-accent); }
+.speler .groot-speel .icoon { width: calc(28px * var(--schaal, 1)); height: calc(28px * var(--schaal, 1)); }
+.speler .groot-speel > .gr { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+.speler .groot-speel .gr-spoor { stroke: color-mix(in srgb, var(--op-accent) 28%, transparent); }
+.speler .groot-speel .gr-boog { stroke: var(--op-accent); }
+.context { color: var(--zacht); margin: 0 0 6px; }
+.transcript { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--rond); padding: 12px 16px; margin-top: 12px; }
+.transcript p { margin: 0 0 .5em; padding: 2px 6px; border-radius: 6px; }
+.transcript p.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); }
+.transcript .wie { font-weight: 700; margin-right: 6px; }
+.transcript .w.nu { background: var(--geel); color: var(--tekst); }
+input.dictee { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
+input.typ { font: inherit; font-size: 1.4rem; width: 9em; max-width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
+.dw { padding: 0 3px; border-radius: 3px; } .dw.goed { background: var(--goed-zacht); } .dw.fout { background: var(--fout-zacht); text-decoration: line-through; }
+.fragment-beeld { font-size: 3rem; text-align: center; border-radius: var(--rond); }
+.speelt { outline: 3px solid #f08c00; outline-offset: 3px; border-radius: 10px; }
+/* de foto bij een fragment (zoals de video of de foto bij DUO) */
+.fragment-beeld .met-foto img { max-width: 100%; max-height: 40vh; width: auto; margin: 0 auto; border-radius: 12px; }

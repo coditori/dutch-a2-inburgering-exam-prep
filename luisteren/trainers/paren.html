@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luisteren: bijna hetzelfde | Taal Klim</title>
+<link rel="stylesheet" href="../../shared/app.css?v=a081a01f">
+<script src="../../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="../luisteren.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Luisteren: bijna hetzelfde | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/luisteren/trainers/paren.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main><div id="pagina"></div></main>
+<script src="../../shared/woorden.js?v=a081a01f"></script>
+<script src="../../shared/srs.js?v=a081a01f"></script>
+<script src="../../shared/audio.js?v=a081a01f"></script>
+<script src="../../shared/app.js?v=a081a01f"></script>
+<script src="../../lezen/lezen.js?v=a081a01f"></script>
+<script src="../luisteren.js?v=a081a01f"></script>
+<script>
+// Bijna hetzelfde (minimale paren): u hoort één woord. Welk woord is het? Inhoud: paren.json
+// vormen: de twee woorden, en: Engels (achter de knop Vertaling).
+(async () => {
+  const { el } = App;
+  const data = await Lezen.json('paren.json');
+  Luister.ronde({
+    id: 'paren', titel: 'Bijna hetzelfde', na: data.na, items: data.items, n: 10,
+    uitleg: 'U hoort één woord. Twee woorden lijken op elkaar. Welk woord hoort u?', uitlegEn: 'You hear one word. Two words sound alike. Which one do you hear?',
+    teken(doel, item, klaar) {
+      const welk = Math.random() < 0.5 ? 0 : 1;
+      const regels = [{ s: 'A', v: 1, t: item.vormen[welk] }];
+      const knoppen = item.vormen.map((w, i) => el('button', { class: 'optie', onclick: () => {
+        knoppen.forEach((k, j) => { k.disabled = true; if (j === welk) k.classList.add('goed'); });
+        if (i !== welk) knoppen[i].classList.add('fout');
+        const en = el('span', { class: 'zacht', hidden: true }, ` ${item.vormen[0]} = `, el('bdi', { hulp: item.en[0] }), `, ${item.vormen[1]} = `, el('bdi', { hulp: item.en[1] }));
+        klaar(i === welk, el('p', {}, el('button', { class: 'rond', title: 'luister', onclick: () => Luister.speel([{ s: 'A', v: 1, t: item.vormen[0] }, { s: 'A', v: 1, t: item.vormen[1] }]) }, App.teken('luid')), ` ${item.vormen[0]} / ${item.vormen[1]} `,
+          el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { en.hidden = !en.hidden; } }, App.teken('vertaal')), en));
+      } }, el('span', { class: 'l' }, 'AB'[i]), el('span', {}, w)));
+      doel.append(Luister.speler(regels), el('div', { class: 'opties' }, knoppen));
+      Luister.speel(regels);
+    },
+  });
+})();
+</script>
+</body>
+</html>

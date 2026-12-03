@@ -1,0 +1,35 @@
+/* Alleen voor KNM. De rest staat in shared/app.css. */
+.kplaat { font-size: 3.2rem; text-align: center; line-height: 1.3; margin: 4px 0 10px; }
+.weetje { text-align: center; min-height: 220px; }
+.weetje .vraagtekst { font-size: 1.2rem; font-weight: 700; }
+.weetje .antwoord { font-size: 1.1rem; margin-top: 14px; padding: 14px; background: var(--accent-zacht); color: var(--op-accent-zacht); border-radius: var(--rond); }
+.waarom { background: var(--geel); color: var(--tekst); border-radius: var(--rond); padding: 12px 16px; margin-top: 12px; }
+.stapjes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.stapje { flex: 1; min-width: 86px; text-align: center; padding: 8px 6px; border-radius: 12px; text-decoration: none; color: var(--tekst); font-size: .875rem; font-weight: 500; background: var(--vlak2); transition: background .15s; }
+@media (hover: hover) { .stapje:hover { background: var(--lijn); } }
+.stapje.klaar { background: var(--goed-zacht); }
+.stapje.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); }
+.stapje.slot { opacity: .45; pointer-events: none; }
+.themakaart h3 { margin: 0; }
+.kaartvak svg { width: 100%; max-height: 70vh; background: #cfe6f5; border-radius: var(--rond); }
+.kaartvak .prov { fill: #e9e2c8; stroke: #6b6b5a; stroke-width: 1.2; cursor: pointer; }
+.kaartvak .prov:hover { fill: #f6efd2; }
+.kaartvak .buur { fill: #d8d8d8; stroke: #999; cursor: pointer; }
+.kaartvak .zee { fill: #cfe6f5; cursor: pointer; }
+.kaartvak .goed { fill: #8fd6a6 !important; } .kaartvak .fout { fill: #f2a39c !important; }
+.kaartvak .stad { fill: #1f5fa8; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
+.kaartvak .stad.goed { fill: #1d7a46 !important; } .kaartvak .stad.fout { fill: #b3261e !important; }
+.kaartvak text { font: 11px system-ui, sans-serif; fill: #333; pointer-events: none; }
+.toetsvak { max-width: 760px; margin: 0 auto; padding: 14px 14px 100px; }
+@media (max-width: 560px) { .kplaat { font-size: 2.6rem; } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
+/* kleine telefoon: de vier stappen van een thema in twee rijen van twee */
+@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: 2.3rem; } .toetsvak { padding-inline: 12px; } .waarom { padding: 10px 12px; } }
+.speelt { outline: 3px solid #f08c00; outline-offset: 3px; border-radius: 10px; }
+/* de vraag van een KNM-toets zoals bij DUO: links de foto, luisteren en de vraag; rechts de drie antwoorden */
+.knm-examen > section { min-height: 0; }
+.knm-examen .kplaat { margin: 0 0 10px; }
+.knm-examen .kplaat .met-foto img { max-width: 100%; max-height: 40vh; width: auto; object-fit: cover; } /* de vraag onder de foto blijft op het scherm */
+.knm-stam { margin-top: 10px; font-size: 1.1rem; }
+.knm-stam .v { font-weight: 650; }
+.knm-antwoorden { display: flex; flex-direction: column; justify-content: center; }
+.knm-antwoorden .vraag { margin: 0; }

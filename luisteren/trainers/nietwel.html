@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luisteren: niet of wel | Taal Klim</title>
+<link rel="stylesheet" href="../../shared/app.css?v=a081a01f">
+<script src="../../shared/thema.js?v=a081a01f"></script>
+<link rel="stylesheet" href="../luisteren.css?v=a081a01f">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Luisteren: niet of wel | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/luisteren/trainers/nietwel.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main><div id="pagina"></div></main>
+<script src="../../shared/woorden.js?v=a081a01f"></script>
+<script src="../../shared/srs.js?v=a081a01f"></script>
+<script src="../../shared/audio.js?v=a081a01f"></script>
+<script src="../../shared/app.js?v=a081a01f"></script>
+<script src="../../lezen/lezen.js?v=a081a01f"></script>
+<script src="../luisteren.js?v=a081a01f"></script>
+<script>
+// Niet-of-wel: u hoort een zin. Zit er "niet" of "geen" in? Inhoud: nietwel.json
+(async () => {
+  const { el } = App;
+  const data = await Lezen.json('nietwel.json');
+  Luister.ronde({
+    id: 'nietwel', titel: 'Niet of wel', na: data.na, items: data.items, n: 10,
+    uitleg: 'U hoort een zin. Hoort u "niet" of "geen"? Kies ja of nee. Op het examen hangt het antwoord vaak aan dit ene woord.',
+    uitlegEn: 'You hear a sentence. Do you hear "niet" or "geen"? Choose yes or no. In the exam the answer often hangs on this one word.',
+    teken(doel, item, klaar) {
+      const regels = [{ s: item.s || 'A', t: item.t }];
+      const keuzes = [['ja', 'Ja: ik hoor niet of geen'], ['nee', 'Nee: ik hoor die woorden niet']];
+      const knoppen = keuzes.map(([k, tekst]) => el('button', { class: 'optie', onclick: () => {
+        knoppen.forEach((x, j) => { x.disabled = true; if (keuzes[j][0] === item.goed) x.classList.add('goed'); });
+        if (k !== item.goed) knoppen[keuzes.findIndex((c) => c[0] === k)].classList.add('fout');
+        klaar(k === item.goed, el('p', { style: 'font-size:1.15rem' }, App.woorden(item.t)));
+      } }, el('span', { class: 'l' }, k === 'ja' ? '✔' : '✘'), el('span', {}, tekst)));
+      doel.append(Luister.speler(regels), el('div', { class: 'opties' }, knoppen));
+      Luister.speel(regels);
+    },
+  });
+})();
+</script>
+</body>
+</html>
