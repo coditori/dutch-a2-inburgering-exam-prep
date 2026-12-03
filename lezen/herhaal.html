@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=badba511">
-<script src="../shared/thema.js?v=badba511"></script>
+<link rel="stylesheet" href="../shared/app.css?v=b7264d39">
+<script src="../shared/thema.js?v=b7264d39"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=badba511"></script>
-<script src="../shared/srs.js?v=badba511"></script>
-<script src="../shared/audio.js?v=badba511"></script>
-<script src="../shared/app.js?v=badba511"></script>
-<script src="../shared/woordspel.js?v=badba511"></script>
+<script src="../shared/woorden.js?v=b7264d39"></script>
+<script src="../shared/srs.js?v=b7264d39"></script>
+<script src="../shared/audio.js?v=b7264d39"></script>
+<script src="../shared/app.js?v=b7264d39"></script>
+<script src="../shared/woordspel.js?v=b7264d39"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -85,6 +85,7 @@
     pagina.textContent = '';
     const k = rij.shift();
     if (!k) {
+      if (gedaan) App.tel('herhaal.klaar');
       const meer = oefenen ? 0 : App.herhaalLijst().length;
       pagina.append(el('div', { class: 'kaart midden' },
         el('div', { class: 'groot' }, `${goed} / ${gedaan}`),

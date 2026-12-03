@@ -151,6 +151,7 @@ window.Luister = (() => {
       if (nr >= rij.length) {
         const oud = P.trainers[o.id] || { beste: 0, keer: 0 };
         P.trainers[o.id] = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
+        App.tel('trainer.klaar');
         bewaar();
         doel.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`),
           el('p', { class: 'zacht' }, `Beste score: ${P.trainers[o.id].beste} / ${rij.length}`),

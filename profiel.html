@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profiel | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=badba511">
-<script src="shared/thema.js?v=badba511"></script>
+<link rel="stylesheet" href="shared/app.css?v=b7264d39">
+<script src="shared/thema.js?v=b7264d39"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=badba511"></script>
-<script src="shared/srs.js?v=badba511"></script>
-<script src="shared/audio.js?v=badba511"></script>
-<script src="shared/app.js?v=badba511"></script>
+<script src="shared/woorden.js?v=b7264d39"></script>
+<script src="shared/srs.js?v=b7264d39"></script>
+<script src="shared/audio.js?v=b7264d39"></script>
+<script src="shared/app.js?v=b7264d39"></script>
 <script>
 // Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
 // Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
@@ -180,12 +180,13 @@
       App.schrijf('profiel', p.naam ? { naam: p.naam, zelf: true, t: Date.now() } : {}); // zelf getypt: het account vervangt deze naam niet
       vak.textContent = ''; vak.append(kaart(p, true));
     });
-    invoer.addEventListener('change', () => { if (g) A.sync(); }); // klaar met typen: de naam gaat naar het account
+    invoer.addEventListener('change', () => { if (p.naam) App.tel('profiel.naam'); if (g) A.sync(); }); // klaar met typen: de naam gaat naar het account (geteld: dat er een naam is, nooit welke)
     invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') invoer.blur(); });
     const deel = async () => {
       if (!p.naam) { App.toast('Typ eerst uw naam', 'type your name first'); invoer.focus(); return; }
       const tekst = `${p.naam} oefent voor het inburgeringsexamen A2: ${procentVan(p)}% klaar voor het examen. Oefen ook!`;
       // ingelogd en bewaard: de link naar de nieuwste kaart. Anders: de kaart van nu in de link zelf.
+      App.tel('profiel.deel', g && A.staat.status === 'bewaard' ? 'account' : 'link');
       App.deel(g && A.staat.status === 'bewaard' ? new URL('profiel.html#u=' + g.uid, App.WORTEL).href : naarLink(p), tekst);
     };
     accVak = el('div', { id: 'accvak' }); getekendVoor = g ? g.uid : null;

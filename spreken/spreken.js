@@ -96,10 +96,11 @@ window.Spreken = (() => {
   async function opnemer(opties) {
     const metServer = await server();
     const herkennen = !metServer && !!SR;
+    App.tel('spraak.soort', metServer ? 'whisper' : herkennen ? 'browser' : 'opname'); // eens per pagina: welke weg deze browser neemt
     if (herkennen && EEN_LUISTERAAR && opties && opties.herkenning) return herkenner();
     App.geluidStand('opnemen'); // iPhone: de stand voor de microfoon (App.geluidStand)
     let stroom;
-    try { stroom = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { App.geluidStand('afspelen'); throw e; }
+    try { stroom = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { App.tel('mic.fout', App.micFout(e)); App.geluidStand('afspelen'); throw e; }
     const rec = new MediaRecorder(stroom);
     const stukken = [];
     rec.addEventListener('dataavailable', (e) => stukken.push(e.data));
@@ -207,7 +208,7 @@ window.Spreken = (() => {
       deze.addEventListener('speechstart', () => { spraak = true; });
       deze.addEventListener('speechend', () => { spraak = false; });
       for (const ev of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch']) deze.addEventListener(ev, () => App.log('herkenning:', ev));
-      deze.addEventListener('error', (e) => { fout = e.error || 'fout'; App.log('herkenning: fout', fout, e.message || ''); });
+      deze.addEventListener('error', (e) => { fout = e.error || 'fout'; App.log('herkenning: fout', fout, e.message || ''); if (fout !== 'aborted') App.tel('spraak.fout', fout); }); // aborted: wij stopten hem zelf
       einde = new Promise((r) => deze.addEventListener('end', () => {
         App.log('herkenning: einde na', ((performance.now() - begon) / 1000).toFixed(1), 's, tekst', JSON.stringify(tekst()));
         if (vorigeHerkenning === deze) vorigeHerkenning = null;

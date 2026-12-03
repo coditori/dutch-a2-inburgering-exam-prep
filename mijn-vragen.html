@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=badba511">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=badba511">
-<link rel="stylesheet" href="knm/knm.css?v=badba511">
-<script src="shared/thema.js?v=badba511"></script>
+<link rel="stylesheet" href="shared/app.css?v=b7264d39">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=b7264d39">
+<link rel="stylesheet" href="knm/knm.css?v=b7264d39">
+<script src="shared/thema.js?v=b7264d39"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=badba511"></script>
-<script src="shared/srs.js?v=badba511"></script>
-<script src="shared/audio.js?v=badba511"></script>
-<script src="shared/app.js?v=badba511"></script>
-<script src="lezen/lezen.js?v=badba511"></script>
-<script src="luisteren/luisteren.js?v=badba511"></script>
+<script src="shared/woorden.js?v=b7264d39"></script>
+<script src="shared/srs.js?v=b7264d39"></script>
+<script src="shared/audio.js?v=b7264d39"></script>
+<script src="shared/app.js?v=b7264d39"></script>
+<script src="lezen/lezen.js?v=b7264d39"></script>
+<script src="luisteren/luisteren.js?v=b7264d39"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -80,7 +80,7 @@
       ['alle', 'lezen', 'luisteren', 'knm'].filter((m) => m === 'alle' || tel(m)).map((m) => el('button', { type: 'button', class: `mv-chip k-${m}` + (filter === m ? ' aan' : ''), 'aria-pressed': String(filter === m),
         onclick: () => { filter = m; toonLijst(); } }, m === 'alle' ? null : el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(m)), m === 'alle' ? 'Alle' : NAAM[m], el('b', {}, String(m === 'alle' ? alle.length : tel(m)))))));
     const z = zichtbaar();
-    main.append(el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'practise all these questions, one after the other', onclick: () => oefen(z, 0, []) }, `Oefen ${z.length === 1 ? 'deze vraag' : `alle ${z.length} vragen`}`)));
+    main.append(el('div', { class: 'knoppen' }, el('button', { class: 'knop', 'data-tel': 'vragen.oefen', 'data-tel-code': filter, en: 'practise all these questions, one after the other', onclick: () => oefen(z, 0, []) }, `Oefen ${z.length === 1 ? 'deze vraag' : `alle ${z.length} vragen`}`)));
     const vak = el('div', { class: 'mv-lijst' });
     main.append(vak);
     for (const x of z) {
@@ -93,8 +93,8 @@
           el('span', { class: 'klein zacht' }, `${NAAM[x.map]}, toets ${x.toets}, vraag ${x.nr + 1}` + (x.map === 'knm' && q ? `, ${THEMA[q.v.thema] || q.v.thema}` : ''))),
         el('p', { class: 'mv-vraag' }, veranderd ? el('span', { class: 'zacht', en: 'this question was changed or removed' }, 'Deze vraag is veranderd of bestaat niet meer.') : [q.v.sit ? q.v.sit + ' ' : '', el('b', {}, q.v.v)]),
         el('div', { class: 'knoppen' },
-          veranderd ? null : el('button', { class: 'knop licht klein', en: 'practise this question', onclick: () => oefen([x], 0, []) }, 'Oefen'),
-          el('button', { class: 'knop tekst klein', en: 'remove from My questions', onclick: () => { MijnVragen.zet(x.map, x.toets, x.nr, x.v, false); toonLijst(); } }, teken('kruis'), 'Haal van de lijst')));
+          veranderd ? null : el('button', { class: 'knop licht klein', 'data-tel': 'vragen.oefen', 'data-tel-code': 'een', en: 'practise this question', onclick: () => oefen([x], 0, []) }, 'Oefen'),
+          el('button', { class: 'knop tekst klein', 'data-tel': 'vragen.weg', en: 'remove from My questions', onclick: () => { MijnVragen.zet(x.map, x.toets, x.nr, x.v, false); toonLijst(); } }, teken('kruis'), 'Haal van de lijst')));
     }
     main.append(el('p', { class: 'zacht klein', en: 'Your questions are kept in this browser.' }, 'Uw vragen staan in deze browser.'));
   }

@@ -8,6 +8,7 @@
   try {
     [les, index] = await Promise.all([Lezen.json(`lessons/${id}.json`), Lezen.json('lessons/index.json')]);
   } catch (e) {
+    App.tel('les.laadfout');
     pagina.textContent = 'Deze les bestaat niet: ' + id;
     return;
   }
@@ -135,6 +136,7 @@
       el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
     }
     if (!stand.geteld) {
+      App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Lezen.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10), sec: Math.round((Date.now() - stand.start) / 1000) };
       Lezen.bewaar();
       stand.geteld = true;

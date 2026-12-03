@@ -6,7 +6,7 @@
   const pagina = document.getElementById('pagina');
   let les, index;
   try { [les, index] = await Promise.all([Lezen.json(`lessons/${id}.json`), Lezen.json('lessons/index.json')]); }
-  catch (e) { pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
   document.title = `Luisteren: ${les.id} ${les.titel}`;
   App.kop(`${les.id}: ${les.titel}`, 'index.html');
 
@@ -148,7 +148,7 @@
           rec.onstop = () => { stroom.getTracks().forEach((t) => t.stop()); App.geluidStand('afspelen'); rec = null; knop.textContent = ''; knop.append(App.teken('microfoon'), 'Neem op');
             terug.textContent = ''; terug.append(el('audio', { controls: true, src: URL.createObjectURL(new Blob(stukken)) })); };
           rec.start(); knop.textContent = ''; knop.append(App.teken('stop'), 'Stop');
-        } catch (e) { App.geluidStand('afspelen'); terug.textContent = 'Geen microfoon. Zeg de zin gewoon hardop.'; }
+        } catch (e) { App.tel('mic.fout', App.micFout(e)); App.geluidStand('afspelen'); terug.textContent = 'Geen microfoon. Zeg de zin gewoon hardop.'; }
       } }, App.teken('microfoon'), 'Neem op');
       pagina.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:1.15rem;margin:0' }, App.woorden(zin, nieuw)), Luister.speler(regels), el('div', { class: 'knoppen' }, knop, terug)));
       SRS.voegToe(`z:${les.id}:${zin}`, { soort: 'z', zin: gatZin(zin), les: les.id });
@@ -177,6 +177,7 @@
       el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
     }
     if (!stand.geteld) {
+      App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Luister.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, dictee: dictProcent, datum: new Date().toISOString().slice(0, 10), sec: Math.round((Date.now() - stand.start) / 1000) };
       Luister.bewaar(); stand.geteld = true; bewaar();
     } else if (Luister.P.lessen[les.id] && goed > Luister.P.lessen[les.id].score) { // een foute vraag verbeterd: de score gaat omhoog, het is geen nieuwe poging

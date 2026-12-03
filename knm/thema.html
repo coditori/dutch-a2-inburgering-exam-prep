@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=badba511">
-<script src="../shared/thema.js?v=badba511"></script>
-<link rel="stylesheet" href="knm.css?v=badba511">
+<link rel="stylesheet" href="../shared/app.css?v=b7264d39">
+<script src="../shared/thema.js?v=b7264d39"></script>
+<link rel="stylesheet" href="knm.css?v=b7264d39">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=badba511"></script>
-<script src="../shared/srs.js?v=badba511"></script>
-<script src="../shared/audio.js?v=badba511"></script>
-<script src="../shared/app.js?v=badba511"></script>
-<script src="../shared/woordspel.js?v=badba511"></script>
-<script src="../lezen/lezen.js?v=badba511"></script>
-<script src="knm.js?v=badba511"></script>
+<script src="../shared/woorden.js?v=b7264d39"></script>
+<script src="../shared/srs.js?v=b7264d39"></script>
+<script src="../shared/audio.js?v=b7264d39"></script>
+<script src="../shared/app.js?v=b7264d39"></script>
+<script src="../shared/woordspel.js?v=b7264d39"></script>
+<script src="../lezen/lezen.js?v=b7264d39"></script>
+<script src="knm.js?v=b7264d39"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -42,7 +42,7 @@
   const pagina = document.getElementById('pagina');
   let thema, themas;
   try { [thema, themas] = await Promise.all([Lezen.json(`themes/${tid}.json`), Lezen.json('themes/index.json')]); }
-  catch (e) { pagina.textContent = 'Dit thema bestaat niet: ' + tid; return; }
+  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Dit thema bestaat niet: ' + tid; return; }
   const les = `${tid}-${stap}`;
   const label = KNM.STAPPEN.find((s) => s[0] === stap);
   document.title = `KNM: ${thema.titel}, ${label[1]}`;
@@ -83,6 +83,7 @@
     }
     KNM.sla(les, goed, totaal);
     const ok = goed / totaal >= 0.8;
+    App.tel('les.klaar', ok ? 'gehaald' : 'niet');
     pagina.textContent = '';
     App.balk({ n: 1, nu: 0 });
     pagina.append(el('div', { class: 'kaart midden' },

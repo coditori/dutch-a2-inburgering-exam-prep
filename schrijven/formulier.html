@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: formulier | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=badba511">
-<script src="../shared/thema.js?v=badba511"></script>
-<link rel="stylesheet" href="schrijven.css?v=badba511">
+<link rel="stylesheet" href="../shared/app.css?v=b7264d39">
+<script src="../shared/thema.js?v=b7264d39"></script>
+<link rel="stylesheet" href="schrijven.css?v=b7264d39">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=badba511"></script>
-<script src="../shared/srs.js?v=badba511"></script>
-<script src="../shared/audio.js?v=badba511"></script>
-<script src="../shared/app.js?v=badba511"></script>
-<script src="schrijven.js?v=badba511"></script>
+<script src="../shared/woorden.js?v=b7264d39"></script>
+<script src="../shared/srs.js?v=b7264d39"></script>
+<script src="../shared/audio.js?v=b7264d39"></script>
+<script src="../shared/app.js?v=b7264d39"></script>
+<script src="schrijven.js?v=b7264d39"></script>
 <script>
 // Formulier-trainer met uw eigen gegevens. De gegevens blijven alleen in deze browser (localStorage). Formulieren: trainers/formulier.json
 (async () => {
@@ -47,6 +47,7 @@
       EIGEN.forEach(([soort], i) => { eigen[soort] = waarden[i]; });
       eigen.naam = eigen.voornaam + ' ' + eigen.achternaam;
       App.schrijf('schrijven-gegevens', eigen);
+      App.tel('formulier.eigen'); // alleen dat het gebeurde, nooit de gegevens
       pagina.append(el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: oefen }, 'Oefen een formulier')));
     });
     if (eigen) [...pagina.querySelectorAll('.veld input')].forEach((i, n) => { i.value = eigen[EIGEN[n][0]] || ''; });
@@ -62,6 +63,7 @@
       const t = Schrijven.P.trainers.formulier || { goed: 0, keer: 0 };
       Schrijven.P.trainers.formulier = { goed: t.goed + (eersteKeer ? 1 : 0), keer: t.keer + 1 };
       Schrijven.bewaar();
+      App.tel('trainer.klaar');
       pagina.append(el('p', { class: 'zacht klein' }, `Formulieren gedaan: ${t.keer + 1}. In één keer goed: ${t.goed + (eersteKeer ? 1 : 0)}.`),
         el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: oefen }, 'Volgend formulier'), el('button', { class: 'knop licht', onclick: vraagGegevens }, 'Mijn gegevens veranderen')));
     }, eigen);

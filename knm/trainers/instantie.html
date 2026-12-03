@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: instantie-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=badba511">
-<script src="../../shared/thema.js?v=badba511"></script>
-<link rel="stylesheet" href="../knm.css?v=badba511">
+<link rel="stylesheet" href="../../shared/app.css?v=b7264d39">
+<script src="../../shared/thema.js?v=b7264d39"></script>
+<link rel="stylesheet" href="../knm.css?v=b7264d39">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=badba511"></script>
-<script src="../../shared/srs.js?v=badba511"></script>
-<script src="../../shared/audio.js?v=badba511"></script>
-<script src="../../shared/app.js?v=badba511"></script>
-<script src="../../lezen/lezen.js?v=badba511"></script>
-<script src="../knm.js?v=badba511"></script>
+<script src="../../shared/woorden.js?v=b7264d39"></script>
+<script src="../../shared/srs.js?v=b7264d39"></script>
+<script src="../../shared/audio.js?v=b7264d39"></script>
+<script src="../../shared/app.js?v=b7264d39"></script>
+<script src="../../lezen/lezen.js?v=b7264d39"></script>
+<script src="../knm.js?v=b7264d39"></script>
 <script>
 // Instantie-trainer: bij welke organisatie moet u zijn? Inhoud: instantie.json
 (async () => {
@@ -42,7 +42,7 @@
     pagina.textContent = '';
     if (nr >= rij.length) {
       const oud = KNM.P.trainers.instantie || { beste: 0, keer: 0 };
-      KNM.P.trainers.instantie = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1 }; KNM.bewaar();
+      KNM.P.trainers.instantie = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1 }; KNM.bewaar(); App.tel('trainer.klaar');
       pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`), el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', onclick: start }, 'Nog een keer'), el('a', { class: 'knop licht', href: '../index.html' }, 'Naar de thema\'s'))));
       return;
     }

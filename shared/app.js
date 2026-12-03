@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.36.1';
+  const VERSIE = '1.37.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -391,6 +391,7 @@ window.App = (() => {
     const k = el('button', { type: 'button', class: metTekst ? 'knop licht klein bewaarknop' : 'rond bewaarknop', onclick: stil(() => {
       const aan = !Mijn.heeft(nl);
       Mijn.zet(nl, aan, bron);
+      if (aan) tel('woord.bewaar');
       if (metTekst) return; // de knop zegt zelf "Bewaard"; een melding erbij is te veel
       if (aan) toast('Bewaard in Mijn woorden', 'saved in My words', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-woorden.html' });
       else toast('Van uw lijst gehaald', 'removed from your list', { naam: 'Ongedaan maken', en: 'undo', doe: () => Mijn.terug(nl) });
@@ -455,6 +456,7 @@ window.App = (() => {
     pop.append(naarLijst);
     document.body.append(pop);
     popDoel = doel; doel.classList.add('open');
+    tel('woord.open');
     function plaats() { // opnieuw na "Ook": het kaartje is dan hoger
       if (!pop || window.matchMedia('(max-width: 560px)').matches) return; // telefoon: het blad onderaan (shared/app.css)
       const r = doel.getBoundingClientRect(), hoog = pop.offsetHeight;
@@ -533,6 +535,7 @@ window.App = (() => {
   // ---------- grootte van de tekst: 'klein', 'gewoon', 'groot' of 'extra'. shared/thema.js zet haar bij het laden. ----------
   const tekst = () => { const t = ruw('tekst', 'gewoon'); return window.TEKST_SCHAAL && window.TEKST_SCHAAL[t] ? t : 'gewoon'; };
   function zetTekst(t) {
+    tel('tekst.kies', t);
     const s = (window.TEKST_SCHAAL || {})[t] || 1;
     schrijf('tekst', s === 1 ? 'gewoon' : t);
     if (s === 1) document.documentElement.style.removeProperty('--schaal'); else document.documentElement.style.setProperty('--schaal', s);
@@ -583,7 +586,7 @@ window.App = (() => {
         // op de telefoon staat Delen niet in de kop maar hier (de knop in de kop is dan verborgen)
         telefoon() && document.querySelector('.kop .deel') && !document.body.classList.contains('met-nav')
           ? el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); deel(); } }, regel('Deel deze pagina', 'deel', 'share this page')) : null,
-        el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); zetThema(isDonker() ? 'licht' : 'donker'); } },
+        el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); const t = isDonker() ? 'licht' : 'donker'; tel('thema.kies', t); zetThema(t); } },
           isDonker() ? regel('Licht thema', 'zon', 'light theme') : regel('Donker thema', 'maan', 'dark theme')));
       toonMenu(kopMenu, k, sluitKopMenu);
     } }, teken('mens'));
@@ -602,6 +605,7 @@ window.App = (() => {
   }
   function deel(eigenUrl, tekst) { // zonder eigenUrl: de link van deze pagina
     const url = typeof eigenUrl === 'string' ? eigenUrl : deelLink();
+    if (typeof eigenUrl !== 'string') tel('pagina.deel');
     if (navigator.share) return navigator.share(Object.assign({ title: document.title, url }, tekst ? { text: tekst } : {})).catch(() => { /* de gebruiker sloot het venster */ });
     const klaar = () => toast('✔ Link gekopieerd', 'link copied');
     const metVeld = () => { // oude browser of geen toestemming voor het klembord
@@ -628,6 +632,7 @@ window.App = (() => {
   }
   // k = 'uit' | 'en' | 'fa'. Perzisch laadt eerst shared/fa.js (als dat nog niet gebeurd is).
   function kiesHulp(k) {
+    tel('hulp.kies', k);
     if (k === 'uit') schrijf('en', false); else { schrijf('en', true); schrijf('hulptaal', k); }
     if (k !== 'fa' || window.FA) return Promise.resolve(ververs());
     return new Promise((af) => {
@@ -751,7 +756,7 @@ window.App = (() => {
       el('div', { class: 'feiten' }, o.feiten.map(([t, tekst]) => el('span', { class: 'feit' }, teken(t), tekst))),
       o.kort ? el('p', { en: o.kort[1] }, o.kort[0]) : null,
       o.eerder ? el('p', { class: 'zacht klein' }, o.eerder) : null,
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: o.start }, 'Start')));
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop', 'data-tel': 'toets.start', onclick: o.start }, 'Start')));
     uitleg(vak);
     return vak;
   }
@@ -775,7 +780,7 @@ window.App = (() => {
   // De instellingen (thema, Engels, slot) en de lijst Mijn woorden blijven altijd; uw eigen gegevens voor het formulier blijven bij wis('schrijven').
   // 'account-in' = deze browser is ingelogd (shared/account.js); de demo-sleutels zijn het nep-account van { "demo": true }
   const BLIJFT = ['instellingen', 'en', 'thema', 'hulptaal', 'stem', 'mijn-woorden', 'profiel', 'account-in', 'account-kan', 'demo-in', 'demo-wolk', 'demo-kaart'];
-  BLIJFT.push('tekst'); // de grootte van de tekst is ook een instelling
+  BLIJFT.push('tekst', 'tellen'); // de grootte van de tekst is ook een instelling, en of deze browser meetelt (Privacy)
   function wis(wat) {
     const VOOR = 'dutch-exam:';
     try {
@@ -1088,6 +1093,7 @@ window.App = (() => {
   // Feest na een gehaald oefenexamen: de medaille springt, er valt confetti en de telefoon trilt kort.
   // Alleen als er een medaille is, en niet als het apparaat om minder beweging vraagt.
   function vier(deel) {
+    tel('toets.klaar', medaille(deel) || 'onder');
     if (!medaille(deel)) return;
     const groot = document.querySelector('.medaille-groot');
     if (groot) groot.classList.add('spring');
@@ -1137,6 +1143,8 @@ window.App = (() => {
         const t = window.SRS.vandaag(), l = lijst();
         if (l.includes(t)) return;
         l.push(t); l.sort((a, b) => a - b);
+        const n = l.length; // hoeveel dagen geoefend, vandaag erbij: alleen als groep, nooit de dagen zelf
+        tel('dag.nieuw', n === 1 ? '1' : n <= 3 ? '2-3' : n <= 7 ? '4-7' : n <= 30 ? '8-30' : '31+');
         try { localStorage.setItem('dutch-exam:dagen', JSON.stringify(l.slice(-400))); } catch (e) { /* geen opslag */ }
         document.dispatchEvent(new CustomEvent('dagen'));
       },
@@ -1325,7 +1333,7 @@ window.App = (() => {
         if (vorige > m * 60 && s <= m * 60) toast(m === 1 ? 'Let op: nog 1 minuut.' : 'Let op: nog 15 minuten.', m === 1 ? 'one minute left' : '15 minutes left', null, 6000);
       }
       vorige = s;
-      if (s <= 0) { clearInterval(tik); if (o.op0) o.op0(); }
+      if (s <= 0) { clearInterval(tik); if (o.op0) { tel('toets.tijd'); o.op0(); } }
     }
     const h1 = o.kop.querySelector('h1');
     o.kop.insertBefore(knop, h1 ? h1.nextSibling : o.kop.lastChild); // in het midden van de balk (CSS), zoals bij DUO
@@ -1384,6 +1392,120 @@ window.App = (() => {
     if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', () => log('apparaten: veranderd'));
   }
 
+  // ---------- tellen: hoeveel leerlingen er zijn en wat ze gebruiken (plans/7-meten.md) ----------
+  // Elke pagina stuurt "bekeken" naar Umami (umami.is), en elke handeling van de vaste lijst TEL. Zonder cookie en zonder vaste
+  // code voor deze browser. Alleen op de echte site: daar zet tools/teller.py (in .github/workflows/site.yml) het nummer van de
+  // site op <html data-tel>. Zonder nummer gaat er niets weg (localhost, tools/dienst.py, de emulator). Testen: ?tel=proef stuurt
+  // alles naar tools/dienst.py (/_tel), dat het laat zien; alleen zonder nummer.
+  // Wat weggaat: het nummer van de site, de host, de grootte van het scherm, de taal van de browser, het adres in een vaste vorm
+  // (telAdres), alleen de naam van een andere site waar de leerling vandaan kwam, het label (telLabel) en de naam van de handeling.
+  // Nooit: wat na # staat (de naam op een profielkaart), de titel, getypte tekst, iets van het Google-account, een antwoord.
+  // Niet meetellen: Instellingen > Privacy, of één keer ?tel=uit in het adres (de eigen telefoon en laptop); ?tel=aan zet het terug.
+  // Een naam of code die niet in TEL staat, gaat niet weg. Nieuwe handeling? Hier erbij, en tools/controleer_tel.py kijkt het na.
+  const TREDEN = ['0', '1', '2', '3', '4'];
+  const TEL = {
+    'pagina.deel': [], 'hulp.kies': ['uit', 'en', 'fa'], 'thema.kies': ['auto', 'licht', 'donker'],
+    'tekst.kies': ['klein', 'gewoon', 'groot', 'extra'], 'stem.kies': ['vindemiatrix', 'leda', 'algenib', 'puck'],
+    'woord.open': [], 'woord.vertaal': [], 'woord.bewaar': [], 'geluid.fout': [], 'app.installeer': [],
+    'dag.nieuw': ['1', '2-3', '4-7', '8-30', '31+'],
+    'start.verder': [], 'start.basis': [], 'start.herhaal': [],
+    'account.in': [], 'account.fout': ['venster', 'anders'], 'account.later': [],
+    'ladder.ronde': TREDEN, 'ladder.vol': TREDEN, 'ladder.check': ['gehaald', 'veel', 'niet'],
+    'les.klaar': ['gehaald', 'niet'], 'les.laadfout': [],
+    'toets.start': [], 'toets.tijd': [], 'toets.klaar': ['onder', 'brons', 'zilver', 'goud'], 'toets.bewaar': [], 'toets.hardop': [],
+    'spraak.soort': ['whisper', 'browser', 'opname'],
+    'spraak.fout': ['not-allowed', 'service-not-allowed', 'no-speech', 'network', 'audio-capture', 'language-not-supported', 'anders'],
+    'mic.fout': ['geen', 'nee', 'bezet', 'anders'],
+    'trainer.klaar': [], 'herhaal.klaar': [], 'formulier.eigen': [], 'uit.duo': [],
+    'woorden.zoek': [], 'woorden.filter': ['alle', 'de', 'het', 'notitie', 'az', 'vertaling'], 'woorden.meer': [], 'woorden.notitie': [], 'woorden.oefen': [],
+    'vragen.oefen': ['alle', 'een', ...EXAMENS], 'vragen.weg': [],
+    'profiel.deel': ['link', 'account'], 'profiel.naam': [],
+    'instel.examens': [], 'instel.door': ['aan', 'uit'], 'instel.opnieuw': ['vak', 'herhalen', 'alles'], 'instel.bestand': ['bewaar', 'lees'],
+  };
+  // hoogstens één keer per pagina (een woord opzoeken doet een leerling tientallen keren: één keer zegt genoeg)
+  const TEL_EENS = new Set(['woord.open', 'woord.vertaal', 'geluid.fout', 'spraak.soort', 'spraak.fout', 'mic.fout', 'woorden.zoek', 'woorden.filter', 'toets.hardop', 'les.laadfout']);
+  const telNaam = (naam, code) => {
+    if (!Object.prototype.hasOwnProperty.call(TEL, naam)) return null;
+    const codes = TEL[naam];
+    if (!codes.length) return code == null ? naam : null;
+    if (code != null && !codes.includes(String(code)) && codes.includes('anders')) code = 'anders';
+    return code != null && codes.includes(String(code)) ? `${naam}:${code}` : null;
+  };
+  let telStand = (() => {
+    try {
+      const r = document.documentElement.dataset, m = location.search.match(/[?&]tel=(uit|aan|proef)(&|$)/);
+      if (m && m[1] === 'proef') sessionStorage.setItem('dutch-exam:tel-proef', '1');
+      else if (m) schrijf('tellen', m[1] === 'aan');
+      if (ruw('tellen', true) === false) return null;
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.tel || '')) return { id: r.tel, naar: 'https://gateway.umami.is/api/send' };
+      if (!r.tel && sessionStorage.getItem('dutch-exam:tel-proef') === '1') return { id: '00000000-0000-4000-8000-000000000000', naar: WORTEL + '_tel' };
+    } catch (e) { /* geen opslag: niet tellen */ }
+    return null;
+  })();
+  // Het adres in een vaste vorm: alleen de map en de pagina, en de les, het thema of het oefenexamen als die op de lijst passen.
+  // lezen/les.html?les=L12 -> /lezen/les/L12, knm/thema.html?t=3-werk&stap=b -> /knm/thema/3-werk-b, lezen/toets/toets.html?t=B -> /lezen/toets/B,
+  // profiel.html#p=... (de kaart van een vriend) -> /profiel/vriend. Een gedeelde link (?deel=1) krijgt ?utm_source=deel.
+  function telAdres() {
+    const u = new URL(location.href), wortel = new URL(WORTEL).pathname;
+    if (!u.pathname.startsWith(wortel)) return '/';
+    let pad = '/' + u.pathname.slice(wortel.length).replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    const q = (k, vorm, anders) => { const v = u.searchParams.get(k); return v == null ? anders : vorm.test(v) ? v : null; };
+    let m, id;
+    if ((m = pad.match(/^\/(lezen|luisteren|schrijven|spreken)\/les$/)) && (id = q('les', /^[LUSP]\d{2}$/, null))) pad += '/' + id;
+    else if (pad === '/knm/thema' && (id = q('t', /^\d-[a-z]{2,24}$/, null))) pad += `/${id}-${q('stap', /^[a-d]$/, 'a') || 'a'}`;
+    else if (/^\/(lezen|luisteren|schrijven|spreken|knm)\/toets\/toets$/.test(pad)) { pad = pad.slice(0, -6); if ((id = q('t', /^[A-Z]$/, 'A'))) pad += '/' + id; }
+    else if (pad === '/profiel' && /^#[pu]=/.test(u.hash)) pad = '/profiel/vriend';
+    return pad + (u.searchParams.get('deel') === '1' ? '?utm_source=deel' : '');
+  }
+  // Het label bij alles: de hulptaal (nl = geen hulp, en, fa) en of de site als app op het beginscherm staat. Een browser die
+  // door een script bestuurd wordt: "automated", zodat die apart staat.
+  const telLabel = () => {
+    if (navigator.webdriver) return 'automated';
+    const app = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    return `${hulpAan() ? hulptaal() : 'nl'}-${app ? 'app' : 'web'}`;
+  };
+  let telAantal = 0;
+  const telGezien = new Set();
+  function telStuur(naam) {
+    if (!telStand || ++telAantal > 60) return; // een lus in een pagina mag de maand van Umami niet opmaken
+    try {
+      const payload = { website: telStand.id, hostname: location.hostname, url: telAdres(), screen: `${window.screen.width}x${window.screen.height}`,
+        language: navigator.language, tag: telLabel() };
+      try { const r = new URL(document.referrer); if (r.host !== location.host && /^https?:$/.test(r.protocol)) payload.referrer = r.origin; } catch (e) { /* geen herkomst */ }
+      if (naam) payload.name = naam;
+      log('tel', naam || 'bekeken', payload.url);
+      // keepalive: een klik die de pagina verlaat (Ga verder) gaat toch nog weg. Nooit wachten: de pagina gaat meteen door.
+      // text/plain: een eenvoudig verzoek zonder voorvraag (CORS preflight), zodat keepalive in elke browser werkt (ook Safari)
+      // en een trage telefoon één rondje minder wacht. Umami leest de JSON net zo (nagekeken op gateway.umami.is, 4 december 2026).
+      fetch(telStand.naar, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'event', payload }) }).catch(() => {});
+    } catch (e) { /* een oude browser of geen verbinding: de pagina werkt gewoon */ }
+  }
+  // tel('les.klaar', 'gehaald'): één handeling van de lijst. Een klik op een element met data-tel (en data-tel-code) telt vanzelf.
+  const micFout = (e) => { const n = (e && e.name) || ''; return /NotFound|Overconstrained/.test(n) ? 'geen' : /NotAllowed|Security|PermissionDenied/.test(n) ? 'nee' : /NotReadable|TrackStart/.test(n) ? 'bezet' : 'anders'; };
+  function tel(naam, code) {
+    try {
+      const volledig = telNaam(naam, code == null ? null : String(code));
+      if (!volledig) { log('tel: niet op de lijst', naam, code); return; }
+      if (TEL_EENS.has(naam)) { if (telGezien.has(volledig)) return; telGezien.add(volledig); }
+      telStuur(volledig);
+    } catch (e) { /* tellen maakt nooit iets stuk */ }
+  }
+  // Instellingen > Privacy: uit = vanaf nu niets meer, aan = vanaf de volgende pagina. Blijft bij "Wis alle voortgang" (BLIJFT).
+  const telAan = () => ruw('tellen', true) !== false;
+  function zetTellen(aan) { schrijf('tellen', !!aan); if (!aan) telStand = null; }
+  if (telStand) {
+    telStuur();
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { telGezien.clear(); telAantal = 0; telStuur(); } }); // terug uit de cache van de browser
+    document.addEventListener('click', (e) => {
+      const m = e.target && e.target.closest && e.target.closest('[data-tel], button[title="vertaling"]');
+      if (!m) return;
+      if (m.dataset.tel) tel(m.dataset.tel, m.dataset.telCode);
+      else tel('woord.vertaal'); // elke knop Vertaling (het kaartje, de woordkaarten in een les, de trainers): eens per pagina
+    }, true);
+    window.addEventListener('appinstalled', () => tel('app.installeer'));
+  }
+
   // Het volume van een oefenexamen, zoals bij DUO: een zachte en een harde luidspreker met 7 blokjes ertussen.
   // Geldt voor elk geluid van de site (ook new Audio()): play() zet eerst het gekozen volume. Bewaard in deze browser.
   const VOLUME_STAPPEN = 7;
@@ -1399,6 +1521,7 @@ window.App = (() => {
         log('geluid', naam, 'play()');
         for (const ev of ['playing', 'pause', 'ended', 'error']) this.addEventListener(ev, () => log('geluid', naam, ev), { once: true });
       }
+      if (!spelers.has(this)) this.addEventListener('error', () => tel('geluid.fout'), { once: true });
       spelers.add(this);
       return speelOrigineel.apply(this, a);
     };
@@ -1470,6 +1593,7 @@ window.App = (() => {
     k.addEventListener('click', () => {
       const aan = !MijnVragen.heeft(map, toets, nr);
       MijnVragen.zet(map, toets, nr, v, aan);
+      if (aan) tel('toets.bewaar');
       zet();
       if (aan) toast('Bewaard in Mijn vragen', 'saved in My questions', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-vragen.html' });
     });
@@ -1487,6 +1611,7 @@ window.App = (() => {
       fout.length ? el('p', { class: 'zacht klein', en: 'Save questions to practise them again later, together with questions from the other exams.' }, 'Bewaar vragen om ze later nog een keer te oefenen, samen met vragen uit de andere examens.') : null,
       fout.length ? el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { type: 'button', class: 'knop licht', en: 'save the questions you got wrong', onclick: (e) => {
         const n = MijnVragen.zetVeel(map, toets, fout);
+        tel('toets.bewaar');
         e.currentTarget.disabled = true;
         toast(n ? `${n} ${n === 1 ? 'vraag' : 'vragen'} bewaard in Mijn vragen` : 'Deze vragen stonden al in Mijn vragen', 'saved in My questions', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-vragen.html' });
       } }, teken('bewaar'), `Bewaar de foute vragen (${fout.length})`)) : null);
@@ -1654,5 +1779,5 @@ window.App = (() => {
   }
 
   return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis, tel, micFout, telAan, zetTellen };
 })();

@@ -190,8 +190,10 @@ window.Account = (() => {
     async login() {
       if (!wolk) return;
       zetStatus('bezig');
-      try { await wolk.login(); } catch (e) {
+      const tel = (naam, code) => { if (window.App && window.App.tel) window.App.tel(naam, code); };
+      try { await wolk.login(); tel('account.in'); } catch (e) {
         const code = (e && e.code) || '';
+        if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') tel('account.fout', code === 'auth/popup-blocked' ? 'venster' : 'anders');
         zetStatus('uit', code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' ? '' : code === 'auth/popup-blocked' ? 'venster' : String((e && e.message) || e));
       }
     },

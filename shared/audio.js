@@ -220,6 +220,7 @@ window.Spraak = (() => {
     stem: () => stem,
     kiesStem(id) {
       if (!STEMMEN.includes(id)) return;
+      if (window.App && window.App.tel) window.App.tel('stem.kies', id);
       stem = id;
       try { localStorage.setItem('dutch-exam:stem', JSON.stringify({ id, t: Date.now() })); } catch (e) { /* geen opslag */ }
       for (const m of [...extra, eigen]) m.van(id);

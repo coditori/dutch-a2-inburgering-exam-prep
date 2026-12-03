@@ -2234,5 +2234,9 @@ window.FA = {
 "This word comes back in Herhalen.": "این کلمه در «مرور» برمی‌گردد.",
 "This word comes back soon.": "این کلمه به‌زودی برمی‌گردد.",
 "This word comes again in this round.": "این کلمه در همین دور دوباره می‌آید.",
-"the words of this lesson": "کلمه‌های این درس"
+"the words of this lesson": "کلمه‌های این درس",
+"privacy": "حریم خصوصی",
+"The site counts how many people practise and which parts they use: the page, the button, the kind of device. Without a cookie and without a name. Never what you type, your name or your answers. The counts are kept at Umami.": "سایت می‌شمارد چند نفر تمرین می‌کنند و از کدام بخش‌ها استفاده می‌کنند: صفحه، دکمه، نوع دستگاه. بدون کوکی و بدون نام. هرگز آنچه تایپ می‌کنید، نام شما یا پاسخ‌های شما را نمی‌فرستد. شمارش‌ها در Umami نگه داشته می‌شوند.",
+"count my visits": "بازدید من را هم بشمار",
+"Off: this browser sends nothing.": "خاموش: این مرورگر هیچ چیزی نمی‌فرستد."
 };

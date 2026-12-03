@@ -17,7 +17,7 @@
     les = { id: 'terug', titel: 'Vragen van eerder', trede: 0, woorden: [], items };
   } else {
     const id = q.get('les') || 'P01';
-    try { les = await Spreken.json(`lessons/${id}.json`); } catch (e) { pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+    try { les = await Spreken.json(`lessons/${id}.json`); } catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
     items = les.items;
   }
   document.title = `Spreken: ${les.id} ${les.titel}`;
@@ -130,6 +130,7 @@
     const goed = items.filter((_, i) => stand.goed[i]).length;
     const totaal = items.length;
     if (terugModus) {
+      App.tel('herhaal.klaar'); // Spreken herhalen: de zinnen die terugkwamen
       pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${totaal}`),
         el('p', { en: 'Wrong ones come back tomorrow.' }, 'Wat fout ging, komt morgen terug.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: 'index.html' }, 'Overzicht'))));
@@ -145,6 +146,7 @@
       el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
     }
     if (!stand.geteld) {
+      App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Spreken.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
       Spreken.bewaar();
       stand.geteld = true; bewaar();

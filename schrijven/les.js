@@ -6,7 +6,7 @@
   const pagina = document.getElementById('pagina');
   let les, index;
   try { [les, index] = await Promise.all([Schrijven.json(`lessons/${id}.json`), Schrijven.json('lessons/index.json')]); }
-  catch (e) { pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
   document.title = `Schrijven: ${les.id} ${les.titel}`;
   App.kop(`${les.id}: ${les.titel}`, 'index.html');
   const nieuw = new Set((les.woorden || []).map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
@@ -151,6 +151,7 @@
       el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
     }
     if (!stand.geteld) {
+      App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Schrijven.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
       Schrijven.bewaar(); stand.geteld = true; bewaar();
     }

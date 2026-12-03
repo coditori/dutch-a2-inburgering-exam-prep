@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=badba511">
-<script src="shared/thema.js?v=badba511"></script>
+<link rel="stylesheet" href="shared/app.css?v=b7264d39">
+<script src="shared/thema.js?v=b7264d39"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -96,12 +96,19 @@
     </div>
     <p class="uitslag" id="melding"></p>
   </div>
+  <h2 data-en="privacy" id="privacy">Privacy</h2>
+  <p class="zacht klein uitleg" data-en="The site counts how many people practise and which parts they use: the page, the button, the kind of device. Without a cookie and without a name. Never what you type, your name or your answers. The counts are kept at Umami.">De site telt hoeveel mensen oefenen en welke delen ze gebruiken: de pagina, de knop, het soort apparaat. Zonder cookie en zonder naam. Nooit wat u typt, uw naam of uw antwoorden. De tellingen staan bij Umami.</p>
+  <div class="kaart">
+    <label class="instelling"><input type="checkbox" id="tellen">
+      <span><b data-en="count my visits">Tel mijn bezoek mee</b><br>
+      <span class="zacht klein" data-en="Off: this browser sends nothing.">Uit: deze browser stuurt niets.</span></span></label>
+  </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=badba511"></script>
-<script src="shared/srs.js?v=badba511"></script>
-<script src="shared/audio.js?v=badba511"></script>
-<script src="shared/app.js?v=badba511"></script>
+<script src="shared/woorden.js?v=b7264d39"></script>
+<script src="shared/srs.js?v=b7264d39"></script>
+<script src="shared/audio.js?v=b7264d39"></script>
+<script src="shared/app.js?v=b7264d39"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -119,6 +126,7 @@
     vak.addEventListener('change', () => {
       const aan = [...mijnVak.querySelectorAll('input:checked')].map((i) => i.value);
       if (!aan.length) { vak.checked = true; return; } // minstens één examen
+      App.tel('instel.examens');
       App.schrijf('instellingen', Object.assign(App.instellingen(), { examens: aan.length === App.EXAMENS.length ? [] : aan }));
     });
     mijnVak.append(App.el('label', { class: 'instelling' }, vak, App.el('span', {}, App.el('b', {}, NAAM[map]))));
@@ -128,12 +136,12 @@
 
   const door = document.getElementById('door');
   door.checked = App.instellingen().door;
-  door.addEventListener('change', () => App.schrijf('instellingen', Object.assign(App.instellingen(), { door: door.checked })));
+  door.addEventListener('change', () => { App.tel('instel.door', door.checked ? 'aan' : 'uit'); App.schrijf('instellingen', Object.assign(App.instellingen(), { door: door.checked })); });
 
   const themaKeuze = () => document.querySelectorAll('#thema input').forEach((r) => { r.checked = r.value === App.thema(); });
   themaKeuze();
   document.addEventListener('thema', themaKeuze); // ook als de knop ☀ / 🌙 in de kop is gebruikt
-  document.getElementById('thema').addEventListener('change', (e) => App.zetThema(e.target.value));
+  document.getElementById('thema').addEventListener('change', (e) => { App.tel('thema.kies', e.target.value); App.zetThema(e.target.value); });
 
   // de stem van de verteller: de lijst staat in shared/stemmen.json, de keuze in Spraak (shared/audio.js)
   const stemDoel = document.getElementById('stemmen');
@@ -173,10 +181,16 @@
 
   document.getElementById('versie').textContent = 'Versie ' + App.VERSIE;
 
+  // Privacy: tellen aan of uit, alleen in deze browser (shared/app.js, tellen). Uit geldt meteen; aan vanaf de volgende pagina.
+  const tellen = document.getElementById('tellen');
+  tellen.checked = App.telAan();
+  tellen.addEventListener('change', () => App.zetTellen(tellen.checked));
+
   const zeg = (soort, tekst) => { melding.className = 'uitslag ' + soort; melding.textContent = tekst; };
   // knop "Opnieuw" achter een regel: eerst vragen, dan wissen
   const opnieuw = (wat, naam, en) => el('button', { class: 'knop licht klein', en: 'start again', onclick: async () => {
     if (!await App.bevestig({ titel: `${naam} opnieuw beginnen?`, tekst: `Alle scores en lessen van ${naam} worden gewist. Dit kan niet terug.`, en: `All scores and lessons of ${en} will be deleted. This cannot be undone.`, ja: 'Wis' })) return;
+    App.tel('instel.opnieuw', wat === 'herhalen' ? 'herhalen' : 'vak');
     App.wis(wat); stand(); zeg('goed', `✔ ${naam} begint opnieuw.`);
   } }, 'Opnieuw');
   function stand() {
@@ -204,6 +218,7 @@
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(alles(), null, 1)], { type: 'application/json' })), download: `nederlands-a2-voortgang-${new Date().toISOString().slice(0, 10)}.json` });
     document.body.append(a); a.click(); a.remove();
     melding.className = 'uitslag goed'; melding.textContent = '✔ Bewaard in een bestand.';
+    App.tel('instel.bestand', 'bewaar');
   });
 
   document.getElementById('lees').addEventListener('change', async (e) => {
@@ -215,6 +230,7 @@
       if (!sleutels.length) throw new Error('leeg');
       sleutels.forEach((k) => localStorage.setItem(k, o[k]));
       melding.className = 'uitslag goed'; melding.textContent = `✔ Voortgang gelezen (${sleutels.length} delen).`;
+      App.tel('instel.bestand', 'lees');
       door.checked = App.instellingen().door; en.checked = App.lees('en', false); document.body.classList.toggle('en', en.checked); App.zetThema(App.thema()); stand();
     } catch (err) { melding.className = 'uitslag fout'; melding.textContent = '✘ Dit bestand is geen voortgang van deze site.'; }
     e.target.value = '';
@@ -223,6 +239,7 @@
   document.getElementById('wis').addEventListener('click', async () => {
     if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen blijven. Dit kan niet terug.',
       en: 'All scores, lessons, tests, word cards and your own form details will be deleted. Your settings stay. This cannot be undone.', ja: 'Wis alles' })) return;
+    App.tel('instel.opnieuw', 'alles');
     App.wis(); stand(); zeg('goed', '✔ Alles is gewist. U begint opnieuw.');
   });
 })();
