@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=9df69b01">
-<script src="../shared/thema.js?v=9df69b01"></script>
-<link rel="stylesheet" href="knm.css?v=9df69b01">
+<link rel="stylesheet" href="../shared/app.css?v=2fafaa2d">
+<script src="../shared/thema.js?v=2fafaa2d"></script>
+<link rel="stylesheet" href="knm.css?v=2fafaa2d">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,12 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=9df69b01"></script>
-<script src="../shared/srs.js?v=9df69b01"></script>
-<script src="../shared/audio.js?v=9df69b01"></script>
-<script src="../shared/app.js?v=9df69b01"></script>
-<script src="../lezen/lezen.js?v=9df69b01"></script>
-<script src="knm.js?v=9df69b01"></script>
+<script src="../shared/woorden.js?v=2fafaa2d"></script>
+<script src="../shared/srs.js?v=2fafaa2d"></script>
+<script src="../shared/audio.js?v=2fafaa2d"></script>
+<script src="../shared/app.js?v=2fafaa2d"></script>
+<script src="../shared/woordspel.js?v=2fafaa2d"></script>
+<script src="../lezen/lezen.js?v=2fafaa2d"></script>
+<script src="knm.js?v=2fafaa2d"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -105,7 +106,7 @@
       SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
       const z = el('div', { class: 'zin', hidden: true }, App.woorden(zin(w), nieuw));
       const en = el('div', { class: 'en', hidden: true, hulp: w.en });
-      const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, w.nl), z, en,
+      const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, w.nl, Woordspel.stipjesVan(w.nl)), z, en,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Spraak.zeg(z.hidden ? w.nl : zin(w)); } }, App.teken('luid')),
           el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));
@@ -116,6 +117,7 @@
     pagina.append(el('h2', { en: 'words of this theme' }, 'Woorden van dit thema'),
       el('p', { class: 'zacht', en: 'Click a card for a sentence. Then: a short test.' }, 'Klik op een kaart: u ziet een zin. Daarna komt een korte test.'),
       el('div', { class: 'wkaarten' }, kaarten),
+      Woordspel.lesSpel(lijst),
       el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'next', onclick: verder }, knop)));
   }
   // test: 5 zinnen met een gat, kies het goede woord

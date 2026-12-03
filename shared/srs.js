@@ -1,6 +1,8 @@
 // Leitner-dozen in localStorage.
 // Fout -> morgen terug. Goed -> over 2, 4, 8, 16 dagen terug.
 // Kaart: { box, due, soort: 'w' (woord) | 'z' (zin met gat), ... }
+// Woordkaarten (plan 6): k = de dag waarop het woord gekend werd (blijft, ook als het vak later zakt: dan "opfrissen"),
+// a = 1 als het woord minstens één keer beantwoord is. Test k met != null: dag 0 kan niet, maar zo blijft het duidelijk.
 window.SRS = (() => {
   const SLEUTEL = 'dutch-exam:srs';
   const DAGEN = [1, 2, 4, 8, 16];
@@ -26,10 +28,21 @@ window.SRS = (() => {
       const k = lees();
       const c = k[id];
       if (!c) return;
+      if (c.box >= BEKEND && c.k == null) c.k = vandaag(); // gekend vóór het vak zakt: gekend blijft
       c.box = goed ? Math.min(c.box + 1, DAGEN.length - 1) : 0;
       c.due = vandaag() + (goed ? DAGEN[c.box] : 1);
+      if (c.box >= BEKEND && c.k == null) c.k = vandaag();
+      if (c.soort === 'w') c.a = 1;
       schrijf(k);
       return c;
+    },
+    // een kaart veranderen met een eigen regel (de ladder, plan 6): f krijgt de kaart en mag hem aanpassen
+    pas(id, f) {
+      const k = lees();
+      if (!k[id]) return;
+      f(k[id]);
+      schrijf(k);
+      return k[id];
     },
     // kaarten die vandaag aan de beurt zijn
     aanDeBeurt() {

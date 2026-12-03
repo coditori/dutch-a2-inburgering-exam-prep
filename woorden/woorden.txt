@@ -381,7 +381,6 @@
 4 | mogelijk / onmogelijk | possible / impossible | lezen
 4 | aanmelden / afmelden | to register / to cancel, sign off | lezen | meld meldt meldde aangemeld afgemeld aanmeldt afmeldt aan af
 4 | inleveren | to hand in | lezen | lever levert leverde ingeleverd inlevert
-4 | meenemen | to bring along | lezen
 4 | de mededeling | notice | lezen
 4 | het bericht | message | lezen
 4 | de advertentie | advertisement | lezen

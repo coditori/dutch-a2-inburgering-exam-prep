@@ -44,6 +44,11 @@ window.Account = (() => {
     for (const id of Object.keys(b || {})) {
       const x = (a || {})[id], y = b[id];
       if (x && y && (y.box > x.box || (y.box === x.box && y.due > x.due))) uit[id] = y;
+      // gekend (k, de vroegste dag) en beantwoord (a) blijven, ook als de kaart van het andere apparaat wint (plan 6)
+      if (x && y) {
+        const k = [x.k, y.k].filter((d) => d != null), a1 = x.a || y.a;
+        if (k.length || a1) uit[id] = Object.assign({}, uit[id], k.length ? { k: Math.min(...k) } : {}, a1 ? { a: 1 } : {});
+      }
     }
     return uit;
   };

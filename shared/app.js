@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.35.5';
+  const VERSIE = '1.36.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -427,7 +427,10 @@ window.App = (() => {
     const rij = (nr) => {
       const r = zoekNr(nr);
       const en = el('div', { class: 'en', hidden: !hulpAan(), hulp: r.en }); // hulp aan: de vertaling meteen in de gekozen taal
-      window.SRS.voegToe('w:' + r.nl, { soort: 'w', nl: r.nl }); // alleen wat de leerling ziet, komt bij Herhalen
+      // Alleen wat de leerling ziet, krijgt een kaart. Een woord dat al gekend is, opzoeken: dan komt het vandaag bij Herhalen (plan 6).
+      const d = regelKaarten().get(r.nr), dag = window.SRS.vandaag();
+      if (isGekend(d)) d.ids.forEach((id) => window.SRS.pas(id, (c) => { if (c.due > dag) c.due = dag; }));
+      else window.SRS.voegToe('w:' + r.nl, { soort: 'w', nl: r.nl });
       return el('div', { class: 'rij' },
         el('div', { class: 'wpop-kop' },
           r.beeld ? el('span', { class: 'beeld', 'aria-hidden': 'true' }, r.beeld) : null,
@@ -858,9 +861,14 @@ window.App = (() => {
     return h;
   }
 
-  // De woordkaarten van Herhalen per regel van de woordenlijst: nummer -> { ids, box, due }.
-  // Eén woord kan twee kaarten hebben: "de koffie" uit een les en "de koffie / de thee" van de ladder. Samen zijn ze één woord,
-  // met het hoogste vak en de vroegste datum. De ladder zet een antwoord op alle kaarten van het woord.
+  // ---------- de woorden van de ladder (plan 6, plans/6-woorden.md) ----------
+  // Elk woord heeft twee punten. Een goed antwoord vult een punt; twee keer goed achter elkaar = gekend. Gekend gaat nooit meer weg
+  // (k op de kaart). Sterk = gekend en ook later nog goed (vak 3 of 4): dat werk doet Herhalen. Een les die u haalde (80%) geeft
+  // elk ladderwoord in die les één punt, tot het woord beantwoord is (W.lessen, gemaakt door tools/bouw.py).
+  const opLadder = (r) => !!r && (r[3] !== 'werkwoord' || r[0] <= 2);
+  // De woordkaarten per regel van de woordenlijst: nummer -> { ids, box, due, k, a }.
+  // Eén woord kan twee kaarten hebben: "de koffie" uit een les en "de koffie / de thee" van de ladder. Samen zijn ze één woord:
+  // het hoogste vak, de vroegste datum, de vroegste dag van gekend, en beantwoord als één van de twee beantwoord is.
   function regelKaarten() {
     const vak = window.SRS.alle(), m = new Map();
     for (const id of Object.keys(vak)) {
@@ -869,23 +877,119 @@ window.App = (() => {
       const nr = lemmaNr(k.nl);
       if (nr < 0) continue;
       const x = m.get(nr);
-      if (!x) m.set(nr, { ids: [id], box: k.box, due: k.due });
-      else { x.ids.push(id); x.box = Math.max(x.box, k.box); x.due = Math.min(x.due, k.due); }
+      if (!x) m.set(nr, { ids: [id], box: k.box, due: k.due, k: k.k == null ? null : k.k, a: !!k.a });
+      else {
+        x.ids.push(id); x.box = Math.max(x.box, k.box); x.due = Math.min(x.due, k.due); x.a = x.a || !!k.a;
+        if (k.k != null) x.k = x.k == null ? k.k : Math.min(x.k, k.k);
+      }
     }
     return m;
   }
-
-  // per trede: hoeveel woorden van de lijst zitten in de "gekend"-vakken
-  function tredeStand() {
-    const stand = [0, 1, 2, 3, 4].map(() => ({ totaal: 0, bekend: 0, bezig: 0 }));
-    W.lijst.forEach((r) => { if (r[3] !== 'werkwoord' || r[0] <= 2) stand[r[0]].totaal++; });
-    for (const [nr, k] of regelKaarten()) {
-      const t = W.lijst[nr][0];
-      if (W.lijst[nr][3] === 'werkwoord' && t > 2) continue;
-      stand[t].bezig++;
-      if (k.box >= window.SRS.BEKEND) stand[t].bekend++;
+  // de ladderwoorden uit de lessen die u haalde (zelfde regel als het overzicht: 80% of meer)
+  function lesWoorden() {
+    const uit = new Set();
+    for (const [x, lessen] of Object.entries(W.lessen || {})) {
+      const P = (ruw(x, {}) || {}).lessen || {};
+      for (const [id, nrs] of Object.entries(lessen)) if (lesGehaald(P[id])) nrs.forEach((n) => uit.add(n));
     }
+    return uit;
+  }
+  // alles wat nodig is om de punten te tellen, in één keer gelezen: geef het door als u veel woorden telt
+  const woordStand = () => ({ kaarten: regelKaarten(), les: lesWoorden(), vandaag: window.SRS.vandaag() });
+  const isGekend = (c) => !!c && (c.k != null || c.box >= window.SRS.BEKEND);
+  // 0, 1 of 2 punten
+  function punten(nr, st = woordStand()) {
+    const c = st.kaarten.get(nr);
+    if (isGekend(c)) return 2;
+    if (c && c.box === 1) return 1; // ook een oude kaart in vak 1 (van voor plan 6): één punt
+    if (c && c.a) return 0; // beantwoord, en het laatste antwoord was fout
+    return st.les.has(nr) ? 1 : 0; // nog nooit beantwoord: de les telt mee
+  }
+  // nieuw (nooit gezien) | bezig | gekend | sterk; opfrissen = gekend, maar bij Herhalen fout (het vak zakte)
+  function niveau(nr, st = woordStand()) {
+    const c = st.kaarten.get(nr), p = punten(nr, st);
+    if (p === 2) return c && c.box >= 3 ? 'sterk' : 'gekend';
+    return p || c ? 'bezig' : 'nieuw';
+  }
+  const opfrissen = (c) => !!c && c.k != null && c.box < window.SRS.BEKEND;
+
+  // Een antwoord in het woordspel (ladder, Mijn woorden, de woorden van een les). Geldt voor alle kaarten van het woord.
+  //   gekend woord: houden. Nog niet aan de beurt? Dan verandert een goed antwoord niets en zet een fout het woord op vandaag.
+  //                 Aan de beurt: vak omhoog, of vak 0 (opfrissen); gekend blijft.
+  //   leren: goed = een punt erbij, fout = terug naar 0. Twee punten = gekend: vak 2, over 4 dagen bij Herhalen.
+  //          Geen datum om op te wachten: due = vandaag zegt alleen "vandaag gevraagd" (Herhalen laat leerwoorden met rust).
+  // Geeft de punten na het antwoord.
+  function woordAntwoord(nr, goed) {
+    const S = window.SRS, st = woordStand(), r = W.lijst[nr], d = st.kaarten.get(nr), vandaag = st.vandaag;
+    let ids = d ? d.ids : [];
+    if (!ids.length) { S.voegToe('w:' + r[1], { soort: 'w', nl: r[1] }, true); ids = ['w:' + r[1]]; }
+    if (isGekend(d)) {
+      for (const id of ids) {
+        S.pas(id, (c) => { if (c.k == null) c.k = d.k != null ? d.k : vandaag; });
+        if (d.due > vandaag) { if (!goed) S.pas(id, (c) => { c.due = vandaag; }); } else S.antwoord(id, goed);
+      }
+      return 2;
+    }
+    const p = goed ? punten(nr, st) + 1 : 0;
+    for (const id of ids) S.pas(id, (c) => {
+      c.a = 1;
+      if (p >= 2) { c.box = S.BEKEND; c.k = vandaag; c.due = vandaag + 4; } else { c.box = p; c.due = vandaag; }
+    });
+    return Math.min(p, 2);
+  }
+  // Gekend zonder vraag: na de woordcheck van een trede (90% of meer goed). Komt verspreid over 14 dagen bij Herhalen.
+  function woordGekend(nr, st = woordStand()) {
+    const S = window.SRS, r = W.lijst[nr], d = st.kaarten.get(nr), vandaag = st.vandaag;
+    const ids = d ? d.ids : (S.voegToe('w:' + r[1], { soort: 'w', nl: r[1] }, true), ['w:' + r[1]]);
+    const due = vandaag + 1 + Math.floor(Math.random() * 14);
+    for (const id of ids) S.pas(id, (c) => { if (c.box < S.BEKEND) c.box = S.BEKEND; if (c.k == null) c.k = vandaag; c.due = Math.max(c.due, due); });
+  }
+  // Eén punt zonder vraag: na de woordcheck van een trede (70% of meer), voor een woord dat nog nooit beantwoord is
+  function woordPunt(nr, st = woordStand()) {
+    const S = window.SRS, r = W.lijst[nr], d = st.kaarten.get(nr);
+    if (punten(nr, st) >= 1 || (d && d.a)) return;
+    const ids = d ? d.ids : (S.voegToe('w:' + r[1], { soort: 'w', nl: r[1], box: 1 }, true), ['w:' + r[1]]);
+    for (const id of ids) S.pas(id, (c) => { if (c.box < 1) c.box = 1; });
+  }
+
+  // per trede: totaal (woorden), bekend (gekend, met sterk), sterk, half (één punt), bezig (gezien, niet gekend), nieuw, punten,
+  // procent = punten / (2 × woorden), naar beneden afgerond: 100% = elk woord gekend
+  function tredeStand(st = woordStand()) {
+    const stand = [0, 1, 2, 3, 4].map(() => ({ totaal: 0, bekend: 0, sterk: 0, half: 0, bezig: 0, nieuw: 0, punten: 0, procent: 0 }));
+    W.lijst.forEach((r, nr) => {
+      if (!opLadder(r)) return;
+      const x = stand[r[0]], p = punten(nr, st), n = niveau(nr, st);
+      x.totaal++; x.punten += p;
+      if (p === 2) x.bekend++; else if (n === 'bezig') x.bezig++; else x.nieuw++;
+      if (p === 1) x.half++;
+      if (n === 'sterk') x.sterk++;
+    });
+    stand.forEach((x) => { x.procent = x.totaal ? Math.floor(100 * x.punten / (2 * x.totaal)) : 0; });
     return stand;
+  }
+
+  // Herhalen (plan 6): wat vandaag aan de beurt is. Gekende woorden, zinnen uit de lessen, en woorden die niet op de ladder staan.
+  // Een woord dat u nog leert, oefent u op de ladder: dat staat hier niet. Volgorde: opfrissen, dan het laagste vak, dan de laagste
+  // trede; hoogstens 3 zinnen, de nieuwste les eerst. Geeft [{ id, ids, soort, nl, nr, box, due, k, zin, les }].
+  function herhaalLijst(dag) {
+    const st = woordStand(), t = dag == null ? st.vandaag : dag, vak = window.SRS.alle(), uit = [], zinnen = [], gezien = new Set();
+    for (const id of Object.keys(vak)) {
+      const c = vak[id];
+      if (c.due > t) continue;
+      if (c.soort === 'z') { zinnen.push(Object.assign({ id, ids: [id] }, c)); continue; }
+      if (c.soort !== 'w') continue;
+      const nr = lemmaNr(c.nl);
+      if (nr >= 0 && opLadder(W.lijst[nr])) {
+        const d = st.kaarten.get(nr);
+        if (!isGekend(d) || gezien.has(nr)) continue;
+        gezien.add(nr);
+        uit.push(Object.assign({ id, nr }, c, { ids: d.ids, box: d.box, k: d.k }));
+      } else uit.push(Object.assign({ id, ids: [id], nr }, c)); // niet op de ladder: een werkwoord van trede 3, of een woord buiten de lijst
+    }
+    const trede = (x) => (x.nr >= 0 ? W.lijst[x.nr][0] : 9);
+    uit.sort((x, y) => (opfrissen(y) - opfrissen(x)) || (x.box - y.box) || (trede(x) - trede(y)));
+    zinnen.sort((x, y) => String(y.les || '').localeCompare(String(x.les || ''), 'nl', { numeric: true }));
+    return uit.concat(zinnen.slice(0, 3));
   }
 
   // cijfer tot 10 met één cijfer achter de komma: 30 van de 40 goed = 7,5
@@ -1008,7 +1112,9 @@ window.App = (() => {
     if (nieuw) { oud[map] = gedaan; schrijf('feest', oud); setTimeout(() => { vul.style.width = pct(gedaan) + '%'; confetti(18); }, 300); }
     return el('div', { class: 'les-voortgang' + (nieuw ? ' nieuw' : ''), style: `--k:var(--k-${map})` },
       el('span', { class: 'ex-icoon', 'aria-hidden': 'true' }, teken(map)),
-      el('div', {}, el('div', { class: 'balk' }, vul), el('span', { class: 'klein zacht', en: 'lessons passed' }, `${gedaan} van ${n} lessen gehaald`)));
+      el('div', {}, el('div', { class: 'balk' }, vul), el('span', { class: 'klein zacht', en: 'lessons passed' }, `${gedaan} van ${n} lessen gehaald`),
+        // plan 6: een gehaalde les geeft de ladderwoorden erin één punt
+        gehaald ? el('a', { class: 'klein les-ladder', href: WORTEL + 'index.html#woorden', en: 'The words of this lesson count on the word ladder.' }, 'De woorden van deze les tellen mee op de ladder.') : null));
   }
   // ---------- de dagen waarop u oefende: de week met zeven rondjes en "4 dagen op rij" ----------
   // Bewaard als een rij dagnummers (zoals SRS.vandaag). Een dag telt bij een goed antwoord, of als een les, trainer of oefenexamen bewaard wordt;
@@ -1547,6 +1653,6 @@ window.App = (() => {
       zwak.goed < zwak.totaal && zwak.href ? el('p', { class: 'knoppen' }, el('a', { class: 'knop licht', href: zwak.href, en: 'practise this' }, zwak.hrefNaam || `Oefen: ${zwak.naam}`)) : null);
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, woorden, kop, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis };
 })();

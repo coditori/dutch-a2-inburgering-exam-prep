@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=9df69b01">
-<script src="shared/thema.js?v=9df69b01"></script>
+<link rel="stylesheet" href="shared/app.css?v=2fafaa2d">
+<script src="shared/thema.js?v=2fafaa2d"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=9df69b01"></script>
-<script src="shared/srs.js?v=9df69b01"></script>
-<script src="shared/audio.js?v=9df69b01"></script>
-<script src="shared/app.js?v=9df69b01"></script>
+<script src="shared/woorden.js?v=2fafaa2d"></script>
+<script src="shared/srs.js?v=2fafaa2d"></script>
+<script src="shared/audio.js?v=2fafaa2d"></script>
+<script src="shared/app.js?v=2fafaa2d"></script>
+<script src="shared/woordspel.js?v=2fafaa2d"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -56,8 +57,9 @@
   const kern = (nl) => kaal(App.lidwoord(nl)[1]); // voor A tot Z: zonder de of het
 
   // ---------- één woord ----------
+  let woordSt = App.woordStand(); // de punten van de woorden (plan 6): opnieuw gelezen bij elke keer tekenen
   function rij(x) {
-    const r = x.regel, [lw] = App.lidwoord(x.nl);
+    const r = x.regel, [lw] = App.lidwoord(x.nl), nr = App.lemmaNr(x.nl);
     const vertaling = r ? el('div', { class: 'mw-vertaling', hidden: !keuze.vertaling, hulp: r.en }) : null;
     // de notitie bewaart zichzelf: even wachten na de laatste letter, en bij het verlaten van het veld
     const stand = el('span', { class: 'stand', role: 'status' }, 'Bewaard');
@@ -85,7 +87,7 @@
     }
     return el('li', { class: 'mw-rij' },
       el('span', { class: 'beeld' + (r && r.beeld ? '' : ' leeg'), 'aria-hidden': 'true' }, (r && r.beeld) || lw || x.nl.slice(0, 1)),
-      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl)), App.delenRegel(x.nl), r ? el('span', { class: 'klein zacht' }, [r.extra, r.thema].filter(Boolean).join(', ')) : null),
+      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl), nr >= 0 ? Woordspel.stipjes(nr, woordSt) : null), App.delenRegel(x.nl), r ? el('span', { class: 'klein zacht' }, [r.extra, r.thema].filter(Boolean).join(', ')) : null),
       el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(x.nl), 'luister naar ' + x.nl), vertaling ? App.vertaalKnop(vertaling) : null, pen, App.bewaarKnop(x.nl)),
       el('div', { class: 'mw-meer' },
         vertaling,
@@ -129,12 +131,14 @@
   const afdruk = () => Mijn.lijst().map((x) => x.nl).join('|'); // welke woorden staan op de lijst? Verandert dat, dan tekenen we opnieuw.
   function toon() {
     const alle = Mijn.lijst(), q = kaal(keuze.zoek);
-    getekend = afdruk();
+    getekend = afdruk(); woordSt = App.woordStand();
     const telDe = alle.filter((x) => App.lidwoord(x.nl)[0] === 'de').length, telHet = alle.filter((x) => App.lidwoord(x.nl)[0] === 'het').length, telN = alle.filter((x) => x.n).length;
     if (keuze.filter !== 'alle' && !{ de: telDe, het: telHet, notitie: telN }[keuze.filter]) keuze.filter = 'alle';
     kop.textContent = '';
     kop.append(el('h2', {}, alle.length === 1 ? '1 woord' : `${alle.length} woorden`));
-    if (alle.length) kop.append(el('a', { class: 'knop licht klein', href: 'lezen/herhaal.html', en: 'practise with cards' }, 'Oefen met kaarten'));
+    // Oefen: het woordspel van de ladder met uw woorden (twee keer goed = gekend). Woorden buiten de woordenlijst doen niet mee.
+    const nrs = [...new Set(alle.map((x) => App.lemmaNr(x.nl)).filter((nr) => nr >= 0))];
+    if (nrs.length) kop.append(el('button', { type: 'button', class: 'knop licht klein', en: 'practise your words: 5 at a time, two right answers = known', onclick: () => Woordspel.venster(nrs, 'Mijn woorden', 'my words') }, 'Oefen met kaarten'));
 
     const chip = (k, naam, n, en) => el('button', { type: 'button', class: 'mw-chip', 'aria-pressed': String(keuze.filter === k), en, onclick: () => { keuze.filter = k; keuze.aantal = PER; toon(); } }, naam, n == null ? null : el('small', {}, String(n)));
     filters.textContent = '';
@@ -175,6 +179,7 @@
   }
   // Een woord erbij of eraf: opnieuw tekenen. Alleen een notitie veranderd: niets doen, de leerling typt misschien nog.
   document.addEventListener('mijn-woorden', () => { if (afdruk() !== getekend) toon(); });
+  document.addEventListener('woordspel', () => toon()); // na het oefenen: de stipjes bij de woorden zijn veranderd
   // De lijst veranderde ergens anders (ander tabblad, of het account): opnieuw tekenen, maar niet midden in het typen van een notitie.
   const vanBuiten = () => { if (!(document.activeElement && document.activeElement.closest('.mw-notitie'))) toon(); };
   document.addEventListener('mijn-woorden-anders', vanBuiten);
