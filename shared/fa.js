@@ -2182,5 +2182,8 @@ window.FA = {
 "keep your progress": "پیشرفت خود را نگه دارید",
 "Did you already pass an exam, or do you not need to take it? Switch it off: on the start page it moves down, under Klaar.": "آیا آزمونی را قبلاً قبول شده‌اید، یا لازم نیست آن را بدهید؟ آن را خاموش کنید: در صفحهٔ اول پایین می‌رود، زیر Klaar.",
 "practice exams": "آزمون‌های تمرینی",
-"Write on paper, as in the exam.": "روی کاغذ بنویسید، مثل آزمون."
+"Write on paper, as in the exam.": "روی کاغذ بنویسید، مثل آزمون.",
+"Nothing to practise on this step today. The words you know come back later.": "امروز در این پله چیزی برای تمرین نیست. کلمه‌هایی که بلدید بعداً برمی‌گردند.",
+"go to the step where you are": "بروید به پله‌ای که در آن هستید",
+"on to the next step: 5 new words": "به پله بعدی: ۵ کلمه جدید"
 };

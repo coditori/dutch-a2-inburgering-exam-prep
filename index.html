@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=9ec5ac9d">
-<script src="shared/thema.js?v=9ec5ac9d"></script>
+<link rel="stylesheet" href="shared/app.css?v=8d823b4b">
+<script src="shared/thema.js?v=8d823b4b"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -33,10 +33,10 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Every right answer counts, and the step fills up.">Kies een trede en speel: vijf woorden per keer. Elk goed antwoord telt mee, en de trede loopt vol.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=9ec5ac9d"></script>
-<script src="shared/srs.js?v=9ec5ac9d"></script>
-<script src="shared/audio.js?v=9ec5ac9d"></script>
-<script src="shared/app.js?v=9ec5ac9d"></script>
+<script src="shared/woorden.js?v=8d823b4b"></script>
+<script src="shared/srs.js?v=8d823b4b"></script>
+<script src="shared/audio.js?v=8d823b4b"></script>
+<script src="shared/app.js?v=8d823b4b"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -169,20 +169,17 @@
 
   // ---------- de ladder: een trap van vijf treden, met op elke trede een spel van vijf woorden ----------
   // Het spel gebruikt de kaarten van Herhalen (SRS): een goed antwoord zet het woord een vak verder, een fout antwoord terug naar het begin.
-  // Zo loopt de trede vol terwijl u speelt, en komen de woorden later terug bij Herhalen.
+  // Een nieuw woord dat u meteen goed hebt, kent u al: dat is gekend en komt pas over 4 dagen terug. Zo loopt de trede vol terwijl u speelt.
   const WL = App.W.lijst, ladder = document.getElementById('ladder');
   const perTrede = TREDES.map(() => []);
   WL.forEach((r, nr) => { if (r[3] !== 'werkwoord' || r[0] <= 2) perTrede[r[0]].push(nr); }); // dezelfde woorden als in App.tredeStand
-  const kaarten = () => { // nummer van het woord -> de kaart in Herhalen
-    const vak = SRS.alle(), m = new Map();
-    for (const id of Object.keys(vak)) { if (vak[id].soort !== 'w') continue; const nr = App.lemmaNr(vak[id].nl); if (nr >= 0 && !m.has(nr)) m.set(nr, vak[id]); }
-    return m;
-  };
-  const eersteOpen = (st) => st.findIndex((x) => x.totaal && x.bekend < x.totaal); // de eerste trede die nog niet af is: daar bent u
-  let gekozen = Math.max(0, eersteOpen(stand)), lijstOpen = false;
+  const kaarten = () => App.regelKaarten(); // nummer van het woord -> { ids, box, due }: de kaarten in Herhalen
+  // Waar u bent: de eerste trede met woorden die u nog niet zag. Wat u op een lagere trede fout had, komt daar mee terug in het spel.
+  const grens = () => { const k = kaarten(), t = perTrede.findIndex((nrs) => nrs.some((nr) => !k.has(nr))); return t < 0 ? perTrede.length - 1 : t; };
+  let gekozen = grens(), lijstOpen = false;
 
   function tekenLadder(inhoud) { // inhoud = wat er onder de knoppen staat: het spel, de uitslag, of niets
-    const st = App.tredeStand(), nu = eersteOpen(st), x = st[gekozen], [nl, en] = TREDES[gekozen];
+    const st = App.tredeStand(), nu = grens(), x = st[gekozen], [nl, en] = TREDES[gekozen];
     const procent = (y) => (y.totaal ? Math.round(100 * y.bekend / y.totaal) : 0);
     ladder.textContent = '';
     ladder.append(
@@ -227,17 +224,29 @@
       lijst, el('div', { class: 'knoppen' }, meer));
   }
 
-  // het spel: vijf woorden van de trede. Eerst de woorden die vandaag aan de beurt zijn, dan nieuwe, dan de rest.
+  // het spel: vijf woorden. Eerst hoogstens twee om te herhalen (fout gehad, of vandaag aan de beurt; de oudste eerst), dan nieuwe woorden
+  // van de trede. Een woord dat u goed had en dat nog niet aan de beurt is, komt niet: zo ziet u niet steeds dezelfde woorden.
+  // Op de trede waar u bent, komen ook de woorden van de treden eronder mee terug.
   function speel() {
-    const k = kaarten(), vandaag = SRS.vandaag(), nrs = perTrede[gekozen];
+    const k = kaarten(), vandaag = SRS.vandaag(), nu = grens();
     const voor = App.tredeStand()[gekozen].bekend; // om aan het einde te laten zien hoeveel woorden erbij kwamen
-    const rang = (nr) => { const d = k.get(nr); return !d ? 1 : d.due <= vandaag ? 0 : d.box < SRS.BEKEND ? 2 : 3; };
-    const rij = App.schud(nrs).sort((a, b) => rang(a) - rang(b)).slice(0, 5);
+    const terug = App.schud((gekozen === nu ? perTrede.slice(0, nu + 1).flat() : perTrede[gekozen])
+      .filter((nr) => { const d = k.get(nr); return d && (d.due <= vandaag || d.box === 0); })).sort((a, b) => k.get(a).due - k.get(b).due);
+    const nieuw = App.schud(perTrede[gekozen].filter((nr) => !k.has(nr)));
+    const rij = [...terug.slice(0, 2), ...nieuw, ...terug.slice(2)].slice(0, 5);
+    if (!rij.length) { // niets fout, niets aan de beurt, geen nieuwe woorden: deze trede is voor vandaag klaar
+      tekenLadder(el('div', { class: 'spel midden' },
+        el('p', { en: 'Nothing to practise on this step today. The words you know come back later.' }, 'Op deze trede is vandaag niets te oefenen. De woorden die u kent, komen later terug.'),
+        el('div', { class: 'knoppen', style: 'justify-content:center' },
+          gekozen === nu ? null : el('button', { type: 'button', class: 'knop', en: 'go to the step where you are', onclick: () => { gekozen = nu; speel(); } }, `Naar trede ${nu}`),
+          el('button', { type: 'button', class: 'knop rand', en: 'done', onclick: () => tekenLadder() }, 'Klaar'))));
+      return;
+    }
     const uitslag = []; // per vraag: true (goed) of false
     const stippen = () => el('div', { class: 'spel-stippen', 'aria-hidden': 'true' }, rij.map((_, i) => el('i', { class: i < uitslag.length ? (uitslag[i] ? 'goed' : 'fout') : i === uitslag.length ? 'nu' : '' })));
 
     function vraag() {
-      const nr = rij[uitslag.length], r = WL[nr];
+      const nr = rij[uitslag.length], r = WL[nr], nrs = perTrede[r[0]]; // de foute antwoorden komen van dezelfde trede als het woord
       // Heeft het woord een plaatje, dan kiest u het plaatje. Anders kiest u de betekenis (in uw hulptaal).
       const metBeeld = !!r[4], waarde = (n) => (metBeeld ? WL[n][4] : WL[n][2]);
       const gezien = new Set([waarde(nr)]), fout = [];
@@ -249,8 +258,11 @@
         const goed = n === nr;
         knoppen.forEach((b, i) => { b.disabled = true; if (opties[i] === nr) b.classList.add('goed'); });
         if (!goed) knoppen[opties.indexOf(n)].classList.add('fout');
-        SRS.voegToe('w:' + r[1], { soort: 'w', nl: r[1] }, true);
-        SRS.antwoord('w:' + r[1], goed);
+        // Het antwoord geldt voor alle kaarten van het woord (ook "de koffie" uit een les). Een nieuw woord dat meteen goed is, kent u al:
+        // het begint in vak 1, en het goede antwoord zet het in vak 2 (gekend, over 4 dagen terug). Fout: vak 0, morgen terug.
+        const d = k.get(nr), id = 'w:' + r[1];
+        if (d) d.ids.forEach((i) => SRS.antwoord(i, goed));
+        else { SRS.voegToe(id, { soort: 'w', nl: r[1], box: goed ? 1 : 0 }, true); SRS.antwoord(id, goed); }
         uitslag.push(goed);
         melding.className = 'uitslag ' + (goed ? 'goed' : 'fout');
         melding.textContent = goed ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.';
@@ -267,6 +279,8 @@
     }
     function klaar() {
       const goed = uitslag.filter(Boolean).length, erbij = App.tredeStand()[gekozen].bekend - voor;
+      // alle nieuwe woorden van deze trede gezien? Dan gaat "Verder" naar de volgende trede; wat fout was, komt daar mee terug
+      const naar = grens(), door = naar > gekozen && !perTrede[gekozen].some((nr) => !kaarten().has(nr));
       tekenLadder(el('div', { class: 'spel midden' },
         stippen(),
         el('div', { class: 'groot' }, `${goed} / ${rij.length}`),
@@ -274,7 +288,8 @@
           goed === rij.length ? 'Alles goed!' : goed >= 3 ? 'Goed gedaan. De andere woorden komen terug.' : 'Deze woorden komen terug. Probeer het nog een keer.'),
         erbij > 0 ? el('p', { class: 'record', en: 'more words known on this step' }, `★ +${erbij} ${erbij === 1 ? 'woord' : 'woorden'} gekend op trede ${gekozen}`) : null,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
-          el('button', { type: 'button', class: 'knop', en: '5 more words', onclick: speel }, 'Nog 5 woorden'),
+          door ? el('button', { type: 'button', class: 'knop', en: 'on to the next step: 5 new words', onclick: () => { gekozen = naar; speel(); } }, `Verder: trede ${naar}`)
+            : el('button', { type: 'button', class: 'knop', en: '5 more words', onclick: speel }, 'Nog 5 woorden'),
           el('button', { type: 'button', class: 'knop rand', en: 'done', onclick: () => tekenLadder() }, 'Klaar'))));
     }
     if (rij.length) vraag();

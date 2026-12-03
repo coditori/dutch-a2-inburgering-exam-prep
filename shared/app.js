@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.35.3';
+  const VERSIE = '1.35.4';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -858,18 +858,28 @@ window.App = (() => {
     return h;
   }
 
+  // De woordkaarten van Herhalen per regel van de woordenlijst: nummer -> { ids, box, due }.
+  // Eén woord kan twee kaarten hebben: "de koffie" uit een les en "de koffie / de thee" van de ladder. Samen zijn ze één woord,
+  // met het hoogste vak en de vroegste datum. De ladder zet een antwoord op alle kaarten van het woord.
+  function regelKaarten() {
+    const vak = window.SRS.alle(), m = new Map();
+    for (const id of Object.keys(vak)) {
+      const k = vak[id];
+      if (k.soort !== 'w') continue;
+      const nr = lemmaNr(k.nl);
+      if (nr < 0) continue;
+      const x = m.get(nr);
+      if (!x) m.set(nr, { ids: [id], box: k.box, due: k.due });
+      else { x.ids.push(id); x.box = Math.max(x.box, k.box); x.due = Math.min(x.due, k.due); }
+    }
+    return m;
+  }
+
   // per trede: hoeveel woorden van de lijst zitten in de "gekend"-vakken
   function tredeStand() {
     const stand = [0, 1, 2, 3, 4].map(() => ({ totaal: 0, bekend: 0, bezig: 0 }));
     W.lijst.forEach((r) => { if (r[3] !== 'werkwoord' || r[0] <= 2) stand[r[0]].totaal++; });
-    const kaarten = window.SRS.alle();
-    const gezien = new Set();
-    for (const id of Object.keys(kaarten)) {
-      const k = kaarten[id];
-      if (k.soort !== 'w') continue;
-      const nr = lemmaNr(k.nl);
-      if (nr < 0 || gezien.has(nr)) continue;
-      gezien.add(nr);
+    for (const [nr, k] of regelKaarten()) {
       const t = W.lijst[nr][0];
       if (W.lijst[nr][3] === 'werkwoord' && t > 2) continue;
       stand[t].bezig++;
@@ -1537,6 +1547,6 @@ window.App = (() => {
       zwak.goed < zwak.totaal && zwak.href ? el('p', { class: 'knoppen' }, el('a', { class: 'knop licht', href: zwak.href, en: 'practise this' }, zwak.hrefNaam || `Oefen: ${zwak.naam}`)) : null);
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, woorden, kop, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, woorden, kop, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis };
 })();
