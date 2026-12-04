@@ -38,6 +38,7 @@ window.Spreken = (() => {
   const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
   // speelt zinnen na elkaar, met één ring om de knop waarop de leerling tikte (Spraak.ring): eerst het laden, dan hoe ver het is.
   // Nog een tik op die knop = stop. Spraak.stop() (een andere stap) stopt ook de rest van de zinnen.
+  // snelheid: zonder = de snelheid uit Instellingen (Spraak.tempo)
   async function speel(zinnen, snelheid) {
     const lijst = [].concat(zinnen), knop = Spraak.knopNu();
     if (Spraak.speeltOp(knop)) { Spraak.stop(); return; }
@@ -46,9 +47,10 @@ window.Spreken = (() => {
     lijst.slice(1).forEach((z) => Spraak.voorLaad(z)); // de volgende zinnen alvast ophalen
     for (const [i, z] of lijst.entries()) {
       if (nr !== Spraak.stopNr()) return;
-      const a = await Spraak.zeg(z, { snelheid: snelheid || 1, ring, knop, stuk: [i, lijst.length] });
+      const tempo = snelheid || Spraak.tempo();
+      const a = await Spraak.zeg(z, { snelheid: tempo, ring, knop, stuk: [i, lijst.length] });
       if (nr !== Spraak.stopNr()) return;
-      if (a) await new Promise((r) => { a.addEventListener('ended', r); a.addEventListener('error', r); a.addEventListener('pause', r); setTimeout(r, (1500 + z.length * 95) / (snelheid || 1) + (a.duration || 0) * 1000); });
+      if (a) await new Promise((r) => { a.addEventListener('ended', r); a.addEventListener('error', r); a.addEventListener('pause', r); setTimeout(r, (1500 + z.length * 95) / tempo + (a.duration || 0) * 1000 / tempo); });
       else await wacht(900 + z.length * 75);
     }
     if (nr === Spraak.stopNr()) ring.klaar();
@@ -468,8 +470,7 @@ window.Spreken = (() => {
     const vakjes = o.punten.map((p) => { const i = el('input', { type: 'checkbox' }); return { i, rij: el('label', { en: p.en }, i, p.tekst) }; });
     const lijst = el('div', { class: 'lijstje', hidden: true }, el('p', { class: 'zacht klein', en: 'Tick what you did. The computer already ticked what it heard.' }, 'Zet een vinkje bij wat goed ging. De computer heeft al gekeken.'), vakjes.map((v) => v.rij));
     const modelVak = el('div', { class: 'model', hidden: true }, o.model.map((z) => el('p', {}, App.woorden(z))),
-      el('button', { class: 'knop licht klein', en: 'listen to the model', onclick: () => speel(o.model) }, App.teken('luid'), 'Luister'),
-      ' ', el('button', { class: 'knop licht klein', en: 'slow', onclick: () => speel(o.model, 0.75) }, App.teken('langzaam'), 'Langzaam'));
+      el('button', { class: 'knop licht klein', en: 'listen to the model', onclick: () => speel(o.model) }, App.teken('luid'), 'Luister'));
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => { Spraak.stop(); o.klaar(vakjes.every((v) => v.i.checked), laatste); } }, 'Verder');
     const zelf = el('button', { class: 'knop licht klein', en: 'no microphone: say it aloud and check yourself', onclick: () => toonCheck(null, null) }, 'Zonder microfoon');
 

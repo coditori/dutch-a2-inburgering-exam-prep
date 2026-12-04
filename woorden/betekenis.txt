@@ -42,3 +42,14 @@ eens = eens: wel [eens] | nog [eens] | [eens] per
 zijn = zijn
 zijn = zijn: er [zijn] | ^ dit [zijn] | ^ dat [zijn] | alle * [zijn] | MV [zijn] | wij [zijn] NW | we [zijn] NW | zij [zijn] NW | ze [zijn] NW | jullie [zijn] NW
 zijn = zijn / haar: [zijn] NW | [zijn] eigen | [zijn] nieuwe | [zijn] oude | [zijn] eerste | [zijn] vorige | ^ [zijn] NAAM | in [zijn] * | op [zijn] * | van [zijn] * | met [zijn] * | aan [zijn] * | naar [zijn] * | voor [zijn] * | bij [zijn] * | uit [zijn] * | om [zijn] * | over [zijn] * | zonder [zijn] *
+
+# zakken: "De zakken voor plastic zijn gratis" is het meervoud van de zak (bags). Zakken voor een examen (to fail) staat nog in geen les.
+zakken = de zak
+zakken = zakken: niet [zakken] | te [zakken]
+
+# vragen: "Hebt u vragen?", "hulp bij vragen over de wet" (questions), maar "Mag ik u iets vragen?", "kwijtschelding vragen" (to ask)
+vragen = vragen
+vragen = de vraag / het antwoord: de [vragen] | nog [vragen] | hebt u [vragen] | heeft u [vragen] | je [vragen] hebt | u [vragen] hebt | bij [vragen] | met [vragen] | paar [vragen] | goede [vragen] | moeilijke [vragen] | twee [vragen] | drie [vragen] | vijf [vragen] | acht [vragen] | tien [vragen] | minuten [vragen] | soms [vragen] | [vragen] en excuses
+
+# antwoorden: "Hoeveel antwoorden zijn goed?" is het meervoud van het antwoord (answers)
+antwoorden = de vraag / het antwoord

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b7264d39">
-<script src="shared/thema.js?v=b7264d39"></script>
+<link rel="stylesheet" href="shared/app.css?v=c87a3160">
+<script src="shared/thema.js?v=c87a3160"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -37,6 +37,18 @@
   <p class="zacht klein uitleg" data-en="Choose the voice that reads the words and the sentences. Click the speaker to hear a voice. The conversations in Luisteren and the questions in Spreken keep their own voices.">Kies de stem die de woorden en de zinnen voorleest. Klik op de luidspreker om een stem te horen. De gesprekken bij Luisteren en de vragen bij Spreken houden hun eigen stemmen.</p>
   <div class="kaart">
     <div id="stemmen" role="radiogroup" aria-label="stem"></div>
+  </div>
+  <h2 data-en="speed" id="tempo-kop">Snelheid</h2>
+  <p class="zacht klein uitleg" data-en="How fast every word, sentence and conversation is read. You hear it when you choose. A practice exam always plays at normal speed, like the real exam.">Hoe snel elk woord, elke zin en elk gesprek wordt voorgelezen. U hoort het als u kiest. Een oefenexamen speelt altijd op gewone snelheid, zoals het echte examen.</p>
+  <div class="kaart">
+    <fieldset class="keuze" id="tempo">
+      <legend class="zacht klein" data-en="how fast the voice reads">Hoe snel de stem voorleest</legend>
+      <div class="keuze-rij">
+        <label><input type="radio" name="tempo" value="gewoon"><span data-en="normal">Gewoon</span></label>
+        <label><input type="radio" name="tempo" value="langzaam"><span data-en="slow">Langzaam</span></label>
+        <label><input type="radio" name="tempo" value="heel-langzaam"><span data-en="slowest">Heel langzaam</span></label>
+      </div>
+    </fieldset>
   </div>
 
   <h2 data-en="lessons">Lessen</h2>
@@ -105,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=b7264d39"></script>
-<script src="shared/srs.js?v=b7264d39"></script>
-<script src="shared/audio.js?v=b7264d39"></script>
-<script src="shared/app.js?v=b7264d39"></script>
+<script src="shared/woorden.js?v=c87a3160"></script>
+<script src="shared/srs.js?v=c87a3160"></script>
+<script src="shared/audio.js?v=c87a3160"></script>
+<script src="shared/app.js?v=c87a3160"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -157,6 +169,12 @@
     if (location.hash === '#stem') document.getElementById('stem').scrollIntoView();
   }).catch(() => { /* geen lijst: geen keuze */ });
   document.addEventListener('account-gegevens', stemKeuze); // de keuze kwam van het account
+
+  // de snelheid van de stem (Spraak, shared/audio.js): een keuze laat meteen horen hoe snel dat is
+  const tempoKeuze = () => document.querySelectorAll('#tempo input').forEach((r) => { r.checked = r.value === Spraak.tempoId(); });
+  tempoKeuze();
+  document.addEventListener('account-gegevens', tempoKeuze);
+  document.getElementById('tempo').addEventListener('change', (e) => { Spraak.kiesTempo(e.target.value); Spraak.zeg(Spraak.PROEF); });
 
   const en = document.getElementById('en');
   en.checked = App.lees('en', false);

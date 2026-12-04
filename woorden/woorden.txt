@@ -337,7 +337,7 @@
 3 | het lawaai / de overlast | noise / nuisance | wonen
 3 | de klacht | complaint | wonen
 3 | het probleem | problem | algemeen
-3 | de vraag / het antwoord | question / answer | algemeen
+3 | de vraag / het antwoord | question / answer | algemeen | vragen antwoorden
 3 | de informatie | information | algemeen
 3 | de mogelijkheid | possibility | algemeen
 3 | de reden | reason | algemeen
@@ -520,7 +520,7 @@
 3 | de bewoner | resident | wonen
 3 | het papier | paper | wonen
 3 | het plastic | plastic | wonen
-3 | de zak | bag / sack | wonen
+3 | de zak | bag / sack | wonen | zakken
 3 | het verkeer | traffic | vervoer
 3 | de werkzaamheden | (road / building) works | wonen
 3 | veilig | safe | algemeen

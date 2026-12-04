@@ -1,5 +1,5 @@
 /* Alleen voor luisteren. De rest komt uit shared/app.css. */
-/* de speler: een grote ronde knop (spelen / stop, met de ring van shared/audio.js) en de schildpad (langzaam) */
+/* de speler: een grote ronde knop (spelen / stop, met de ring van shared/audio.js); de snelheid staat bij Instellingen */
 .speler { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
 .speler .rond { width: calc(48px * var(--schaal, 1)); height: calc(48px * var(--schaal, 1)); }
 .speler .rond .icoon { width: calc(24px * var(--schaal, 1)); height: calc(24px * var(--schaal, 1)); }

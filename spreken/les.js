@@ -77,8 +77,7 @@
         el('p', { class: 'spreekvraag' }, App.woorden(it.tekst, nieuw)),
         it.en ? (() => { const e = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: it.en }); return el('div', {}, el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { e.hidden = !e.hidden; } }, App.teken('vertaal')), e); })() : null,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
-          el('button', { class: 'knop licht', en: 'listen', onclick: () => Spreken.speel(it.tekst) }, App.teken('luid'), 'Luister'),
-          el('button', { class: 'knop licht', en: 'slow', onclick: () => Spreken.speel(it.tekst, 0.75) }, App.teken('langzaam'), 'Langzaam'))));
+          el('button', { class: 'knop licht', en: 'listen', onclick: () => Spreken.speel(it.tekst) }, App.teken('luid'), 'Luister'))));
       Spreken.speel(it.tekst);
       Spreken.opnameBlok(onder, Object.assign(Spreken.punten(it), { id: `${les.id}:${i}`, klaar: (ok) => klaarMetItem(i, ok) }));
       return;

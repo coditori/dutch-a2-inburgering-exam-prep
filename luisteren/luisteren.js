@@ -15,7 +15,7 @@ window.Luister = (() => {
   const naLes = (id) => alles() || P.open || !id || gehaald(id);
 
   const klaar = Spraak.map(new URL('audio/', document.currentScript.src).href);
-  const sleutel = (regel, langzaam) => (regel.v ? VERTELLER : STEM[regel.s || 'A']) + (langzaam ? '|langzaam|' : '|') + regel.t;
+  const sleutel = (regel) => (regel.v ? VERTELLER : STEM[regel.s || 'A']) + '|' + regel.t;
   // een heel fragment van een toets in één mp3 (tools/tts_luisteren.py maakt dezelfde sleutel)
   const fragmentSleutel = (regels) => 'fragment|' + regels.map((r) => `${r.s || 'A'}:${r.t}`).join('\n');
 
@@ -29,7 +29,7 @@ window.Luister = (() => {
   // de knop van een speler bij zijn regels: begint het geluid vanzelf (Luister.speel(regels) bij een nieuwe stap), dan krijgt die knop de ring
   const knopVoor = new WeakMap();
 
-  // speelt de regels na elkaar. opties: { langzaam, knop, opRegel(i), opTijd(i, deel 0..1), opEinde() }
+  // speelt de regels na elkaar, op de snelheid uit Instellingen (Spraak.tempo). opties: { knop, opRegel(i), opTijd(i, deel 0..1), opEinde() }
   // De knop (waarop de leerling tikte) krijgt de ring: vol tijdens het laden, daarna hoe ver het geluid is. Nog een tik = stop.
   // Alle regels worden meteen samen opgehaald; de eerste speelt zodra hij binnen is.
   async function speel(regels, opties) {
@@ -43,12 +43,10 @@ window.Luister = (() => {
     nuKnop = knop; nuRing = ring;
     ring.laadt(null);
     await klaar;
-    const delen = [];
+    const delen = [], tempo = Spraak.tempo();
     for (const r of regels) {
       const vast2 = { vast: !r.v }; // v = de verteller (de gekozen stem); anders een rol in een gesprek: altijd dezelfde stem
-      let url = await Spraak.adres(sleutel(r, o.langzaam), vast2), tempo = 1;
-      if (!url && o.langzaam) { url = await Spraak.adres(sleutel(r, false), vast2); tempo = 0.75; }
-      delen.push({ url, tempo });
+      delen.push({ url: await Spraak.adres(sleutel(r), vast2), tempo });
     }
     if (mijn !== loopNr) return;
     for (const d of delen) if (d.url) Spraak.laad(d.url).catch(() => {}); // alles alvast ophalen
@@ -81,23 +79,21 @@ window.Luister = (() => {
     }
   }
 
-  // De speler bij een fragment: een grote ronde knop (spelen; tijdens het spelen: stop) en een schildpad (langzaam).
+  // De speler bij een fragment: een grote ronde knop (spelen; tijdens het spelen: stop). De snelheid staat bij Instellingen.
   // Om de knop loopt een ring: eerst het laden, dan hoe ver het geluid is. Nog een keer luisteren = nog een keer tikken.
-  // opties: { langzaam: false = geen schildpad, opRegel, opTijd }
+  // opties: { opRegel, opTijd }
   function speler(regels, opties) {
     const o = opties || {};
-    const start = (langzaam) => speel(regels, Object.assign({}, o, { langzaam }));
-    const knop = el('button', { type: 'button', class: 'rond groot-speel', title: 'luister', 'aria-label': 'luister', onclick: () => start(false) }, App.teken('speel'));
+    const knop = el('button', { type: 'button', class: 'rond groot-speel', title: 'luister', 'aria-label': 'luister', onclick: () => speel(regels, o) }, App.teken('speel'));
     knopVoor.set(regels, knop);
-    return el('div', { class: 'speler' }, knop,
-      o.langzaam === false ? null : el('button', { type: 'button', class: 'rond', title: 'langzaam', 'aria-label': 'langzaam', onclick: () => start(true) }, App.teken('langzaam')));
+    return el('div', { class: 'speler' }, knop);
   }
 
   // ---------- de speler van het oefenexamen, zoals bij DUO (App.reeksSpeler) ----------
   // delen = [{ tekst } (de verteller) | { regels } (het fragment)]. Een fragment zonder eigen mp3: de regels een voor een.
   const INSTRUCTIE = 'Lees eerst de vraag. Luister daarna naar de tekst.';
   const reeksDelen = (delen) => delen.map((d) => (d.regels
-    ? { sleutel: fragmentSleutel(d.regels), vast: true, anders: d.regels.map((r) => ({ sleutel: sleutel(r, false), vast: true })) }
+    ? { sleutel: fragmentSleutel(d.regels), vast: true, anders: d.regels.map((r) => ({ sleutel: sleutel(r), vast: true })) }
     : { sleutel: `${VERTELLER}|${d.tekst}` }));
   function examenSpeler(delen, o) { return App.reeksSpeler(reeksDelen(delen), Object.assign({ klaar }, o)); }
   const voorLaad = (delen) => App.voorLaad(reeksDelen(delen), { klaar }); // de volgende vraag alvast ophalen

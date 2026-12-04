@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.37.0';
+  const VERSIE = '1.37.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -509,7 +509,6 @@ window.App = (() => {
     zacht: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
     vlag: '<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>',
     speel: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
-    langzaam: '<path d="M3 16a7.5 7 0 0 1 15 0z"/><path d="M7.5 16 9 12h3l1.5 4"/><path d="M17.6 14.2 19 13.6"/><circle cx="20.6" cy="12.8" r="1.7"/><path d="M6 16v2.5M15 16v2.5"/>', // een schildpad: langzaam
     pauze: '<path d="M8 5v14M16 5v14" stroke-width="3.2"/>',
     stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
     terug10: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5v4.5h4.5"/><text x="12.4" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none">10</text>',
@@ -582,7 +581,7 @@ window.App = (() => {
         el('a', { role: 'menuitem', href: WORTEL + 'mijn-woorden.html' }, regel('Mijn woorden', 'bewaar', 'my words'), Mijn.tel() ? el('span', { class: 'menu-tel' }, String(Mijn.tel())) : null),
         el('a', { role: 'menuitem', href: WORTEL + 'mijn-vragen.html' }, regel('Mijn vragen', 'vlag', 'my questions'), MijnVragen.tel() ? el('span', { class: 'menu-tel' }, String(MijnVragen.tel())) : null),
         el('a', { role: 'menuitem', href: WORTEL + 'instellingen.html' }, regel('Instellingen', 'instel', 'settings')),
-        el('a', { role: 'menuitem', href: WORTEL + 'instellingen.html#stem' }, regel('Stem kiezen', 'stem', 'choose the voice')),
+        el('a', { role: 'menuitem', href: WORTEL + 'instellingen.html#stem' }, regel('Stem en snelheid', 'stem', 'voice and speed')),
         // op de telefoon staat Delen niet in de kop maar hier (de knop in de kop is dan verborgen)
         telefoon() && document.querySelector('.kop .deel') && !document.body.classList.contains('met-nav')
           ? el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); deel(); } }, regel('Deel deze pagina', 'deel', 'share this page')) : null,
@@ -779,7 +778,7 @@ window.App = (() => {
   // wis('lezen') = alles van één examen, wis('herhalen') = de woordkaarten, wis() = alle voortgang.
   // De instellingen (thema, Engels, slot) en de lijst Mijn woorden blijven altijd; uw eigen gegevens voor het formulier blijven bij wis('schrijven').
   // 'account-in' = deze browser is ingelogd (shared/account.js); de demo-sleutels zijn het nep-account van { "demo": true }
-  const BLIJFT = ['instellingen', 'en', 'thema', 'hulptaal', 'stem', 'mijn-woorden', 'profiel', 'account-in', 'account-kan', 'demo-in', 'demo-wolk', 'demo-kaart'];
+  const BLIJFT = ['instellingen', 'en', 'thema', 'hulptaal', 'stem', 'tempo', 'mijn-woorden', 'profiel', 'account-in', 'account-kan', 'demo-in', 'demo-wolk', 'demo-kaart'];
   BLIJFT.push('tekst', 'tellen'); // de grootte van de tekst is ook een instelling, en of deze browser meetelt (Privacy)
   function wis(wat) {
     const VOOR = 'dutch-exam:';
@@ -831,10 +830,45 @@ window.App = (() => {
     });
   }
 
+  // ---------- de pijl terug ----------
+  // De pijl brengt u terug naar de pagina waar u vandaan kwam: Instellingen of Profiel vanuit een les brengt u terug in die les,
+  // op dezelfde plek. Maar niet dieper het examen in: van een les naar de volgende les, of van een les naar het overzicht, en dan
+  // de pijl? Dan gaat hij een niveau omhoog, naar het adres bij App.kop (het overzicht, of de startpagina). Zo ook als u van een
+  // andere site kwam, of de pagina zelf opende (een gedeelde link): er is dan geen vorige pagina van deze site.
+  // Diepte: de startpagina 0, een overzicht 1, een les 2, een oefenexamen 3. Instellingen, Profiel, Mijn woorden en Mijn vragen
+  // staan naast de rest: daar, en daarvandaan, gaat de pijl altijd terug.
+  function pijlGaatTerug() {
+    try {
+      const hier = location.href.split(/[?#]/)[0], daar = new URL(document.referrer).href.split(/[?#]/)[0];
+      if (history.length < 2 || !daar.startsWith(WORTEL) || daar === hier) return false;
+      const pad = (u) => u.slice(WORTEL.length).replace(/index\.html$/, '');
+      const naast = (p) => p !== '' && !p.includes('/'); // instellingen.html, profiel.html, mijn-woorden.html, mijn-vragen.html
+      const diepte = (p) => (p.match(/\//g) || []).length + (p === '' || p.endsWith('/') ? 0 : 1);
+      const a = pad(hier), b = pad(daar);
+      return naast(a) || naast(b) || diepte(b) < diepte(a);
+    } catch (e) { return false; } // geen vorige pagina (document.referrer is leeg)
+  }
+  const terugPijl = (terug) => el('a', { class: 'terug', href: terug, title: 'terug', 'aria-label': 'terug',
+    onclick: (e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || !pijlGaatTerug()) return; e.preventDefault(); history.back(); } }, teken('terug'));
+  // Terug op een pagina uit de cache van de browser (de pijl terug na Instellingen): de pagina staat er nog zoals hij was.
+  // Wat u bij Instellingen koos, geldt dan ook hier: het thema, de grootte van de tekst en de hulp. De stem en de snelheid leest
+  // shared/audio.js zelf opnieuw.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const r = document.documentElement, t = ruw('thema', 'auto'), s = (window.TEKST_SCHAAL || {})[tekst()] || 1;
+    if (t === 'donker') r.dataset.theme = 'dark'; else if (t === 'licht') r.dataset.theme = 'light'; else delete r.dataset.theme;
+    document.dispatchEvent(new CustomEvent('thema'));
+    if (s === 1) r.style.removeProperty('--schaal'); else r.style.setProperty('--schaal', s);
+    if (!hulpAan() || hulptaal() !== 'fa' || window.FA) return ververs();
+    const fa = el('script', { src: WORTEL + 'shared/fa.js?v=' + VERSIE });
+    fa.onload = fa.onerror = ververs;
+    document.head.append(fa);
+  });
+
   // kop met terug-pijl, de knop Delen, het menu en de taal van de hulp
   function kop(titel, terug) {
     const h = el('header', { class: 'kop' },
-      terug ? el('a', { class: 'terug', href: terug, title: 'terug', 'aria-label': 'terug' }, teken('terug')) : el('a', { class: 'merk-link', href: WORTEL + 'index.html', 'aria-label': NAAM + ': de startpagina' }, el('img', { class: 'merk', src: WORTEL + 'shared/icoon.svg?v=' + VERSIE, alt: '', width: 38, height: 38 })),
+      terug ? terugPijl(terug) : el('a', { class: 'merk-link', href: WORTEL + 'index.html', 'aria-label': NAAM + ': de startpagina' }, el('img', { class: 'merk', src: WORTEL + 'shared/icoon.svg?v=' + VERSIE, alt: '', width: 38, height: 38 })),
       el('h1', {}, titel),
       nav(),
       el('button', { class: 'rond deel', title: 'deel deze pagina', 'aria-label': 'deel deze pagina', onclick: () => deel() }, teken('deel')),
@@ -1406,6 +1440,7 @@ window.App = (() => {
   const TEL = {
     'pagina.deel': [], 'hulp.kies': ['uit', 'en', 'fa'], 'thema.kies': ['auto', 'licht', 'donker'],
     'tekst.kies': ['klein', 'gewoon', 'groot', 'extra'], 'stem.kies': ['vindemiatrix', 'leda', 'algenib', 'puck'],
+    'tempo.kies': ['gewoon', 'langzaam', 'heel-langzaam'],
     'woord.open': [], 'woord.vertaal': [], 'woord.bewaar': [], 'geluid.fout': [], 'app.installeer': [],
     'dag.nieuw': ['1', '2-3', '4-7', '8-30', '31+'],
     'start.verder': [], 'start.basis': [], 'start.herhaal': [],

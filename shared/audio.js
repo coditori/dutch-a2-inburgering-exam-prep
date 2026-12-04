@@ -21,6 +21,14 @@ window.Spraak = (() => {
     try { const s = JSON.parse(localStorage.getItem('dutch-exam:stem')); return s && STEMMEN.includes(s.id) ? s.id : STANDAARD; } catch (e) { return STANDAARD; }
   };
   let stem = leesStem();
+  // ---------- de snelheid van de stem (Instellingen) ----------
+  // Geldt voor elk woord, elke zin en elk gesprek buiten het oefenexamen. Het oefenexamen speelt op gewone snelheid, zoals bij DUO
+  // (App.reeksSpeler gebruikt deze snelheid niet). Standaard: langzaam. De browser houdt de toonhoogte gelijk, alleen het tempo gaat omlaag.
+  const TEMPOS = { gewoon: 1, langzaam: 0.8, 'heel-langzaam': 0.65 };
+  const STANDAARD_TEMPO = 'langzaam';
+  const leesTempo = () => {
+    try { const s = JSON.parse(localStorage.getItem('dutch-exam:tempo')); return s && s.id in TEMPOS ? s.id : STANDAARD_TEMPO; } catch (e) { return STANDAARD_TEMPO; }
+  };
   const haal = (url) => fetch(url + 'index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   // een map met opnamen: per stem een lijst (pas opgehaald als die stem nodig is). '' = de map zelf: de vaste stemmen.
   const maakMap = (url, vast) => {
@@ -32,6 +40,8 @@ window.Spraak = (() => {
   const eigen = maakMap(basis, false); // shared/audio/: alleen de verteller, geen vaste stemmen
   const extra = []; // de map van een examen: Spraak.map('audio/') in luisteren/, spreken/ of knm/
   document.addEventListener('account-gegevens', () => { stem = leesStem(); }); // de keuze kwam van het account (shared/account.js)
+  // terug op deze pagina uit de cache van de browser (de pijl terug na Instellingen): misschien is er een andere stem gekozen
+  window.addEventListener('pageshow', (e) => { if (e.persisted) stem = leesStem(); });
   let speler = null;
 
   // ---------- laden, met voortgang ----------
@@ -170,15 +180,13 @@ window.Spraak = (() => {
         for (const m of mappen) {
           const l = await m.van(id);
           if (l[sleutel]) return vers(m.url + id + '/' + l[sleutel]);
-          // de stem heeft deze zin wel, maar niet langzaam: de pagina speelt de gewone opname langzamer af
-          if (sleutel.includes('|langzaam|') && l[sleutel.replace('|langzaam|', '|')]) return null;
         }
       }
       if (o.stem) return null;
       for (const m of mappen) { const l = await m.van(''); if (l[sleutel]) return vers(m.url + l[sleutel]); }
       return null;
     },
-    // speelt de mp3 bij de sleutel (of bij de tekst). Geen mp3: stil. snelheid: 1 = gewoon, 0.75 = langzaam. Geeft de Audio terug (of null),
+    // speelt de mp3 bij de sleutel (of bij de tekst). Geen mp3: stil. snelheid: 1 = gewoon; zonder: de snelheid uit Instellingen. Geeft de Audio terug (of null),
     // pas als hij binnen is en begint. De knop waarop de leerling tikte krijgt de ring; een tik op een knop die al speelt of laadt = stop.
     // opties: { ring, knop, stuk: [i, n] } = een deel van een reeks met één ring (Spreken.speel): de ring loopt over alle n delen.
     async zeg(tekst, opties) {
@@ -199,7 +207,7 @@ window.Spraak = (() => {
       const bron = await laad(url, (d) => { if (nr === zegNr) r.laadt(d); }).catch(() => url);
       if (nr !== zegNr) return null;
       const a = speler = new Audio(bron);
-      a.playbackRate = o.snelheid || 1;
+      a.playbackRate = o.snelheid || this.tempo();
       const laatste = i >= n - 1;
       r.speelt(i / n);
       a.addEventListener('timeupdate', () => { if (a.duration && actief && actief.ring === r) r.speelt((i + a.currentTime / a.duration) / n); });
@@ -228,6 +236,17 @@ window.Spraak = (() => {
       if (window.Account && window.Account.staat.gebruiker) window.Account.sync();
     },
     proef(id) { return this.zeg(PROEF, { stem: id }); },
+    // de snelheid: tempo() = het getal voor playbackRate, tempoId() = de keuze (gewoon, langzaam, heel-langzaam)
+    tempo: () => TEMPOS[leesTempo()],
+    tempoId: leesTempo,
+    kiesTempo(id) {
+      if (!(id in TEMPOS)) return;
+      if (window.App && window.App.tel) window.App.tel('tempo.kies', id);
+      try { localStorage.setItem('dutch-exam:tempo', JSON.stringify({ id, t: Date.now() })); } catch (e) { /* geen opslag */ }
+      document.dispatchEvent(new CustomEvent('tempo'));
+      if (window.Account && window.Account.staat.gebruiker) window.Account.sync();
+    },
+    TEMPOS, STANDAARD_TEMPO,
     PROEF, STANDAARD,
     magSpelen,
   };
