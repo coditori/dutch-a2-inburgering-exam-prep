@@ -2,6 +2,7 @@
  "id": "L06",
  "trede": 1,
  "titel": "Kopen en betalen",
+ "titel_en": "Buying and paying",
  "soort": "plaatje",
  "woorden": [
   {
@@ -79,6 +80,9 @@
    "tekst": [
     "De schoenen zijn te duur."
    ],
+   "tekst_en": [
+    "The shoes are too expensive."
+   ],
    "vragen": [
     {
      "o": [
@@ -93,6 +97,9 @@
    "soort": "zin",
    "tekst": [
     "Ik koop een nieuwe jas."
+   ],
+   "tekst_en": [
+    "I buy a new coat."
    ],
    "vragen": [
     {
@@ -109,6 +116,9 @@
    "tekst": [
     "Zij doet boodschappen op de markt."
    ],
+   "tekst_en": [
+    "She does her shopping at the market."
+   ],
    "vragen": [
     {
      "o": [
@@ -123,6 +133,9 @@
    "soort": "zin",
    "tekst": [
     "De prijs van het brood is twee euro."
+   ],
+   "tekst_en": [
+    "The price of the bread is two euros."
    ],
    "vragen": [
     {
@@ -139,6 +152,9 @@
    "tekst": [
     "De man betaalt bij de kassa. Hij geeft geld."
    ],
+   "tekst_en": [
+    "The man pays at the checkout. He gives money."
+   ],
    "vragen": [
     {
      "o": [
@@ -154,5 +170,10 @@
   "De {schoenen} zijn te duur.",
   "Zij doet {boodschappen} op de markt.",
   "De man {betaalt} bij de kassa."
+ ],
+ "onthoud_en": [
+  "The shoes are too expensive.",
+  "She does her shopping at the market.",
+  "The man pays at the checkout."
  ]
 }

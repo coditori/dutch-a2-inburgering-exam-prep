@@ -135,7 +135,7 @@ window.Lezen = (() => {
         if (ok) goed++;
         nr++;
         const knop = el('button', { class: 'knop', en: 'next', onclick: volgende }, 'Verder');
-        vak.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout') }, ok ? '✔ Goed!' : '✘ Niet goed.'), uitleg || '', el('div', { class: 'knoppen' }, knop));
+        vak.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'right' : 'not right' }, ok ? '✔ Goed!' : '✘ Niet goed.'), uitleg || '', el('div', { class: 'knoppen' }, knop));
         if (ok) App.goed(knop);
       });
     }

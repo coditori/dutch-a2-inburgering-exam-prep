@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=c87a3160">
-<script src="shared/thema.js?v=c87a3160"></script>
+<link rel="stylesheet" href="shared/app.css?v=e4db5c2e">
+<script src="shared/thema.js?v=e4db5c2e"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -33,11 +33,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count too.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=c87a3160"></script>
-<script src="shared/srs.js?v=c87a3160"></script>
-<script src="shared/audio.js?v=c87a3160"></script>
-<script src="shared/app.js?v=c87a3160"></script>
-<script src="shared/woordspel.js?v=c87a3160"></script>
+<script src="shared/woorden.js?v=e4db5c2e"></script>
+<script src="shared/srs.js?v=e4db5c2e"></script>
+<script src="shared/audio.js?v=e4db5c2e"></script>
+<script src="shared/app.js?v=e4db5c2e"></script>
+<script src="shared/woordspel.js?v=e4db5c2e"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -74,15 +74,24 @@
   // "Ga verder": de volgende les van het examen waar u het laatst aan werkte; daarna de andere examens die u nog moet doen.
   const laatst = App.lees('laatst', null);
   const volgendeVan = (x) => { const P = (App.lees(x.map, {}).lessen) || {}; return x.lessen.find((l) => { const r = P[l.id]; return !(r && r.beste / r.totaal >= 0.8); }); };
-  let verder = null;
+  let verder = null, verderMap = null;
   for (const x of [...MIJN.filter((y) => y.map === laatst), ...MIJN.filter((y) => y.map !== laatst)]) {
     const l = volgendeVan(x);
     if (l) {
-      verder = el('a', { class: 'knop', href: `${x.map}/les.html?les=${l.id}`, 'data-tel': 'start.verder', en: nieuw ? 'start with the first lesson' : 'next lesson' }, nieuw ? 'Begin met les 1' : `${x.naam} ${l.id}: ${l.titel}`);
+      verder = el('a', { class: 'knop', href: `${x.map}/les.html?les=${l.id}`, 'data-tel': 'start.verder', en: nieuw ? 'start with the first lesson' : l.titel_en || 'next lesson' }, nieuw ? 'Begin met les 1' : `${x.naam} ${l.id}: ${l.titel}`);
+      verderMap = x.map;
       break;
     }
-    if (!x.lessen.length && x.gedaan < x.n) { verder = el('a', { class: 'knop', href: x.href, 'data-tel': 'start.verder', en: 'continue' }, `Verder met ${x.naam}`); break; }
+    if (!x.lessen.length && x.gedaan < x.n) { verder = el('a', { class: 'knop', href: x.href, 'data-tel': 'start.verder', en: 'continue' }, `Verder met ${x.naam}`); verderMap = x.map; break; }
   }
+  // Ook vandaag: een les van twee andere examens, zodat u elke dag een beetje van alles doet en niet alleen Lezen.
+  // De examens die het verst achterlopen (het kleinste deel van de lessen gehaald) eerst. KNM heeft geen lessons/: het overzicht.
+  const ookVandaag = nieuw ? [] : MIJN.filter((x) => x.map !== verderMap && x.gedaan < x.n)
+    .sort((a, b) => a.gedaan / a.n - b.gedaan / b.n).slice(0, 2).map((x) => {
+      const l = x.lessen.length ? volgendeVan(x) : null;
+      return el('a', { class: 'ook-les', href: l ? `${x.map}/les.html?les=${l.id}` : x.href, 'data-tel': 'start.ook', 'data-tel-code': x.map },
+        el('small', {}, x.naam), el('span', l && l.titel_en ? { en: l.titel_en } : {}, l ? l.titel : 'verder'));
+    });
   // hoe ver u bent: per examen dat u nog moet doen de lessen, of 100% als u een oefenexamen haalde (App.klaarProcent)
   const procent = App.klaarProcent(MIJN.map((x) => ({ n: x.n, gedaan: x.gedaan, geslaagd: x.toetsen.some((t) => App.medaille(t.beste)) })));
   const nToetsGeslaagd = EXAMENS.reduce((s, x) => s + x.toetsen.filter((t) => App.medaille(t.beste)).length, 0);
@@ -100,7 +109,8 @@
         // Herhalen: de woorden die u kent en die vandaag aan de beurt zijn, hoogstens 10 (nooit de hele stapel: plan 6)
         (() => { const n = Math.min(10, App.herhaalLijst().length); return n ? el('a', { class: 'knop licht', href: 'lezen/herhaal.html', 'data-tel': 'start.herhaal', en: 'review the words you know' }, `Herhalen: ${n} ${n === 1 ? 'woord' : 'woorden'}`) : null; })(),
         App.MijnVragen.tel() ? el('a', { class: 'knop licht', href: 'mijn-vragen.html', en: 'practise the questions you saved' }, `Mijn vragen: ${App.MijnVragen.tel()}`) : null,
-        nieuw ? null : el('a', { class: 'knop licht', href: 'profiel.html', en: 'show your friends how far you are' }, teken('deel'), 'Deel uw voortgang'))),
+        nieuw ? null : el('a', { class: 'knop licht', href: 'profiel.html', en: 'show your friends how far you are' }, teken('deel'), 'Deel uw voortgang')),
+      ookVandaag.length ? el('div', { class: 'ook-vandaag' }, el('span', { class: 'ook-kop', en: 'also today' }, 'Ook vandaag:'), ookVandaag) : null),
     nieuw ? null : el('a', { class: 'ring', href: 'profiel.html', style: `--p:${procent}`, title: 'uw profiel', 'aria-label': `${procent} procent klaar voor het examen. Ga naar uw profiel.` },
       el('b', {}, `${procent}%`), el('span', { en: 'ready' }, 'klaar'))));
   App.uitleg(document.getElementById('vandaag')); // de uitleg in het blauwe vak staat achter de i naast de kop
@@ -176,7 +186,7 @@
   const perTrede = TREDES.map(() => []);
   WL.forEach((r, nr) => { if (App.opLadder(r)) perTrede[r[0]].push(nr); });
   const vol = (x) => !!x.totaal && x.bekend >= x.totaal;
-  // u bent hier: de laagste trede die nog niet vol is
+  // nu oefenen: de laagste trede die nog niet vol is (de makkelijkste woorden die u nog niet kent)
   const grens = (st = App.tredeStand()) => { const t = st.findIndex((x) => !vol(x)); return t < 0 ? st.length - 1 : t; };
   let gekozen = grens(), lijstOpen = false;
   const knop = (tekst, en, f, soort) => el('button', { type: 'button', class: 'knop' + (soort ? ' ' + soort : ''), en, onclick: f }, tekst);
@@ -201,8 +211,12 @@
       el('div', { class: 'trap-paneel', role: 'tabpanel' },
         el('div', { class: 'trap-kop' },
           el('div', {},
-            el('h3', {}, `Trede ${gekozen}`, gekozen === nu && !af ? el('span', { class: 'trede-hier', en: 'you are here' }, 'u bent hier') : null),
+            el('h3', {}, `Trede ${gekozen}`, gekozen === nu && !af ? el('span', { class: 'trede-hier', en: 'practise this now' }, 'nu oefenen') : null),
             el('p', { class: 'zacht', en }, nl),
+            // Een les geeft punten op elke trede waar zijn woorden staan. Staat een hogere trede al verder dan deze, zeg dan waarom
+            // de ladder toch hier begint: anders lijkt "0%" hier op een fout.
+            gekozen === nu && !af && st.some((y, t) => t > nu && y.procent > x.procent)
+              ? el('p', { class: 'klein zacht', en: 'Your lessons already gave points on higher steps. Start here: these are the easiest words.' }, 'Uw lessen gaven al punten op hogere treden. Begin hier: dit zijn de makkelijkste woorden.') : null,
             el('p', { class: 'klein zacht', en: telling[1] }, telling[0])),
           el('div', { class: 'knoppen' }, af ? [
             verderNaar >= 0 ? knop(`Verder: trede ${verderNaar}`, 'on to the next step', () => { gekozen = verderNaar; lijstOpen = false; tekenLadder(); }) : null,

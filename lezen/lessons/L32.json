@@ -2,6 +2,7 @@
  "id": "L32",
  "trede": 3,
  "titel": "Een uitnodiging uit de buurt",
+ "titel_en": "An invitation from the neighbourhood",
  "soort": "tekst",
  "woorden": [
   {
@@ -90,7 +91,8 @@
       "om 19.30 uur",
       "om 21.00 uur"
      ],
-     "b": "20.15 uur | u geeft uw mening"
+     "b": "20.15 uur | u geeft uw mening",
+     "b_en": "20.15 | you give your opinion"
     },
     {
      "sit": "Eva kan op 5 juni niet komen.",
@@ -100,7 +102,8 @@
       "zich aanmelden voor 12 juni",
       "de gemeente bellen"
      ],
-     "b": "Dan kunt u uw mening tot 12 juni per e-mail sturen."
+     "b": "Dan kunt u uw mening tot 12 juni per e-mail sturen.",
+     "b_en": "Then you can send your opinion by email until 12 June."
     }
    ]
   },
@@ -123,7 +126,8 @@
       "geld van de gemeente",
       "een nieuwe container"
      ],
-     "b": "U krijgt van ons zakken voor het afval en warme koffie."
+     "b": "U krijgt van ons zakken voor het afval en warme koffie.",
+     "b_en": "We give you bags for the rubbish and hot coffee."
     },
     {
      "sit": "Sam wil meedoen met het schoonmaken.",
@@ -133,7 +137,8 @@
       "op 2 juli naar het buurthuis komen",
       "om 13.00 uur naar de tuin komen"
      ],
-     "b": "Geef u dan vóór 10 juni op bij Karim (Parkstraat 22) of bel 06 - 555 77 88."
+     "b": "Geef u dan vóór 10 juni op bij Karim (Parkstraat 22) of bel 06 - 555 77 88.",
+     "b_en": "Then sign up with Karim (Parkstraat 22) before 10 June or call 06 555 77 88."
     },
     {
      "v": "Wat gebeurt er na het schoonmaken?",
@@ -142,7 +147,8 @@
       "Er is een bijeenkomst over geld.",
       "Iedereen gaat meteen naar huis."
      ],
-     "b": "Daarna eten wij samen soep en brood in de tuin van het buurthuis."
+     "b": "Daarna eten wij samen soep en brood in de tuin van het buurthuis.",
+     "b_en": "After that we eat soup and bread together in the garden of the community centre."
     }
    ]
   }
@@ -151,5 +157,10 @@
   "Wij willen graag uw {mening} horen.",
   "Wij hebben veel {hulp} nodig!",
   "Dat is altijd heel {gezellig}."
+ ],
+ "onthoud_en": [
+  "We would like to hear your opinion.",
+  "We need a lot of help!",
+  "That is always a lot of fun."
  ]
 }

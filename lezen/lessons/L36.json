@@ -2,6 +2,7 @@
  "id": "L36",
  "trede": 4,
  "titel": "Bestellen op internet",
+ "titel_en": "Ordering online",
  "soort": "tekst",
  "woorden": [
   {
@@ -99,7 +100,8 @@
       "bij de buren",
       "bij de lift"
      ],
-     "b": "Dan zetten wij het product beneden bij de ingang."
+     "b": "Dan zetten wij het product beneden bij de ingang.",
+     "b_en": "Then we put the product downstairs at the entrance."
     },
     {
      "sit": "Lisa bestelt de wasmachine op woensdag om 21.00 uur.",
@@ -110,7 +112,8 @@
       "op dinsdag",
       "op woensdag"
      ],
-     "b": "Grote producten, bijvoorbeeld een wasmachine of een koelkast, bezorgen wij alleen op dinsdag en vrijdag."
+     "b": "Grote producten, bijvoorbeeld een wasmachine of een koelkast, bezorgen wij alleen op dinsdag en vrijdag.",
+     "b_en": "We deliver big products, for example a washing machine or a fridge, only on Tuesday and Friday."
     },
     {
      "sit": "Lisa heeft de wasmachine één keer gebruikt. Zij vindt de wasmachine te klein.",
@@ -121,7 +124,8 @@
       "Ja, maar zij betaalt € 4,95.",
       "Nee, omruilen kan alleen bij kleine producten."
      ],
-     "b": "Het product moet in de doos zitten en mag niet gebruikt zijn."
+     "b": "Het product moet in de doos zitten en mag niet gebruikt zijn.",
+     "b_en": "The product must be in the box and must not be used."
     }
    ]
   },
@@ -142,7 +146,8 @@
       "De bestelling blijft bij de buren.",
       "De bestelling staat bij de ingang."
      ],
-     "b": "Daarna gaan uw spullen terug naar de winkel en moet u een nieuwe afspraak maken met de klantenservice."
+     "b": "Daarna gaan uw spullen terug naar de winkel en moet u een nieuwe afspraak maken met de klantenservice.",
+     "b_en": "After that your things go back to the shop and you must make a new appointment with customer service."
     },
     {
      "v": "Hoeveel kost een nieuwe afspraak voor het bezorgen?",
@@ -151,7 +156,8 @@
       "niets",
       "€ 4,95"
      ],
-     "b": "Dat kost € 15."
+     "b": "Dat kost € 15.",
+     "b_en": "That costs € 15."
     }
    ]
   }
@@ -160,5 +166,10 @@
   "U kunt het binnen 30 dagen {omruilen} of terugsturen.",
   "Op alle producten zit twee jaar {garantie}.",
   "Is het product {beschadigd} als u het krijgt?"
+ ],
+ "onthoud_en": [
+  "You can exchange it or send it back within 30 days.",
+  "All products have a guarantee of two years.",
+  "Is the product damaged when you get it?"
  ]
 }

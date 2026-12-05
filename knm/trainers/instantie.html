@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: instantie-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c87a3160">
-<script src="../../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="../knm.css?v=c87a3160">
+<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
+<script src="../../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="../knm.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=c87a3160"></script>
-<script src="../../shared/srs.js?v=c87a3160"></script>
-<script src="../../shared/audio.js?v=c87a3160"></script>
-<script src="../../shared/app.js?v=c87a3160"></script>
-<script src="../../lezen/lezen.js?v=c87a3160"></script>
-<script src="../knm.js?v=c87a3160"></script>
+<script src="../../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../../shared/srs.js?v=e4db5c2e"></script>
+<script src="../../shared/audio.js?v=e4db5c2e"></script>
+<script src="../../shared/app.js?v=e4db5c2e"></script>
+<script src="../../lezen/lezen.js?v=e4db5c2e"></script>
+<script src="../knm.js?v=e4db5c2e"></script>
 <script>
 // Instantie-trainer: bij welke organisatie moet u zijn? Inhoud: instantie.json
 (async () => {
@@ -55,7 +55,7 @@
       if (k !== juist) knoppen[keuzes.indexOf(k)].classList.add('fout'); else goed++;
       nr++;
       const verder = el('button', { class: 'knop', en: 'next', onclick: volgende }, 'Verder');
-      onder.append(el('p', { class: 'uitslag ' + (k === juist ? 'goed' : 'fout') }, k === juist ? '✔ Goed!' : '✘ Niet goed.'), el('div', { class: 'waarom' }, el('b', {}, juist.naam + ': '), juist.doet),
+      onder.append(el('p', { class: 'uitslag ' + (k === juist ? 'goed' : 'fout'), en: k === juist ? 'right' : 'not right' }, k === juist ? '✔ Goed!' : '✘ Niet goed.'), el('div', { class: 'waarom' }, el('b', {}, juist.naam + ': '), juist.doet),
         el('div', { class: 'knoppen' }, verder));
       if (k === juist) App.goed(verder);
     } }, el('span', { class: 'l' }, k.beeld), el('span', {}, k.naam)));

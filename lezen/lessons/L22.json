@@ -2,6 +2,7 @@
  "id": "L22",
  "trede": 2,
  "titel": "Advertenties: te koop en te huur",
+ "titel_en": "Ads: for sale and for rent",
  "soort": "tekst",
  "woorden": [
   {
@@ -87,7 +88,8 @@
       "€ 150",
       "€ 18"
      ],
-     "b": "De kast is gratis."
+     "b": "De kast is gratis.",
+     "b_en": "The cupboard is free."
     },
     {
      "sit": "U koopt de bank.",
@@ -97,7 +99,8 @@
       "wachten tot de bank wordt bezorgd",
       "€ 150 extra betalen"
      ],
-     "b": "U moet alles ophalen in Utrecht."
+     "b": "U moet alles ophalen in Utrecht.",
+     "b_en": "You must pick up everything in Utrecht."
     },
     {
      "v": "Wanneer kunt u bellen?",
@@ -106,7 +109,8 @@
       "vóór 18.00 uur",
       "alleen in het weekend"
      ],
-     "b": "Bel na 18.00 uur: 06 - 555 12 34."
+     "b": "Bel na 18.00 uur: 06 - 555 12 34.",
+     "b_en": "Call after 18.00: 06 555 12 34."
     }
    ]
   },
@@ -128,7 +132,8 @@
       "€ 550 per week",
       "€ 150 per maand"
      ],
-     "b": "De huur is € 550 per maand."
+     "b": "De huur is € 550 per maand.",
+     "b_en": "The rent is € 550 per month."
     },
     {
      "v": "Vanaf wanneer is de kamer vrij?",
@@ -137,7 +142,8 @@
       "vanaf morgen",
       "vanaf 16 maart"
      ],
-     "b": "De kamer is vrij vanaf 1 maart."
+     "b": "De kamer is vrij vanaf 1 maart.",
+     "b_en": "The room is available from 1 March."
     }
    ]
   }
@@ -146,5 +152,10 @@
   "De huur is € 550 {per} maand.",
   "Wij {bezorgen} niet.",
   "U moet alles {ophalen} in Utrecht."
+ ],
+ "onthoud_en": [
+  "The rent is € 550 per month.",
+  "We do not deliver.",
+  "You must pick up everything in Utrecht."
  ]
 }

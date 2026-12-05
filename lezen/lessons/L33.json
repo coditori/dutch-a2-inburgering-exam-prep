@@ -2,6 +2,7 @@
  "id": "L33",
  "trede": 4,
  "titel": "De folder van het sportcentrum",
+ "titel_en": "The sports centre leaflet",
  "soort": "tekst",
  "woorden": [
   {
@@ -100,7 +101,8 @@
       "€ 32",
       "€ 4"
      ],
-     "b": "Weekend | alleen zaterdag en zondag | € 15"
+     "b": "Weekend | alleen zaterdag en zondag | € 15",
+     "b_en": "Weekend | only Saturday and Sunday | € 15"
     },
     {
      "sit": "Mila heeft het abonnement Ochtend. Zij wil op woensdag om 10.00 uur meedoen met een groepsles.",
@@ -110,7 +112,8 @@
       "€ 4",
       "€ 19"
      ],
-     "b": "Bij elk abonnement kunt u gratis meedoen met de groepslessen."
+     "b": "Bij elk abonnement kunt u gratis meedoen met de groepslessen.",
+     "b_en": "With every membership you can join the group classes for free."
     },
     {
      "sit": "Daan zegt zijn abonnement op 25 maart op.",
@@ -121,7 +124,8 @@
       "Hij moet een boete betalen.",
       "Hij kan niet meer opzeggen."
      ],
-     "b": "Dan betaalt u nog één maand."
+     "b": "Dan betaalt u nog één maand.",
+     "b_en": "Then you pay for one more month."
     }
    ]
   },
@@ -143,7 +147,8 @@
       "alle groepslessen",
       "de lessen in het weekend"
      ],
-     "b": "De zwemlessen voor kinderen gaan in deze week niet door."
+     "b": "De zwemlessen voor kinderen gaan in deze week niet door.",
+     "b_en": "The swimming lessons for children are cancelled this week."
     },
     {
      "v": "Waarom moeten bezoekers hun telefoon thuis laten?",
@@ -152,7 +157,8 @@
       "Een telefoon is verboden in het sportcentrum.",
       "De kleedkamers zijn dicht."
      ],
-     "b": "Er zijn misschien niet genoeg kasten."
+     "b": "Er zijn misschien niet genoeg kasten.",
+     "b_en": "Maybe there are not enough lockers."
     }
    ]
   }
@@ -161,5 +167,10 @@
   "U kunt uw abonnement elke maand {opzeggen}.",
   "Weet u niet welk abonnement {geschikt} is voor u?",
   "Er zijn misschien niet {genoeg} kasten."
+ ],
+ "onthoud_en": [
+  "You can cancel your membership every month.",
+  "Do you not know which membership is suitable for you?",
+  "Maybe there are not enough lockers."
  ]
 }

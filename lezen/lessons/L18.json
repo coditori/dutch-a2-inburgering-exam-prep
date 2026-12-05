@@ -2,6 +2,7 @@
  "id": "L18",
  "trede": 2,
  "titel": "Een bericht van het werk",
+ "titel_en": "A message from work",
  "soort": "tekst",
  "woorden": [
   {
@@ -82,7 +83,8 @@
       "Zij wil vrij op zondag.",
       "Zij wil naar een feest van Eva."
      ],
-     "b": "Wil jij met mij ruilen?"
+     "b": "Wil jij met mij ruilen?",
+     "b_en": "Will you swap with me?"
     },
     {
      "v": "Wanneer wil Lisa werken?",
@@ -91,7 +93,8 @@
       "op zaterdag",
       "op maandag"
      ],
-     "b": "Dan werk ik zondag."
+     "b": "Dan werk ik zondag.",
+     "b_en": "Then I work on Sunday."
     }
    ]
   },
@@ -112,7 +115,8 @@
       "om 9.00 uur",
       "om 3.00 uur"
      ],
-     "b": "De vergadering van het team is morgen niet om 9.00 uur, maar om 11.00 uur."
+     "b": "De vergadering van het team is morgen niet om 9.00 uur, maar om 11.00 uur.",
+     "b_en": "The team meeting tomorrow is not at 9.00, but at 11.00."
     },
     {
      "v": "Waar is de vergadering?",
@@ -121,7 +125,8 @@
       "in het kantoor van de baas",
       "in de keuken"
      ],
-     "b": "Wij zitten in kamer 3, naast het kantoor van de baas."
+     "b": "Wij zitten in kamer 3, naast het kantoor van de baas.",
+     "b_en": "We are in room 3, next to the boss's office."
     }
    ]
   },
@@ -141,7 +146,8 @@
       "een collega bellen",
       "het rooster meenemen"
      ],
-     "b": "Bel dan vóór vrijdag de baas."
+     "b": "Bel dan vóór vrijdag de baas.",
+     "b_en": "Then call the boss before Friday."
     }
    ]
   }
@@ -150,5 +156,10 @@
   "Wil jij met mij {ruilen}?",
   "De {vergadering} van het team is morgen om 11.00 uur.",
   "Het nieuwe {rooster} ligt op de tafel in de keuken."
+ ],
+ "onthoud_en": [
+  "Will you swap with me?",
+  "The team meeting is tomorrow at 11.00.",
+  "The new work schedule is on the table in the kitchen."
  ]
 }

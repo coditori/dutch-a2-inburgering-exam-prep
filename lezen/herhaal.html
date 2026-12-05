@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="../shared/woordspel.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="../shared/woordspel.js?v=e4db5c2e"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -197,7 +197,7 @@
       invoer.disabled = true;
       uit.textContent = '';
       uit.append(
-        el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout') }, ok ? '✔ Goed!' : '✘ Het goede woord: ' + woord),
+        el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'right' : 'the right word' }, ok ? '✔ Goed!' : '✘ Het goede woord: ' + woord),
         el('p', {}, App.woorden(voor), el('span', { class: 'gatwoord' }, App.woorden(woord)), App.woorden(na), ' ', el('button', { class: 'rond', title: 'luister', onclick: () => Spraak.zeg(voor + woord + na) }, App.teken('luid'))),
         el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', en: 'next', onclick: () => klaar(ok) }, 'Verder')));
       uit.querySelector('.knop').focus();

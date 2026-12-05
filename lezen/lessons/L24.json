@@ -2,6 +2,7 @@
  "id": "L24",
  "trede": 2,
  "titel": "In het buurthuis",
+ "titel_en": "At the community centre",
  "soort": "tekst",
  "woorden": [
   {
@@ -91,7 +92,8 @@
       "sport voor vrouwen",
       "Nederlands praten"
      ],
-     "b": "woensdag | koken voor volwassenen | 17.00 - 19.30 uur | € 4,00"
+     "b": "woensdag | koken voor volwassenen | 17.00 - 19.30 uur | € 4,00",
+     "b_en": "Wednesday | cooking for adults | 17.00 to 19.30 | € 4,00"
     },
     {
      "v": "Hoeveel kost sport voor vrouwen?",
@@ -100,7 +102,8 @@
       "€ 4,00",
       "Het is gratis."
      ],
-     "b": "donderdag | sport voor vrouwen | 9.30 - 10.30 uur | € 2,00"
+     "b": "donderdag | sport voor vrouwen | 9.30 - 10.30 uur | € 2,00",
+     "b_en": "Thursday | sport for women | 9.30 to 10.30 | € 2,00"
     },
     {
      "v": "Voor welke activiteit moet u zich aanmelden?",
@@ -109,7 +112,8 @@
       "voor alle activiteiten",
       "voor Nederlands praten"
      ],
-     "b": "Voor koken moet u zich aanmelden bij de balie."
+     "b": "Voor koken moet u zich aanmelden bij de balie.",
+     "b_en": "For cooking you must sign up at the desk."
     }
    ]
   },
@@ -131,7 +135,8 @@
       "deelnemers",
       "docenten"
      ],
-     "b": "Het buurthuis zoekt vrijwilligers voor verschillende activiteiten."
+     "b": "Het buurthuis zoekt vrijwilligers voor verschillende activiteiten.",
+     "b_en": "The community centre is looking for volunteers for different activities."
     },
     {
      "v": "Hoeveel tijd hebt u nodig?",
@@ -140,7 +145,8 @@
       "een paar uur per dag",
       "elke dinsdag de hele dag"
      ],
-     "b": "Hebt u een paar uur per week tijd?"
+     "b": "Hebt u een paar uur per week tijd?",
+     "b_en": "Do you have a few hours a week?"
     }
    ]
   }
@@ -149,5 +155,10 @@
   "Voor koken moet u zich {aanmelden} bij de balie.",
   "Het buurthuis zoekt {vrijwilligers}.",
   "Hebt u een {paar} uur per week tijd?"
+ ],
+ "onthoud_en": [
+  "For cooking you must sign up at the desk.",
+  "The community centre is looking for volunteers.",
+  "Do you have a few hours a week?"
  ]
 }

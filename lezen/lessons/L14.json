@@ -2,6 +2,7 @@
  "id": "L14",
  "trede": 2,
  "titel": "Een briefje van school",
+ "titel_en": "A note from school",
  "soort": "tekst",
  "woorden": [
   {
@@ -83,7 +84,8 @@
       "een boek",
       "geld voor de bus"
      ],
-     "b": "Zij nemen een tas met zwemkleding mee."
+     "b": "Zij nemen een tas met zwemkleding mee.",
+     "b_en": "They bring a bag with swimwear."
     },
     {
      "v": "Hoe laat vertrekt de bus?",
@@ -92,7 +94,8 @@
       "om acht uur",
       "om half negen"
      ],
-     "b": "De bus vertrekt om negen uur."
+     "b": "De bus vertrekt om negen uur.",
+     "b_en": "The bus leaves at nine o'clock."
     }
    ]
   },
@@ -113,7 +116,8 @@
       "in lokaal 4",
       "buiten"
      ],
-     "b": "Vanaf maandag is de gym in lokaal 12."
+     "b": "Vanaf maandag is de gym in lokaal 12.",
+     "b_en": "From Monday, gym is in room 12."
     },
     {
      "v": "Wat nemen de kinderen mee voor de gym?",
@@ -122,7 +126,8 @@
       "een extra tas",
       "eten"
      ],
-     "b": "Neem extra schoenen mee voor de gym."
+     "b": "Neem extra schoenen mee voor de gym.",
+     "b_en": "Bring extra shoes for gym."
     }
    ]
   },
@@ -144,7 +149,8 @@
       "Bas moet naar huis komen.",
       "Mevrouw Smit moet de juf bellen."
      ],
-     "b": "Kunt u het eten naar school brengen?"
+     "b": "Kunt u het eten naar school brengen?",
+     "b_en": "Can you bring the food to school?"
     }
    ]
   }
@@ -153,5 +159,10 @@
   "{Vanaf} maandag is de gym in lokaal 12.",
   "De {pauze} is om twaalf uur.",
   "Zij nemen een {tas} met zwemkleding mee."
+ ],
+ "onthoud_en": [
+  "From Monday, gym is in room 12.",
+  "The break is at twelve o'clock.",
+  "They bring a bag with swimwear."
  ]
 }

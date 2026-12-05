@@ -6,7 +6,7 @@
   const pagina = document.getElementById('pagina');
   let les, index;
   try { [les, index] = await Promise.all([Lezen.json(`lessons/${id}.json`), Lezen.json('lessons/index.json')]); }
-  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+  catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
   document.title = `Luisteren: ${les.id} ${les.titel}`;
   App.kop(`${les.id}: ${les.titel}`, 'index.html');
 
@@ -83,7 +83,7 @@
         tekenNav(); balk();
         const opnieuw = goed ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); });
         onder.textContent = '';
-        onder.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout') }, goed ? '✔ Goed!' : '✘ Niet goed. ' + (v.typ ? 'Het goede antwoord: ' + v.typ : 'Het goede antwoord is groen.')));
+        onder.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'right' : v.typ ? 'not right' : 'Not right. The right answer is green.' }, goed ? '✔ Goed!' : '✘ Niet goed. ' + (v.typ ? 'Het goede antwoord: ' + v.typ : 'Het goede antwoord is groen.')));
         if (!nieuwAntwoord && laatste) { if (opnieuw) onder.append(el('div', { class: 'knoppen' }, opnieuw)); return toonKijk(); } // terugkijken: de tekst staat er meteen onder
         // was de les al klaar, dan verbeterde u een vraag: na de laatste vraag terug naar de uitslag
         const knop = stand.geteld && laatste ? el('button', { class: 'knop', en: 'back to the result', onclick: () => ga(stappen.length - 1) }, 'Naar de uitslag')
@@ -192,7 +192,7 @@
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' }, gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
       App.lesVoortgang('luisteren', index.length, gehaald),
-      App.foutKnoppen(fout),
+      App.foutKnoppen(fout, gehaald),
       dictProcent != null ? el('p', { class: 'zacht' }, `Dictee: ${dictProcent}% van de woorden goed`) : null,
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         gehaald && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,

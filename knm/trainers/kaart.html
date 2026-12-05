@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: kaart-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c87a3160">
-<script src="../../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="../knm.css?v=c87a3160">
+<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
+<script src="../../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="../knm.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=c87a3160"></script>
-<script src="../../shared/srs.js?v=c87a3160"></script>
-<script src="../../shared/audio.js?v=c87a3160"></script>
-<script src="../../shared/app.js?v=c87a3160"></script>
-<script src="../../lezen/lezen.js?v=c87a3160"></script>
-<script src="../knm.js?v=c87a3160"></script>
+<script src="../../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../../shared/srs.js?v=e4db5c2e"></script>
+<script src="../../shared/audio.js?v=e4db5c2e"></script>
+<script src="../../shared/app.js?v=e4db5c2e"></script>
+<script src="../../lezen/lezen.js?v=e4db5c2e"></script>
+<script src="../knm.js?v=e4db5c2e"></script>
 <script>
 // Kaart-trainer: klik op de provincie, de stad of het buurland. Inhoud: kaart.json
 // De kaart is een eenvoudige tekening (grove vormen uit lengte- en breedtegraden), geen precieze kaart.
@@ -84,7 +84,7 @@
       const ok = doel.dataset.id === q.id; if (ok) goed++;
       vormen[q.id].classList.add('goed'); if (!ok) doel.classList.add('fout');
       const verder = el('button', { class: 'knop', en: 'next', onclick: volgende }, 'Verder');
-      onder.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout') }, ok ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'), el('div', { class: 'knoppen' }, verder));
+      onder.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'right' : 'Not right. The right answer is green.' }, ok ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'), el('div', { class: 'knoppen' }, verder));
       if (ok) App.goed(verder);
     });
     pagina.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`), el('p', { style: 'font-weight:700;font-size:1.2rem' }, q.v), el('div', { class: 'kaartvak' }, svg), onder);

@@ -2,6 +2,7 @@
  "id": "L23",
  "trede": 2,
  "titel": "De aanbieding",
+ "titel_en": "The special offer",
  "soort": "tekst",
  "woorden": [
   {
@@ -89,7 +90,8 @@
       "€ 1,99",
       "€ 1,25"
      ],
-     "b": "appels | 1 kilo | € 1,49"
+     "b": "appels | 1 kilo | € 1,49",
+     "b_en": "apples | 1 kilo | € 1,49"
     },
     {
      "v": "Hoeveel flessen water krijgt u voor € 2,40?",
@@ -98,7 +100,8 @@
       "2 flessen",
       "1 fles"
      ],
-     "b": "water | 6 flessen | € 2,40"
+     "b": "water | 6 flessen | € 2,40",
+     "b_en": "water | 6 bottles | € 2,40"
     },
     {
      "v": "Op welke dag zijn de aanbiedingen niet geldig?",
@@ -107,7 +110,8 @@
       "op maandag",
       "op zaterdag"
      ],
-     "b": "Deze aanbiedingen zijn geldig van maandag tot en met zaterdag."
+     "b": "Deze aanbiedingen zijn geldig van maandag tot en met zaterdag.",
+     "b_en": "These offers are valid from Monday to Saturday."
     }
    ]
   },
@@ -129,7 +133,8 @@
       "30%",
       "50%"
      ],
-     "b": "Deze week krijgt u 20% korting op alle jassen."
+     "b": "Deze week krijgt u 20% korting op alle jassen.",
+     "b_en": "This week you get 20% discount on all coats."
     },
     {
      "v": "Wat moet u meenemen naar de winkel?",
@@ -138,7 +143,8 @@
       "de bon",
       "een oude jas"
      ],
-     "b": "Neem deze folder mee naar de winkel."
+     "b": "Neem deze folder mee naar de winkel.",
+     "b_en": "Take this leaflet with you to the shop."
     }
    ]
   }
@@ -147,5 +153,10 @@
   "Deze aanbiedingen zijn {geldig} van maandag tot en met zaterdag.",
   "Zonder {folder} krijgt u geen korting.",
   "Het brood kost € 1,25 per {stuk}."
+ ],
+ "onthoud_en": [
+  "These offers are valid from Monday to Saturday.",
+  "Without the leaflet you get no discount.",
+  "The bread costs € 1,25 per piece."
  ]
 }

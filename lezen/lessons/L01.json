@@ -2,6 +2,7 @@
  "id": "L01",
  "trede": 1,
  "titel": "De winkel en de bus",
+ "titel_en": "The shop and the bus",
  "soort": "plaatje",
  "woorden": [
   {
@@ -67,6 +68,9 @@
    "tekst": [
     "De bus is groot."
    ],
+   "tekst_en": [
+    "The bus is big."
+   ],
    "vragen": [
     {
      "o": [
@@ -81,6 +85,9 @@
    "soort": "zin",
    "tekst": [
     "Ik woon in een klein huis."
+   ],
+   "tekst_en": [
+    "I live in a small house."
    ],
    "vragen": [
     {
@@ -97,6 +104,9 @@
    "tekst": [
     "Zij gaat met de fiets naar de winkel."
    ],
+   "tekst_en": [
+    "She goes to the shop by bike."
+   ],
    "vragen": [
     {
      "o": [
@@ -111,6 +121,9 @@
    "soort": "zin",
    "tekst": [
     "De trein staat op het station."
+   ],
+   "tekst_en": [
+    "The train is at the station."
    ],
    "vragen": [
     {
@@ -127,6 +140,9 @@
    "tekst": [
     "Wij kopen eten in de supermarkt."
    ],
+   "tekst_en": [
+    "We buy food in the supermarket."
+   ],
    "vragen": [
     {
      "o": [
@@ -142,5 +158,10 @@
   "De winkel is {open}.",
   "Ik woon in een klein {huis}.",
   "De {auto} is duur."
+ ],
+ "onthoud_en": [
+  "The shop is open.",
+  "I live in a small house.",
+  "The car is expensive."
  ]
 }

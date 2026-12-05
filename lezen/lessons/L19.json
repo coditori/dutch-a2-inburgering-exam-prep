@@ -2,6 +2,7 @@
  "id": "L19",
  "trede": 2,
  "titel": "Openingstijden",
+ "titel_en": "Opening hours",
  "soort": "tekst",
  "woorden": [
   {
@@ -84,7 +85,8 @@
       "van 10.00 tot 18.00 uur",
       "De bibliotheek is dan gesloten."
      ],
-     "b": "zaterdag | 10.00 - 16.00 uur"
+     "b": "zaterdag | 10.00 - 16.00 uur",
+     "b_en": "Saturday: 10.00 to 16.00"
     },
     {
      "v": "Voor wie is boeken lenen gratis?",
@@ -93,7 +95,8 @@
       "voor iedereen",
       "voor ouders"
      ],
-     "b": "Boeken lenen is gratis voor kinderen tot 18 jaar."
+     "b": "Boeken lenen is gratis voor kinderen tot 18 jaar.",
+     "b_en": "Borrowing books is free for children up to 18."
     }
    ]
   },
@@ -116,7 +119,8 @@
       "tot 17.30 uur",
       "tot 9.00 uur"
      ],
-     "b": "zaterdag | 9.00 - 13.00 uur"
+     "b": "zaterdag | 9.00 - 13.00 uur",
+     "b_en": "Saturday: 9.00 to 13.00"
     },
     {
      "sit": "Het is zondag. U hebt een medicijn nodig.",
@@ -126,7 +130,8 @@
       "U wacht tot maandag.",
       "U gaat naar de apotheek."
      ],
-     "b": "Bel dan 030 - 555 09 09."
+     "b": "Bel dan 030 - 555 09 09.",
+     "b_en": "Then call 030 555 09 09."
     }
    ]
   },
@@ -148,7 +153,8 @@
       "bellen",
       "om 9.00 uur komen"
      ],
-     "b": "Een afspraak maakt u online, op onze website."
+     "b": "Een afspraak maakt u online, op onze website.",
+     "b_en": "You make an appointment online, on our website."
     }
    ]
   }
@@ -157,5 +163,10 @@
   "Boeken {lenen} is gratis voor kinderen tot 18 jaar.",
   "Hebt u op zondag een {medicijn} nodig?",
   "Een afspraak maakt u {online}."
+ ],
+ "onthoud_en": [
+  "Borrowing books is free for children up to 18.",
+  "Do you need medicine on a Sunday?",
+  "You make an appointment online."
  ]
 }

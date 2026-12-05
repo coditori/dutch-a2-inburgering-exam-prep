@@ -2,6 +2,7 @@
  "id": "L27",
  "trede": 3,
  "titel": "Een brief van de gemeente",
+ "titel_en": "A letter from the municipality",
  "soort": "tekst",
  "woorden": [
   {
@@ -87,7 +88,8 @@
       "in de Parkstraat",
       "in de Lindelaan"
      ],
-     "b": "U kunt uw auto tijdelijk gratis parkeren bij het zwembad."
+     "b": "U kunt uw auto tijdelijk gratis parkeren bij het zwembad.",
+     "b_en": "You can temporarily park your car for free at the swimming pool."
     },
     {
      "v": "Waarom werkt de gemeente aan de weg?",
@@ -96,7 +98,8 @@
       "Er komt een nieuw zwembad.",
       "Er komt een plaats voor containers."
      ],
-     "b": "De straat wordt veiliger voor kinderen op de fiets."
+     "b": "De straat wordt veiliger voor kinderen op de fiets.",
+     "b_en": "The street will be safer for children on bikes."
     }
    ]
   },
@@ -124,7 +127,8 @@
       "papier",
       "glas"
      ],
-     "b": "plastic | zak voor plastic | elke maandag"
+     "b": "plastic | zak voor plastic | elke maandag",
+     "b_en": "plastic | bag for plastic | every Monday"
     },
     {
      "v": "Waar krijgt u zakken voor plastic?",
@@ -133,7 +137,8 @@
       "bij de supermarkt",
       "van de buren"
      ],
-     "b": "U kunt ze halen in het gemeentehuis en in de bibliotheek."
+     "b": "U kunt ze halen in het gemeentehuis en in de bibliotheek.",
+     "b_en": "You can get them at the town hall and at the library."
     },
     {
      "sit": "Karim wil zijn container op dinsdagavond al buiten zetten voor woensdag.",
@@ -143,7 +148,8 @@
       "Ja, dat mag altijd.",
       "Ja, maar alleen na 19.30 uur."
      ],
-     "b": "Niet op de avond vóór de dag van het ophalen: dat is verboden."
+     "b": "Niet op de avond vóór de dag van het ophalen: dat is verboden.",
+     "b_en": "Not on the evening before collection day: that is not allowed."
     }
    ]
   }
@@ -152,5 +158,10 @@
   "Tijdens de {werkzaamheden} is de straat dicht voor het verkeer.",
   "U kunt uw auto {tijdelijk} gratis parkeren bij het zwembad.",
   "De zakken voor {plastic} zijn gratis."
+ ],
+ "onthoud_en": [
+  "During the works the street is closed to traffic.",
+  "You can temporarily park your car for free at the swimming pool.",
+  "The bags for plastic are free."
  ]
 }

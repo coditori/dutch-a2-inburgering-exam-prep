@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c87a3160">
-<script src="../../shared/thema.js?v=c87a3160"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
+<script src="../../shared/thema.js?v=e4db5c2e"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=c87a3160"></script>
-<script src="../../shared/srs.js?v=c87a3160"></script>
-<script src="../../shared/audio.js?v=c87a3160"></script>
-<script src="../../shared/app.js?v=c87a3160"></script>
-<script src="../lezen.js?v=c87a3160"></script>
+<script src="../../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../../shared/srs.js?v=e4db5c2e"></script>
+<script src="../../shared/audio.js?v=e4db5c2e"></script>
+<script src="../../shared/app.js?v=e4db5c2e"></script>
+<script src="../lezen.js?v=e4db5c2e"></script>
 <script>
 // Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
 // De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
@@ -36,7 +36,7 @@
   const id = new URLSearchParams(location.search).get('t') || 'A';
   const pagina = document.getElementById('pagina');
   let toets;
-  try { toets = await Lezen.json(`${id}.json`); } catch (e) { pagina.textContent = 'Deze toets bestaat niet: ' + id; return; }
+  try { toets = await Lezen.json(`${id}.json`); } catch (e) { App.bestaatNiet(pagina, true, '../index.html'); return; }
   const kop = App.kop(`Lezen: ${toets.titel}`, '../index.html');
   let klok = null;
   const stopKlok = () => { if (klok) klok.stop(); klok = null; };
@@ -52,7 +52,7 @@
     pagina.textContent = '';
     pagina.append(el('main', {}, App.toetsBegin({
       titel: toets.titel,
-      feiten: [['vraag', `${vragen.length} vragen`], ['klok', `${MINUTEN} min`]],
+      feiten: [['vraag', `${vragen.length} vragen`, 'questions'], ['klok', `${MINUTEN} min`, 'minutes']],
       uitleg: [['Net als het echte examen: lees eerst de vraag, dan de tekst. Er is geen hulp bij woorden. De uitslag ziet u aan het einde.', 'Like the real exam: read the question first, then the text. No word help during the test. You see the result at the end.']],
       eerder: eerder.length ? 'Eerder: ' + eerder.map((r) => `${App.cijferVan('lezen', r.score, r.totaal)} (${r.datum})`).join('; ') : null,
       start: () => {

@@ -2,6 +2,7 @@
  "id": "L08",
  "trede": 1,
  "titel": "Naam en adres",
+ "titel_en": "Name and address",
  "soort": "tekst",
  "woorden": [
   {
@@ -70,6 +71,9 @@
    "tekst": [
     "Mijn naam is Sara de Vries. Ik woon in Utrecht."
    ],
+   "tekst_en": [
+    "My name is Sara de Vries. I live in Utrecht."
+   ],
    "vragen": [
     {
      "v": "Waar woont Sara?",
@@ -78,7 +82,8 @@
       "in Amsterdam",
       "in Rotterdam"
      ],
-     "b": "Ik woon in Utrecht."
+     "b": "Ik woon in Utrecht.",
+     "b_en": "I live in Utrecht."
     }
    ]
   },
@@ -86,6 +91,9 @@
    "soort": "zin",
    "tekst": [
     "Meneer Bakker woont niet in de Parkstraat. Hij woont in de Stationsstraat, op nummer 12."
+   ],
+   "tekst_en": [
+    "Mr Bakker does not live on Parkstraat. He lives on Stationsstraat, at number 12."
    ],
    "vragen": [
     {
@@ -95,7 +103,8 @@
       "Parkstraat 12",
       "Stationsstraat 21"
      ],
-     "b": "Hij woont in de Stationsstraat, op nummer 12."
+     "b": "Hij woont in de Stationsstraat, op nummer 12.",
+     "b_en": "He lives on Stationsstraat, at number 12."
     }
    ]
   },
@@ -103,6 +112,9 @@
    "soort": "zin",
    "tekst": [
     "Mevrouw Jansen komt niet uit Nederland. Zij komt uit een warm land."
+   ],
+   "tekst_en": [
+    "Mrs Jansen is not from the Netherlands. She is from a warm country."
    ],
    "vragen": [
     {
@@ -112,7 +124,8 @@
       "uit Nederland",
       "uit een koud land"
      ],
-     "b": "Zij komt uit een warm land."
+     "b": "Zij komt uit een warm land.",
+     "b_en": "She is from a warm country."
     }
    ]
   },
@@ -120,6 +133,9 @@
    "soort": "zin",
    "tekst": [
     "Amsterdam is een grote stad. Het is er altijd druk."
+   ],
+   "tekst_en": [
+    "Amsterdam is a big city. It is always busy there."
    ],
    "vragen": [
     {
@@ -129,7 +145,8 @@
       "klein en rustig",
       "oud en klein"
      ],
-     "b": "Het is er altijd druk."
+     "b": "Het is er altijd druk.",
+     "b_en": "It is always busy there."
     }
    ]
   },
@@ -137,6 +154,9 @@
    "soort": "zin",
    "tekst": [
     "Ik weet het nummer van de dokter niet. Mevrouw Jansen weet het nummer."
+   ],
+   "tekst_en": [
+    "I do not know the doctor's number. Mrs Jansen knows the number."
    ],
    "vragen": [
     {
@@ -146,7 +166,8 @@
       "ik",
       "meneer Bakker"
      ],
-     "b": "Mevrouw Jansen weet het nummer."
+     "b": "Mevrouw Jansen weet het nummer.",
+     "b_en": "Mrs Jansen knows the number."
     }
    ]
   }
@@ -155,5 +176,10 @@
   "Mijn {naam} is Sara de Vries.",
   "Amsterdam is een grote {stad}.",
   "Wat is uw {adres}?"
+ ],
+ "onthoud_en": [
+  "My name is Sara de Vries.",
+  "Amsterdam is a big city.",
+  "What is your address?"
  ]
 }

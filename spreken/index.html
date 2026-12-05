@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="../spreken/spreken.css?v=c87a3160">
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="../spreken/spreken.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -36,16 +36,17 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 random part-1 questions with two correct sentences each, and a full run inside 35 minutes with both halves answered every time.">Klaar voor het examen: 20 vragen van onderdeel 1 met twee goede zinnen, en een hele toets binnen 35 minuten met op elke vraag twee antwoorden.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> (Chrome of Firefox)</p>
 </main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="../spreken/spreken.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="../spreken/spreken.js?v=e4db5c2e"></script>
 <script>
 (async () => {
   const { el } = App;
   App.kop('Spreken', '../index.html');
   const TREDE = { 1: 'Trede 1: klanken en zinnen', 2: 'Trede 2: vraag en antwoord', 3: 'Trede 3: plaatjes', 4: 'Trede 4: examen' };
+  const TREDE_EN = { 1: 'sounds and sentences', 2: 'question and answer', 3: 'pictures', 4: 'exam' }; // de hulp bij de naam van een trede
   const [lessen, toetsen] = await Promise.all([Spreken.json('lessons/index.json'), Spreken.json('toets/index.json').catch(() => [])]);
   const P = Spreken.P;
   const eerste = lessen.find((l, i) => !Spreken.gehaald(l.id) && Spreken.isOpen(lessen, i));
@@ -57,7 +58,7 @@
     ...App.sectieKop('spreken'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', {}, `${lessen.filter((l) => Spreken.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null,
       terug ? el('a', { class: 'knop licht', href: 'les.html?terug=1', en: 'questions that come back today' }, `Terug vandaag: ${terug} ${terug === 1 ? 'vraag' : 'vragen'}`) : null));
 
@@ -69,9 +70,9 @@
       el('p', { en: 'The local speech server is running (faster-whisper).' }, 'De spraakserver op uw computer draait.'));
   } else techniek.remove();
 
-  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
-      return { label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Spreken.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+      return { label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Spreken.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();
 })();

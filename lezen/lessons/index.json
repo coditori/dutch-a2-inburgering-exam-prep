@@ -3,228 +3,266 @@
   "id": "L01",
   "trede": 1,
   "titel": "De winkel en de bus",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "The shop and the bus"
  },
  {
   "id": "L02",
   "trede": 1,
   "titel": "De man en de vrouw",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "The man and the woman"
  },
  {
   "id": "L03",
   "trede": 1,
   "titel": "Eten en drinken",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "Food and drink"
  },
  {
   "id": "L04",
   "trede": 1,
   "titel": "In het huis",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "In the house"
  },
  {
   "id": "L05",
   "trede": 1,
   "titel": "De dag en de week",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "The day and the week"
  },
  {
   "id": "L06",
   "trede": 1,
   "titel": "Kopen en betalen",
-  "soort": "plaatje"
+  "soort": "plaatje",
+  "titel_en": "Buying and paying"
  },
  {
   "id": "L07",
   "trede": 1,
   "titel": "Niet en geen",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Not and no"
  },
  {
   "id": "L08",
   "trede": 1,
   "titel": "Naam en adres",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Name and address"
  },
  {
   "id": "L09",
   "trede": 1,
   "titel": "Wie, wat, waar, waarom",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Who, what, where, why"
  },
  {
   "id": "L10",
   "trede": 1,
   "titel": "Wanneer, hoe laat, hoeveel",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "When, what time, how much"
  },
  {
   "id": "L11",
   "trede": 2,
   "titel": "Bordjes lezen",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Reading signs"
  },
  {
   "id": "L12",
   "trede": 2,
   "titel": "Een bericht van een vriend",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A message from a friend"
  },
  {
   "id": "L13",
   "trede": 2,
   "titel": "Een briefje op de tafel",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A note on the table"
  },
  {
   "id": "L14",
   "trede": 2,
   "titel": "Een briefje van school",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A note from school"
  },
  {
   "id": "L15",
   "trede": 2,
   "titel": "Bij de huisarts",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "At the family doctor"
  },
  {
   "id": "L16",
   "trede": 2,
   "titel": "De buren",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "The neighbours"
  },
  {
   "id": "L17",
   "trede": 2,
   "titel": "Met de bus en de trein",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "By bus and train"
  },
  {
   "id": "L18",
   "trede": 2,
   "titel": "Een bericht van het werk",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A message from work"
  },
  {
   "id": "L19",
   "trede": 2,
   "titel": "Openingstijden",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Opening hours"
  },
  {
   "id": "L20",
   "trede": 2,
   "titel": "Het rooster van de cursus",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "The course schedule"
  },
  {
   "id": "L21",
   "trede": 2,
   "titel": "Het menu",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "The menu"
  },
  {
   "id": "L22",
   "trede": 2,
   "titel": "Advertenties: te koop en te huur",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Ads: for sale and for rent"
  },
  {
   "id": "L23",
   "trede": 2,
   "titel": "De aanbieding",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "The special offer"
  },
  {
   "id": "L24",
   "trede": 2,
   "titel": "In het buurthuis",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "At the community centre"
  },
  {
   "id": "L25",
   "trede": 3,
   "titel": "Een e-mail van school",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "An email from school"
  },
  {
   "id": "L26",
   "trede": 3,
   "titel": "Een brief van het ziekenhuis",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A letter from the hospital"
  },
  {
   "id": "L27",
   "trede": 3,
   "titel": "Een brief van de gemeente",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A letter from the municipality"
  },
  {
   "id": "L28",
   "trede": 3,
   "titel": "Een e-mail van het werk",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "An email from work"
  },
  {
   "id": "L29",
   "trede": 3,
   "titel": "Een brief van de woningcorporatie",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A letter from the housing association"
  },
  {
   "id": "L30",
   "trede": 3,
   "titel": "Een e-mail over de toets",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "An email about the test"
  },
  {
   "id": "L31",
   "trede": 3,
   "titel": "Een brief over geld",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A letter about money"
  },
  {
   "id": "L32",
   "trede": 3,
   "titel": "Een uitnodiging uit de buurt",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "An invitation from the neighbourhood"
  },
  {
   "id": "L33",
   "trede": 4,
   "titel": "De folder van het sportcentrum",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "The sports centre leaflet"
  },
  {
   "id": "L34",
   "trede": 4,
   "titel": "Een vacature",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A job vacancy"
  },
  {
   "id": "L35",
   "trede": 4,
   "titel": "Regels in het gebouw",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Rules in the building"
  },
  {
   "id": "L36",
   "trede": 4,
   "titel": "Bestellen op internet",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Ordering online"
  },
  {
   "id": "L37",
   "trede": 4,
   "titel": "Tips: meer bewegen",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "Tips: move more"
  },
  {
   "id": "L38",
   "trede": 4,
   "titel": "Een tekst uit de krant",
-  "soort": "tekst"
+  "soort": "tekst",
+  "titel_en": "A text from the newspaper"
  }
 ]

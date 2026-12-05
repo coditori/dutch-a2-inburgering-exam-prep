@@ -6,7 +6,7 @@
   const pagina = document.getElementById('pagina');
   let les, index;
   try { [les, index] = await Promise.all([Schrijven.json(`lessons/${id}.json`), Schrijven.json('lessons/index.json')]); }
-  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+  catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
   document.title = `Schrijven: ${les.id} ${les.titel}`;
   App.kop(`${les.id}: ${les.titel}`, 'index.html');
   const nieuw = new Set((les.woorden || []).map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
@@ -100,7 +100,7 @@
     let k = 0;
     const volgende = () => {
       vak.textContent = '';
-      if (k >= t.punten.length) { vak.append(el('p', { class: 'uitslag goed' }, '✔ Alle zinnen zijn klaar.')); rij.firstChild.disabled = false; return; }
+      if (k >= t.punten.length) { vak.append(el('p', { class: 'uitslag goed', en: 'All sentences are done.' }, '✔ Alle zinnen zijn klaar.')); rij.firstChild.disabled = false; return; }
       vak.append(el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `Zin ${k + 1}`)));
       const d = el('div'); vak.append(d);
       Schrijven.tegels(d, t.punten[k].model, () => { k++; setTimeout(volgende, 700); });

@@ -2,6 +2,7 @@
  "id": "L26",
  "trede": 3,
  "titel": "Een brief van het ziekenhuis",
+ "titel_en": "A letter from the hospital",
  "soort": "tekst",
  "woorden": [
   {
@@ -90,7 +91,8 @@
       "bij afdeling 24",
       "bij zijn huisarts"
      ],
-     "b": "Meld u eerst bij de receptie van gebouw B."
+     "b": "Meld u eerst bij de receptie van gebouw B.",
+     "b_en": "First check in at the reception of building B."
     },
     {
      "v": "Van wie krijgt meneer Haddou de uitslag van het onderzoek?",
@@ -99,7 +101,8 @@
       "van afdeling 24",
       "van de receptie"
      ],
-     "b": "De uitslag krijgt u na een week van uw huisarts."
+     "b": "De uitslag krijgt u na een week van uw huisarts.",
+     "b_en": "You get the result from your family doctor after a week."
     }
    ]
   },
@@ -123,7 +126,8 @@
       "Zij gaan alle vier naar de kamer.",
       "Zij moeten op een andere dag komen."
      ],
-     "b": "Dan wacht een deel van de bezoekers bij de receptie."
+     "b": "Dan wacht een deel van de bezoekers bij de receptie.",
+     "b_en": "Then some of the visitors wait at the reception."
     },
     {
      "sit": "Peter komt om 18.30 uur met de auto naar het ziekenhuis.",
@@ -133,7 +137,8 @@
       "€ 2,00",
       "€ 4,00"
      ],
-     "b": "Na 18.00 uur is parkeren gratis."
+     "b": "Na 18.00 uur is parkeren gratis.",
+     "b_en": "After 18.00 parking is free."
     },
     {
      "sit": "Lisa is verkouden. Zij wil haar zieke opa bezoeken.",
@@ -143,7 +148,8 @@
       "na 18.00 uur komen",
       "bij de receptie wachten"
      ],
-     "b": "Blijf dan thuis."
+     "b": "Blijf dan thuis.",
+     "b_en": "Then stay at home."
     }
    ]
   }
@@ -152,5 +158,10 @@
   "Een identiteitsbewijs is {verplicht}.",
   "De {uitslag} krijgt u na een week van uw huisarts.",
   "Meld u eerst bij de {receptie} van gebouw B."
+ ],
+ "onthoud_en": [
+  "An ID is mandatory.",
+  "You get the result from your family doctor after a week.",
+  "First check in at the reception of building B."
  ]
 }

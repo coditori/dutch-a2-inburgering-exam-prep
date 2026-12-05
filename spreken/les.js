@@ -17,7 +17,7 @@
     les = { id: 'terug', titel: 'Vragen van eerder', trede: 0, woorden: [], items };
   } else {
     const id = q.get('les') || 'P01';
-    try { les = await Spreken.json(`lessons/${id}.json`); } catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Deze les bestaat niet: ' + id; return; }
+    try { les = await Spreken.json(`lessons/${id}.json`); } catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
     items = les.items;
   }
   document.title = `Spreken: ${les.id} ${les.titel}`;

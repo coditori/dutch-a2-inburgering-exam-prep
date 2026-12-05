@@ -2,6 +2,7 @@
  "id": "L28",
  "trede": 3,
  "titel": "Een e-mail van het werk",
+ "titel_en": "An email from work",
  "soort": "tekst",
  "woorden": [
   {
@@ -99,7 +100,8 @@
       "om 8.00 uur een e-mail sturen",
       "een collega een bericht sturen"
      ],
-     "b": "Bel dan meteen uw leidinggevende, uiterlijk een uur vóór uw dienst begint."
+     "b": "Bel dan meteen uw leidinggevende, uiterlijk een uur vóór uw dienst begint.",
+     "b_en": "Then call your manager immediately, at the latest one hour before your shift starts."
     },
     {
      "sit": "Omar is ziek geweest. Hij wil donderdag weer werken.",
@@ -109,7 +111,8 @@
       "op donderdag",
       "op vrijdag"
      ],
-     "b": "Meld dat dan een dag vóór u weer komt werken."
+     "b": "Meld dat dan een dag vóór u weer komt werken.",
+     "b_en": "Then tell us one day before you come back to work."
     }
    ]
   },
@@ -136,7 +139,8 @@
       "De leidinggevende heeft zijn verjaardag.",
       "Er komen nieuwe medewerkers."
      ],
-     "b": "Onze supermarkt bestaat in oktober tien jaar."
+     "b": "Onze supermarkt bestaat in oktober tien jaar.",
+     "b_en": "In October our supermarket is ten years old."
     },
     {
      "sit": "Yusuf heeft een idee voor het feest.",
@@ -146,7 +150,8 @@
       "het idee tijdens het feest vertellen",
       "Jan bellen"
      ],
-     "b": "Schrijf het op een briefje en geef het vóór 15 september aan Lisa van het kantoor."
+     "b": "Schrijf het op een briefje en geef het vóór 15 september aan Lisa van het kantoor.",
+     "b_en": "Write it on a note and give it to Lisa from the office before 15 September."
     },
     {
      "v": "Tot wanneer kunnen medewerkers zich aanmelden voor het feest?",
@@ -155,7 +160,8 @@
       "tot 15 september",
       "tot 12 oktober"
      ],
-     "b": "Dat kan tot 1 oktober."
+     "b": "Dat kan tot 1 oktober.",
+     "b_en": "You can do that until 1 October."
     }
    ]
   }
@@ -164,5 +170,10 @@
   "Bel dan {meteen} uw leidinggevende.",
   "Bent u weer {beter}?",
   "Hebt u een goed {idee}?"
+ ],
+ "onthoud_en": [
+  "Then call your manager immediately.",
+  "Are you better again?",
+  "Do you have a good idea?"
  ]
 }

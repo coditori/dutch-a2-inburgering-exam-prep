@@ -3,48 +3,56 @@
   "id": "1-gezondheid",
   "trede": 3,
   "titel": "Gezondheid",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Health"
  },
  {
   "id": "2-wonen",
   "trede": 3,
   "titel": "Wonen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Housing"
  },
  {
   "id": "3-werk",
   "trede": 3,
   "titel": "Werk en inkomen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Work and income"
  },
  {
   "id": "4-onderwijs",
   "trede": 3,
   "titel": "Onderwijs en opvoeding",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Education and raising children"
  },
  {
   "id": "5-instanties",
   "trede": 3,
   "titel": "Instanties",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Government agencies"
  },
  {
   "id": "6-omgangsvormen",
   "trede": 3,
   "titel": "Omgangsvormen, waarden en normen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Manners, values and norms"
  },
  {
   "id": "7-staatsinrichting",
   "trede": 3,
   "titel": "Staatsinrichting en rechtsstaat",
-  "soort": ""
+  "soort": "",
+  "titel_en": "How the state works, and the rule of law"
  },
  {
   "id": "8-geschiedenis",
   "trede": 3,
   "titel": "Geschiedenis en geografie",
-  "soort": ""
+  "soort": "",
+  "titel_en": "History and geography"
  }
 ]

@@ -2,6 +2,7 @@
  "id": "L31",
  "trede": 3,
  "titel": "Een brief over geld",
+ "titel_en": "A letter about money",
  "soort": "tekst",
  "woorden": [
   {
@@ -102,7 +103,8 @@
       "de zorgverzekering bellen",
       "€ 15 extra betalen"
      ],
-     "b": "Dan hoeft u niets te doen."
+     "b": "Dan hoeft u niets te doen.",
+     "b_en": "Then you do not have to do anything."
     },
     {
      "sit": "Meneer Smit kan niet € 138,50 in één keer betalen.",
@@ -112,7 +114,8 @@
       "14 dagen wachten",
       "kiezen voor automatisch betalen"
      ],
-     "b": "U kunt dan betalen in drie termijnen."
+     "b": "U kunt dan betalen in drie termijnen.",
+     "b_en": "Then you can pay in three instalments."
     }
    ]
   },
@@ -136,7 +139,8 @@
       "wachten op een brief",
       "de toeslag meteen terugbetalen"
      ],
-     "b": "Geef dat dan binnen vier weken door."
+     "b": "Geef dat dan binnen vier weken door.",
+     "b_en": "Then report that within four weeks."
     },
     {
      "v": "Wat gebeurt er als Lena dit te laat doorgeeft?",
@@ -145,7 +149,8 @@
       "Zij krijgt een boete.",
       "Zij krijgt nooit meer toeslag."
      ],
-     "b": "Dat geld moet u later terugbetalen."
+     "b": "Dat geld moet u later terugbetalen.",
+     "b_en": "You must pay that money back later."
     },
     {
      "v": "Wie kan Lena helpen?",
@@ -154,7 +159,8 @@
       "haar werkgever",
       "de huisarts"
      ],
-     "b": "Een vrijwilliger helpt u daar."
+     "b": "Een vrijwilliger helpt u daar.",
+     "b_en": "A volunteer helps you there."
     }
    ]
   }
@@ -163,5 +169,10 @@
   "Het {bedrag} is € 138,50.",
   "Kies dan voor {automatisch} betalen.",
   "Geef dat dan binnen vier weken {door}."
+ ],
+ "onthoud_en": [
+  "The amount is € 138,50.",
+  "Then choose automatic payment.",
+  "Then report that within four weeks."
  ]
 }

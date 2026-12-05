@@ -2,6 +2,7 @@
  "id": "L25",
  "trede": 3,
  "titel": "Een e-mail van school",
+ "titel_en": "An email from school",
  "soort": "tekst",
  "woorden": [
   {
@@ -95,7 +96,8 @@
       "op dinsdag 12 maart",
       "tijdens de ouderavond"
      ],
-     "b": "Doe dit uiterlijk vrijdag 8 maart."
+     "b": "Doe dit uiterlijk vrijdag 8 maart.",
+     "b_en": "Do this by Friday 8 March at the latest."
     },
     {
      "v": "Wat doet de juf op de ouderavond?",
@@ -104,7 +106,8 @@
       "Zij speelt met de kinderen.",
       "Zij geeft les aan de ouders."
      ],
-     "b": "De juf bespreekt het rapport met u."
+     "b": "De juf bespreekt het rapport met u.",
+     "b_en": "The teacher talks with you about the school report."
     }
    ]
   },
@@ -132,7 +135,8 @@
       "naar de bibliotheek bellen",
       "een pasje aanvragen"
      ],
-     "b": "Stuur dan vandaag of morgen een e-mail naar de juf."
+     "b": "Stuur dan vandaag of morgen een e-mail naar de juf.",
+     "b_en": "Then send the teacher an email today or tomorrow."
     },
     {
      "sit": "Mila heeft geen pasje van de bibliotheek.",
@@ -142,7 +146,8 @@
       "de ouders van Mila",
       "de bibliotheek"
      ],
-     "b": "Dan vraagt zij een pasje voor uw kind aan."
+     "b": "Dan vraagt zij een pasje voor uw kind aan.",
+     "b_en": "Then she applies for a library card for your child."
     },
     {
      "v": "Hoe gaat de groep naar de bibliotheek?",
@@ -151,7 +156,8 @@
       "met de bus",
       "met de auto's van de ouders"
      ],
-     "b": "Wij gaan lopen."
+     "b": "Wij gaan lopen.",
+     "b_en": "We are going on foot."
     }
    ]
   }
@@ -160,5 +166,10 @@
   "De juf {bespreekt} het rapport met u.",
   "Doe dit {uiterlijk} vrijdag 8 maart.",
   "{Tijdens} de gesprekken kunnen uw kinderen spelen in lokaal 2."
+ ],
+ "onthoud_en": [
+  "The teacher talks with you about the school report.",
+  "Do this by Friday 8 March at the latest.",
+  "During the talks your children can play in classroom 2."
  ]
 }

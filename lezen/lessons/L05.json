@@ -2,6 +2,7 @@
  "id": "L05",
  "trede": 1,
  "titel": "De dag en de week",
+ "titel_en": "The day and the week",
  "soort": "plaatje",
  "woorden": [
   {
@@ -67,6 +68,9 @@
    "tekst": [
     "In de nacht slaap ik."
    ],
+   "tekst_en": [
+    "At night I sleep."
+   ],
    "vragen": [
     {
      "o": [
@@ -81,6 +85,9 @@
    "soort": "zin",
    "tekst": [
     "In de ochtend drink ik koffie."
+   ],
+   "tekst_en": [
+    "In the morning I drink coffee."
    ],
    "vragen": [
     {
@@ -97,6 +104,9 @@
    "tekst": [
     "Om acht uur in de avond eten wij."
    ],
+   "tekst_en": [
+    "We eat at eight o'clock in the evening."
+   ],
    "vragen": [
     {
      "o": [
@@ -111,6 +121,9 @@
    "soort": "zin",
    "tekst": [
     "In de middag zit opa in de tuin."
+   ],
+   "tekst_en": [
+    "In the afternoon Grandpa sits in the garden."
    ],
    "vragen": [
     {
@@ -127,6 +140,9 @@
    "tekst": [
     "Een week is zeven dagen."
    ],
+   "tekst_en": [
+    "A week is seven days."
+   ],
    "vragen": [
     {
      "o": [
@@ -142,5 +158,10 @@
   "In de {nacht} slaap ik.",
   "In het {weekend} ben ik vrij.",
   "{Maandag} is de eerste dag van de week."
+ ],
+ "onthoud_en": [
+  "At night I sleep.",
+  "At the weekend I am free.",
+  "Monday is the first day of the week."
  ]
 }

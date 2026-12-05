@@ -2,6 +2,7 @@
  "id": "L17",
  "trede": 2,
  "titel": "Met de bus en de trein",
+ "titel_en": "By bus and train",
  "soort": "tekst",
  "woorden": [
   {
@@ -86,7 +87,8 @@
       "om 8.15 uur",
       "om 4.00 uur"
      ],
-     "b": "De volgende trein vertrekt om 8.45 uur van spoor 4."
+     "b": "De volgende trein vertrekt om 8.45 uur van spoor 4.",
+     "b_en": "The next train leaves at 8.45 from platform 4."
     },
     {
      "v": "Van welk spoor vertrekt de trein?",
@@ -95,7 +97,8 @@
       "spoor 8",
       "spoor 15"
      ],
-     "b": "De volgende trein vertrekt om 8.45 uur van spoor 4."
+     "b": "De volgende trein vertrekt om 8.45 uur van spoor 4.",
+     "b_en": "The next train leaves at 8.45 from platform 4."
     }
    ]
   },
@@ -116,7 +119,8 @@
       "De chauffeur is ziek.",
       "Het weer is slecht."
      ],
-     "b": "Er wordt aan de weg gewerkt."
+     "b": "Er wordt aan de weg gewerkt.",
+     "b_en": "They are working on the road."
     },
     {
      "v": "Hoe laat komt Yusuf ongeveer?",
@@ -125,7 +129,8 @@
       "om kwart over drie",
       "om vier uur"
      ],
-     "b": "Ik ben er ongeveer om half vier."
+     "b": "Ik ben er ongeveer om half vier.",
+     "b_en": "I will be there at about half past three."
     }
    ]
   },
@@ -146,7 +151,8 @@
       "een kaartje kopen",
       "wachten op bus 12"
      ],
-     "b": "Dan moet u overstappen bij halte Stationsstraat."
+     "b": "Dan moet u overstappen bij halte Stationsstraat.",
+     "b_en": "Then you must change buses at the Stationsstraat stop."
     }
    ]
   }
@@ -155,5 +161,10 @@
   "Mijn bus heeft bijna een {kwartier} vertraging.",
   "Dan moet u {overstappen} bij halte Stationsstraat.",
   "De volgende trein {vertrekt} om 8.45 uur."
+ ],
+ "onthoud_en": [
+  "My bus is almost a quarter of an hour late.",
+  "Then you must change buses at the Stationsstraat stop.",
+  "The next train leaves at 8.45."
  ]
 }

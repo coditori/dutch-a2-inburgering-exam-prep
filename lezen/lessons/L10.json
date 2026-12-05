@@ -2,6 +2,7 @@
  "id": "L10",
  "trede": 1,
  "titel": "Wanneer, hoe laat, hoeveel",
+ "titel_en": "When, what time, how much",
  "soort": "tekst",
  "woorden": [
   {
@@ -67,6 +68,9 @@
    "tekst": [
     "Ik heb morgen om tien uur een afspraak bij de dokter."
    ],
+   "tekst_en": [
+    "I have an appointment with the doctor tomorrow at ten o'clock."
+   ],
    "vragen": [
     {
      "v": "Hoe laat is de afspraak?",
@@ -75,7 +79,8 @@
       "om twee uur",
       "om half tien"
      ],
-     "b": "om tien uur"
+     "b": "om tien uur",
+     "b_en": "at ten o'clock"
     }
    ]
   },
@@ -83,6 +88,9 @@
    "soort": "zin",
    "tekst": [
     "De halte is naast het park. De bus naar het centrum komt om half negen."
+   ],
+   "tekst_en": [
+    "The bus stop is next to the park. The bus to the centre comes at half past eight."
    ],
    "vragen": [
     {
@@ -92,7 +100,8 @@
       "in het centrum",
       "naast het station"
      ],
-     "b": "De halte is naast het park."
+     "b": "De halte is naast het park.",
+     "b_en": "The bus stop is next to the park."
     }
    ]
   },
@@ -100,6 +109,9 @@
    "soort": "zin",
    "tekst": [
     "De prijs van een kaartje is drie euro. Kinderen betalen niets."
+   ],
+   "tekst_en": [
+    "The price of a ticket is three euros. Children pay nothing."
    ],
    "vragen": [
     {
@@ -109,7 +121,8 @@
       "drie euro",
       "twee euro"
      ],
-     "b": "Kinderen betalen niets."
+     "b": "Kinderen betalen niets.",
+     "b_en": "Children pay nothing."
     }
    ]
   },
@@ -117,6 +130,9 @@
    "soort": "zin",
    "tekst": [
     "U gaat hier naar links. Daar is de supermarkt. De school is rechts."
+   ],
+   "tekst_en": [
+    "Here you go left. The supermarket is there. The school is on the right."
    ],
    "vragen": [
     {
@@ -126,7 +142,8 @@
       "rechts",
       "naast de school"
      ],
-     "b": "U gaat hier naar links."
+     "b": "U gaat hier naar links.",
+     "b_en": "Here you go left."
     }
    ]
   },
@@ -134,6 +151,9 @@
    "soort": "zin",
    "tekst": [
     "Sara geeft het boek aan Tom. Tom geeft het morgen aan Anna."
+   ],
+   "tekst_en": [
+    "Sara gives the book to Tom. Tom gives it to Anna tomorrow."
    ],
    "vragen": [
     {
@@ -143,7 +163,8 @@
       "Tom",
       "Sara"
      ],
-     "b": "Tom geeft het morgen aan Anna."
+     "b": "Tom geeft het morgen aan Anna.",
+     "b_en": "Tom gives it to Anna tomorrow."
     }
    ]
   }
@@ -152,5 +173,10 @@
   "Ik heb morgen om tien uur een {afspraak}.",
   "De {halte} is naast het park.",
   "Kinderen betalen {niets}."
+ ],
+ "onthoud_en": [
+  "I have an appointment tomorrow at ten o'clock.",
+  "The bus stop is next to the park.",
+  "Children pay nothing."
  ]
 }

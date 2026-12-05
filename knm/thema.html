@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="knm.css?v=c87a3160">
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="knm.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="../shared/woordspel.js?v=c87a3160"></script>
-<script src="../lezen/lezen.js?v=c87a3160"></script>
-<script src="knm.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="../shared/woordspel.js?v=e4db5c2e"></script>
+<script src="../lezen/lezen.js?v=e4db5c2e"></script>
+<script src="knm.js?v=e4db5c2e"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -42,7 +42,7 @@
   const pagina = document.getElementById('pagina');
   let thema, themas;
   try { [thema, themas] = await Promise.all([Lezen.json(`themes/${tid}.json`), Lezen.json('themes/index.json')]); }
-  catch (e) { App.tel('les.laadfout'); pagina.textContent = 'Dit thema bestaat niet: ' + tid; return; }
+  catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
   const les = `${tid}-${stap}`;
   const label = KNM.STAPPEN.find((s) => s[0] === stap);
   document.title = `KNM: ${thema.titel}, ${label[1]}`;
@@ -135,7 +135,7 @@
       pagina.append(el('div', { class: 'tekstvak soort-zin' }, voor, '_____', na), vraagDoel, onder);
       const uitslag = (keuze, nieuwAntwoord) => {
         const knop = el('button', { class: 'knop', en: 'next', onclick: verder }, 'Verder');
-        onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout') }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed.'), el('p', {}, App.woorden(voor + woord + na, nieuw)), el('div', { class: 'knoppen' }, knop));
+        onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'not right' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed.'), el('p', {}, App.woorden(voor + woord + na, nieuw)), el('div', { class: 'knoppen' }, knop));
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
       };
       const blok = Lezen.vraag(vraagDoel, { v: 'Welk woord past?', o }, { volgorde: al && al.volgorde, gekozen: al ? al.keuze : undefined, toonGoed: !!al,
@@ -174,7 +174,7 @@
       pagina.append(el('div', { class: 'kplaat' }, s.beeld || '🇳🇱'), vraagDoel, onder);
       const uitslag = (keuze, nieuwAntwoord) => {
         const knop = el('button', { class: 'knop', en: 'next', onclick: verder }, 'Verder');
-        onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout') }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
+        onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
           el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom? '), App.woorden(s.w, nieuw)),
           el('div', { class: 'knoppen' }, knop));
         if (nieuwAntwoord && keuze === 0) App.goed(knop);

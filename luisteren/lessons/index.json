@@ -3,180 +3,210 @@
   "id": "U01",
   "trede": 1,
   "titel": "Woorden: de stad",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Words: the city"
  },
  {
   "id": "U02",
   "trede": 1,
   "titel": "Woorden: man, vrouw en eten",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Words: man, woman and food"
  },
  {
   "id": "U03",
   "trede": 1,
   "titel": "Woorden: het huis en de dag",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Words: the house and the day"
  },
  {
   "id": "U04",
   "trede": 1,
   "titel": "Van een tot twintig",
-  "soort": ""
+  "soort": "",
+  "titel_en": "From one to twenty"
  },
  {
   "id": "U05",
   "trede": 1,
   "titel": "Van eenentwintig tot honderd",
-  "soort": ""
+  "soort": "",
+  "titel_en": "From twenty-one to a hundred"
  },
  {
   "id": "U06",
   "trede": 1,
   "titel": "Hoe laat is het?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "What time is it?"
  },
  {
   "id": "U07",
   "trede": 1,
   "titel": "De dagen en de tijd",
-  "soort": ""
+  "soort": "",
+  "titel_en": "The days and the time"
  },
  {
   "id": "U08",
   "trede": 1,
   "titel": "Prijzen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Prices"
  },
  {
   "id": "U09",
   "trede": 1,
   "titel": "Nummers en adressen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Numbers and addresses"
  },
  {
   "id": "U10",
   "trede": 2,
   "titel": "Zinnen: de stad en de mensen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences: the city and the people"
  },
  {
   "id": "U11",
   "trede": 2,
   "titel": "Zinnen: eten en het huis",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences: food and the house"
  },
  {
   "id": "U12",
   "trede": 2,
   "titel": "Zinnen: de dag en de winkel",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences: the day and the shop"
  },
  {
   "id": "U13",
   "trede": 2,
   "titel": "Zinnen met niet en geen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences with niet and geen"
  },
  {
   "id": "U14",
   "trede": 2,
   "titel": "Zinnen met een vraag",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences with a question"
  },
  {
   "id": "U15",
   "trede": 2,
   "titel": "Berichten: wat hoort u?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Messages: what do you hear?"
  },
  {
   "id": "U16",
   "trede": 2,
   "titel": "Berichten van buren en collega's",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Messages from neighbours and colleagues"
  },
  {
   "id": "U17",
   "trede": 2,
   "titel": "Twee zinnen: waar zijn ze?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two sentences: where are they?"
  },
  {
   "id": "U18",
   "trede": 2,
   "titel": "Twee zinnen: wie praat?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two sentences: who is talking?"
  },
  {
   "id": "U19",
   "trede": 2,
   "titel": "Twee zinnen: wat willen ze?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two sentences: what do they want?"
  },
  {
   "id": "U20",
   "trede": 2,
   "titel": "Twee zinnen: hoe laat en welke dag?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two sentences: what time and which day?"
  },
  {
   "id": "U21",
   "trede": 2,
   "titel": "Twee zinnen: niet, geen en maar",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two sentences: niet, geen and maar"
  },
  {
   "id": "U22",
   "trede": 3,
   "titel": "Bij de huisarts en de apotheek",
-  "soort": ""
+  "soort": "",
+  "titel_en": "At the doctor and the pharmacy"
  },
  {
   "id": "U23",
   "trede": 3,
   "titel": "Op het werk",
-  "soort": ""
+  "soort": "",
+  "titel_en": "At work"
  },
  {
   "id": "U24",
   "trede": 3,
   "titel": "Op school",
-  "soort": ""
+  "soort": "",
+  "titel_en": "At school"
  },
  {
   "id": "U25",
   "trede": 3,
   "titel": "In de winkel",
-  "soort": ""
+  "soort": "",
+  "titel_en": "In the shop"
  },
  {
   "id": "U26",
   "trede": 3,
   "titel": "De gemeente en de woning",
-  "soort": ""
+  "soort": "",
+  "titel_en": "The municipality and housing"
  },
  {
   "id": "U27",
   "trede": 3,
   "titel": "De buren en het vervoer",
-  "soort": ""
+  "soort": "",
+  "titel_en": "The neighbours and transport"
  },
  {
   "id": "U28",
   "trede": 4,
   "titel": "Examen: mensen veranderen van idee",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Exam: people change their minds"
  },
  {
   "id": "U29",
   "trede": 4,
   "titel": "Examen: voicemail en nieuws",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Exam: voicemail and news"
  },
  {
   "id": "U30",
   "trede": 4,
   "titel": "Examen: een klein oefenexamen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Exam: a small practice exam"
  }
 ]

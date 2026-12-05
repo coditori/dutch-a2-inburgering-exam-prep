@@ -9,7 +9,7 @@
     [les, index] = await Promise.all([Lezen.json(`lessons/${id}.json`), Lezen.json('lessons/index.json')]);
   } catch (e) {
     App.tel('les.laadfout');
-    pagina.textContent = 'Deze les bestaat niet: ' + id;
+    App.bestaatNiet(pagina, false, 'index.html');
     return;
   }
   document.title = `Lezen: ${les.id} ${les.titel}`;
@@ -94,8 +94,10 @@
         onder.textContent = '';
         const knop = el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(k + 1) }, 'Verder');
         onder.append(...[
-          el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout') }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
+          el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
           v.b ? el('p', { class: 'zacht klein', en: 'The yellow sentence in the text holds the answer.' }, 'Het antwoord staat in de gele zin.') : null,
+          // de gele zin (of de zin bij het plaatje) in de taal van de hulp: zo snapt de leerling waarom dit het antwoord is
+          App.vertaling(v.b_en || (t.tekst_en || []).filter(Boolean).join(' ')),
           el('div', { class: 'knoppen' }, knop,
             keuze === 0 ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); }))].filter(Boolean));
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
@@ -112,12 +114,14 @@
     pagina.append(
       el('h2', { en: 'remember' }, '3. Onthoud'),
       el('p', { class: 'zacht', en: 'These three sentences come back tomorrow with a gap. Read them aloud once.' }, 'Deze drie zinnen komen morgen terug met een gat. Lees ze één keer hardop.'),
-      el('div', { class: 'kaart' }, les.onthoud.map((z) => {
+      el('div', { class: 'kaart' }, les.onthoud.map((z, i) => {
         const [voor, woord, na] = z.split(/[{}]/);
         const hele = voor + woord + na;
         // het gele woord is ook een gewoon woord: een klik geeft het kaartje met luister, vertaling en bewaar
-        return el('p', {}, App.woorden(voor, nieuw), el('span', { class: 'gatwoord' }, App.woorden(woord, nieuw)), App.woorden(na, nieuw), ' ',
-          el('button', { class: 'rond', title: 'luister', onclick: () => Spraak.zeg(hele) }, App.teken('luid')));
+        // met de vertaling eronder: met de hulp aan meteen, anders achter de knop (les.onthoud_en)
+        return el('div', { class: 'onthoud-zin' }, el('p', {}, App.woorden(voor, nieuw), el('span', { class: 'gatwoord' }, App.woorden(woord, nieuw)), App.woorden(na, nieuw), ' ',
+          el('button', { class: 'rond', title: 'luister', onclick: () => Spraak.zeg(hele) }, App.teken('luid'))),
+          App.vertaling((les.onthoud_en || [])[i]));
       })),
       el('div', { class: 'knoppen' }, knopVerder('Klaar', 'done')));
   }
@@ -156,7 +160,7 @@
         el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' },
           gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
           App.lesVoortgang('lezen', index.length, gehaald),
-        App.foutKnoppen(fout),
+        App.foutKnoppen(fout, gehaald),
         les.trede >= 4 ? el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(Lezen.P.lessen[les.id].sec / 60)} min ${Lezen.P.lessen[les.id].sec % 60} s`) : null,
         el('p', { class: 'zacht klein', en: 'Tomorrow: review the words and sentences.' }, 'Morgen: herhaal de woorden en de zinnen.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },

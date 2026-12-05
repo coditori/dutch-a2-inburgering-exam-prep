@@ -2,6 +2,7 @@
  "id": "L11",
  "trede": 2,
  "titel": "Bordjes lezen",
+ "titel_en": "Reading signs",
  "soort": "tekst",
  "woorden": [
   {
@@ -78,7 +79,8 @@
       "naast de kassa",
       "bij deze deur"
      ],
-     "b": "De ingang is nu aan de Parkstraat."
+     "b": "De ingang is nu aan de Parkstraat.",
+     "b_en": "The entrance is now on Parkstraat."
     },
     {
      "v": "Wat is er met deze deur?",
@@ -87,7 +89,8 @@
       "De deur is nieuw.",
       "De deur is de uitgang."
      ],
-     "b": "Deze deur is dicht."
+     "b": "Deze deur is dicht.",
+     "b_en": "This door is closed."
     }
    ]
   },
@@ -106,7 +109,8 @@
       "lopen",
       "fietsen"
      ],
-     "b": "Honden zijn in dit park verboden."
+     "b": "Honden zijn in dit park verboden.",
+     "b_en": "Dogs are not allowed in this park."
     },
     {
      "v": "Naar welk park kunt u gaan met een hond?",
@@ -115,7 +119,8 @@
       "dit park",
       "het park bij de school"
      ],
-     "b": "Dan kunt u naar het park bij het station gaan."
+     "b": "Dan kunt u naar het park bij het station gaan.",
+     "b_en": "Then you can go to the park near the station."
     }
    ]
   },
@@ -136,7 +141,8 @@
       "U gaat hier naar buiten.",
       "U gaat naar de ingang."
      ],
-     "b": "Betaal dan bij de kassa."
+     "b": "Betaal dan bij de kassa.",
+     "b_en": "Then pay at the checkout."
     }
    ]
   }
@@ -145,5 +151,10 @@
   "Honden zijn in dit park {verboden}.",
   "De {ingang} is nu aan de Parkstraat.",
   "Hebt u een hond? {Dan} kunt u naar een ander park gaan."
+ ],
+ "onthoud_en": [
+  "Dogs are not allowed in this park.",
+  "The entrance is now on Parkstraat.",
+  "Do you have a dog? Then you can go to another park."
  ]
 }

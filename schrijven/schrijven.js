@@ -51,7 +51,7 @@ window.Schrijven = (() => {
       if (r === 'goed') {
         invoer.disabled = true; knop.remove(); kijkKnop.remove(); voorbeeld.classList.remove('dicht');
         if (goed !== o.toon) { voorbeeld.textContent = goed; }
-        uit.append(el('p', { class: 'uitslag goed' }, '✔ Goed!'));
+        uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
         klaar(pogingen === 1);
       } else {
         uit.append(el('p', { class: 'uitslag fout', en: r === 'bijna' ? 'Almost. Check the capital letter, the full stop or the question mark.' : 'Not right yet. Look at the sentence and try again.' },
@@ -86,7 +86,7 @@ window.Schrijven = (() => {
       uit.textContent = '';
       if (goed) {
         af = true; knop.remove();
-        uit.append(el('p', { class: 'uitslag goed' }, '✔ Goed!'));
+        uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
         klaar(pogingen === 1);
       } else {
         uit.append(el('p', { class: 'uitslag fout', en: 'Not right yet. Click a word in your sentence to take it away.' }, '✘ Nog niet goed. Klik op een woord in uw zin: dan gaat het weg.'));
@@ -104,8 +104,8 @@ window.Schrijven = (() => {
     const plek = el('span', { class: 'gatwoord' }, ' ___ ');
     const uit = el('div');
     const knoppen = App.schud(o.opties).map((x) => el('button', { class: 'knop licht', type: 'button', onclick: () => {
-      if (x === woord) { plek.textContent = woord; knoppen.forEach((k) => { k.disabled = true; }); uit.textContent = ''; uit.append(el('p', { class: 'uitslag goed' }, '✔ Goed!')); klaar(eerste); }
-      else { eerste = false; uit.textContent = ''; uit.append(el('p', { class: 'uitslag fout' }, '✘ Niet goed. Kies een ander woord.')); }
+      if (x === woord) { plek.textContent = woord; knoppen.forEach((k) => { k.disabled = true; }); uit.textContent = ''; uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!')); klaar(eerste); }
+      else { eerste = false; uit.textContent = ''; uit.append(el('p', { class: 'uitslag fout', en: 'Not right. Choose another word.' }, '✘ Niet goed. Kies een ander woord.')); }
     } }, x));
     doel.append(el('p', { class: 'zacht', en: 'Choose the right word.' }, 'Kies het goede woord.'),
       el('div', { class: 'voorbeeld' }, App.woorden(voor), plek, App.woorden(na)), el('div', { class: 'knoppen' }, knoppen), uit);

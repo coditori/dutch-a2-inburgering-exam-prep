@@ -3,144 +3,168 @@
   "id": "S01",
   "trede": 1,
   "titel": "Woorden en zinnen overschrijven",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Copying words and sentences"
  },
  {
   "id": "S02",
   "trede": 1,
   "titel": "Hoofdletter en punt",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Capital letter and full stop"
  },
  {
   "id": "S03",
   "trede": 1,
   "titel": "Zinnen uit het hoofd",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences from memory"
  },
  {
   "id": "S04",
   "trede": 1,
   "titel": "Een vraag schrijven",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Writing a question"
  },
  {
   "id": "S05",
   "trede": 1,
   "titel": "Mijn naam en mijn adres",
-  "soort": ""
+  "soort": "",
+  "titel_en": "My name and my address"
  },
  {
   "id": "S06",
   "trede": 1,
   "titel": "Geboortedatum en telefoonnummer",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Date of birth and phone number"
  },
  {
   "id": "S07",
   "trede": 1,
   "titel": "Een formulier invullen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Filling in a form"
  },
  {
   "id": "S08",
   "trede": 2,
   "titel": "Ik + werkwoord",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Ik + verb"
  },
  {
   "id": "S09",
   "trede": 2,
   "titel": "Morgen werk ik",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Tomorrow I work: time first, then the verb"
  },
  {
   "id": "S10",
   "trede": 2,
   "titel": "Een vraag maken",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Making a question"
  },
  {
   "id": "S11",
   "trede": 2,
   "titel": "Kan, moet, wil en ga",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Can, must, want and go"
  },
  {
   "id": "S12",
   "trede": 2,
   "titel": "Zinnen voor een e-mail",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Sentences for an e-mail"
  },
  {
   "id": "S13",
   "trede": 2,
   "titel": "Niet of geen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Niet or geen: two words for not"
  },
  {
   "id": "S14",
   "trede": 2,
   "titel": "Want en omdat",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Want and omdat: two words for because"
  },
  {
   "id": "S15",
   "trede": 2,
   "titel": "Een dag en een tijd in de zin",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A day and a time in the sentence"
  },
  {
   "id": "S16",
   "trede": 3,
   "titel": "Formele e-mail: ik kan niet komen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Formal e-mail: I cannot come"
  },
  {
   "id": "S17",
   "trede": 3,
   "titel": "Formele e-mail: vragen en excuses",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Formal e-mail: questions and apologies"
  },
  {
   "id": "S18",
   "trede": 3,
   "titel": "Informele e-mail aan een collega of vriend",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Informal e-mail to a colleague or friend"
  },
  {
   "id": "S19",
   "trede": 3,
   "titel": "Een briefje met drie dingen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A note with three things"
  },
  {
   "id": "S20",
   "trede": 3,
   "titel": "Een korte tekst: feest en vrije dag",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A short text: party and day off"
  },
  {
   "id": "S21",
   "trede": 3,
   "titel": "Een korte tekst: buurt, werk en huis",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A short text: neighbourhood, work and home"
  },
  {
   "id": "S22",
   "trede": 3,
   "titel": "Vakantie, eten en een formulier met vragen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Holiday, food and a form with questions"
  },
  {
   "id": "S23",
   "trede": 4,
   "titel": "Een hele set op papier: set A",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A full set on paper: set A"
  },
  {
   "id": "S24",
   "trede": 4,
   "titel": "Een hele set op papier: set B",
-  "soort": ""
+  "soort": "",
+  "titel_en": "A full set on paper: set B"
  }
 ]

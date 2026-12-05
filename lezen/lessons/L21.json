@@ -2,6 +2,7 @@
  "id": "L21",
  "trede": 2,
  "titel": "Het menu",
+ "titel_en": "The menu",
  "soort": "tekst",
  "woorden": [
   {
@@ -92,7 +93,8 @@
       "€ 13,50",
       "€ 9,00"
      ],
-     "b": "kip met rijst | € 11,00"
+     "b": "kip met rijst | € 11,00",
+     "b_en": "chicken with rice | € 11,00"
     },
     {
      "sit": "Anna eet geen vlees en geen vis.",
@@ -102,7 +104,8 @@
       "kip met rijst",
       "vis met groente"
      ],
-     "b": "salade met kaas (vegetarisch) | € 9,00"
+     "b": "salade met kaas (vegetarisch) | € 9,00",
+     "b_en": "salad with cheese (vegetarian) | € 9,00"
     },
     {
      "v": "Wat is gratis?",
@@ -111,7 +114,8 @@
       "de soep",
       "koffie"
      ],
-     "b": "glas water | gratis"
+     "b": "glas water | gratis",
+     "b_en": "glass of water | free"
     }
    ]
   },
@@ -132,7 +136,8 @@
       "gratis soep",
       "een glas melk"
      ],
-     "b": "Kinderen tot 6 jaar krijgen een gratis toetje."
+     "b": "Kinderen tot 6 jaar krijgen een gratis toetje.",
+     "b_en": "Children up to 6 years old get a free dessert."
     },
     {
      "v": "Hoe kunt u betalen?",
@@ -141,7 +146,8 @@
       "alleen met geld",
       "met geld of met de pinpas"
      ],
-     "b": "Betalen kan alleen met de pinpas."
+     "b": "Betalen kan alleen met de pinpas.",
+     "b_en": "You can only pay by bank card."
     }
    ]
   }
@@ -150,5 +156,10 @@
   "Betalen kan {alleen} met de pinpas.",
   "Op maandag is het restaurant {gesloten}.",
   "Kinderen tot 6 jaar krijgen een gratis {toetje}."
+ ],
+ "onthoud_en": [
+  "You can only pay by bank card.",
+  "On Monday the restaurant is closed.",
+  "Children up to 6 years old get a free dessert."
  ]
 }

@@ -2,6 +2,7 @@
  "id": "L04",
  "trede": 1,
  "titel": "In het huis",
+ "titel_en": "In the house",
  "soort": "plaatje",
  "woorden": [
   {
@@ -67,6 +68,9 @@
    "tekst": [
     "De baby slaapt in het bed."
    ],
+   "tekst_en": [
+    "The baby is sleeping in the bed."
+   ],
    "vragen": [
     {
      "o": [
@@ -81,6 +85,9 @@
    "soort": "zin",
    "tekst": [
     "Oma zit op een stoel in de tuin."
+   ],
+   "tekst_en": [
+    "Grandma is sitting on a chair in the garden."
    ],
    "vragen": [
     {
@@ -97,6 +104,9 @@
    "tekst": [
     "Het raam is open, maar de deur is dicht."
    ],
+   "tekst_en": [
+    "The window is open, but the door is closed."
+   ],
    "vragen": [
     {
      "o": [
@@ -111,6 +121,9 @@
    "soort": "zin",
    "tekst": [
     "De man maakt eten in de keuken."
+   ],
+   "tekst_en": [
+    "The man is making food in the kitchen."
    ],
    "vragen": [
     {
@@ -127,6 +140,9 @@
    "tekst": [
     "Het brood ligt op de tafel in de kamer."
    ],
+   "tekst_en": [
+    "The bread is on the table in the room."
+   ],
    "vragen": [
     {
      "o": [
@@ -142,5 +158,10 @@
   "De baby slaapt in het {bed}.",
   "Het raam is open, maar de {deur} is dicht.",
   "De man maakt eten in de {keuken}."
+ ],
+ "onthoud_en": [
+  "The baby is sleeping in the bed.",
+  "The window is open, but the door is closed.",
+  "The man is making food in the kitchen."
  ]
 }

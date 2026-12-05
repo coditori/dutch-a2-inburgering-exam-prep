@@ -2,6 +2,7 @@
  "id": "L34",
  "trede": 4,
  "titel": "Een vacature",
+ "titel_en": "A job vacancy",
  "soort": "tekst",
  "woorden": [
   {
@@ -99,7 +100,8 @@
       "Ja, want hij heeft genoeg ervaring.",
       "Ja, want een diploma is niet nodig."
      ],
-     "b": "U bent flexibel: u kunt ook 's avonds en in het weekend werken."
+     "b": "U bent flexibel: u kunt ook 's avonds en in het weekend werken.",
+     "b_en": "You are flexible: you can also work in the evening and at the weekend."
     },
     {
      "v": "Wat krijgt een nieuwe medewerker na zes maanden?",
@@ -109,7 +111,8 @@
       "meer loon",
       "gratis eten"
      ],
-     "b": "Na zes maanden is er een kans op een contract voor een jaar."
+     "b": "Na zes maanden is er een kans op een contract voor een jaar.",
+     "b_en": "After six months there is a chance of a contract for one year."
     },
     {
      "sit": "Karim heeft een vraag over de vacature. Het is dinsdag 15.00 uur.",
@@ -119,7 +122,8 @@
       "nu meteen bellen",
       "wachten tot 30 april"
      ],
-     "b": "(alleen 's ochtends)"
+     "b": "(alleen 's ochtends)",
+     "b_en": "(only in the morning)"
     }
    ]
   },
@@ -146,7 +150,8 @@
       "alleen met Maria Smit",
       "met het team van vijf personen"
      ],
-     "b": "U praat met Maria Smit en met Tom, de leidinggevende van de keuken."
+     "b": "U praat met Maria Smit en met Tom, de leidinggevende van de keuken.",
+     "b_en": "You talk with Maria Smit and with Tom, the kitchen manager."
     },
     {
      "sit": "Karim heeft geen diploma.",
@@ -156,7 +161,8 @@
       "zijn identiteitsbewijs en een kopie van zijn cv",
       "niets"
      ],
-     "b": "Dan is alleen uw identiteitsbewijs genoeg."
+     "b": "Dan is alleen uw identiteitsbewijs genoeg.",
+     "b_en": "Then only your ID is enough."
     }
    ]
   }
@@ -165,5 +171,10 @@
   "U bent {flexibel}: u kunt ook 's avonds werken.",
   "Na zes maanden is er een {kans} op een contract voor een jaar.",
   "Stuur uw cv en een brief met uw {motivatie}."
+ ],
+ "onthoud_en": [
+  "You are flexible: you can also work in the evening.",
+  "After six months there is a chance of a contract for one year.",
+  "Send your CV and a letter with your motivation."
  ]
 }

@@ -2,6 +2,7 @@
  "id": "L35",
  "trede": 4,
  "titel": "Regels in het gebouw",
+ "titel_en": "Rules in the building",
  "soort": "tekst",
  "woorden": [
   {
@@ -104,7 +105,8 @@
       "tot 7.00 uur",
       "de hele nacht"
      ],
-     "b": "Ook dan moet de muziek om 24.00 uur uit."
+     "b": "Ook dan moet de muziek om 24.00 uur uit.",
+     "b_en": "Even then the music must be off at 24.00."
     },
     {
      "sit": "De fiets van Tom staat bij de ingang. De woningcorporatie neemt de fiets mee.",
@@ -114,7 +116,8 @@
       "de fiets zoeken in de fietsenkamer",
       "een nieuwe fiets kopen"
      ],
-     "b": "U kunt de fiets ophalen op ons kantoor en u betaalt € 20."
+     "b": "U kunt de fiets ophalen op ons kantoor en u betaalt € 20.",
+     "b_en": "You can pick up the bike at our office and you pay € 20."
     },
     {
      "sit": "De buren van Eva maken elke nacht lawaai.",
@@ -125,7 +128,8 @@
       "de politie bellen",
       "een brief schrijven"
      ],
-     "b": "Praat dan gewoon eerst met elkaar."
+     "b": "Praat dan gewoon eerst met elkaar.",
+     "b_en": "Then just talk to each other first."
     }
    ]
   },
@@ -147,7 +151,8 @@
       "als eerste",
       "om 8.00 uur"
      ],
-     "b": "De monteur begint om 8.00 uur op de vierde verdieping en werkt naar beneden."
+     "b": "De monteur begint om 8.00 uur op de vierde verdieping en werkt naar beneden.",
+     "b_en": "The repairman starts at 8.00 on the fourth floor and works his way down."
     },
     {
      "sit": "Noor moet op 6 november werken.",
@@ -157,7 +162,8 @@
       "€ 30 betalen voor een sleutel",
       "de monteur vragen om 's avonds te komen"
      ],
-     "b": "U hoeft niet thuis te zijn, als u vóór 6 november een sleutel aan de buren of aan ons kantoor geeft."
+     "b": "U hoeft niet thuis te zijn, als u vóór 6 november een sleutel aan de buren of aan ons kantoor geeft.",
+     "b_en": "You do not have to be at home if you give a key to the neighbours or to our office before 6 November."
     }
    ]
   }
@@ -166,5 +172,10 @@
   "Sommige bewoners hebben er veel {last} van.",
   "Staat uw fiets {toch} bij de ingang?",
   "Hij doet in elke woning {hetzelfde} werk."
+ ],
+ "onthoud_en": [
+  "Some residents are very bothered by it.",
+  "Is your bike at the entrance anyway?",
+  "He does the same work in every home."
  ]
 }

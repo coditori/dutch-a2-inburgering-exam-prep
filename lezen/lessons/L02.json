@@ -2,6 +2,7 @@
  "id": "L02",
  "trede": 1,
  "titel": "De man en de vrouw",
+ "titel_en": "The man and the woman",
  "soort": "plaatje",
  "woorden": [
   {
@@ -70,6 +71,9 @@
    "tekst": [
     "De baby slaapt."
    ],
+   "tekst_en": [
+    "The baby is sleeping."
+   ],
    "vragen": [
     {
      "o": [
@@ -84,6 +88,9 @@
    "soort": "zin",
    "tekst": [
     "De oma zit in de bus."
+   ],
+   "tekst_en": [
+    "Grandma is sitting on the bus."
    ],
    "vragen": [
     {
@@ -100,6 +107,9 @@
    "tekst": [
     "De vrouw woont in een groot huis."
    ],
+   "tekst_en": [
+    "The woman lives in a big house."
+   ],
    "vragen": [
     {
      "o": [
@@ -114,6 +124,9 @@
    "soort": "zin",
    "tekst": [
     "De vader loopt met het kind naar de winkel."
+   ],
+   "tekst_en": [
+    "The father walks to the shop with the child."
    ],
    "vragen": [
     {
@@ -130,6 +143,9 @@
    "tekst": [
     "De opa en de man wachten op de trein."
    ],
+   "tekst_en": [
+    "Grandpa and the man are waiting for the train."
+   ],
    "vragen": [
     {
      "o": [
@@ -145,5 +161,10 @@
   "De {baby} slaapt.",
   "De vader loopt met het {kind} naar de winkel.",
   "Mijn {moeder} werkt in een winkel."
+ ],
+ "onthoud_en": [
+  "The baby is sleeping.",
+  "The father walks to the shop with the child.",
+  "My mother works in a shop."
  ]
 }

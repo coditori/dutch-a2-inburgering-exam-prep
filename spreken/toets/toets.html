@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c87a3160">
-<script src="../../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=c87a3160">
+<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
+<script src="../../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=c87a3160"></script>
-<script src="../../shared/srs.js?v=c87a3160"></script>
-<script src="../../shared/audio.js?v=c87a3160"></script>
-<script src="../../shared/app.js?v=c87a3160"></script>
-<script src="../../spreken/stilte.js?v=c87a3160"></script>
-<script src="../../spreken/spreken.js?v=c87a3160"></script>
+<script src="../../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../../shared/srs.js?v=e4db5c2e"></script>
+<script src="../../shared/audio.js?v=e4db5c2e"></script>
+<script src="../../shared/app.js?v=e4db5c2e"></script>
+<script src="../../spreken/stilte.js?v=e4db5c2e"></script>
+<script src="../../spreken/spreken.js?v=e4db5c2e"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -59,7 +59,7 @@
   const pagina = document.getElementById('pagina');
   await Spraak.map('../audio/');
   let toets;
-  try { toets = await Spreken.json(`${id}.json`); } catch (e) { pagina.textContent = 'Deze toets bestaat niet: ' + id; return; }
+  try { toets = await Spreken.json(`${id}.json`); } catch (e) { App.bestaatNiet(pagina, true, '../index.html'); return; }
   const kop = App.kop(`Spreken: ${toets.titel}`, '../index.html');
   App.volumeKnop(kop); // het volume rechtsboven, zoals bij DUO
   const vragen = toets.items;
@@ -78,7 +78,7 @@
     const eerder = Spreken.P.toets[id] || [];
     pagina.append(el('main', {}, App.toetsBegin({
       titel: toets.titel,
-      feiten: [['vraag', `${vragen.length} vragen`], ['klok', `${MINUTEN} min`]],
+      feiten: [['vraag', `${vragen.length} vragen`, 'questions'], ['klok', `${MINUTEN} min`, 'minutes']],
       uitleg: [[`De toets heeft ${vragen.length} vragen in vier onderdelen: vragen met een video, met 1 plaatje, met 2 plaatjes en met 3 plaatjes.`, ''],
         ['Net als bij DUO: de vraag speelt vanzelf. U spreekt hoogstens 1 minuut per vraag. U mag opnieuw luisteren, opnieuw opnemen en terug gaan. Geef altijd antwoord op de twee delen van de vraag.', 'As in the DUO practice exam: the question plays by itself. You speak at most 1 minute per question. You may listen again, record again and go back. Always answer both parts of the question.'],
         ['Gebruik een koptelefoon met microfoon als u die hebt. Op het examen praten de andere mensen in de zaal tegelijk.', 'Use a headset if you have one. In the exam room other people speak at the same time.']],

@@ -88,20 +88,34 @@ body.en .kop .rond.taal { background: var(--accent-zacht); color: var(--op-accen
 .taalmenu { position: absolute; top: calc(100% - 4px); right: max(8px, env(safe-area-inset-right)); z-index: 30; display: flex; flex-direction: column; min-width: 168px; padding: 6px; background: var(--vlak); border-radius: var(--rond); box-shadow: var(--schaduw3); }
 .taalmenu button { font: inherit; text-align: start; padding: 10px 14px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--tekst); cursor: pointer; }
 .taalmenu button.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); font-weight: 600; }
+/* de eerste keer: in welke taal wilt u hulp? Een kaart onderaan, de pagina blijft werken (vraagHulp in app.js) */
+.hulpvraag { position: fixed; z-index: 45; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(400px, calc(100vw - 24px)); padding: 18px 18px 14px; background: var(--vlak); border-radius: var(--rond); box-shadow: var(--schaduw3); animation: hulpvraag-in .25s ease-out; }
+.hulpvraag .sluit { position: absolute; top: 8px; right: 8px; }
+.hulpvraag-kop { display: flex; flex-direction: column; gap: 2px; margin: 0 40px 12px 0; }
+.hulpvraag-kop b { font-size: 1.15rem; }
+.hulpvraag .knoppen { margin: 0 0 10px; }
+.hulpvraag .knoppen { flex-wrap: nowrap; gap: 8px; }
+.hulpvraag .knoppen .knop { flex: 1 1 auto; min-width: 0; padding-inline: 12px; white-space: nowrap; }
+.hulpvraag-kop span[dir=rtl] { align-self: flex-start; }
+.hulpvraag p.klein { margin: 0; }
+@keyframes hulpvraag-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+@media (prefers-reduced-motion: reduce) { .hulpvraag { animation: none; } }
 @media (hover: hover) { .taalmenu button:hover { background: var(--vlak2); } }
 @media (hover: hover) { .rond:hover { background: var(--lijn); } .kop .rond:hover, .kop a.terug:hover { background: var(--vlak2); } }
 
-/* Engels alleen achter de knop EN (in de kop) of de knop Vertaling (bij een woord) */
-body.en [data-en]::after { content: " (" attr(data-en) ")"; color: var(--zacht); font-size: .8em; font-weight: 400; }
+/* Engels alleen achter de knop EN (in de kop) of de knop Vertaling (bij een woord).
+   De hulp is voor wie nog weinig Nederlands kan: daarom niet te klein en niet te licht. Hij heeft de kleur van de tekst ervoor,
+   iets zachter: zo blijft het Nederlands het belangrijkst, en is de hulp toch goed te lezen. */
+body.en [data-en]::after { content: " (" attr(data-en) ")"; color: inherit; opacity: .78; font-size: .9em; font-weight: 400; }
 body.en .knop[data-en]::after, body.en #toast[data-en]::after { color: inherit; opacity: .8; }
 /* in een knop staat het Engels onder het Nederlands: zo wordt de knop niet breder en breekt het Engels niet af per letter */
 body.en .knop[data-en] { flex-direction: column; gap: 0; line-height: 1.25; padding-block: 6px; }
-body.en .knop[data-en]::after { content: "(" attr(data-en) ")"; font-size: .72em; overflow-wrap: normal; word-break: normal; max-width: 100%; }
+body.en .knop[data-en]::after { content: "(" attr(data-en) ")"; font-size: .8em; overflow-wrap: normal; word-break: normal; max-width: 100%; }
 [data-en]::after { overflow-wrap: normal; }
 /* hulptaal Perzisch (instellingen of de knop EN / FA): net als het Engels tussen haakjes achter het Nederlands.
    De tekens \2068 en \2069 houden het Perzisch bij elkaar, zodat de haakjes goed blijven staan in een regel van links naar rechts.
    Zonder Perzische tekst (geen data-fa) blijft het Engels staan. */
-body.en.fa [data-fa]::after { content: " (\2068" attr(data-fa) "\2069)"; }
+body.en.fa [data-fa]::after { content: " (\2068" attr(data-fa) "\2069)"; font-size: .95em; } /* het Perzische schrift is kleiner */
 body.en.fa .knop[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
 [data-hulp][dir=rtl] { text-align: right; } .wkaart [data-hulp], .weetje [data-hulp], .midden [data-hulp] { text-align: center; }
 bdi[data-hulp] { text-align: inherit; }
@@ -140,6 +154,13 @@ body > main, body > #pagina { flex: 1 0 auto; }
 #vandaag.kaart .knoppen > .knop.licht { order: 2; }
 #vandaag.kaart :focus-visible { outline-color: #fff; }
 #vandaag.kaart [data-en]::after { color: inherit; opacity: .8; }
+/* Ook vandaag: een les van twee andere examens, als kleine knoppen onder de grote */
+.ook-vandaag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.ook-kop { font-size: .9rem; opacity: .85; }
+.ook-les { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; padding: 7px 14px; border-radius: 16px; background: rgba(255, 255, 255, .16); color: inherit; text-decoration: none; font-size: .9rem; }
+.ook-les small { flex: none; opacity: .8; font-weight: 600; }
+.ook-les span { min-width: 0; }
+@media (hover: hover) { .ook-les:hover { background: rgba(255, 255, 255, .26); } }
 .tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .tegel { display: flex; flex-direction: column; gap: 2px; background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--rond); padding: 14px 16px; text-decoration: none; color: var(--tekst); min-height: 92px; font-size: .95rem; line-height: 1.4; box-shadow: var(--schaduw1); transition: box-shadow .15s, transform .15s; }
 .tegel b { display: block; color: var(--accent); font-weight: 650; font-size: 1rem; }
@@ -733,6 +754,8 @@ main .rond .icoon, #wpop .rond .icoon { width: calc(20px * var(--schaal, 1)); he
 .wpop-kop .beeld { font-size: 2.8rem; line-height: 1; }
 .wpop-woord { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .wpop-woord b { font-size: 1.2rem; }
+.wpop-vorm { margin: 8px 0 0; color: var(--zacht); } /* zakken = meervoud */
+.wpop-vorm b { color: var(--tekst); }
 #wpop .en { padding: 8px 12px; border-radius: 12px; background: var(--vlak2); color: var(--tekst); font-style: normal; }
 .wpop-knoppen { display: flex; align-items: center; gap: 8px; }
 .wpop-knoppen .bewaarknop { margin-inline-start: auto; }
@@ -833,6 +856,13 @@ body.en #toast.met-knop [data-en]::after { color: inherit; opacity: .75; }
 .stap.fout::before { background: var(--fout); opacity: 1; top: 8px; height: 8px; border-radius: 4px; }
 .stap.fout.nu::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fout); }
 .foutlijst { margin: 16px 0 4px; padding: 14px 16px; border-radius: var(--rond); background: var(--fout-zacht); }
+.foutlijst.gehaald { background: var(--vlak2); } /* de les is gehaald: geen rood alarm */
+.vertaal-rij { display: flex; align-items: center; gap: 10px; margin: 6px 0; text-align: start; }
+.vertaal-rij .rond { flex: none; }
+.vertaal-rij .vertaling { font-style: italic; color: var(--zacht); }
+.midden .vertaal-rij { justify-content: center; }
+.onthoud-zin > p { margin: 0 0 4px; }
+.onthoud-zin + .onthoud-zin { border-top: 1px solid var(--lijn); margin-top: 12px; padding-top: 12px; }
 .foutlijst p { margin: 0 0 10px; }
 .foutlijst-rij { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .knop.foutknop { background: var(--vlak); color: var(--fout); border-color: var(--fout); }

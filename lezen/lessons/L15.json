@@ -2,6 +2,7 @@
  "id": "L15",
  "trede": 2,
  "titel": "Bij de huisarts",
+ "titel_en": "At the family doctor",
  "soort": "tekst",
  "woorden": [
   {
@@ -84,7 +85,8 @@
       "U gaat naar de wachtkamer.",
       "U gaat naar de huisarts."
      ],
-     "b": "Meld u eerst bij de assistente aan de balie."
+     "b": "Meld u eerst bij de assistente aan de balie.",
+     "b_en": "First report to the assistant at the desk."
     },
     {
      "v": "Waar is de assistente?",
@@ -93,7 +95,8 @@
       "in de wachtkamer",
       "buiten bij de deur"
      ],
-     "b": "Meld u eerst bij de assistente aan de balie."
+     "b": "Meld u eerst bij de assistente aan de balie.",
+     "b_en": "First report to the assistant at the desk."
     }
    ]
   },
@@ -114,7 +117,8 @@
       "elke middag",
       "na 17.00 uur"
      ],
-     "b": "Elke ochtend van 8.00 tot 9.00 uur."
+     "b": "Elke ochtend van 8.00 tot 9.00 uur.",
+     "b_en": "Every morning from 8.00 to 9.00."
     },
     {
      "sit": "Het is twee uur in de middag. U hebt veel pijn.",
@@ -124,7 +128,8 @@
       "U wacht tot morgen.",
       "U komt na 17.00 uur."
      ],
-     "b": "Bel dan de assistente: 030 - 555 01 23."
+     "b": "Bel dan de assistente: 030 - 555 01 23.",
+     "b_en": "Then call the assistant: 030 555 01 23."
     }
    ]
   },
@@ -145,7 +150,8 @@
       "morgen om 10.15 uur bellen",
       "een bericht sturen"
      ],
-     "b": "Bel dan vandaag vóór 16.00 uur de praktijk."
+     "b": "Bel dan vandaag vóór 16.00 uur de praktijk.",
+     "b_en": "Then call the practice today before 16.00."
     }
    ]
   }
@@ -154,5 +160,10 @@
   "{Meld} u eerst bij de assistente aan de balie.",
   "Hebt u veel {pijn}?",
   "Na 17.00 uur is de praktijk {gesloten}."
+ ],
+ "onthoud_en": [
+  "First report to the assistant at the desk.",
+  "Are you in a lot of pain?",
+  "After 17.00 the practice is closed."
  ]
 }

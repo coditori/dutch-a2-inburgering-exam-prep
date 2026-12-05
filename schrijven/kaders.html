@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: de twee kaders | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="schrijven.css?v=c87a3160">
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="schrijven.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="schrijven.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="schrijven.js?v=e4db5c2e"></script>
 <script>
 // De twee e-mail-kaders en de 12 vaste zinnen. Inhoud: trainers/kaders.json. Afdrukken kan met de knop.
 (async () => {
@@ -45,7 +45,7 @@
       const regels = k.regels.filter((r) => r && !r.includes('['));
       const mis = regels.filter((r) => !Schrijven.los(vak.value).includes(Schrijven.los(r)));
       brief.hidden = false; uit.textContent = '';
-      uit.append(el('p', { class: 'uitslag ' + (mis.length ? 'fout' : 'goed') }, mis.length ? `✘ ${mis.length} ${mis.length === 1 ? 'regel is' : 'regels zijn'} nog niet goed:` : '✔ Alle vaste regels zijn goed.'), ...mis.map((r) => el('p', { class: 'zacht' }, r)));
+      uit.append(el('p', { class: 'uitslag ' + (mis.length ? 'fout' : 'goed'), en: mis.length ? 'not right yet' : 'All fixed phrases are right.' }, mis.length ? `✘ ${mis.length} ${mis.length === 1 ? 'regel is' : 'regels zijn'} nog niet goed:` : '✔ Alle vaste regels zijn goed.'), ...mis.map((r) => el('p', { class: 'zacht' }, r)));
       vak.hidden = true; knop.textContent = 'Nog een keer uit het hoofd';
     } }, 'Verberg en schrijf uit het hoofd');
     pagina.append(el('div', { class: 'taak' }, el('h3', {}, k.titel), el('p', { class: 'zacht' }, k.wanneer), brief, vak, el('div', { class: 'knoppen niet-print' }, knop), uit));

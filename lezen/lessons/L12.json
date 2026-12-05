@@ -2,6 +2,7 @@
  "id": "L12",
  "trede": 2,
  "titel": "Een bericht van een vriend",
+ "titel_en": "A message from a friend",
  "soort": "tekst",
  "woorden": [
   {
@@ -82,7 +83,8 @@
       "Hij heeft geen tijd.",
       "Hij moet werken."
      ],
-     "b": "Ik ben ziek."
+     "b": "Ik ben ziek.",
+     "b_en": "I am ill."
     },
     {
      "v": "Wat moet Sara morgen doen?",
@@ -91,7 +93,8 @@
       "naar Tom gaan",
       "een bericht sturen"
      ],
-     "b": "Wil je mij morgen even bellen?"
+     "b": "Wil je mij morgen even bellen?",
+     "b_en": "Can you call me tomorrow?"
     }
    ]
   },
@@ -113,7 +116,8 @@
       "naar de markt gaan",
       "naar het centrum lopen"
      ],
-     "b": "Eerst drinken wij koffie bij mij thuis."
+     "b": "Eerst drinken wij koffie bij mij thuis.",
+     "b_en": "First we drink coffee at my home."
     },
     {
      "v": "Hoe gaan zij naar het centrum?",
@@ -122,7 +126,8 @@
       "met de bus",
       "met de fiets"
      ],
-     "b": "Daarna lopen wij naar het centrum."
+     "b": "Daarna lopen wij naar het centrum.",
+     "b_en": "After that we walk to the town centre."
     }
    ]
   },
@@ -143,7 +148,8 @@
       "bij de halte",
       "thuis"
      ],
-     "b": "Wacht je even op mij bij het station?"
+     "b": "Wacht je even op mij bij het station?",
+     "b_en": "Can you wait for me at the station?"
     }
    ]
   }
@@ -152,5 +158,10 @@
   "{Eerst} drinken wij koffie bij mij thuis.",
   "{Daarna} lopen wij naar het centrum.",
   "Ik ben {misschien} een beetje laat."
+ ],
+ "onthoud_en": [
+  "First we drink coffee at my home.",
+  "After that we walk to the town centre.",
+  "I may be a little late."
  ]
 }

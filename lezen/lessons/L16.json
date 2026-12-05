@@ -2,6 +2,7 @@
  "id": "L16",
  "trede": 2,
  "titel": "De buren",
+ "titel_en": "The neighbours",
  "soort": "tekst",
  "woorden": [
   {
@@ -80,7 +81,8 @@
       "Er is een feest.",
       "De kinderen spelen op de trap."
      ],
-     "b": "Zaterdag verhuizen wij naar nummer 8, boven u."
+     "b": "Zaterdag verhuizen wij naar nummer 8, boven u.",
+     "b_en": "On Saturday we move to number 8, above you."
     },
     {
      "v": "Hoe laat zijn Karim en Noor klaar?",
@@ -89,7 +91,8 @@
       "om acht uur",
       "om twaalf uur"
      ],
-     "b": "Om vijf uur zijn wij klaar."
+     "b": "Om vijf uur zijn wij klaar.",
+     "b_en": "We are done at five o'clock."
     }
    ]
   },
@@ -111,7 +114,8 @@
       "bij de buurvrouw boven",
       "bij de lift"
      ],
-     "b": "Het ligt bij mij, op nummer 3 beneden."
+     "b": "Het ligt bij mij, op nummer 3 beneden.",
+     "b_en": "It is at my place, at number 3 downstairs."
     },
     {
      "v": "Wanneer kan de buurvrouw het pakje halen?",
@@ -120,7 +124,8 @@
       "vóór zes uur",
       "morgen"
      ],
-     "b": "U kunt het na zes uur halen."
+     "b": "U kunt het na zes uur halen.",
+     "b_en": "You can pick it up after six o'clock."
     }
    ]
   },
@@ -141,7 +146,8 @@
       "naast de container zetten",
       "bij de buren zetten"
      ],
-     "b": "Neem uw afval dan weer mee naar huis."
+     "b": "Neem uw afval dan weer mee naar huis.",
+     "b_en": "Then take your rubbish back home."
     }
    ]
   }
@@ -150,5 +156,10 @@
   "Dat geeft misschien {lawaai}.",
   "Het ligt bij mij, op nummer 3 {beneden}.",
   "Zet uw {afval} niet naast de container."
+ ],
+ "onthoud_en": [
+  "That may make some noise.",
+  "It is at my place, at number 3 downstairs.",
+  "Do not put your rubbish next to the container."
  ]
 }

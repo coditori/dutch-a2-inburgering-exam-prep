@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -30,16 +30,17 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 of 25 or better on two tests here and on two DUO practice exams.">Klaar voor het examen: 20 van de 25 of meer op twee toetsen hier én op twee oefenexamens van DUO.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a></p>
 </main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="lezen.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="lezen.js?v=e4db5c2e"></script>
 <script>
 (async () => {
   const { el } = App;
   App.kop('Lezen', '../index.html');
   const TREDE = { 1: 'Trede 1: één zin', 2: 'Trede 2: korte teksten', 3: 'Trede 3: brief en e-mail', 4: 'Trede 4: examen' };
+  const TREDE_EN = { 1: 'one sentence', 2: 'short texts', 3: 'letter and e-mail', 4: 'exam' }; // de hulp bij de naam van een trede
   const TRAINERS = [
     { id: 'vraagwoorden', titel: 'Vraagwoorden', uitleg: 'Wanneer: een tijd', na: 'L10' },
     { id: 'snelzoeken', titel: 'Snel zoeken', uitleg: 'Vind de prijs in 20 seconden', na: 'L24' },
@@ -56,13 +57,13 @@
     ...App.sectieKop('lezen'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', {}, `${klaar} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
   // de lessen per trede; een trainer staat na zijn les
   const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
-  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).flatMap((l) => { const r = P.lessen[l.id];
-      return [{ label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Lezen.gehaald(l.id), nu: !!eerste && eerste.id === l.id },
+      return [{ label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Lezen.gehaald(l.id), nu: !!eerste && eerste.id === l.id },
         ...TRAINERS.filter((x) => x.na === l.id).map(trainer)]; }) }))));
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();

@@ -2,6 +2,7 @@
  "id": "L30",
  "trede": 3,
  "titel": "Een e-mail over de toets",
+ "titel_en": "An email about the test",
  "soort": "tekst",
  "woorden": [
   {
@@ -109,7 +110,8 @@
       "op school",
       "bij de docent thuis"
      ],
-     "b": "De toets is niet op school, maar op een andere locatie: het buurthuis aan de Parkstraat 10."
+     "b": "De toets is niet op school, maar op een andere locatie: het buurthuis aan de Parkstraat 10.",
+     "b_en": "The test is not at school, but at another place: the community centre at Parkstraat 10."
     },
     {
      "sit": "Noor heeft een 7 voor lezen, een 6 voor luisteren en een 5 voor schrijven.",
@@ -119,7 +121,8 @@
       "Zij krijgt nu een certificaat.",
       "Zij moet alle onderdelen nog een keer doen."
      ],
-     "b": "Dan kunt u dat onderdeel in september nog een keer doen."
+     "b": "Dan kunt u dat onderdeel in september nog een keer doen.",
+     "b_en": "Then you can do that part again in September."
     }
    ]
   },
@@ -145,7 +148,8 @@
       "tot 2 september",
       "tot het gesprek"
      ],
-     "b": "U kunt zich inschrijven tot en met 15 augustus."
+     "b": "U kunt zich inschrijven tot en met 15 augustus.",
+     "b_en": "You can register up to and including 15 August."
     },
     {
      "sit": "Daan heeft al een certificaat van niveau A1.",
@@ -155,7 +159,8 @@
       "alleen een kopie van zijn certificaat",
       "de brief van de gemeente"
      ],
-     "b": "Stuur daar dan ook een kopie van."
+     "b": "Stuur daar dan ook een kopie van.",
+     "b_en": "Then send a copy of that too."
     },
     {
      "v": "Waarom is er een gesprek na de inschrijving?",
@@ -164,7 +169,8 @@
       "om het boek te kopen",
       "om de toets te maken"
      ],
-     "b": "In dat gesprek kijken wij welk niveau bij u past."
+     "b": "In dat gesprek kijken wij welk niveau bij u past.",
+     "b_en": "In that talk we see which level suits you."
     }
    ]
   }
@@ -173,5 +179,10 @@
   "Hebt u voor elk onderdeel {minstens} een 6?",
   "Het {resultaat} krijgt u na twee weken per e-mail.",
   "Stuur een {kopie} van uw identiteitsbewijs mee."
+ ],
+ "onthoud_en": [
+  "Do you have at least a 6 for each part?",
+  "You get the result by email after two weeks.",
+  "Send a copy of your ID with it."
  ]
 }

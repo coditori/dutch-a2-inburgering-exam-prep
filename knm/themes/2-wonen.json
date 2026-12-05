@@ -2,6 +2,7 @@
  "id": "2-wonen",
  "trede": 3,
  "titel": "Wonen",
+ "titel_en": "Housing",
  "max_nieuw": 23,
  "namen": [
   "Daan",

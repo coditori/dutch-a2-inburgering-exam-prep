@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c87a3160">
-<script src="../../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="../schrijven.css?v=c87a3160">
+<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
+<script src="../../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="../schrijven.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=c87a3160"></script>
-<script src="../../shared/srs.js?v=c87a3160"></script>
-<script src="../../shared/audio.js?v=c87a3160"></script>
-<script src="../../shared/app.js?v=c87a3160"></script>
-<script src="../schrijven.js?v=c87a3160"></script>
+<script src="../../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../../shared/srs.js?v=e4db5c2e"></script>
+<script src="../../shared/audio.js?v=e4db5c2e"></script>
+<script src="../../shared/app.js?v=e4db5c2e"></script>
+<script src="../schrijven.js?v=e4db5c2e"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -42,7 +42,7 @@
   const les = q.get('les');
   const pagina = document.getElementById('pagina');
   let set;
-  try { set = await Schrijven.json(`${id}.json`); } catch (e) { pagina.textContent = 'Deze set bestaat niet: ' + id; return; }
+  try { set = await Schrijven.json(`${id}.json`); } catch (e) { App.bestaatNiet(pagina, true, '../index.html'); return; }
   const kop = App.kop(`Schrijven: ${set.titel}`, '../index.html');
   let stand = App.lees('schrijven-toets-bezig', null);
   if (!stand || stand.id !== id) stand = null;
@@ -94,7 +94,7 @@
     pagina.textContent = ''; stopKlok();
     pagina.append(App.toetsBegin({
       titel: set.titel,
-      feiten: [['schrijven', `${set.items.length} opdrachten`], ['klok', `${MINUTEN} min`]],
+      feiten: [['schrijven', `${set.items.length} opdrachten`, 'tasks'], ['klok', `${MINUTEN} min`, 'minutes']],
       kort: ['Schrijf op papier, net als op het examen.', 'Write on paper, as in the exam.'],
       uitleg: [['Het echte examen is met pen en papier. Druk de opdrachten af, of lees ze hier en schrijf op uw eigen papier. Net als op het examen: elke opdracht op een eigen blad, geen lijnen, en de aanhef en de afsluiting van een e-mail staan er al.', 'The real exam is with pen and paper. Print the tasks, or read them here and write on your own paper. As in the exam: one task per page, no lines, and the greeting and closing of an e-mail are already on the paper.'],
         ['Op het examen krijgt u een blauwe pen en papier. Een fout mag u doorstrepen en opnieuw schrijven. U mag niets meenemen.', 'In the exam you get a blue pen and paper. You may cross out a mistake and write it again. You cannot bring anything.']],

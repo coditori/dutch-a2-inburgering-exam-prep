@@ -2,6 +2,7 @@
  "id": "L38",
  "trede": 4,
  "titel": "Een tekst uit de krant",
+ "titel_en": "A text from the newspaper",
  "soort": "tekst",
  "woorden": [
   {
@@ -87,7 +88,8 @@
       "De winkel repareert de kast.",
       "De winkel betaalt Emma voor de kast."
      ],
-     "b": "Zij nemen alleen spullen mee die niet kapot zijn."
+     "b": "Zij nemen alleen spullen mee die niet kapot zijn.",
+     "b_en": "They only take things that are not broken."
     },
     {
      "v": "Op welke dag kunt u geen spullen brengen?",
@@ -96,7 +98,8 @@
       "op zaterdag",
       "op maandag"
      ],
-     "b": "Dat kan elke dag behalve zondag."
+     "b": "Dat kan elke dag behalve zondag.",
+     "b_en": "You can do that every day except Sunday."
     },
     {
      "v": "Wat doet de winkel met het geld?",
@@ -106,7 +109,8 @@
       "nieuwe spullen kopen",
       "alles aan de eigenaar geven"
      ],
-     "b": "Wat er daarna over is, gaat naar de speeltuin in de wijk."
+     "b": "Wat er daarna over is, gaat naar de speeltuin in de wijk.",
+     "b_en": "What is left after that goes to the playground in the neighbourhood."
     }
    ]
   },
@@ -128,7 +132,8 @@
       "maximaal twee",
       "precies vier"
      ],
-     "b": "Wij zoeken nog minstens twee personen."
+     "b": "Wij zoeken nog minstens twee personen.",
+     "b_en": "We are still looking for at least two people."
     },
     {
      "v": "Hoe laat begint de winkel op andere dagen?",
@@ -137,7 +142,8 @@
       "om 9.00 uur",
       "om 8.00 uur"
      ],
-     "b": "Zaterdag beginnen wij om 9.00 uur, een uur vroeger dan op andere dagen."
+     "b": "Zaterdag beginnen wij om 9.00 uur, een uur vroeger dan op andere dagen.",
+     "b_en": "On Saturday we start at 9.00, one hour earlier than on other days."
     }
    ]
   }
@@ -146,5 +152,10 @@
   "Gooi ze niet {weg}, maar breng ze naar de winkel.",
   "Dat kan elke dag {behalve} zondag.",
   "{Gelukkig} hebben wij net een tweede kamer gekregen."
+ ],
+ "onthoud_en": [
+  "Do not throw them away, but bring them to the shop.",
+  "You can do that every day except Sunday.",
+  "Luckily we have just got a second room."
  ]
 }

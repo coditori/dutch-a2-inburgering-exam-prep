@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c87a3160">
-<script src="../shared/thema.js?v=c87a3160"></script>
-<link rel="stylesheet" href="schrijven.css?v=c87a3160">
+<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
+<script src="../shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="schrijven.css?v=e4db5c2e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -41,11 +41,11 @@
   </div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: both e-mail frames from memory by hand, and a full set on paper in under 35 minutes with all points answered.">Klaar voor het examen: u schrijft de twee kaders uit het hoofd met de hand, en u maakt een set op papier in 35 minuten met alle punten.</p>
 </main>
-<script src="../shared/woorden.js?v=c87a3160"></script>
-<script src="../shared/srs.js?v=c87a3160"></script>
-<script src="../shared/audio.js?v=c87a3160"></script>
-<script src="../shared/app.js?v=c87a3160"></script>
-<script src="schrijven.js?v=c87a3160"></script>
+<script src="../shared/woorden.js?v=e4db5c2e"></script>
+<script src="../shared/srs.js?v=e4db5c2e"></script>
+<script src="../shared/audio.js?v=e4db5c2e"></script>
+<script src="../shared/app.js?v=e4db5c2e"></script>
+<script src="schrijven.js?v=e4db5c2e"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -57,6 +57,7 @@
     document.querySelectorAll('#duo a').forEach((a) => { a.href = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp'; a.rel = 'noopener'; a.dataset.tel = 'uit.duo'; a.lastChild.textContent = 'op inburgeren.nl'; });
   });
   const TREDE = { 1: 'Trede 1: woorden, zinnen, uw gegevens', 2: 'Trede 2: een zin bouwen', 3: 'Trede 3: e-mail en korte tekst', 4: 'Trede 4: examen op papier' };
+  const TREDE_EN = { 1: 'words, sentences, your details', 2: 'build a sentence', 3: 'e-mail and short text', 4: 'exam on paper' }; // de hulp bij de naam van een trede
   const [lessen, toetsen] = await Promise.all([Schrijven.json('lessons/index.json'), Schrijven.json('toets/index.json').catch(() => [])]);
   const P = Schrijven.P;
   const eerste = lessen.find((l, i) => !Schrijven.gehaald(l.id) && Schrijven.isOpen(lessen, i));
@@ -67,11 +68,11 @@
     ...App.sectieKop('schrijven'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', {}, `${lessen.filter((l) => Schrijven.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
-  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''),
+  document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
-      return { label: l.id, titel: l.titel, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Schrijven.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+      return { label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Schrijven.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();
 })();

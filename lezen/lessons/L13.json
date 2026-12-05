@@ -2,6 +2,7 @@
  "id": "L13",
  "trede": 2,
  "titel": "Een briefje op de tafel",
+ "titel_en": "A note on the table",
  "soort": "tekst",
  "woorden": [
   {
@@ -84,7 +85,8 @@
       "op de tafel",
       "bij oma"
      ],
-     "b": "Je eten staat in de koelkast."
+     "b": "Je eten staat in de koelkast.",
+     "b_en": "Your food is in the fridge."
     },
     {
      "v": "Wat moet Daan meenemen als hij naar buiten gaat?",
@@ -93,7 +95,8 @@
       "zijn eten",
       "zijn telefoon"
      ],
-     "b": "Vergeet je sleutel niet als je naar buiten gaat!"
+     "b": "Vergeet je sleutel niet als je naar buiten gaat!",
+     "b_en": "Do not forget your key when you go out!"
     }
    ]
   },
@@ -115,7 +118,8 @@
       "alleen de kinderen",
       "alleen de familie"
      ],
-     "b": "Iedereen mag komen, ook de kinderen."
+     "b": "Iedereen mag komen, ook de kinderen.",
+     "b_en": "Everyone may come, the children too."
     },
     {
      "v": "Waar is het feest?",
@@ -124,7 +128,8 @@
       "in de straat",
       "in het park"
      ],
-     "b": "Het feest begint om drie uur in de tuin."
+     "b": "Het feest begint om drie uur in de tuin.",
+     "b_en": "The party starts at three o'clock in the garden."
     }
    ]
   },
@@ -145,7 +150,8 @@
       "Noor",
       "Sam"
      ],
-     "b": "Misschien heeft Eva een andere sleutel van het huis."
+     "b": "Misschien heeft Eva een andere sleutel van het huis.",
+     "b_en": "Maybe Eva has another key to the house."
     }
    ]
   }
@@ -154,5 +160,10 @@
   "Je eten staat in de {koelkast}.",
   "{Iedereen} mag komen, ook de kinderen.",
   "Ik heb {alleen} de sleutel van de auto."
+ ],
+ "onthoud_en": [
+  "Your food is in the fridge.",
+  "Everyone may come, the children too.",
+  "I only have the car key."
  ]
 }

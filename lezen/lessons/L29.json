@@ -2,6 +2,7 @@
  "id": "L29",
  "trede": 3,
  "titel": "Een brief van de woningcorporatie",
+ "titel_en": "A letter from the housing association",
  "soort": "tekst",
  "woorden": [
   {
@@ -92,7 +93,8 @@
       "haar zoon vragen om de deur open te doen",
       "niets: de monteur heeft een sleutel"
      ],
-     "b": "Er moet iemand van 18 jaar of ouder aanwezig zijn."
+     "b": "Er moet iemand van 18 jaar of ouder aanwezig zijn.",
+     "b_en": "Someone aged 18 or older must be present."
     },
     {
      "v": "Hoeveel betaalt mevrouw Bakker voor de reparatie als zij thuis is?",
@@ -101,7 +103,8 @@
       "€ 25",
       "€ 9"
      ],
-     "b": "De reparatie duurt ongeveer een uur en is gratis."
+     "b": "De reparatie duurt ongeveer een uur en is gratis.",
+     "b_en": "The repair takes about an hour and is free."
     }
    ]
   },
@@ -132,7 +135,8 @@
       "binnen twee weken",
       "op dinsdag of donderdag"
      ],
-     "b": "Dan komt de monteur binnen één dag."
+     "b": "Dan komt de monteur binnen één dag.",
+     "b_en": "Then the repairman comes within one day."
     },
     {
      "sit": "Emma heeft haar sleutel verloren.",
@@ -142,7 +146,8 @@
       "de woningcorporatie",
       "de monteur"
      ],
-     "b": "een nieuwe sleutel laten maken als u uw sleutel verliest"
+     "b": "een nieuwe sleutel laten maken als u uw sleutel verliest",
+     "b_en": "having a new key made if you lose your key"
     },
     {
      "v": "Hoe vaak is er een spreekuur?",
@@ -151,7 +156,8 @@
       "elke dag",
       "één keer per maand"
      ],
-     "b": "twee keer per week"
+     "b": "twee keer per week",
+     "b_en": "twice a week"
     }
    ]
   }
@@ -160,5 +166,10 @@
   "De kraan in de keuken {lekt}.",
   "Er moet iemand van 18 jaar of ouder {aanwezig} zijn.",
   "De {monteur} komt tussen 8.00 en 12.00 uur."
+ ],
+ "onthoud_en": [
+  "The tap in the kitchen is leaking.",
+  "Someone aged 18 or older must be present.",
+  "The repairman comes between 8.00 and 12.00."
  ]
 }

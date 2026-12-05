@@ -2,6 +2,7 @@
  "id": "L20",
  "trede": 2,
  "titel": "Het rooster van de cursus",
+ "titel_en": "The course schedule",
  "soort": "tekst",
  "woorden": [
   {
@@ -86,7 +87,8 @@
       "Peter",
       "Peter en Fatima"
      ],
-     "b": "woensdag | 9.00 - 11.30 uur | 5 | Fatima"
+     "b": "woensdag | 9.00 - 11.30 uur | 5 | Fatima",
+     "b_en": "Wednesday | 9.00 to 11.30 | 5 | Fatima"
     },
     {
      "v": "Wanneer is de les in de middag?",
@@ -95,7 +97,8 @@
       "op maandag",
       "op woensdag"
      ],
-     "b": "vrijdag | 13.00 - 15.00 uur | 2 | Peter"
+     "b": "vrijdag | 13.00 - 15.00 uur | 2 | Peter",
+     "b_en": "Friday | 13.00 to 15.00 | 2 | Peter"
     },
     {
      "v": "Wat doen de cursisten op vrijdag?",
@@ -104,7 +107,8 @@
       "Zij krijgen een nieuw boek.",
       "Zij hebben geen les."
      ],
-     "b": "Op vrijdag maakt u een toets op de computer."
+     "b": "Op vrijdag maakt u een toets op de computer.",
+     "b_en": "On Friday you take a test on the computer."
     }
    ]
   },
@@ -126,7 +130,8 @@
       "de les van vrijdag",
       "de les van woensdag"
      ],
-     "b": "De les van maandag gaat niet door."
+     "b": "De les van maandag gaat niet door.",
+     "b_en": "The lesson on Monday is cancelled."
     },
     {
      "v": "Wat doen de cursisten thuis?",
@@ -135,7 +140,8 @@
       "een toets maken",
       "de docent bellen"
      ],
-     "b": "Maak thuis het huiswerk van les 6."
+     "b": "Maak thuis het huiswerk van les 6.",
+     "b_en": "Do the homework for lesson 6 at home."
     }
    ]
   }
@@ -144,5 +150,10 @@
   "De les van maandag gaat niet {door}.",
   "Op vrijdag maakt u een {toets} op de computer.",
   "Neem elke les uw boek en uw {huiswerk} mee."
+ ],
+ "onthoud_en": [
+  "The lesson on Monday is cancelled.",
+  "On Friday you take a test on the computer.",
+  "Bring your book and your homework to every lesson."
  ]
 }

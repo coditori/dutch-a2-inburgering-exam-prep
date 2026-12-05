@@ -3,156 +3,182 @@
   "id": "P01",
   "trede": 1,
   "titel": "Zeg na: ui en eu",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Repeat: ui and eu"
  },
  {
   "id": "P02",
   "trede": 1,
   "titel": "Zeg na: ij, ei, ou en au",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Repeat: ij, ei, ou and au"
  },
  {
   "id": "P03",
   "trede": 1,
   "titel": "Zeg na: g en sch",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Repeat: g and sch"
  },
  {
   "id": "P04",
   "trede": 1,
   "titel": "Zeg na: uu, oe en lange woorden",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Repeat: uu, oe and long words"
  },
  {
   "id": "P05",
   "trede": 1,
   "titel": "Ik vind ... leuk en ik hou van ...",
-  "soort": ""
+  "soort": "",
+  "titel_en": "I like ... and I love ..."
  },
  {
   "id": "P06",
   "trede": 1,
   "titel": "Ik ... graag en ik ga het liefst ...",
-  "soort": ""
+  "soort": "",
+  "titel_en": "I like to ... and I most like to go ..."
  },
  {
   "id": "P07",
   "trede": 1,
   "titel": "... omdat het ... is en ik denk dat ...",
-  "soort": ""
+  "soort": "",
+  "titel_en": "... because it is ... and I think that ..."
  },
  {
   "id": "P08",
   "trede": 1,
   "titel": "Hoe vaak? En vier zinnen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "How often? And four sentences"
  },
  {
   "id": "P09",
   "trede": 2,
   "titel": "Waar? en Wanneer?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Where? and When?"
  },
  {
   "id": "P10",
   "trede": 2,
   "titel": "Wat?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "What?"
  },
  {
   "id": "P11",
   "trede": 2,
   "titel": "Waarom? Hoe? Hoe vaak?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Why? How? How often?"
  },
  {
   "id": "P12",
   "trede": 2,
   "titel": "Welke? Hoe lang? Ja of nee?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Which? How long? Yes or no?"
  },
  {
   "id": "P13",
   "trede": 2,
   "titel": "Boodschappen, weekend en het weer",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Shopping, the weekend and the weather"
  },
  {
   "id": "P14",
   "trede": 2,
   "titel": "Muziek, televisie en vakantie",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Music, television and holidays"
  },
  {
   "id": "P15",
   "trede": 2,
   "titel": "Werk, buren en reizen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Work, neighbours and travel"
  },
  {
   "id": "P16",
   "trede": 2,
   "titel": "Koken, kleding en het seizoen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Cooking, clothes and the season"
  },
  {
   "id": "P17",
   "trede": 3,
   "titel": "Eén plaatje: wie, waar, wat",
-  "soort": ""
+  "soort": "",
+  "titel_en": "One picture: who, where, what"
  },
  {
   "id": "P18",
   "trede": 3,
   "titel": "Eén plaatje: wat doet hij of zij?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "One picture: what is he or she doing?"
  },
  {
   "id": "P19",
   "trede": 3,
   "titel": "Eén plaatje: een probleem",
-  "soort": ""
+  "soort": "",
+  "titel_en": "One picture: a problem"
  },
  {
   "id": "P20",
   "trede": 3,
   "titel": "Eén plaatje: noem drie dingen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "One picture: name three things"
  },
  {
   "id": "P21",
   "trede": 3,
   "titel": "Twee plaatjes: kies en zeg waarom",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two pictures: choose and say why"
  },
  {
   "id": "P22",
   "trede": 3,
   "titel": "Twee plaatjes: wonen, werken en leren",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two pictures: living, working and learning"
  },
  {
   "id": "P23",
   "trede": 3,
   "titel": "Twee plaatjes: vrije tijd",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Two pictures: free time"
  },
  {
   "id": "P24",
   "trede": 4,
   "titel": "Drie plaatjes: spullen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Three pictures: things"
  },
  {
   "id": "P25",
   "trede": 4,
   "titel": "Drie plaatjes: wat doet hij of zij?",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Three pictures: what is he or she doing?"
  },
  {
   "id": "P26",
   "trede": 4,
   "titel": "Alles door elkaar: acht vragen",
-  "soort": ""
+  "soort": "",
+  "titel_en": "Everything mixed: eight questions"
  }
 ]

@@ -2,6 +2,7 @@
  "id": "L03",
  "trede": 1,
  "titel": "Eten en drinken",
+ "titel_en": "Food and drink",
  "soort": "plaatje",
  "woorden": [
   {
@@ -67,6 +68,9 @@
    "tekst": [
     "Ik eet brood met kaas."
    ],
+   "tekst_en": [
+    "I eat bread with cheese."
+   ],
    "vragen": [
     {
      "o": [
@@ -81,6 +85,9 @@
    "soort": "zin",
    "tekst": [
     "Het kind drinkt melk."
+   ],
+   "tekst_en": [
+    "The child drinks milk."
    ],
    "vragen": [
     {
@@ -97,6 +104,9 @@
    "tekst": [
     "De vrouw drinkt thee en de man drinkt koffie."
    ],
+   "tekst_en": [
+    "The woman drinks tea and the man drinks coffee."
+   ],
    "vragen": [
     {
      "o": [
@@ -111,6 +121,9 @@
    "soort": "zin",
    "tekst": [
     "Wij kopen fruit in de supermarkt."
+   ],
+   "tekst_en": [
+    "We buy fruit in the supermarket."
    ],
    "vragen": [
     {
@@ -127,6 +140,9 @@
    "tekst": [
     "Opa drinkt water en eet kaas."
    ],
+   "tekst_en": [
+    "Grandpa drinks water and eats cheese."
+   ],
    "vragen": [
     {
      "o": [
@@ -142,5 +158,10 @@
   "Ik eet {brood} met kaas.",
   "Het kind {drinkt} melk.",
   "Fruit is {gezond}."
+ ],
+ "onthoud_en": [
+  "I eat bread with cheese.",
+  "The child drinks milk.",
+  "Fruit is healthy."
  ]
 }
