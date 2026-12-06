@@ -1,6 +1,14 @@
 {
  "trede": 3,
  "na": "8-geschiedenis",
+ "vraagzinnen": {
+  "provincie": "Klik op de provincie {naam}.",
+  "stad": "Klik op de stad {naam}.",
+  "buur": "Klik op {vraag}.",
+  "plek": "Klik op {vraag}.",
+  "hoofdstad": "Klik op de hoofdstad van {naam}.",
+  "paar": "{stad} is de hoofdstad van {provincie}."
+ },
  "namen": [
   "Groningen",
   "Friesland",
@@ -22,12 +30,31 @@
   "Maastricht",
   "Noordzee",
   "België",
-  "Duitsland"
+  "Duitsland",
+  "Leeuwarden",
+  "Assen",
+  "Zwolle",
+  "Lelystad",
+  "Arnhem",
+  "Haarlem",
+  "Middelburg",
+  "Bosch",
+  "Afsluitdijk",
+  "Deltawerken",
+  "s-Hertogenbosch"
  ],
  "provincies": [
   {
    "id": "groningen",
    "naam": "Groningen",
+   "hoofdstad": "groningen-stad",
+   "vraag_en": "Tap the province Groningen.",
+   "hoofdstad_vraag_en": "Tap the capital of Groningen.",
+   "hoofdstad_en": "Groningen is the capital of Groningen.",
+   "label": [
+    6.788,
+    53.09
+   ],
    "punten": [
     [
      6.2,
@@ -66,6 +93,14 @@
   {
    "id": "friesland",
    "naam": "Friesland",
+   "hoofdstad": "leeuwarden",
+   "vraag_en": "Tap the province Friesland.",
+   "hoofdstad_vraag_en": "Tap the capital of Friesland.",
+   "hoofdstad_en": "Leeuwarden is the capital of Friesland.",
+   "label": [
+    5.863,
+    52.943
+   ],
    "punten": [
     [
      5.35,
@@ -116,6 +151,14 @@
   {
    "id": "drenthe",
    "naam": "Drenthe",
+   "hoofdstad": "assen",
+   "vraag_en": "Tap the province Drenthe.",
+   "hoofdstad_vraag_en": "Tap the capital of Drenthe.",
+   "hoofdstad_en": "Assen is the capital of Drenthe.",
+   "label": [
+    6.625,
+    52.75
+   ],
    "punten": [
     [
      6.4,
@@ -158,6 +201,14 @@
   {
    "id": "overijssel",
    "naam": "Overijssel",
+   "hoofdstad": "zwolle",
+   "vraag_en": "Tap the province Overijssel.",
+   "hoofdstad_vraag_en": "Tap the capital of Overijssel.",
+   "hoofdstad_en": "Zwolle is the capital of Overijssel.",
+   "label": [
+    6.57,
+    52.297
+   ],
    "punten": [
     [
      5.8,
@@ -212,6 +263,14 @@
   {
    "id": "flevoland",
    "naam": "Flevoland",
+   "hoofdstad": "lelystad",
+   "vraag_en": "Tap the province Flevoland.",
+   "hoofdstad_vraag_en": "Tap the capital of Flevoland.",
+   "hoofdstad_en": "Lelystad is the capital of Flevoland.",
+   "label": [
+    5.602,
+    52.697
+   ],
    "punten": [
     [
      5.25,
@@ -246,6 +305,14 @@
   {
    "id": "gelderland",
    "naam": "Gelderland",
+   "hoofdstad": "arnhem",
+   "vraag_en": "Tap the province Gelderland.",
+   "hoofdstad_vraag_en": "Tap the capital of Gelderland.",
+   "hoofdstad_en": "Arnhem is the capital of Gelderland.",
+   "label": [
+    5.537,
+    51.857
+   ],
    "punten": [
     [
      5.5,
@@ -308,6 +375,14 @@
   {
    "id": "utrecht",
    "naam": "Utrecht",
+   "hoofdstad": "utrecht-stad",
+   "vraag_en": "Tap the province Utrecht.",
+   "hoofdstad_vraag_en": "Tap the capital of Utrecht.",
+   "hoofdstad_en": "Utrecht is the capital of Utrecht.",
+   "label": [
+    5.211,
+    52.21
+   ],
    "punten": [
     [
      4.8,
@@ -346,6 +421,14 @@
   {
    "id": "noord-holland",
    "naam": "Noord-Holland",
+   "hoofdstad": "haarlem",
+   "vraag_en": "Tap the province Noord-Holland.",
+   "hoofdstad_vraag_en": "Tap the capital of Noord-Holland.",
+   "hoofdstad_en": "Haarlem is the capital of Noord-Holland.",
+   "label": [
+    4.884,
+    52.69
+   ],
    "punten": [
     [
      4.5,
@@ -392,6 +475,14 @@
   {
    "id": "zuid-holland",
    "naam": "Zuid-Holland",
+   "hoofdstad": "denhaag",
+   "vraag_en": "Tap the province Zuid-Holland.",
+   "hoofdstad_vraag_en": "Tap the capital of Zuid-Holland.",
+   "hoofdstad_en": "Den Haag is the capital of Zuid-Holland.",
+   "label": [
+    4.558,
+    51.757
+   ],
    "punten": [
     [
      3.85,
@@ -438,6 +529,14 @@
   {
    "id": "zeeland",
    "naam": "Zeeland",
+   "hoofdstad": "middelburg",
+   "vraag_en": "Tap the province Zeeland.",
+   "hoofdstad_vraag_en": "Tap the capital of Zeeland.",
+   "hoofdstad_en": "Middelburg is the capital of Zeeland.",
+   "label": [
+    3.796,
+    51.323
+   ],
    "punten": [
     [
      3.37,
@@ -476,6 +575,14 @@
   {
    "id": "noord-brabant",
    "naam": "Noord-Brabant",
+   "hoofdstad": "denbosch",
+   "vraag_en": "Tap the province Noord-Brabant.",
+   "hoofdstad_vraag_en": "Tap the capital of Noord-Brabant.",
+   "hoofdstad_en": "'s-Hertogenbosch (Den Bosch) is the capital of Noord-Brabant.",
+   "label": [
+    4.775,
+    51.457
+   ],
    "punten": [
     [
      4.2,
@@ -526,6 +633,10 @@
   {
    "id": "limburg",
    "naam": "Limburg",
+   "hoofdstad": "maastricht",
+   "vraag_en": "Tap the province Limburg.",
+   "hoofdstad_vraag_en": "Tap the capital of Limburg.",
+   "hoofdstad_en": "Maastricht is the capital of Limburg.",
    "punten": [
     [
      5.95,
@@ -585,7 +696,12 @@
    "plek": [
     4.9,
     52.37
-   ]
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Amsterdam."
   },
   {
    "id": "rotterdam",
@@ -593,7 +709,12 @@
    "plek": [
     4.48,
     51.92
-   ]
+   ],
+   "label": [
+    -6,
+    8
+   ],
+   "vraag_en": "Tap the city Rotterdam."
   },
   {
    "id": "denhaag",
@@ -601,7 +722,12 @@
    "plek": [
     4.3,
     52.08
-   ]
+   ],
+   "label": [
+    -6,
+    4
+   ],
+   "vraag_en": "Tap the city Den Haag."
   },
   {
    "id": "utrecht-stad",
@@ -609,7 +735,12 @@
    "plek": [
     5.12,
     52.09
-   ]
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Utrecht."
   },
   {
    "id": "groningen-stad",
@@ -617,7 +748,8 @@
    "plek": [
     6.57,
     53.22
-   ]
+   ],
+   "vraag_en": "Tap the city Groningen."
   },
   {
    "id": "eindhoven",
@@ -625,7 +757,12 @@
    "plek": [
     5.47,
     51.44
-   ]
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Eindhoven."
   },
   {
    "id": "maastricht",
@@ -633,7 +770,113 @@
    "plek": [
     5.69,
     50.85
-   ]
+   ],
+   "vraag_en": "Tap the city Maastricht."
+  },
+  {
+   "id": "leeuwarden",
+   "naam": "Leeuwarden",
+   "plek": [
+    5.8,
+    53.2
+   ],
+   "label": [
+    0,
+    -8
+   ],
+   "vraag_en": "Tap the city Leeuwarden."
+  },
+  {
+   "id": "assen",
+   "naam": "Assen",
+   "plek": [
+    6.56,
+    52.99
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Assen."
+  },
+  {
+   "id": "zwolle",
+   "naam": "Zwolle",
+   "plek": [
+    6.09,
+    52.51
+   ],
+   "label": [
+    4,
+    14
+   ],
+   "vraag_en": "Tap the city Zwolle."
+  },
+  {
+   "id": "lelystad",
+   "naam": "Lelystad",
+   "plek": [
+    5.47,
+    52.52
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Lelystad."
+  },
+  {
+   "id": "arnhem",
+   "naam": "Arnhem",
+   "plek": [
+    5.9,
+    51.98
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Arnhem."
+  },
+  {
+   "id": "haarlem",
+   "naam": "Haarlem",
+   "plek": [
+    4.64,
+    52.38
+   ],
+   "label": [
+    -6,
+    4
+   ],
+   "vraag_en": "Tap the city Haarlem."
+  },
+  {
+   "id": "middelburg",
+   "naam": "Middelburg",
+   "plek": [
+    3.61,
+    51.5
+   ],
+   "label": [
+    6,
+    4
+   ],
+   "vraag_en": "Tap the city Middelburg."
+  },
+  {
+   "id": "denbosch",
+   "naam": "'s-Hertogenbosch",
+   "plek": [
+    5.3,
+    51.69
+   ],
+   "ook": "Den Bosch",
+   "label": [
+    4,
+    16
+   ],
+   "vraag_en": "Tap the city 's-Hertogenbosch (Den Bosch)."
   }
  ],
  "buren": [
@@ -642,7 +885,7 @@
    "naam": "Noordzee",
    "vraag": "de Noordzee",
    "label": [
-    3.5,
+    3.6,
     52.8
    ],
    "punten": [
@@ -662,7 +905,8 @@
      2.6,
      50.65
     ]
-   ]
+   ],
+   "vraag_en": "Tap the North Sea."
   },
   {
    "id": "belgie",
@@ -733,7 +977,8 @@
      2.6,
      50.65
     ]
-   ]
+   ],
+   "vraag_en": "Tap Belgium."
   },
   {
    "id": "duitsland",
@@ -808,7 +1053,38 @@
      7.6,
      50.65
     ]
-   ]
+   ],
+   "vraag_en": "Tap Germany."
+  }
+ ],
+ "plekken": [
+  {
+   "id": "afsluitdijk",
+   "naam": "Afsluitdijk",
+   "vraag": "de Afsluitdijk",
+   "plek": [
+    5.2,
+    53.02
+   ],
+   "label": [
+    -7,
+    4
+   ],
+   "vraag_en": "Tap the Afsluitdijk."
+  },
+  {
+   "id": "deltawerken",
+   "naam": "Deltawerken",
+   "vraag": "de Deltawerken",
+   "plek": [
+    3.69,
+    51.65
+   ],
+   "label": [
+    7,
+    4
+   ],
+   "vraag_en": "Tap the Deltawerken."
   }
  ]
 }

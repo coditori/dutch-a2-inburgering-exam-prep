@@ -1,6 +1,6 @@
 {
  "id": "B",
- "versie": 2,
+ "versie": 3,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets B",
@@ -50,7 +50,6 @@
   "Zuid-Holland",
   "Noord-Holland",
   "Groningen",
-  "Gouden",
   "Sven",
   "DigiD",
   "UWV",
@@ -90,7 +89,6 @@
   "Tom",
   "Sara",
   "Rik",
-  "Spanje",
   "Duitsland",
   "IJsselmeer",
   "Afsluitdijk",
@@ -115,30 +113,34 @@
  "vragen": [
   {
    "thema": "geschiedenis",
-   "v": "Wanneer was de grote overstroming in Zeeland?",
+   "eindterm": "5.1.1",
+   "v": "Wanneer was de Watersnoodramp in Zeeland?",
    "o": [
     "In 1953.",
-    "In 1648.",
+    "In 1932.",
     "In 1945."
    ],
-   "w": "In 1953 was de grote overstroming. Daarna zijn de Deltawerken gebouwd.",
+   "w": "In de nacht van 31 januari op 1 februari 1953 braken veel dijken. Meer dan 1800 mensen stierven. Daarna bouwde Nederland de Deltawerken.",
    "beeld": "🌊",
    "foto": "Flooded farmland with only rooftops and treetops above the water under a grey sky."
   },
   {
    "thema": "geschiedenis",
-   "v": "Met welk land had Nederland tachtig jaar oorlog?",
+   "eindterm": "5.1.2",
+   "sit": "Ilse bezoekt in Amsterdam het huis van Anne Frank.",
+   "v": "Waarom zat Anne Frank daar in de oorlog verstopt?",
    "o": [
-    "Spanje",
-    "Engeland",
-    "Duitsland"
+    "Omdat zij Joods was.",
+    "Omdat zij ziek was.",
+    "Omdat zij geen werk had."
    ],
-   "w": "De oorlog met Spanje was van 1568 tot 1648.",
-   "beeld": "🗺️",
-   "foto": "Old cannons stand on the grassy walls of a star-shaped fortress town surrounded by a moat."
+   "w": "Anne Frank was Joods. In de oorlog zijn meer dan 100.000 Joden uit Nederland vermoord. Anne zat met haar familie verstopt in het Achterhuis. Daar schreef zij haar dagboek.",
+   "beeld": "📖",
+   "foto": "An old narrow canal house in Amsterdam seen from across the water, with tall windows and bicycles parked along the quay."
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.1",
    "v": "Wat is het IJsselmeer?",
    "o": [
     "Een groot meer dat vroeger zee was.",
@@ -151,6 +153,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.2.1",
    "v": "In welke provincie ligt Maastricht?",
    "o": [
     "In Limburg.",
@@ -163,6 +166,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "v": "Wat gebeurde er op 5 mei 1945?",
    "o": [
     "De bevrijding van Nederland.",
@@ -175,6 +179,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.2.2",
    "sit": "Juul betaalt elke maand een bedrag voor energie. Na een jaar krijgt zij de jaarrekening.",
    "v": "Wat kan er dan gebeuren?",
    "o": [
@@ -188,6 +193,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.1.2",
    "sit": "Daan woont in een huurwoning. Hij wil een muur weghalen.",
    "v": "Wat moet hij eerst doen?",
    "o": [
@@ -201,6 +207,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.1.3",
    "sit": "Mees staat al drie jaar op de wachtlijst voor een sociale huurwoning. Door een ziekte kan hij niet meer in zijn huis wonen.",
    "v": "Wat kan hij aanvragen?",
    "o": [
@@ -214,6 +221,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.3",
    "v": "Wat is een rechtsstaat?",
    "o": [
     "Een land waar niemand boven de wet staat.",
@@ -226,6 +234,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "5.2.1",
    "v": "Hoeveel provincies heeft Nederland?",
    "o": [
     "Twaalf.",
@@ -238,6 +247,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.4",
    "sit": "Zoë is 19 jaar en heeft een Nederlands paspoort. Zij wil in de gemeenteraad komen.",
    "v": "Mag dat?",
    "o": [
@@ -251,6 +261,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "v": "Wie is het staatshoofd van Nederland?",
    "o": [
     "De koning.",
@@ -263,6 +274,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.2",
    "sit": "Nederland is lid van de Europese Unie.",
    "v": "Met welk geld betaalt u in de meeste landen van de Europese Unie?",
    "o": [
@@ -276,6 +288,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Vera werkt drie dagen per week.",
    "v": "Hoe heet dat?",
    "o": [
@@ -289,6 +302,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.3",
    "sit": "Koen werkt zonder contract. Hij krijgt het geld in de hand en betaalt geen belasting.",
    "v": "Mag dat?",
    "o": [
@@ -302,6 +316,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Nina wordt ziek. Zij kan vandaag niet werken.",
    "v": "Wat doet zij als eerste?",
    "o": [
@@ -315,6 +330,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.7",
    "sit": "Thijs is 67 jaar en stopt met werken.",
    "v": "Welk geld krijgt hij van de overheid?",
    "o": [
@@ -328,6 +344,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.2",
    "sit": "Fleur ziet een vacature en wil solliciteren.",
    "v": "Wat stuurt zij meestal?",
    "o": [
@@ -341,6 +358,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.2",
    "sit": "In het bedrijf van Milan werken 80 mensen. De werknemers willen meepraten over de plannen van het bedrijf.",
    "v": "Waar kan dat?",
    "o": [
@@ -354,6 +372,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "2.2.1",
    "sit": "Saar werkt als vrijwilliger in het buurthuis.",
    "v": "Krijgt zij loon?",
    "o": [
@@ -367,6 +386,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.4",
    "sit": "Ruben heeft een diploma uit een ander land. Hij wil weten wat het diploma in Nederland waard is.",
    "v": "Wie kan dat controleren?",
    "o": [
@@ -380,6 +400,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.2",
    "sit": "Het identiteitsbewijs van Fenna is gestolen.",
    "v": "Wat doet zij?",
    "o": [
@@ -393,6 +414,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.3.2",
    "sit": "Guus kan een rekening van de Belastingdienst niet in één keer betalen.",
    "v": "Wat kan hij vragen?",
    "o": [
@@ -406,6 +428,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.4",
    "sit": "Lieke wil een grote garage in haar tuin bouwen.",
    "v": "Wat heeft zij misschien nodig van de gemeente?",
    "o": [
@@ -419,6 +442,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.6.1",
    "sit": "Een andere auto rijdt tegen de auto van Joep. Joep heeft schade.",
    "v": "Wie betaalt meestal de schade?",
    "o": [
@@ -432,6 +456,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.6.1",
    "sit": "Yara gaat een maand op vakantie naar een ander land. Zij wil verzekerd zijn als zij daar haar tas verliest.",
    "v": "Welke verzekering is handig?",
    "o": [
@@ -445,6 +470,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.3",
    "sit": "Bas krijgt een brief van de IND.",
    "v": "Wat doet de IND?",
    "o": [
@@ -458,6 +484,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "7.2.5",
    "sit": "Maud wil weten welke gegevens de gemeente over haar heeft.",
    "v": "Mag zij die zien?",
    "o": [
@@ -471,6 +498,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.2.1",
    "v": "Tot hoeveel jaar hebben ouders het gezag over hun kind?",
    "o": [
     "Tot 18 jaar.",
@@ -483,6 +511,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.4",
    "sit": "De dochter van Hanna is 8 jaar. Hanna werkt tot 18.00 uur.",
    "v": "Waar kan haar dochter na school naartoe?",
    "o": [
@@ -496,6 +525,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.3",
    "sit": "Stef is 16 jaar en heeft geen diploma. Hij wil stoppen met school.",
    "v": "Mag dat?",
    "o": [
@@ -509,6 +539,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.2",
    "sit": "De ouders van Lotte kiezen een school die bij hun geloof past.",
    "v": "Mag dat?",
    "o": [
@@ -522,6 +553,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.2.2",
    "sit": "Een buurvrouw van Olaf krijgt een baby.",
    "v": "Wat doen Nederlanders vaak?",
    "o": [
@@ -535,6 +567,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.4",
    "sit": "De ouders van Jip willen kiezen met wie hij later trouwt.",
    "v": "Wat zegt de Nederlandse wet?",
    "o": [
@@ -548,6 +581,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.1",
    "sit": "Kiki zit in de trein in een stiltecoupé.",
    "v": "Wat mag zij daar niet doen?",
    "o": [
@@ -561,6 +595,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.2",
    "sit": "Daan heeft een recept. Het is nacht en zijn eigen apotheek is dicht. Hij heeft het medicijn nu nodig.",
    "v": "Waar kan hij naartoe?",
    "o": [
@@ -574,6 +609,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.1",
    "sit": "Maya is al weken heel verdrietig en kan niet slapen.",
    "v": "Met wie praat zij eerst?",
    "o": [
@@ -587,6 +623,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.4.1",
    "sit": "Tom gaat naar de fysiotherapeut. Dat zit niet in zijn basisverzekering.",
    "v": "Welke verzekering betaalt dit misschien?",
    "o": [
@@ -600,6 +637,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.4",
    "sit": "De baby van Sara krijgt een prik tegen ziektes.",
    "v": "Waar krijgt de baby die?",
    "o": [
@@ -613,6 +651,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.1",
    "sit": "Rik krijgt op het werk iets in zijn oog. Het doet veel pijn en hij ziet bijna niets.",
    "v": "Wat doet hij?",
    "o": [

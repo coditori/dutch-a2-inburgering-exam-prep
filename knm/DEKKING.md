@@ -1,4 +1,105 @@
-# KNM coverage check: study pack vs. site
+# KNM coverage: DUO's end terms, the lessons and the practice exams
+
+The table below lists every end term of DUO's eindtermen KNM 2024 (Staatscourant 2024, 15802; the codes and short labels
+are in `knm/eindtermen.json`): the paragraphs of the KleurRijker book (TaalCompleet KNM, 2025) that treat it (numbers only),
+the site theme and the steps of its lesson that teach it (a words, b weetjes, c situaties, d meer), and the questions of
+Toets A to D that ask it (`eindterm` in `knm/toets/*.json`). What the lessons teach is kept in `knm/dekking.json`.
+`python3 tools/dekking.py --schrijf` writes the table; `python3 tools/controleer_knm.py` fails when it is out of date or
+when a taught end term is asked by no question.
+
+<!-- dekking: begin -->
+| End term | Book | Site theme and steps | Questions |
+|---|---|---|---|
+| 1.1.1 Werk en eigen inkomen: de MAP of een opleiding bereidt u voor | 5.2 | 3-werk: b | C14 |
+| 1.1.2 Werk zoeken: netwerk, vacatures, uitzendbureau, brief, cv, gesprek | 5.2, 5.3 | 3-werk: d | B18, D8 |
+| 1.1.3 Welk beroep past bij uw opleiding en ervaring | 5.1, 5.3 | 3-werk: d | C21 |
+| 1.1.4 Een diploma of ervaring uit het buitenland laten waarderen | 5.1 | 3-werk: d | B21, C19 |
+| 1.1.5 Waarom (verder) leren belangrijk is | 5.1 | 3-werk: a, d | A21 |
+| 1.1.6 Eisen van een werkgever, ook taal en communicatie | 5.2 | 3-werk: c | D6 |
+| 1.1.7 UWV en gemeente: hulp bij werk, uitkering en toeslagen | 5.8 | 3-werk: b, c, d | A18, B17, C15, D1, D9 |
+| 1.1.8 Rechten en plichten met een uitkering | 5.8 | 3-werk: c, d | C20 |
+| 1.2.1 Het arbeidscontract: uren, loon, verlof, ziekte, cao, soorten contract | 5.4 | 3-werk: b, c, d | A16, A17, A19, A20, B14, B16, D2 |
+| 1.2.2 Meepraten op het werk: ondernemingsraad en vakbond | 5.6 | 3-werk: c, d | B19, C17, D3 |
+| 1.2.3 Premies en belasting gaan van het loon af | 5.5 | 3-werk: b, d | B15, C18 |
+| 1.3.1 Discriminatie op het werk mag niet: waar u hulp krijgt | 5.6 | 3-werk: c, d | A8, A24, C16, D4 |
+| 1.4.1 Een eigen bedrijf beginnen: inschrijven bij de KvK | 5.7 | 3-werk: b, c, d | A23, D5, D7 |
+| 2.1.1 Omgangsvormen verschillen per groep, streek en leeftijd | | not taught (see below) | B35 |
+| 2.1.2 Veel mensen in Nederland zeggen het direct | 4.2, 5.4 | 6-omgangsvormen: b, c | C29 |
+| 2.1.3 Een afspraak maken, op tijd komen en op tijd afzeggen | 3.1, 3.4 | 6-omgangsvormen: b, c | A6 |
+| 2.1.4 Vormen van samenwonen: huwelijk, partnerschap, ook van twee mannen of twee vrouwen | 2.1 | 6-omgangsvormen: b, d | B34, C27 |
+| 2.1.5 Feestdagen en herdenkingen | 4.4 | 6-omgangsvormen: b, d | C28, D34 |
+| 2.2.1 Verenigingen en vrijwilligerswerk | 5.6 | 6-omgangsvormen: c, d | B20 |
+| 2.2.2 Gewoonten bij verjaardag, geboorte, diploma, huwelijk en overlijden | 3.5 | 6-omgangsvormen: c | B33, D35 |
+| 3.1.1 Het eerste huis via de gemeente, het huurcontract | 2.2, 2.3 | 2-wonen: b, c | D19 |
+| 3.1.2 Rechten van een huurder, hulp bij een probleem met de verhuurder | 2.3 | 2-wonen: b, d | A25, B7, C36 |
+| 3.1.3 Een ander huis zoeken: sociale huur, vrije huur, kopen | 2.1, 2.2 | 2-wonen: b, c, d | A27, B8 |
+| 3.2.1 Energie, water en internet regelen: leverancier, meterstand, storing | 2.5 | 2-wonen: b, d | C35, D18 |
+| 3.2.2 De energierekening, besparen, vast of variabel contract | 2.5 | 2-wonen: d | B6 |
+| 3.3.1 Afval scheiden en ophalen | 2.6 | 2-wonen: d | A26, C37, D21 |
+| 4.1.1 De huisarts en de praktijkondersteuner: afspraak, tolk, geheimhouding | 3.1 | 1-gezondheid: b, c | B37, B40, C10 |
+| 4.1.2 Apotheek met recept, drogist zonder recept | 3.3 | 1-gezondheid: c, d | A1, B36 |
+| 4.1.3 Een tandarts kiezen en vaak gaan | 3.4 | 1-gezondheid: d | C9 |
+| 4.1.4 Zorg bij zwangerschap en geboorte, het consultatiebureau | 3.5 | 1-gezondheid: b, c, d | A5, B39, D24 |
+| 4.2.1 De huisarts verwijst naar een specialist of de ggz | 3.2 | 1-gezondheid: b, d | C13 |
+| 4.3.1 De huisartsenpost 's avonds en in het weekend | 3.1 | 1-gezondheid: b, c | C8 |
+| 4.3.2 112 bellen bij levensgevaar | 3.1 | 1-gezondheid: b, c | D22 |
+| 4.4.1 De zorgverzekering: basis, aanvulling, eigen risico | 3.6 | 1-gezondheid: b, d | A2, A3, B38, D23 |
+| 4.4.2 Zorgkosten terugvragen | 3.6 | 1-gezondheid: a, d | C11 |
+| 4.4.3 Veel zorgpapieren zijn digitaal | | not taught (see below) | not asked |
+| 4.4.4 DigiD voor de zorg, en waar u hulp krijgt | 3.6 | 1-gezondheid: d | D26 |
+| 4.5.1 Het loket van de gemeente of het wijkteam: hulp bij schulden, eenzaamheid, thuis | 6.4 | 1-gezondheid: d; 5-instanties: d | A4, D25 |
+| 5.1.1 Het verleden: handel in de zeventiende eeuw, kolonies en slavernij, water, Wilhelmus, vlag | 1.2, 1.3, 1.4 | 8-geschiedenis: b, d | A35, B1, B3, C32, D37, D40 |
+| 5.1.2 Tweede Wereldoorlog, Holocaust, 4 en 5 mei, migratie, EU en NAVO, vrijheid | 1.5, 1.6 | 8-geschiedenis: b, d; 7-staatsinrichting: d | A32, B2, B5, C30, C31, C34, D38 |
+| 5.2.1 Amsterdam, Den Haag, de provincies en uw eigen regio | 1.1 | 8-geschiedenis: b, d | A33, A34, B4, B10, D39 |
+| 5.2.2 Het openbaar vervoer en kaartjes | 1.1 | 8-geschiedenis: b, c, d | C33 |
+| 6.1.1 Digitaal contact met de overheid: BSN en DigiD veilig gebruiken | 6.1, 6.3 | 5-instanties: b, d | A12, C2, D29 |
+| 6.1.2 Organisaties die helpen: Nibud, schuldhulp, voedselbank, GGD, Juridisch Loket | 6.4 | 5-instanties: b, d | A7 |
+| 6.2.1 Veranderingen in het gezin doorgeven aan de gemeente (BRP) | 6.1 | 5-instanties: b, d | C1, D33 |
+| 6.2.2 Verblijfsvergunning, paspoort en rijbewijs aanvragen | 6.1 | 5-instanties: c, d | A9, B22 |
+| 6.2.3 Verblijfsvergunning en naturalisatie: waar u informatie vindt | 6.1 | 5-instanties: b, c, d | A15, B27, C4, D27 |
+| 6.2.4 Belastingen van de gemeente | 2.4, 6.1 | 2-wonen: d | B24 |
+| 6.3.1 Loonstrook en jaaropgave: bruto en netto | 5.5 | 3-werk: b, d | A14, A22 |
+| 6.3.2 Belastingaangifte, en waar de belasting voor is | 6.3 | 5-instanties: d | B23, D30 |
+| 6.3.3 Toeslagen en kinderbijslag aanvragen en wijzigingen doorgeven | 4.6, 6.3 | 5-instanties: b, c; 4-onderwijs: b, d | A10, C5 |
+| 6.4.1 De politie: taken, aangifte, legitimatieplicht | 6.2 | 5-instanties: b, d | A13, D32 |
+| 6.5.1 Bezwaar maken tegen de overheid, de ombudsman | 6.4 | 5-instanties: b, c | A11, C6 |
+| 6.5.2 Een advocaat of het Juridisch Loket | 6.4 | 5-instanties: b, c, d | D31 |
+| 6.6.1 Verzekeringen: verplicht of verstandig | 2.4 | 2-wonen: b, c, d | A28, B25, B26, C7, D20, D28 |
+| 7.1.1 De staat: koning, parlement, regering, minister-president, drie bestuurslagen | 7.1, 7.2 | 7-staatsinrichting: b, d | A38, A40, B12, C22, D13, D14 |
+| 7.1.2 Nederland in de Europese Unie | 1.6 | 8-geschiedenis: d | B13 |
+| 7.1.3 Scheiding van machten: wetten maken, uitvoeren, rechtspreken | 7.3 | 7-staatsinrichting: c, d | A39, B9 |
+| 7.1.4 Stemrecht en verkiezingen | 7.2 | 7-staatsinrichting: b, c, d | A36, B11, C23, D15 |
+| 7.2.1 Vrouwen en mannen zijn gelijk voor de wet | 7.4 | 7-staatsinrichting: c; 3-werk: d | C26 |
+| 7.2.2 Vrijheid van meningsuiting en haar grenzen | 7.4 | 7-staatsinrichting: c, d | A37 |
+| 7.2.3 Vrijheid van godsdienst, de wet staat boven godsdienst | 7.4 | 7-staatsinrichting: d; 6-omgangsvormen: d | C24 |
+| 7.2.4 Gelijke behandeling, discriminatie melden | 7.4 | 7-staatsinrichting: b, c | D17 |
+| 7.2.5 Privacy: uw gegevens inzien en laten verbeteren | 7.4, 6.1 | 7-staatsinrichting: d | B28, C3 |
+| 7.2.6 Niemand mag u slaan of dwingen: geweld is strafbaar | 7.4 | 7-staatsinrichting: d; 6-omgangsvormen: b, d | D36 |
+| 7.2.7 Orgaandonatie: het Donorregister | 3.7 | 1-gezondheid: b, d | C12 |
+| 7.2.8 Vrouwen beslissen zelf over hun leven | 7.4 | 7-staatsinrichting: d | C25, D16 |
+| 8.1.1 Het onderwijs van 0 tot 18 jaar en ouder | 4.1, 4.3 | 4-onderwijs: b, c, d | A31 |
+| 8.1.2 Openbare en bijzondere scholen | 4.1 | 4-onderwijs: d | B32 |
+| 8.1.3 Leerplicht, kwalificatieplicht en schoolvakanties | 4.1, 4.4 | 4-onderwijs: b, d | B31, D10 |
+| 8.1.4 Voorschoolse educatie en kinderopvang, en wat ze kosten | 4.1, 4.6 | 4-onderwijs: b, c, d | A29, B30 |
+| 8.1.5 Seksuele voorlichting en diversiteit op school | 4.1 | 4-onderwijs: d | C38 |
+| 8.2.1 Ouders zijn verantwoordelijk voor hun kind | 4.5 | 4-onderwijs: d | B29 |
+| 8.2.2 Ouders helpen mee op school, oudergesprekken | 4.2 | 4-onderwijs: d | A30 |
+| 8.2.3 Hulp bij opvoeden, jeugdbescherming | 4.5 | 4-onderwijs: b, d | D12 |
+| 8.3.1 Wat school kost | 4.6 | 4-onderwijs: b, d | C39 |
+| 8.3.2 Hulp bij schoolkosten | 4.6 | 4-onderwijs: d | D11 |
+| 8.3.3 Studiefinanciering bij DUO | 4.6 | 4-onderwijs: b, c | C40 |
+
+### Not taught by the lessons, and why
+
+- 2.1.1 Omgangsvormen verschillen per groep, streek en leeftijd: Geen les leert dat omgangsvormen verschillen per groep, streek of leeftijd, of hoe u dat uitzoekt; de lessen geven de gewoonten zelf (thema Omgangsvormen).
+- 4.4.3 Veel zorgpapieren zijn digitaal: Geen les leert in het algemeen dat veel van de zorg online wordt geregeld; de les leert alleen DigiD voor de zorg (4.4.4).
+
+### Taught, not asked yet
+
+- none
+<!-- dekking: eind -->
+
+## The old comparison (November 2026): study pack vs. site
 
 Compared: the 8 lesson .docx files in `~/Downloads/Inburgering.com/` (Dutch text, read in full) against `knm/themes/*.json` (woorden, weetjes, situaties) and `knm/toets/A.json` + `B.json`.
 

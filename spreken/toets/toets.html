@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=4aa41a2f">
-<script src="../../shared/thema.js?v=4aa41a2f"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=4aa41a2f">
+<link rel="stylesheet" href="../../shared/app.css?v=94337c36">
+<script src="../../shared/thema.js?v=94337c36"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=94337c36">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=4aa41a2f"></script>
-<script src="../../shared/srs.js?v=4aa41a2f"></script>
-<script src="../../shared/audio.js?v=4aa41a2f"></script>
-<script src="../../shared/app.js?v=4aa41a2f"></script>
-<script src="../../spreken/stilte.js?v=4aa41a2f"></script>
-<script src="../../spreken/spreken.js?v=4aa41a2f"></script>
+<script src="../../shared/woorden.js?v=94337c36"></script>
+<script src="../../shared/srs.js?v=94337c36"></script>
+<script src="../../shared/audio.js?v=94337c36"></script>
+<script src="../../shared/app.js?v=94337c36"></script>
+<script src="../../spreken/stilte.js?v=94337c36"></script>
+<script src="../../spreken/spreken.js?v=94337c36"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -295,7 +295,7 @@
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart midden' },
       ...App.cijferBlok(score, TOTAAL, 'punten', { map: 'spreken', zelf: true, eerder: (Spreken.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('spreken', r.score, r.totaal || TOTAAL)) }),
-      el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} minuten. Groen: een vraag met 7 of meer punten en een goed antwoord.`),
+      el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} ${Math.floor(stand.sec / 60) === 1 ? 'minuut' : 'minuten'}. Groen: een vraag met 7 of meer punten en een goed antwoord.`),
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: goedGenoeg(i) ? 'goed' : 'fout', disabled: true, title: `${puntenVan(i)} van 12 punten` }, String(i + 1)))),
       App.perSoort([1, 2, 3, 4].map((d) => ({ naam: ONDERDEEL[d][0].replace(/^Onderdeel \d: /, ''), goed: vragen.filter((it, i) => it.deel === d && goedGenoeg(i)).length,
         totaal: vragen.filter((it) => it.deel === d).length, href: '../index.html', hrefNaam: 'Oefen dit in de lessen' })), 'Per onderdeel'),

@@ -260,6 +260,12 @@ input:disabled, textarea:disabled { opacity: .7; }
 .stappen-nav .knop { background: transparent; color: var(--accent); padding: 4px 12px; box-shadow: none; }
 .stappen-nav .knop:disabled { visibility: hidden; }
 @media (hover: hover) { .stappen-nav .knop:hover:not(:disabled) { background: var(--accent-zacht); color: var(--op-accent-zacht); box-shadow: none; filter: none; } }
+/* het teken "Begin opnieuw" (alleen in Schrijven): 44 px, met de hulp eronder als EN / FA aan staat */
+.stappen-nav .rond.opnieuw { width: calc(44px * var(--schaal, 1)); height: calc(44px * var(--schaal, 1)); background: transparent; color: var(--accent); }
+body.en .stappen-nav .rond.opnieuw[data-en] { width: auto; min-width: calc(44px * var(--schaal, 1)); height: auto; min-height: calc(44px * var(--schaal, 1)); flex-direction: column; padding: 2px 6px; border-radius: 14px; line-height: 1.15; }
+body.en .stappen-nav .rond.opnieuw[data-en]::after { content: "(" attr(data-en) ")"; font-size: .75rem; white-space: nowrap; }
+body.en.fa .stappen-nav .rond.opnieuw[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
+@media (hover: hover) { .stappen-nav .rond.opnieuw:hover { background: var(--accent-zacht); color: var(--op-accent-zacht); } }
 /* vragen bij één tekst of fragment: 1 2 3, klik om terug te kijken. App.vraagKnoppen() */
 .vraagnav { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
 .vraagnav .raster { display: flex; flex-wrap: wrap; }
@@ -769,7 +775,7 @@ main .rond .icoon, #wpop .rond .icoon { width: calc(20px * var(--schaal, 1)); he
 
 /* melding met een knop ("Ongedaan maken", "Bekijk"): rustig van kleur, en de knop is te klikken */
 #toast.met-knop { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 20px; background: var(--tekst); color: var(--bg); }
-#toast.met-knop.aan { pointer-events: auto; }
+#toast.met-knop.aan .toast-knop { pointer-events: auto; } /* alleen de knop neemt een tik; de rest van de melding laat hem door naar de pagina */
 .toast-knop { flex: none; min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; display: inline-flex; align-items: center; }
 body.en #toast.met-knop [data-en]::after { color: inherit; opacity: .75; }
 .menu-tel { margin-inline-start: auto; padding: 0 9px; border-radius: 999px; background: var(--accent-zacht); color: var(--op-accent-zacht); font-size: .8rem; font-weight: 700; }
@@ -1053,6 +1059,16 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .voet-icoon.vlag-knop[aria-pressed="true"] .icoon { fill: currentColor; }
 /* de klok in het midden van de balk (zoals bij DUO); op een smal scherm gewoon in de rij */
 @media (min-width: 900px) { .kop .klok { position: absolute; left: 50%; transform: translateX(-50%); } }
+/* met hulp aan (EN / FA) op een smal scherm: de hulp van de klok klein onder de wekker en de tijd, en de klok nooit breder dan
+   9rem. Zo wordt de kop nooit breder dan de telefoon en blijven Volgende en de andere knoppen op het scherm.
+   Staat de tijd erin, dan maakt de hulp de klok niet breder dan de wekker met de tijd (contain): anders hield de titel
+   (Schrijven: Set A) op 375 px te weinig plek en brak midden in een woord. Zonder tijd bepaalt de hulp de breedte, zoals altijd. */
+@media (max-width: 899px) {
+  body.en .kop .klok[data-en] { flex-wrap: wrap; justify-content: center; column-gap: 6px; row-gap: 0; max-width: 9rem; padding-block: 2px; line-height: 1.2; }
+  body.en .kop .klok[data-en]::after { content: "(" attr(data-en) ")"; flex-basis: 100%; min-width: 0; text-align: center; font-size: .72rem; white-space: normal; }
+  body.en .kop .klok[data-en]:has(.klok-tijd:not(:empty))::after { contain: inline-size; }
+  body.en.fa .kop .klok[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
+}
 /* op een telefoon: geen volumeknop (de telefoon heeft eigen knoppen voor het volume) */
 @media (max-width: 560px) { .kop .volume { display: none; } }
 /* Mijn vragen: bewaren na een oefenexamen */
@@ -1166,7 +1182,7 @@ body:has(.voet) #toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   #pagina > .knoppen:last-child:has(> .knop:not([hidden])) > .knop:not(.licht):not(.tekst) { flex: 1 1 auto; }
   .stappen-nav > span { visibility: hidden; }
 }
-@media (max-width: 600px) { .stappen-nav:not(:has(.knop:not(:disabled))) { display: none; } }
+@media (max-width: 600px) { .stappen-nav:not(:has(.knop:not(:disabled), .opnieuw)) { display: none; } }
 /* het begin van een oefenexamen (App.toetsBegin): de feiten als blokjes met een teken */
 .toets-begin h2 { margin-top: 0; }
 .feiten { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }

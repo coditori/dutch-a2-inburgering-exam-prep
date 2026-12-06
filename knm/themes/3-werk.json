@@ -3,24 +3,28 @@
  "trede": 3,
  "titel": "Werk en inkomen",
  "titel_en": "Work and income",
- "max_nieuw": 22,
+ "max_nieuw": 30,
  "namen": [
-  "Peter",
   "Sara",
   "Tom",
   "Lena",
   "Karim",
   "Noor",
   "Daan",
-  "Mila",
   "Fatima",
   "Omar",
+  "Bilal",
+  "Ines",
+  "Emma",
+  "Yusuf",
+  "Lisa",
+  "Joost",
+  "Anouk",
   "UWV",
   "WW",
   "WW-uitkering",
   "AOW",
-  "AOW-leeftijd",
-  "KvK",
+  "KVK",
   "IDW",
   "Internationale",
   "Diplomawaardering",
@@ -29,23 +33,33 @@
   "WIA-uitkering",
   "Arbowet",
   "EVC",
-  "EVC-certificaat",
+  "EVC-aanbieder",
   "AOV",
-  "Emma",
-  "Yusuf",
-  "Sam",
-  "Lisa",
-  "SVB"
+  "SVB",
+  "MAP",
+  "B1",
+  "B1-route",
+  "Z-route",
+  "route",
+  "OR",
+  "Dienst",
+  "Toeslagen",
+  "College",
+  "Rechten",
+  "Mens",
+  "Discriminatie.nl",
+  "nl",
+  "cv"
  ],
  "woorden": [
   {
-   "nl": "het arbeidscontract",
+   "nl": "de arbeidsovereenkomst",
    "en": "employment contract",
    "beeld": "📝",
-   "zin": "In het {arbeidscontract} staan uw loon en uw werktijden.",
+   "zin": "U en uw werkgever tekenen samen de {arbeidsovereenkomst}.",
    "thema": "werk",
    "vormen": [
-    "arbeidscontracten"
+    "arbeidsovereenkomsten"
    ]
   },
   {
@@ -164,36 +178,6 @@
    "meer": true
   },
   {
-   "nl": "het re-integratiebedrijf",
-   "en": "reintegration company",
-   "beeld": "🔄💼",
-   "zin": "Een {re-integratiebedrijf} helpt mensen om weer werk te vinden.",
-   "thema": "werk",
-   "meer": true
-  },
-  {
-   "nl": "de toestemming",
-   "en": "permission",
-   "beeld": "👍",
-   "zin": "U hebt {toestemming} nodig van het UWV.",
-   "thema": "werk",
-   "meer": true
-  },
-  {
-   "nl": "accepteren",
-   "en": "to accept",
-   "beeld": "🤝",
-   "zin": "U moet het werk {accepteren}.",
-   "thema": "werk",
-   "vormen": [
-    "accepteer",
-    "accepteert",
-    "accepteerde",
-    "geaccepteerd"
-   ],
-   "meer": true
-  },
-  {
    "nl": "de zzp'er",
    "en": "self-employed person without staff",
    "beeld": "🧑‍🔧1️⃣",
@@ -205,31 +189,191 @@
    "meer": true
   },
   {
-   "nl": "laag",
-   "en": "low",
-   "beeld": "⬇️",
-   "zin": "Met een {laag} loon betaalt u minder belasting.",
+   "nl": "de jaaropgave",
+   "en": "annual statement of your wage",
+   "beeld": "🗓️🧾",
+   "zin": "Met de {jaaropgave} van uw werkgever doet u uw belastingaangifte.",
    "thema": "werk",
    "vormen": [
-    "lage",
-    "lager",
-    "laagste"
+    "jaaropgaven",
+    "jaaropgaves"
    ],
    "meer": true
   },
   {
-   "nl": "de verandering",
-   "en": "change",
-   "beeld": "🔀",
-   "zin": "Meld elke {verandering} bij het UWV.",
+   "nl": "de deeltijd",
+   "en": "part-time",
+   "beeld": "🕐",
+   "zin": "Veel mensen in Nederland werken in {deeltijd}: minder uren dan een hele week.",
+   "thema": "werk",
+   "meer": true
+  },
+  {
+   "nl": "het sollicitatiegesprek",
+   "en": "job interview",
+   "beeld": "🤝💬",
+   "zin": "In het {sollicitatiegesprek} mag u ook zelf vragen stellen.",
    "thema": "werk",
    "vormen": [
-    "veranderingen"
+    "sollicitatiegesprekken"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de vertrouwenspersoon",
+   "en": "confidential adviser",
+   "beeld": "🤫",
+   "zin": "Met de {vertrouwenspersoon} kunt u praten over problemen op uw werk.",
+   "thema": "werk",
+   "vormen": [
+    "vertrouwenspersonen"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het ondernemingsplan",
+   "en": "business plan",
+   "beeld": "📊",
+   "zin": "In een {ondernemingsplan} schrijft u op wat uw bedrijf gaat doen.",
+   "thema": "werk",
+   "vormen": [
+    "ondernemingsplannen"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het ervaringscertificaat",
+   "en": "certificate of experience (EVC)",
+   "beeld": "📜",
+   "zin": "Een {ervaringscertificaat} laat zien wat u kunt, ook zonder diploma.",
+   "thema": "werk",
+   "vormen": [
+    "ervaringscertificaten"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het talent",
+   "en": "talent",
+   "beeld": "🌟",
+   "zin": "Koken is mijn {talent}: daar ben ik heel goed in.",
+   "thema": "werk",
+   "vormen": [
+    "talenten"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de vaardigheid",
+   "en": "skill",
+   "beeld": "🛠️",
+   "zin": "Met een cursus leert u een nieuwe {vaardigheid}.",
+   "thema": "werk",
+   "vormen": [
+    "vaardigheden"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het beoordelingsgesprek",
+   "en": "performance review",
+   "beeld": "📋💬",
+   "zin": "In het {beoordelingsgesprek} praat uw baas met u over uw werk.",
+   "thema": "werk",
+   "vormen": [
+    "beoordelingsgesprekken"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de staking",
+   "en": "strike",
+   "beeld": "🪧",
+   "zin": "Bij een {staking} stoppen de werknemers een tijd met werken.",
+   "thema": "werk",
+   "vormen": [
+    "stakingen"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het netwerk",
+   "en": "network (people you know)",
+   "beeld": "🕸️",
+   "zin": "In uw {netwerk} hoort u vaak over werk.",
+   "thema": "werk",
+   "vormen": [
+    "netwerken"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de bijscholing",
+   "en": "further training",
+   "beeld": "📚",
+   "zin": "Met {bijscholing} leert u nieuwe dingen voor uw werk.",
+   "thema": "werk",
+   "meer": true
+  },
+  {
+   "nl": "onderhandelen",
+   "en": "to negotiate",
+   "beeld": "🤝",
+   "zin": "In het gesprek mag u over uw loon {onderhandelen}.",
+   "thema": "werk",
+   "vormen": [
+    "onderhandel",
+    "onderhandelt",
+    "onderhandelde",
+    "onderhandelden",
+    "onderhandeld"
    ],
    "meer": true
   }
  ],
  "weetjes": [
+  {
+   "id": "arbeidscontract",
+   "v": "Wat staat er in uw arbeidsovereenkomst?",
+   "a": "Uw loon, uw uren per week, uw vrije dagen en uw vakantiegeld. U en uw werkgever tekenen samen.",
+   "en": "What is in your employment contract? Your wage, your hours per week, your days off and your holiday pay. You and your employer both sign it.",
+   "beeld": "📝"
+  },
+  {
+   "id": "soorten-contract",
+   "v": "Welke contracten zijn er?",
+   "a": "Tijdelijk (het stopt op een datum), vast (zonder einde) of bij een uitzendbureau. Veel mensen werken in deeltijd.",
+   "en": "Which contracts are there? Temporary (it ends on a date), permanent (no end) or through a temp agency. Many people work part-time.",
+   "beeld": "📄"
+  },
+  {
+   "id": "bruto-netto",
+   "v": "Wat is het verschil tussen bruto en netto loon?",
+   "a": "Bruto is vóór de belasting. Netto krijgt u op uw rekening. Netto is minder.",
+   "en": "Gross vs net pay? Gross is before tax; net is what you receive. Net is less.",
+   "beeld": "💵"
+  },
+  {
+   "id": "loon-bij-ziekte",
+   "v": "Wie betaalt uw loon als u ziek bent?",
+   "a": "Uw werkgever: minstens 70% van uw loon (het eerste jaar minstens het minimumloon), hoogstens 2 jaar. Daarna krijgt u misschien een WIA-uitkering van het UWV.",
+   "en": "Who pays your wage when you are ill? Your employer: at least 70% of your wage (in the first year at least the minimum wage), for at most 2 years. After that you may get a WIA benefit from the UWV.",
+   "beeld": "🤒"
+  },
+  {
+   "id": "map-inburgering",
+   "v": "Wat is de MAP?",
+   "a": "Een deel van de inburgering over werk. De MAP is er alleen in de B1-route en de Z-route. U doet de MAP bij de gemeente.",
+   "en": "What is the MAP? A part of civic integration about work. It is only in the B1 route and the Z route. You do the MAP at the municipality.",
+   "beeld": "🧭"
+  },
+  {
+   "id": "kvk-inschrijven",
+   "v": "Waar moet u zich inschrijven als u een eigen bedrijf begint?",
+   "a": "Bij de Kamer van Koophandel (KVK).",
+   "en": "Where must you register when you start your own business? At the Chamber of Commerce (KVK).",
+   "beeld": "🏪"
+  },
   {
    "id": "ww-aanvragen-uwv",
    "v": "Waar vraagt u een WW-uitkering aan?",
@@ -240,15 +384,15 @@
   {
    "id": "ww-uitkering",
    "v": "Wat is een WW-uitkering?",
-   "a": "Geld voor mensen die werk hadden en nu werkloos zijn. U moet wel solliciteren.",
-   "en": "What is WW? Money for people who had a job and are now unemployed. You must keep applying for jobs.",
+   "a": "Geld voor een tijd als u uw werk verliest. Hoeveel u krijgt, hangt af van uw loon. U moet wel solliciteren.",
+   "en": "What is WW? Money for a while when you lose your job. How much you get depends on your wage. You must keep applying for jobs.",
    "beeld": "💶"
   },
   {
    "id": "bijstand-gemeente",
    "v": "Waar vraagt u bijstand aan?",
-   "a": "Bij de gemeente.",
-   "en": "Where do you apply for social assistance? At the municipality.",
+   "a": "Bij de gemeente. Ga meteen: u krijgt bijstand pas vanaf de dag van uw aanvraag.",
+   "en": "Where do you apply for social assistance? At the municipality. Go at once: you only get it from the day you apply.",
    "beeld": "🏛️"
   },
   {
@@ -257,72 +401,41 @@
    "a": "Geld van de overheid voor oudere mensen. In 2026 krijgt u het vanaf 67 jaar.",
    "en": "What is AOW? The state pension. In 2026 it starts at age 67.",
    "beeld": "👵"
-  },
-  {
-   "id": "bruto-netto",
-   "v": "Wat is het verschil tussen bruto en netto loon?",
-   "a": "Bruto is vóór de belasting. Netto krijgt u op uw rekening. Netto is minder.",
-   "en": "Gross vs net pay? Gross is before tax; net is what you receive. Net is less.",
-   "beeld": "💵"
-  },
-  {
-   "id": "kvk-inschrijven",
-   "v": "Waar moet u zich inschrijven als u een eigen bedrijf begint?",
-   "a": "Bij de Kamer van Koophandel (KvK).",
-   "en": "Where must you register when you start your own business? At the Chamber of Commerce (KvK).",
-   "beeld": "🏪"
-  },
-  {
-   "id": "idw-diploma",
-   "v": "Waar kunt u een diploma uit een ander land laten controleren?",
-   "a": "Bij IDW: Internationale Diplomawaardering.",
-   "en": "Where can you have a foreign diploma evaluated? At IDW.",
-   "beeld": "🎓"
-  },
-  {
-   "id": "uitzendbureau",
-   "v": "Wat doet een uitzendbureau?",
-   "a": "Het zoekt tijdelijk werk voor u bij verschillende bedrijven.",
-   "en": "What does a temp agency do? It finds temporary work for you at various companies.",
-   "beeld": "🔎"
-  },
-  {
-   "id": "gelijk-loon",
-   "v": "Mag een werkgever een vrouw minder loon geven dan een man voor gelijk werk?",
-   "a": "Nee. Dat is verboden.",
-   "en": "May an employer pay a woman less than a man for equal work? No, that is forbidden.",
-   "beeld": "⚖️"
-  },
-  {
-   "id": "loon-bij-ziekte",
-   "v": "Wie betaalt uw loon als u ziek bent?",
-   "a": "Uw werkgever. U krijgt ook loon als u ziek bent.",
-   "en": "Who pays your wage when you are ill? Your employer keeps paying.",
-   "beeld": "🤒"
   }
  ],
  "situaties": [
   {
-   "sit": "De fabriek van Peter gaat dicht. Peter verliest zijn werk.",
-   "v": "Waar vraagt hij een uitkering aan?",
+   "sit": "Bilal ziet een vacature. Er staat: 'U spreekt goed Nederlands.'",
+   "v": "Wanneer mag een werkgever dat vragen?",
    "o": [
-    "Bij het UWV.",
-    "Bij de gemeente.",
-    "Bij de SVB."
+    "Als het nodig is voor het werk.",
+    "Nooit: dat is altijd verboden.",
+    "Altijd: de werkgever kiest zelf."
    ],
-   "w": "De WW-uitkering vraagt u aan bij het UWV.",
-   "beeld": "🏭"
+   "w": "Een werkgever mag alleen goed Nederlands vragen als dat nodig is voor het werk.",
+   "beeld": "🗣️"
   },
   {
-   "sit": "Sara begint een eigen winkel in kleding.",
-   "v": "Wat moet zij doen?",
+   "sit": "Karim werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd. Hij vindt het werk niet leuk.",
+   "v": "Wat mag hij doen?",
    "o": [
-    "Zich inschrijven bij de Kamer van Koophandel.",
-    "Zich inschrijven bij het UWV.",
-    "Lid worden van een vakbond."
+    "Meteen stoppen met het werk.",
+    "Pas na een maand stoppen.",
+    "Alleen stoppen als de baas het goedvindt."
    ],
-   "w": "Elk nieuw bedrijf moet zich inschrijven bij de Kamer van Koophandel.",
-   "beeld": "🏪"
+   "w": "In de proeftijd mogen de werknemer en de werkgever meteen stoppen.",
+   "beeld": "⏱️"
+  },
+  {
+   "sit": "Een bedrijf zoekt een nieuwe medewerker. Fatima solliciteert. Het bedrijf zegt: 'Wij nemen geen vrouwen.'",
+   "v": "Mag dat?",
+   "o": [
+    "Nee, dat is verboden.",
+    "Ja, het bedrijf mag zelf kiezen.",
+    "Ja, maar alleen in een fabriek."
+   ],
+   "w": "Mannen en vrouwen zijn gelijk. Dit is verboden.",
+   "beeld": "⚖️"
   },
   {
    "sit": "Op de loonstrook van Tom staat: bruto € 2.400.",
@@ -347,17 +460,6 @@
    "beeld": "✊"
   },
   {
-   "sit": "Karim werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd. Hij vindt het werk niet leuk.",
-   "v": "Wat mag hij doen?",
-   "o": [
-    "Meteen stoppen met het werk.",
-    "Pas na een maand stoppen.",
-    "Alleen stoppen als de baas het goedvindt."
-   ],
-   "w": "In de proeftijd mogen de werknemer en de werkgever meteen stoppen.",
-   "beeld": "⏱️"
-  },
-  {
    "sit": "Noor is al zes weken ziek thuis.",
    "v": "Met wie praat zij over weer gaan werken?",
    "o": [
@@ -367,6 +469,17 @@
    ],
    "w": "De bedrijfsarts helpt zieke werknemers om weer te gaan werken.",
    "beeld": "🩺"
+  },
+  {
+   "sit": "Sara begint een eigen winkel in kleding.",
+   "v": "Wat moet zij doen?",
+   "o": [
+    "Zich inschrijven bij de Kamer van Koophandel.",
+    "Zich inschrijven bij het UWV.",
+    "Lid worden van een vakbond."
+   ],
+   "w": "Elk nieuw bedrijf moet zich inschrijven bij de Kamer van Koophandel.",
+   "beeld": "🏪"
   },
   {
    "sit": "Daan krijgt een WW-uitkering.",
@@ -380,46 +493,161 @@
    "beeld": "🔎"
   },
   {
-   "sit": "Mila zoekt snel werk voor een paar maanden.",
-   "v": "Waar kan zij zich het beste inschrijven?",
+   "sit": "De WW-uitkering van Omar is gestopt. Hij heeft nog geen werk en geen geld meer.",
+   "v": "Wat kan hij doen?",
    "o": [
-    "Bij een uitzendbureau.",
-    "Bij de Kamer van Koophandel.",
-    "Bij de vakbond."
+    "Bijstand aanvragen bij de gemeente.",
+    "Nog een keer WW aanvragen.",
+    "Bijstand aanvragen bij de SVB."
    ],
-   "w": "Een uitzendbureau heeft veel tijdelijk werk.",
-   "beeld": "🔎"
-  },
-  {
-   "sit": "Een bedrijf zoekt een nieuwe medewerker. Fatima solliciteert. Het bedrijf zegt: 'Wij nemen geen vrouwen.'",
-   "v": "Mag dat?",
-   "o": [
-    "Nee, dat is verboden.",
-    "Ja, het bedrijf mag zelf kiezen.",
-    "Ja, maar alleen in een fabriek."
-   ],
-   "w": "Mannen en vrouwen zijn gelijk. Dit is verboden.",
-   "beeld": "⚖️"
-  },
-  {
-   "sit": "Omar heeft geen werk, geen uitkering van het UWV en geen geld meer.",
-   "v": "Waar kan hij bijstand aanvragen?",
-   "o": [
-    "Bij de gemeente.",
-    "Bij de Belastingdienst.",
-    "Bij de SVB."
-   ],
-   "w": "Bijstand is van de gemeente, voor mensen zonder werk en zonder geld.",
+   "w": "Na de WW kunt u bijstand aanvragen bij de gemeente. Doe dat meteen: u krijgt bijstand pas vanaf de dag van uw aanvraag.",
    "beeld": "🆘"
+  },
+  {
+   "sit": "Ines krijgt huurtoeslag. Zij gaat minder uren werken en verdient nu minder.",
+   "v": "Wat moet zij doen?",
+   "o": [
+    "Haar nieuwe inkomen doorgeven aan Dienst Toeslagen.",
+    "Niets: de toeslag verandert vanzelf.",
+    "Het melden bij de vakbond."
+   ],
+   "w": "Verandert uw inkomen? Geef het meteen door aan Dienst Toeslagen (vroeger: de Belastingdienst). Dan krijgt u het goede bedrag.",
+   "beeld": "🏠"
   }
  ],
  "meer": {
   "weetjes": [
    {
+    "id": "talent-vaardigheid",
+    "v": "Wat is het verschil tussen een talent en een vaardigheid?",
+    "a": "Een talent is iets waar u goed in bent. Een vaardigheid kunt u leren, met bijscholing op uw werk of op een school.",
+    "en": "Talent or skill? A talent is something you are good at. A skill you can learn, with extra training at work or at a school.",
+    "beeld": "🌟"
+   },
+   {
+    "id": "werk-zoeken",
+    "v": "Hoe vindt u werk?",
+    "a": "Op vacaturebanken op internet, bij een uitzendbureau of in uw netwerk: familie, buren en mensen van uw vereniging. Vrijwilligerswerk geeft ook ervaring en u leert mensen kennen.",
+    "en": "How do you find work? Through job sites on the internet, a temp agency or your network: family, neighbours and people from your club. Volunteer work also gives experience and you get to know people.",
+    "beeld": "🔎"
+   },
+   {
+    "id": "sollicitatiegesprek",
+    "v": "Hoe solliciteert u?",
+    "a": "U stuurt een brief: waarom wilt u dit werk graag doen? In de brief staat ook wanneer u kunt werken. U stuurt ook uw cv. In het sollicitatiegesprek mag u zelf vragen stellen en over uw loon onderhandelen.",
+    "en": "How do you apply for a job? You send a letter: why do you want this work? The letter also says when you can work. You also send your CV. In the job interview you may ask your own questions and negotiate your wage.",
+    "beeld": "✉️"
+   },
+   {
+    "id": "idw-diploma",
+    "v": "Waar kunt u een diploma uit een ander land laten controleren?",
+    "a": "Bij IDW: Internationale Diplomawaardering.",
+    "en": "Where can you have a foreign diploma evaluated? At IDW.",
+    "beeld": "🎓"
+   },
+   {
+    "id": "evc-certificaat",
+    "v": "Wat laat u zien met een ervaringscertificaat (EVC)?",
+    "a": "Wat u kunt door uw werk en uw leven, ook zonder diploma. U krijgt het bij een EVC-aanbieder.",
+    "en": "What does an experience certificate (EVC) show? What you can do from your work and your life, even without a diploma. You get it from an EVC provider.",
+    "beeld": "📜"
+   },
+   {
+    "id": "uitzendbureau",
+    "v": "Wat doet een uitzendbureau?",
+    "a": "Het zoekt tijdelijk werk voor u bij verschillende bedrijven.",
+    "en": "What does a temp agency do? It finds temporary work for you at various companies.",
+    "beeld": "🔎"
+   },
+   {
+    "id": "regels-werkgever",
+    "v": "Welke regels van uw werkgever moet u kennen?",
+    "a": "Uw werktijden (soms schrijft u uw uren op), hoe u zich ziek meldt (meteen, bij uw werkgever) en hoe u veilig werkt.",
+    "en": "Which rules of your employer must you know? Your working hours (sometimes you write down your hours), how to report sick (at once, to your employer) and how to work safely.",
+    "beeld": "📋"
+   },
+   {
+    "id": "gelijk-loon",
+    "v": "Mag een werkgever een vrouw minder loon geven dan een man voor gelijk werk?",
+    "a": "Nee. Dat is verboden.",
+    "en": "May an employer pay a woman less than a man for equal work? No, that is forbidden.",
+    "beeld": "⚖️"
+   },
+   {
+    "id": "arbowet",
+    "v": "Wat staat er in de Arbowet?",
+    "a": "Regels voor veilig en gezond werken.",
+    "en": "What is in the Arbowet? Rules for safe and healthy work.",
+    "beeld": "🦺"
+   },
+   {
+    "id": "loonstrook-jaaropgave",
+    "v": "Welke papieren over uw loon krijgt u van uw werkgever?",
+    "a": "Elke maand een loonstrook (ook: salarisstrook). Elk jaar een jaaropgave voor uw belastingaangifte. Het is goed om die papieren 5 jaar te bewaren.",
+    "en": "Which papers about your wage do you get from your employer? Each month a payslip (also called salarisstrook). Each year an annual statement (jaaropgave) for your tax return. It is a good idea to keep these papers for 5 years.",
+    "beeld": "🧾"
+   },
+   {
+    "id": "bruto-inhoudingen",
+    "v": "Wat gaat er van uw bruto loon af?",
+    "a": "Loonbelasting en premies: een deel is voor de AOW. Vaak gaat er ook geld af voor uw pensioen.",
+    "en": "What is deducted from gross pay? Wage tax and contributions: part of it is for the AOW. Often also money for your pension.",
+    "beeld": "🧾"
+   },
+   {
+    "id": "cao",
+    "v": "Wie maakt de afspraken in de cao?",
+    "a": "De vakbonden onderhandelen met de werkgevers. Lukt dat niet? Dan kan de vakbond een staking beginnen: de werknemers stoppen dan een tijd met werken.",
+    "en": "Who makes the cao? Unions negotiate with employers. If they do not agree, the union can start a strike: the workers stop working for a while.",
+    "beeld": "✊"
+   },
+   {
+    "id": "ondernemingsraad",
+    "v": "Wanneer moet een bedrijf een ondernemingsraad (OR) hebben?",
+    "a": "Vanaf 50 werknemers. In de OR praten de werknemers mee over het bedrijf. Soms hebben de werknemers ook een eigen vereniging voor uitjes en feesten.",
+    "en": "When must a company have a works council (OR)? From 50 employees. In the OR the workers have a say about the company. Sometimes the workers also have their own club (staff association) for outings and parties.",
+    "beeld": "🗣️"
+   },
+   {
+    "id": "discriminatie-werk",
+    "v": "Discriminatie op het werk is verboden. Met wie praat u als het gebeurt?",
+    "a": "Met uw werkgever of met een vertrouwenspersoon: veel bedrijven hebben er een. Ook de vakbond helpt. Discriminatie.nl geeft gratis hulp. U kunt ook een klacht melden bij het College voor de Rechten van de Mens.",
+    "en": "Discrimination at work is forbidden. Who do you talk to if it happens? Your employer or a confidential adviser: many companies have one. The union helps too. Discriminatie.nl gives free help. You can also complain to the Netherlands Institute for Human Rights (College voor de Rechten van de Mens).",
+    "beeld": "🚫"
+   },
+   {
+    "id": "wia-uitkering",
+    "v": "Welke uitkering is er voor mensen die lang ziek zijn en niet meer kunnen werken?",
+    "a": "De WIA-uitkering van het UWV. Deze mensen zijn arbeidsongeschikt.",
+    "en": "Which benefit for people who are long-term ill and cannot work? WIA, from the UWV.",
+    "beeld": "🤕"
+   },
+   {
+    "id": "eigen-bedrijf-regelen",
+    "v": "U begint een eigen bedrijf. Wat regelt u naast de KVK?",
+    "a": "Een ondernemingsplan helpt u. Vraag de gemeente welke vergunningen u nodig hebt. En regel zelf uw pensioen.",
+    "en": "Starting your own business: what do you arrange besides the KVK? A business plan helps you. Ask the municipality which permits you need. And arrange your own pension.",
+    "beeld": "🏪"
+   },
+   {
+    "id": "zzp-ziek",
+    "v": "Krijgt een zzp'er een uitkering als hij ziek is?",
+    "a": "Nee. Hij kan zelf een verzekering nemen (AOV). Dat hoeft niet, maar het is wel goed.",
+    "en": "Does a self-employed person get sick pay? No. He can take out his own insurance (AOV). It is not compulsory, but it is a good idea.",
+    "beeld": "🧑‍🔧"
+   },
+   {
+    "id": "uitkering-eigen-bedrijf",
+    "v": "U hebt een uitkering en u wilt een eigen bedrijf beginnen. Wat doet u eerst?",
+    "a": "U vraagt toestemming aan het UWV of u meldt het bij de gemeente.",
+    "en": "On benefits and starting a business: first ask the UWV for permission or report it to the municipality.",
+    "beeld": "🏪"
+   },
+   {
     "id": "ww-binnen-een-week",
     "v": "Wanneer vraagt u een WW-uitkering aan?",
-    "a": "Snel: uiterlijk één week na uw eerste dag zonder werk. Dat doet u online bij het UWV.",
-    "en": "When do you apply for WW? Within one week after your first day without work, online at the UWV.",
+    "a": "Vanaf een week vóór tot een week na uw eerste dag zonder werk. Dat doet u online bij het UWV.",
+    "en": "When do you apply for WW? From one week before to one week after your first day without work, online at the UWV.",
     "beeld": "⏱️"
    },
    {
@@ -430,10 +658,24 @@
     "beeld": "📆"
    },
    {
+    "id": "solliciteren-met-uitkering",
+    "v": "U hebt een uitkering. Wat moet u doen en wat krijgt u?",
+    "a": "U zoekt werk en u solliciteert. U krijgt ook hulp, soms een cursus.",
+    "en": "On benefits: what must you do and what do you get? You look for work and apply for jobs. You also get help, sometimes a course.",
+    "beeld": "🎯"
+   },
+   {
+    "id": "werk-accepteren",
+    "v": "U hebt een uitkering en u krijgt werk aangeboden. Moet u dat accepteren?",
+    "a": "Ja, ook als het niet het werk is dat u het liefst doet.",
+    "en": "On benefits and offered a job: you must accept it, even if it is not your dream job.",
+    "beeld": "🤝"
+   },
+   {
     "id": "veranderingen-melden",
     "v": "U hebt een uitkering en er verandert iets: werk, inkomen, samenwonen of verhuizen. Wat doet u?",
-    "a": "U meldt elke verandering: bij het UWV (WW) of bij de gemeente (bijstand).",
-    "en": "On benefits and something changes? Report it: UWV for WW, municipality for bijstand.",
+    "a": "U meldt het meteen: bij het UWV (WW) of bij de gemeente (bijstand). In de bijstand meldt u ook geld van familie, als het meer is dan € 1200 per jaar.",
+    "en": "On benefits and something changes? Report it at once: UWV for WW, municipality for bijstand. With bijstand you also report money from family above € 1200 a year.",
     "beeld": "📣"
    },
    {
@@ -444,81 +686,11 @@
     "beeld": "⚠️"
    },
    {
-    "id": "werk-accepteren",
-    "v": "U hebt een uitkering en u krijgt werk aangeboden. Moet u dat accepteren?",
-    "a": "Ja, ook als het niet het werk is dat u het liefst doet.",
-    "en": "On benefits and offered a job: you must accept it, even if it is not your dream job.",
-    "beeld": "🤝"
-   },
-   {
-    "id": "wia-uitkering",
-    "v": "Welke uitkering is er voor mensen die lang ziek zijn en niet meer kunnen werken?",
-    "a": "De WIA-uitkering van het UWV. Deze mensen zijn arbeidsongeschikt.",
-    "en": "Which benefit for people who are long-term ill and cannot work? WIA, from the UWV.",
-    "beeld": "🤕"
-   },
-   {
-    "id": "arbowet",
-    "v": "Wat staat er in de Arbowet?",
-    "a": "Regels voor veilig en gezond werken.",
-    "en": "What is in the Arbowet? Rules for safe and healthy work.",
-    "beeld": "🦺"
-   },
-   {
-    "id": "bruto-inhoudingen",
-    "v": "Wat gaat er van uw bruto loon af?",
-    "a": "Belasting en premies. De premies zijn voor de WW, de AOW en het pensioen.",
-    "en": "What is deducted from gross pay? Tax and contributions (for WW, AOW and pension).",
-    "beeld": "🧾"
-   },
-   {
-    "id": "hoog-loon-meer-belasting",
-    "v": "Wie betaalt meer belasting: iemand met een hoog loon of iemand met een laag loon?",
-    "a": "Iemand met een hoog loon.",
-    "en": "Who pays more tax: high or low earners? High earners.",
-    "beeld": "⚖️"
-   },
-   {
-    "id": "arbeidscontract",
-    "v": "Wat staat er nog meer in het arbeidscontract?",
-    "a": "Het vakantiegeld, de uren per week en de vrije dagen. Een hele werkweek is 36 tot 40 uur.",
-    "en": "What else is in the contract? Holiday pay, hours per week, days off. A full week is 36-40 hours.",
-    "beeld": "📝"
-   },
-   {
-    "id": "cao",
-    "v": "Wie maakt de afspraken in de cao?",
-    "a": "De vakbonden onderhandelen met de werkgevers. Elke sector heeft een eigen cao.",
-    "en": "Who makes the cao? Unions negotiate with employers; each sector has its own.",
-    "beeld": "✊"
-   },
-   {
-    "id": "re-integratie",
-    "v": "Wat doet een re-integratiebedrijf?",
-    "a": "Het helpt mensen die lang geen werk hebben om weer werk te vinden.",
-    "en": "What does a reintegration company do? It helps long-term unemployed people back to work.",
-    "beeld": "🔄"
-   },
-   {
-    "id": "evc-certificaat",
-    "v": "Wat laat u zien met een EVC-certificaat?",
-    "a": "Welke werkervaring u al hebt, ook zonder diploma.",
-    "en": "What does an EVC certificate show? Your work experience, even without a diploma.",
-    "beeld": "📜"
-   },
-   {
-    "id": "uitkering-eigen-bedrijf",
-    "v": "U hebt een uitkering en u wilt een eigen bedrijf beginnen. Wat doet u eerst?",
-    "a": "U vraagt toestemming aan het UWV of u meldt het bij de gemeente.",
-    "en": "On benefits and starting a business: first ask the UWV for permission or report it to the municipality.",
-    "beeld": "🏪"
-   },
-   {
-    "id": "zzp-ziek",
-    "v": "Krijgt een zzp'er een uitkering als hij ziek is?",
-    "a": "Nee. Daarvoor kan hij zelf een verzekering nemen (AOV).",
-    "en": "Does a self-employed person get sick pay? No; he can take out his own insurance (AOV).",
-    "beeld": "🧑‍🔧"
+    "id": "bijstand-hoogte",
+    "v": "Hoeveel bijstand krijgt u?",
+    "a": "Dat hangt af van uw leeftijd en of u alleen of samen woont.",
+    "en": "How much social assistance do you get? It depends on your age and whether you live alone or together.",
+    "beeld": "🆘"
    }
   ],
   "situaties": [
@@ -530,7 +702,7 @@
      "Na drie maanden.",
      "Dat hoeft niet: het gaat automatisch."
     ],
-    "w": "Vraag de WW-uitkering op tijd aan bij het UWV, anders krijgt u minder.",
+    "w": "Vraag de WW-uitkering op tijd aan bij het UWV: vanaf een week vóór tot een week na uw eerste dag zonder werk.",
     "beeld": "⏱️"
    },
    {
@@ -545,17 +717,6 @@
     "beeld": "📣"
    },
    {
-    "sit": "Sam heeft een WW-uitkering. Het UWV heeft werk voor Sam in een fabriek. Sam wil liever op een kantoor werken.",
-    "v": "Wat moet Sam doen?",
-    "o": [
-     "Het werk accepteren.",
-     "Wachten op werk op een kantoor.",
-     "De uitkering houden en thuis blijven."
-    ],
-    "w": "Met een uitkering moet u werk accepteren dat u krijgt aangeboden.",
-    "beeld": "🤝"
-   },
-   {
     "sit": "Lisa is zzp'er. Zij wordt ziek en kan twee maanden niet werken.",
     "v": "Van wie krijgt zij geld?",
     "o": [
@@ -565,6 +726,28 @@
     ],
     "w": "Een zzp'er heeft geen werkgever en regelt zelf een verzekering.",
     "beeld": "🧑‍🔧"
+   },
+   {
+    "sit": "Joost werkt een jaar bij een supermarkt. Zijn baas wil met Joost praten over zijn werk.",
+    "v": "Hoe heet dat gesprek?",
+    "o": [
+     "Een beoordelingsgesprek.",
+     "Een sollicitatiegesprek.",
+     "Een oudergesprek."
+    ],
+    "w": "In een beoordelingsgesprek praat u met uw baas over uw werk: wat gaat goed en wat kan beter?",
+    "beeld": "📋"
+   },
+   {
+    "sit": "Anouk heeft een WW-uitkering. Zij is zwanger.",
+    "v": "Waar vraagt zij een uitkering aan voor de tijd van haar bevalling?",
+    "o": [
+     "Bij het UWV.",
+     "Bij de gemeente.",
+     "Bij de SVB."
+    ],
+    "w": "Bent u zwanger en hebt u WW? Dan vraagt u bij het UWV een uitkering aan voor de tijd van uw bevalling.",
+    "beeld": "🤰"
    }
   ]
  }

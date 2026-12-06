@@ -1,6 +1,6 @@
 {
  "id": "A",
- "versie": 2,
+ "versie": 5,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets A",
@@ -50,7 +50,6 @@
   "Zuid-Holland",
   "Noord-Holland",
   "Groningen",
-  "Gouden",
   "Sven",
   "DigiD",
   "UWV",
@@ -90,7 +89,6 @@
   "Tom",
   "Sara",
   "Rik",
-  "Spanje",
   "Duitsland",
   "IJsselmeer",
   "Afsluitdijk",
@@ -115,6 +113,7 @@
  "vragen": [
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.2",
    "sit": "Jan heeft sinds gisteren een beetje keelpijn. Hij heeft geen koorts.",
    "v": "Wat kan hij het beste doen?",
    "o": [
@@ -128,6 +127,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.4.1",
    "sit": "Anna is net in Nederland komen wonen.",
    "v": "Wanneer moet zij een zorgverzekering nemen?",
    "o": [
@@ -141,6 +141,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.4.1",
    "sit": "Mo krijgt een rekening van het ziekenhuis van € 200. Zijn verzekering zegt: dit is uw eigen risico.",
    "v": "Wie betaalt de € 200?",
    "o": [
@@ -154,6 +155,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.5.1",
    "sit": "De moeder van Els is oud. Zij kan niet meer zelf douchen en koken, maar zij wil thuis blijven wonen.",
    "v": "Wat kan helpen?",
    "o": [
@@ -167,6 +169,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.4",
    "sit": "Lia is zwanger.",
    "v": "Naar wie gaat zij voor controles?",
    "o": [
@@ -180,6 +183,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.3",
    "sit": "Kees wil op bezoek gaan bij een Nederlandse collega.",
    "v": "Wat doet hij meestal eerst?",
    "o": [
@@ -193,6 +197,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "6.1.2",
    "sit": "Twee buren hebben een probleem over lawaai. Praten helpt niet.",
    "v": "Wie kan gratis helpen om het samen op te lossen?",
    "o": [
@@ -206,6 +211,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "1.3.1",
    "sit": "Aylin is getrouwd met een vrouw. Een collega zegt daar steeds slechte dingen over.",
    "v": "Mag die collega dat?",
    "o": [
@@ -219,6 +225,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.2",
    "sit": "Bo is zijn rijbewijs verloren.",
    "v": "Waar vraagt hij een nieuw rijbewijs aan?",
    "o": [
@@ -232,19 +239,21 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.3.3",
    "sit": "Sanne krijgt zorgtoeslag. Zij gaat minder verdienen dan vorig jaar.",
    "v": "Wat moet zij doen?",
    "o": [
-    "Haar nieuwe inkomen doorgeven aan de Belastingdienst.",
+    "Haar nieuwe inkomen doorgeven aan Dienst Toeslagen.",
     "Niets: dat gaat automatisch.",
     "Het doorgeven aan haar zorgverzekeraar."
    ],
-   "w": "Verandert uw inkomen? Geef het door, dan krijgt u de goede toeslag.",
+   "w": "Verandert uw inkomen? Geef het door aan Dienst Toeslagen (vroeger: de Belastingdienst), dan krijgt u de goede toeslag.",
    "beeld": "💶",
    "foto": "A woman sits at a laptop at home with a calculator and a stack of papers, checking her monthly budget."
   },
   {
    "thema": "instanties",
+   "eindterm": "6.5.1",
    "sit": "Ilse krijgt een boete voor te snel rijden. Zij denkt dat zij niet te snel reed.",
    "v": "Wat kan zij doen?",
    "o": [
@@ -258,6 +267,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.1.1",
    "sit": "Wim is het wachtwoord van zijn DigiD vergeten.",
    "v": "Wat doet hij?",
    "o": [
@@ -271,6 +281,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.4.1",
    "sit": "Er is ingebroken in het huis van Ria. De inbrekers zijn al weg.",
    "v": "Welk nummer belt zij?",
    "o": [
@@ -284,6 +295,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.3.1",
    "sit": "Stijn wil loon krijgen, geld overmaken en betalen in de winkel.",
    "v": "Wat heeft hij nodig?",
    "o": [
@@ -297,6 +309,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.3",
    "sit": "Lot woont zeven jaar in Nederland. Zij wil Nederlander worden.",
    "v": "Hoe heet dat?",
    "o": [
@@ -310,6 +323,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Gijs heeft een contract van 1 januari tot 1 juli.",
    "v": "Wat voor contract is dat?",
    "o": [
@@ -323,6 +337,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Mare werkt 40 uur per week. Haar baas betaalt minder dan het minimumloon.",
    "v": "Mag dat?",
    "o": [
@@ -336,6 +351,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.7",
    "sit": "Het bedrijf van Jos heeft minder werk. Jos krijgt ontslag.",
    "v": "Wat doet hij als eerste?",
    "o": [
@@ -349,19 +365,21 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Roos wil weten hoeveel vrije dagen zij per jaar heeft.",
    "v": "Waar staat dat?",
    "o": [
-    "In haar arbeidscontract of in de cao.",
-    "Op haar jaaropgaaf.",
+    "In haar arbeidsovereenkomst of in de cao.",
+    "Op haar jaaropgave.",
     "In de wet: voor iedereen hetzelfde."
    ],
-   "w": "Loon, werktijden en vrije dagen staan in het arbeidscontract en in de cao.",
+   "w": "Loon, werktijden en vrije dagen staan in de arbeidsovereenkomst en in de cao.",
    "beeld": "💼",
    "foto": "A woman at an office desk gazes out of the window and daydreams about a holiday, a small toy palm tree on her desk."
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Finn werkt met grote machines. Zijn baas geeft geen veilige werkkleding.",
    "v": "Wie is verantwoordelijk voor veilig werk?",
    "o": [
@@ -375,6 +393,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.5",
    "sit": "Tess wil een cursus doen om meer te leren voor haar baan.",
    "v": "Met wie praat zij daar eerst over?",
    "o": [
@@ -388,19 +407,21 @@
   },
   {
    "thema": "werk",
+   "eindterm": "6.3.1",
    "sit": "Luuk krijgt in januari een papier van zijn werkgever. Daarop staat zijn loon van het hele vorige jaar.",
    "v": "Hoe heet dat papier?",
    "o": [
-    "De jaaropgaaf.",
+    "De jaaropgave.",
     "De loonstrook.",
-    "Het arbeidscontract."
+    "De arbeidsovereenkomst."
    ],
-   "w": "De jaaropgaaf hebt u nodig voor de aangifte bij de Belastingdienst.",
+   "w": "De jaaropgave hebt u nodig voor de aangifte bij de Belastingdienst.",
    "beeld": "🧾",
    "foto": "A man opens an envelope at his kitchen table on a winter morning, snow visible through the window."
   },
   {
    "thema": "werk",
+   "eindterm": "1.4.1",
    "sit": "Iris werkt alleen, in haar eigen bedrijf.",
    "v": "Wat moet zij zelf regelen?",
    "o": [
@@ -414,6 +435,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.3.1",
    "sit": "Bram solliciteert. In het gesprek vraagt de werkgever: 'Welk geloof hebt u?'",
    "v": "Moet Bram antwoord geven?",
    "o": [
@@ -427,6 +449,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.1.2",
    "sit": "Evi krijgt een brief: de huur van haar woning wordt veel duurder. Zij is het er niet mee eens.",
    "v": "Wat kan zij doen?",
    "o": [
@@ -440,6 +463,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.3.1",
    "sit": "Sem heeft thuis oude medicijnen. Hij gebruikt ze niet meer.",
    "v": "Waar brengt hij ze naartoe?",
    "o": [
@@ -453,6 +477,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.1.3",
    "sit": "Lars en Kim kopen een huis.",
    "v": "Bij wie tekenen zij de papieren voor het huis en de hypotheek?",
    "o": [
@@ -466,19 +491,21 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "6.6.1",
    "sit": "Er is brand geweest in de woning van Noa. Haar bank en haar tafel zijn kapot.",
    "v": "Welke verzekering betaalt nieuwe spullen?",
    "o": [
     "De inboedelverzekering.",
     "De aansprakelijkheidsverzekering.",
-    "De woonhuisverzekering van de verhuurder."
+    "De opstalverzekering van de verhuurder."
    ],
-   "w": "De inboedelverzekering is voor de spullen in uw huis.",
+   "w": "De inboedelverzekering is voor de spullen in uw huis. De opstalverzekering is voor het huis zelf.",
    "beeld": "🔥",
    "foto": "A woman looks at a burned sofa and a blackened table in a smoke-stained living room."
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.4",
    "sit": "De zoon van Jet is 3 jaar. Hij spreekt thuis geen Nederlands.",
    "v": "Waar kan hij spelen en Nederlands leren vóór de basisschool?",
    "o": [
@@ -492,6 +519,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.2.2",
    "sit": "De juf nodigt de ouders van Daan uit voor een gesprek van tien minuten over zijn rapport.",
    "v": "Wat doen de ouders?",
    "o": [
@@ -505,6 +533,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.1",
    "sit": "Pien is 17 jaar. Zij heeft een havo-diploma.",
    "v": "Naar welke school kan zij met dit diploma?",
    "o": [
@@ -518,6 +547,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "v": "Wie was koningin van Nederland in de Tweede Wereldoorlog?",
    "o": [
     "Wilhelmina",
@@ -530,6 +560,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.2.1",
    "v": "Welke provincie ligt aan de zee?",
    "o": [
     "Zeeland",
@@ -542,6 +573,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.2.1",
    "v": "Wat is de Randstad?",
    "o": [
     "Een gebied met vier grote steden.",
@@ -554,18 +586,20 @@
   },
   {
    "thema": "geschiedenis",
-   "v": "Waarmee verdiende Nederland veel geld in de Gouden Eeuw?",
+   "eindterm": "5.1.1",
+   "v": "Waarmee verdiende Nederland veel geld in de zeventiende eeuw?",
    "o": [
     "Met handel over zee.",
     "Met gas uit Groningen.",
-    "Met de haven van Rotterdam."
+    "Met grote fabrieken."
    ],
-   "w": "In de Gouden Eeuw handelde Nederland met veel landen over zee.",
+   "w": "In de zeventiende eeuw werd Nederland rijk door handel met veel landen. De handel ging met schepen over zee.",
    "beeld": "⛵",
    "foto": "A replica of a large seventeenth-century wooden sailing ship lies moored in a historic harbour."
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.4",
    "v": "Wie kiezen de Tweede Kamer?",
    "o": [
     "Nederlanders van 18 jaar en ouder.",
@@ -578,6 +612,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.2.2",
    "sit": "Een krant schrijft dat een minister slecht werk doet.",
    "v": "Mag dat?",
    "o": [
@@ -591,6 +626,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "v": "Wat doet de Tweede Kamer?",
    "o": [
     "De regering controleren en over wetten stemmen.",
@@ -603,6 +639,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.3",
    "sit": "Sven heeft ruzie met zijn buurman. Hij slaat de buurman.",
    "v": "Wie beslist over een straf voor Sven?",
    "o": [
@@ -616,6 +653,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "v": "Hoe heet de baas van een gemeente?",
    "o": [
     "De burgemeester.",

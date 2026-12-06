@@ -1,6 +1,6 @@
 {
  "id": "D",
- "versie": 2,
+ "versie": 3,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets D: zoals het echte examen",
@@ -10,12 +10,10 @@
   "Tim",
   "Lena",
   "Youssef",
-  "Daan",
   "Rik",
   "Ahmed",
   "Stef",
   "Sevda",
-  "Omar",
   "Willem-Alexander",
   "Willem",
   "Oranje",
@@ -27,8 +25,6 @@
   "Selin",
   "Turkse",
   "Nadia",
-  "Provinciale",
-  "Staten",
   "Ruben",
   "Peter",
   "Joris",
@@ -88,16 +84,23 @@
   "vwo",
   "mbo",
   "Tweede",
-  "Eerste",
   "Kamer",
   "Koophandel",
   "Nederlander",
   "Nederlanders",
-  "Nederlandse"
+  "Nederlandse",
+  "Nabil",
+  "Yassin",
+  "Marokko",
+  "Esra",
+  "Nora",
+  "Raad",
+  "Kinderbescherming"
  ],
  "vragen": [
   {
    "thema": "werk",
+   "eindterm": "1.1.7",
    "sit": "Mira heeft nog nooit in Nederland gewerkt. Zij heeft geen geld.",
    "v": "Waar vraagt zij een uitkering aan?",
    "o": [
@@ -111,6 +114,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.1",
    "sit": "Tim werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd.",
    "v": "Mag zijn baas het contract nu stoppen?",
    "o": [
@@ -124,6 +128,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.2",
    "sit": "Lena krijgt minder loon dan in haar contract staat. Praten met haar baas helpt niet.",
    "v": "Wie kan haar helpen?",
    "o": [
@@ -137,6 +142,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.3.1",
    "sit": "Collega's lachen Youssef steeds uit om zijn huidskleur.",
    "v": "Waar kan hij dit melden?",
    "o": [
@@ -150,6 +156,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.4.1",
    "sit": "Een zzp'er krijgt geen loon als hij ziek is.",
    "v": "Welke verzekering kan hij zelf nemen?",
    "o": [
@@ -163,19 +170,21 @@
   },
   {
    "thema": "werk",
-   "sit": "Daan heeft een vast contract. Hij is al twee maanden ziek.",
-   "v": "Wie betaalt nu zijn loon?",
+   "eindterm": "1.1.6",
+   "sit": "Nabil solliciteert als buschauffeur. De werkgever wil dat hij goed Nederlands spreekt.",
+   "v": "Mag de werkgever dat vragen?",
    "o": [
-    "Zijn werkgever.",
-    "Het UWV.",
-    "Zijn zorgverzekeraar."
+    "Ja, als het nodig is voor het werk.",
+    "Nee, dat is altijd discriminatie.",
+    "Alleen bij een tijdelijk contract."
    ],
-   "w": "Ook als u ziek bent, betaalt uw werkgever uw loon. Dat staat in de wet.",
-   "beeld": "🤒",
-   "foto": "A man rests on a sofa at home under a blanket, with a glass of water and a box of tissues on the table."
+   "w": "Een werkgever mag goed Nederlands vragen als dat nodig is voor het werk. Een buschauffeur praat elke dag met reizigers.",
+   "beeld": "🚌",
+   "foto": "A bus driver in uniform talks with a passenger at the open front door of a city bus."
   },
   {
    "thema": "werk",
+   "eindterm": "1.4.1",
    "sit": "Rik heeft een WW-uitkering. Hij wil een eigen bedrijf beginnen.",
    "v": "Wat moet hij eerst doen?",
    "o": [
@@ -189,6 +198,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.2",
    "v": "Waar vindt u snel tijdelijk werk?",
    "o": [
     "Bij een uitzendbureau.",
@@ -201,6 +211,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.7",
    "sit": "Ahmed verliest zijn baan. Morgen is zijn eerste dag zonder werk.",
    "v": "Hoe snel moet hij WW aanvragen?",
    "o": [
@@ -214,6 +225,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.3",
    "sit": "Stef is 17 jaar. Hij heeft een vmbo-diploma en wil gaan werken.",
    "v": "Moet hij nog naar school?",
    "o": [
@@ -227,6 +239,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.3.2",
    "sit": "Sevda heeft weinig geld. Haar zoon wil op voetbal.",
    "v": "Wie kan helpen met de kosten?",
    "o": [
@@ -240,19 +253,21 @@
   },
   {
    "thema": "onderwijs",
-   "sit": "De zoon van Omar luistert niet. Omar wil hem slaan.",
-   "v": "Mag dat?",
+   "eindterm": "8.2.3",
+   "sit": "De Raad voor de Kinderbescherming vindt dat een kind thuis niet veilig is.",
+   "v": "Wie beslist wat er dan gebeurt?",
    "o": [
-    "Nee, dat is verboden.",
-    "Ja, het is zijn eigen kind.",
-    "Alleen thuis."
+    "De kinderrechter.",
+    "De school.",
+    "De leerplichtambtenaar."
    ],
-   "w": "Ouders mogen hun kind niet slaan. Geweld in de opvoeding is verboden, ook thuis.",
-   "beeld": "🚫",
-   "foto": "A father kneels down to eye level with his young son in a living room and talks calmly with him."
+   "w": "De Raad voor de Kinderbescherming onderzoekt of een kind thuis veilig is. Is het niet veilig? Dan bepaalt de kinderrechter wat er moet gebeuren.",
+   "beeld": "🧒",
+   "foto": "A quiet, modern courtroom with a wooden judge's bench and a few empty chairs, in soft daylight."
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "v": "Hoe heet de koning van Nederland?",
    "o": [
     "Willem-Alexander",
@@ -265,6 +280,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "sit": "Het is Prinsjesdag: de derde dinsdag van september.",
    "v": "Wat doet de koning dan?",
    "o": [
@@ -278,6 +294,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.4",
    "sit": "Selin heeft de Turkse nationaliteit. Zij woont al tien jaar in Nederland.",
    "v": "Mag zij stemmen voor de Tweede Kamer?",
    "o": [
@@ -291,6 +308,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.2.8",
    "sit": "Nadia is getrouwd. Zij wil gaan werken, maar haar man wil dat niet.",
    "v": "Mag Nadia gaan werken?",
    "o": [
@@ -304,57 +322,63 @@
   },
   {
    "thema": "staat",
-   "v": "Wie kiezen de leden van de Eerste Kamer?",
+   "eindterm": "7.2.4",
+   "sit": "Yassin wil een huis huren. De verhuurder zegt: wij verhuren niet aan mensen uit Marokko.",
+   "v": "Mag dat?",
    "o": [
-    "De Provinciale Staten.",
-    "Alle Nederlanders van 18 jaar en ouder.",
-    "De leden van de Tweede Kamer."
+    "Nee, dat is discriminatie.",
+    "Ja, de verhuurder kiest zelf.",
+    "Alleen bij een duur huis."
    ],
-   "w": "De burgers kiezen de Provinciale Staten. De leden van de Provinciale Staten kiezen de Eerste Kamer.",
-   "beeld": "🏛️",
-   "foto": "An empty historic chamber with wood panelling, red leather seats and a high painted ceiling."
+   "w": "Iedereen in Nederland wordt gelijk behandeld. Discriminatie om afkomst is verboden. U kunt het melden bij Discriminatie.nl of bij de politie.",
+   "beeld": "🚪",
+   "foto": "A young man stands at the door of an apartment building and talks with a landlord who shakes his head."
   },
   {
    "thema": "wonen",
-   "sit": "Ruben vindt zijn energie te duur. Hij wil naar een ander energiebedrijf.",
+   "eindterm": "3.2.1",
+   "sit": "Ruben vindt zijn energie te duur. Hij wil naar een andere energieleverancier.",
    "v": "Mag dat?",
    "o": [
     "Ja, hij kiest zelf.",
     "Alleen met toestemming van de verhuurder.",
     "Nee, de gemeente kiest het bedrijf."
    ],
-   "w": "U kiest zelf uw energiebedrijf. U mag ook naar een ander bedrijf gaan.",
+   "w": "U kiest zelf uw energieleverancier. U mag ook naar een andere energieleverancier gaan.",
    "beeld": "⚡",
    "foto": "A man sits at his dining table studying a sheet of paper next to a laptop, with a radiator behind him."
   },
   {
    "thema": "wonen",
-   "sit": "In een huurwoning is een lamp in de keuken kapot.",
-   "v": "Wie betaalt een nieuwe lamp?",
+   "eindterm": "3.1.1",
+   "sit": "Esra gaat een woning huren. Zij wil weten hoe lang haar opzegtermijn is.",
+   "v": "Waar staat dat?",
    "o": [
-    "De huurder.",
-    "De verhuurder.",
-    "De gemeente."
+    "In het huurcontract.",
+    "In haar arbeidsovereenkomst.",
+    "Op de website van de gemeente."
    ],
-   "w": "Kleine reparaties betaalt de huurder zelf. Grote reparaties, bijvoorbeeld aan de verwarming, zijn voor de verhuurder.",
-   "beeld": "💡",
-   "foto": "A woman stands on a small step ladder in a kitchen and changes a light bulb in a ceiling lamp."
+   "w": "In het huurcontract staan de huur, de servicekosten, de borg en de opzegtermijn. U en de verhuurder tekenen het.",
+   "beeld": "📝",
+   "foto": "A young woman signs papers at a table across from a landlord in an empty, freshly painted living room."
   },
   {
    "thema": "wonen",
+   "eindterm": "6.6.1",
    "sit": "Peter heeft een koophuis. Door een storm is het dak kapot.",
    "v": "Welke verzekering betaalt de schade aan het dak?",
    "o": [
-    "De woonhuisverzekering.",
+    "De opstalverzekering.",
     "De inboedelverzekering.",
     "De aansprakelijkheidsverzekering."
    ],
-   "w": "De woonhuisverzekering is voor het huis zelf. De inboedelverzekering is voor de spullen in uw huis.",
+   "w": "De opstalverzekering is voor het huis zelf. De inboedelverzekering is voor de spullen in uw huis.",
    "beeld": "🌪️",
    "foto": "Broken roof tiles lie in the front garden of a brick house after a storm while a man looks up at a hole in the roof."
   },
   {
    "thema": "wonen",
+   "eindterm": "3.3.1",
    "sit": "Joris zet zijn afval op maandag buiten. Het wordt pas op vrijdag opgehaald.",
    "v": "Wat kan er gebeuren?",
    "o": [
@@ -368,6 +392,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.3.2",
    "sit": "Mo ziet een ongeluk met een fiets en een auto. De fietser bloedt veel.",
    "v": "Welk nummer belt Mo?",
    "o": [
@@ -381,6 +406,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.4.1",
    "sit": "De zoon van Karim is 9 jaar. Hij gaat naar de tandarts voor controle.",
    "v": "Wie betaalt de tandarts?",
    "o": [
@@ -394,6 +420,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.4",
    "sit": "Iris is drie maanden zwanger.",
    "v": "Wie regelt de kraamzorg voor na de bevalling?",
    "o": [
@@ -407,6 +434,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.5.1",
    "sit": "De moeder van Bilal is oud. Zij kan haar huis niet meer schoonmaken.",
    "v": "Waar vraagt zij hulp aan?",
    "o": [
@@ -420,18 +448,21 @@
   },
   {
    "thema": "gezondheid",
-   "v": "Is een aanvullende verzekering voor zorg verplicht?",
+   "eindterm": "4.4.4",
+   "sit": "Nora wil online een rekening declareren bij haar zorgverzekeraar.",
+   "v": "Wat heeft zij daarvoor vaak nodig?",
    "o": [
-    "Nee, alleen de basisverzekering.",
-    "Ja, voor iedereen.",
-    "Alleen voor mensen boven 18 jaar."
+    "DigiD.",
+    "Een verwijsbrief.",
+    "Haar loonstrook."
    ],
-   "w": "De basisverzekering is verplicht. Een aanvullende verzekering, bijvoorbeeld voor de tandarts, kiest u zelf.",
-   "beeld": "🩺",
-   "foto": "A couple sits at a kitchen table comparing two sheets of paper next to a laptop."
+   "w": "Voor veel zaken in de zorg hebt u DigiD nodig, ook om te declareren. Geef uw DigiD nooit aan een ander.",
+   "beeld": "📲",
+   "foto": "A woman sits on her sofa with a laptop on her knees and her phone in her hand, logging in to a website."
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.3",
    "sit": "Hamid wordt door naturalisatie Nederlander.",
    "v": "Mag hij zijn oude nationaliteit houden?",
    "o": [
@@ -445,6 +476,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.6.1",
    "v": "Welke verzekering is verplicht als u een auto hebt?",
    "o": [
     "De WA-verzekering.",
@@ -457,6 +489,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.1.1",
    "sit": "Sophie heeft een DigiD. Haar man wil daarmee haar toeslag regelen.",
    "v": "Wie mag de DigiD van Sophie gebruiken?",
    "o": [
@@ -470,6 +503,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.3.2",
    "v": "Vóór welke datum doet u aangifte van uw inkomen?",
    "o": [
     "Vóór 1 mei",
@@ -482,6 +516,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.5.2",
    "sit": "Noor heeft ruzie met haar werkgever over haar contract. Zij heeft weinig geld.",
    "v": "Waar krijgt zij gratis advies over haar rechten?",
    "o": [
@@ -489,12 +524,13 @@
     "Bij het Nibud.",
     "Bij de Kamer van Koophandel."
    ],
-   "w": "Het Juridisch Loket geeft gratis advies over de wet en uw rechten. Een advocaat kost geld.",
+   "w": "Wie weinig verdient en weinig spaargeld heeft, krijgt gratis advies bij het Juridisch Loket. Een advocaat kost geld.",
    "beeld": "⚖️",
    "foto": "A woman sits opposite a legal adviser at a small desk in a plain office and shows him a document."
   },
   {
    "thema": "instanties",
+   "eindterm": "6.4.1",
    "sit": "Wouter weet wie in zijn straat fietsen steelt. Hij wil het melden zonder zijn naam.",
    "v": "Welk nummer belt hij?",
    "o": [
@@ -508,6 +544,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.1",
    "sit": "Lisa en Bas krijgen op maandag een dochter.",
    "v": "Wanneer geven zij de geboorte aan bij de gemeente?",
    "o": [
@@ -521,6 +558,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.5",
    "v": "Wat vieren veel moslims met het Suikerfeest?",
    "o": [
     "Het einde van de ramadan",
@@ -533,6 +571,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.2.2",
    "sit": "Thomas is jarig. Hij werkt op een kantoor.",
    "v": "Wat doet hij vaak op zijn werk?",
    "o": [
@@ -546,6 +585,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "7.2.6",
    "sit": "Mila hoort bijna elke avond dat de buurvrouw wordt geslagen.",
    "v": "Wie kan zij bellen voor advies?",
    "o": [
@@ -559,6 +599,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.1",
    "v": "Wanneer stopte de slavernij in Suriname?",
    "o": [
     "In 1863",
@@ -571,6 +612,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "sit": "Het is 4 mei, 20.00 uur.",
    "v": "Wat doen veel mensen in Nederland?",
    "o": [
@@ -584,6 +626,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.2.1",
    "v": "In welke stad zitten de regering en het parlement?",
    "o": [
     "Den Haag",
@@ -596,6 +639,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.1",
    "v": "Welk land hoort bij het Koninkrijk der Nederlanden?",
    "o": [
     "Aruba",

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=4aa41a2f">
-<script src="../../shared/thema.js?v=4aa41a2f"></script>
-<link rel="stylesheet" href="../schrijven.css?v=4aa41a2f">
+<link rel="stylesheet" href="../../shared/app.css?v=94337c36">
+<script src="../../shared/thema.js?v=94337c36"></script>
+<link rel="stylesheet" href="../schrijven.css?v=94337c36">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=4aa41a2f"></script>
-<script src="../../shared/srs.js?v=4aa41a2f"></script>
-<script src="../../shared/audio.js?v=4aa41a2f"></script>
-<script src="../../shared/app.js?v=4aa41a2f"></script>
-<script src="../schrijven.js?v=4aa41a2f"></script>
+<script src="../../shared/woorden.js?v=94337c36"></script>
+<script src="../../shared/srs.js?v=94337c36"></script>
+<script src="../../shared/audio.js?v=94337c36"></script>
+<script src="../../shared/app.js?v=94337c36"></script>
+<script src="../schrijven.js?v=94337c36"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -72,7 +72,8 @@
           v.soort === 'keuze' ? el('div', { class: 'f-keuze' }, v.opties.map((o) => el('span', {}, '☐ ', o))) : el('span', { class: 'f-vak' })))));
       return vak;
     }
-    if (t.punten[0].p) vak.append(t.soort === 'tekst' ? el('p', {}, el('b', {}, 'Denk aan:')) : null, el('ul', {}, t.punten.map((p) => el('li', {}, p.p))));
+    // "Denk aan:" alleen bij een tekst. Niet als null meegeven: append() zet dat als het woord "null" op het blad (e-mail)
+    if (t.punten[0].p) vak.append(...(t.soort === 'tekst' ? [el('p', {}, el('b', {}, 'Denk aan:'))] : []), el('ul', {}, t.punten.map((p) => el('li', {}, p.p))));
     vak.append(el('p', {}, el('b', {}, t.opdracht || 'Schrijf in hele zinnen.')));
     if (t.soort === 'email') {
       // het venster van de e-mail, zoals op het papier van DUO
@@ -137,7 +138,7 @@
       if (!klaar()) { uitslag.append(el('p', { class: 'zacht', en: 'Choose the points for every task. Then you see your mark.' }, 'Kies bij elke opdracht de punten. Dan ziet u uw cijfer.')); return; }
       const score = set.items.reduce((n, _, nr) => n + puntenVan(nr), 0);
       uitslag.append(...App.cijferBlok(score, TOTAAL, 'punten', { map: 'schrijven', zelf: true, eerder: (Schrijven.P.toets[id] || []).map((r) => App.cijferDeel('schrijven', r.score, r.totaal || TOTAAL)) }),
-        el('p', { class: 'zacht' }, `Tijd: ${stand.minuten} minuten` + (stand.minuten > MINUTEN ? ' (te lang: het examen is 40 minuten)' : '')),
+        el('p', { class: 'zacht' }, `Tijd: ${stand.minuten} ${stand.minuten === 1 ? 'minuut' : 'minuten'}` + (stand.minuten > MINUTEN ? ' (te lang: het examen is 40 minuten)' : '')),
         App.perSoort(set.items.map((t, nr) => ({ naam: `${nr + 1}. ${t.kop}`, goed: puntenVan(nr), totaal: maxVan(t) })), 'Punten per opdracht'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           el('button', { class: 'knop', en: 'save the result', onclick: (e) => {

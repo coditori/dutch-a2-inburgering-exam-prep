@@ -13,7 +13,18 @@
   "WW-uitkering",
   "AOW",
   "Sociale",
-  "Verzekeringsbank"
+  "Verzekeringsbank",
+  "Nederlander",
+  "budget",
+  "IND",
+  "Huurcommissie",
+  "Nationale",
+  "ombudsman",
+  "Jeugd",
+  "Raad",
+  "Kinderbescherming",
+  "Nibud",
+  "IDW"
  ],
  "instanties": [
   {
@@ -26,7 +37,7 @@
    "id": "belasting",
    "naam": "de Belastingdienst",
    "beeld": "💶",
-   "doet": "belasting en toeslagen"
+   "doet": "belasting. Toeslagen vraagt u aan bij Dienst Toeslagen (vroeger: de Belastingdienst)."
   },
   {
    "id": "uwv",
@@ -74,105 +85,408 @@
    "id": "loket",
    "naam": "het Juridisch Loket",
    "beeld": "⚖️",
-   "doet": "gratis hulp bij vragen over de wet"
+   "doet": "gratis hulp bij vragen over de wet, voor wie weinig verdient en weinig geld op de bank heeft"
+  },
+  {
+   "id": "toeslagen",
+   "naam": "Dienst Toeslagen",
+   "beeld": "💰",
+   "doet": "zorgtoeslag, huurtoeslag, kinderopvangtoeslag en kindgebonden budget (vroeger: de Belastingdienst)"
+  },
+  {
+   "id": "ind",
+   "naam": "de IND",
+   "beeld": "🛂",
+   "doet": "bepaalt of u een verblijfsvergunning krijgt, en of u Nederlander wordt"
+  },
+  {
+   "id": "huurcommissie",
+   "naam": "de Huurcommissie",
+   "beeld": "🔑",
+   "doet": "bepaalt wie gelijk heeft bij een probleem over de huur tussen huurder en verhuurder"
+  },
+  {
+   "id": "wijkteam",
+   "naam": "het wijkteam",
+   "beeld": "🤝",
+   "doet": "hulp van de gemeente bij problemen thuis, in uw eigen wijk"
+  },
+  {
+   "id": "ombudsman",
+   "naam": "de Nationale ombudsman",
+   "beeld": "📣",
+   "doet": "helpt bij een klacht over de overheid, als de instantie zelf u geen goed antwoord geeft"
+  },
+  {
+   "id": "cjg",
+   "naam": "het Centrum voor Jeugd en Gezin",
+   "beeld": "👪",
+   "doet": "vragen over de opvoeding en over hoe uw kind groeit"
+  },
+  {
+   "id": "kinderbescherming",
+   "naam": "de Raad voor de Kinderbescherming",
+   "beeld": "🧒",
+   "doet": "onderzoekt of een kind veilig is als het thuis niet goed gaat; daarna bepaalt de rechter wat er gebeurt"
+  },
+  {
+   "id": "nibud",
+   "naam": "het Nibud",
+   "beeld": "📊",
+   "doet": "informatie over geld: hoe u uw inkomen en uw uitgaven plant"
+  },
+  {
+   "id": "voedselbank",
+   "naam": "de voedselbank",
+   "beeld": "🥫",
+   "doet": "gratis eten voor wie te weinig geld heeft"
+  },
+  {
+   "id": "idw",
+   "naam": "het IDW",
+   "beeld": "📜",
+   "doet": "vergelijkt uw diploma uit het buitenland met een Nederlands diploma"
+  },
+  {
+   "id": "waterbedrijf",
+   "naam": "het waterbedrijf",
+   "beeld": "🚰",
+   "doet": "drinkwater in uw huis; ook als u verhuist, geeft u het door"
+  },
+  {
+   "id": "energie",
+   "naam": "het energiebedrijf",
+   "beeld": "⚡",
+   "doet": "gas en energie voor uw huis; u kiest zelf een bedrijf en een contract"
+  },
+  {
+   "id": "notaris",
+   "naam": "de notaris",
+   "beeld": "✍️",
+   "doet": "regelt de papieren als u een huis koopt"
+  },
+  {
+   "id": "verloskundige",
+   "naam": "de verloskundige",
+   "beeld": "🤰",
+   "doet": "controleert u en uw baby als u zwanger bent, en helpt bij de bevalling"
+  },
+  {
+   "id": "consultatiebureau",
+   "naam": "het consultatiebureau",
+   "beeld": "👶",
+   "doet": "gratis zorg voor uw baby en jonge kind: groeien, eten en gezondheid"
+  },
+  {
+   "id": "apotheek",
+   "naam": "de apotheek",
+   "beeld": "💊",
+   "doet": "medicijnen met een recept van de huisarts"
   }
  ],
  "items": [
   {
    "v": "U wilt een nieuw paspoort.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You want a new passport."
   },
   {
    "v": "U bent verhuisd en wilt uw nieuwe adres doorgeven.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You have moved and want to give your new address."
   },
   {
    "v": "U wilt trouwen.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You want to get married."
   },
   {
    "v": "U hebt geen werk en geen geld en wilt bijstand aanvragen.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You have no work and no money and want to apply for social assistance (bijstand)."
   },
   {
    "v": "U wilt een rijbewijs aanvragen.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You want to apply for a driving licence."
   },
   {
    "v": "U hebt een baby gekregen en wilt uw kind inschrijven.",
-   "goed": "gemeente"
+   "goed": "gemeente",
+   "en": "You have had a baby and want to register your child."
   },
   {
    "v": "U wilt huurtoeslag aanvragen.",
-   "goed": "belasting"
+   "goed": "toeslagen",
+   "niet": [
+    "belasting"
+   ],
+   "en": "You want to apply for rent benefit (huurtoeslag)."
   },
   {
    "v": "U wilt zorgtoeslag aanvragen.",
-   "goed": "belasting"
+   "goed": "toeslagen",
+   "niet": [
+    "belasting"
+   ],
+   "en": "You want to apply for healthcare benefit (zorgtoeslag)."
   },
   {
    "v": "U moet aangifte doen van uw inkomen.",
-   "goed": "belasting"
+   "goed": "belasting",
+   "niet": [
+    "toeslagen"
+   ],
+   "en": "You must file a tax return for your income."
   },
   {
    "v": "U wilt kinderopvangtoeslag aanvragen.",
-   "goed": "belasting"
+   "goed": "toeslagen",
+   "niet": [
+    "belasting"
+   ],
+   "en": "You want to apply for childcare benefit (kinderopvangtoeslag)."
   },
   {
    "v": "U hebt ontslag gekregen en wilt een WW-uitkering.",
-   "goed": "uwv"
+   "goed": "uwv",
+   "en": "You have been dismissed and want unemployment benefit (WW)."
   },
   {
    "v": "U bent al twee jaar ziek en kunt niet meer werken.",
-   "goed": "uwv"
+   "goed": "uwv",
+   "en": "You have been ill for two years and can no longer work."
   },
   {
    "v": "U wilt studiefinanciering aanvragen.",
-   "goed": "duo"
+   "goed": "duo",
+   "en": "You want to apply for student finance."
   },
   {
    "v": "U wilt u aanmelden voor het inburgeringsexamen.",
-   "goed": "duo"
+   "goed": "duo",
+   "en": "You want to sign up for the civic integration exam."
   },
   {
    "v": "U hebt al een week hoofdpijn.",
-   "goed": "huisarts"
+   "goed": "huisarts",
+   "en": "You have had a headache for a week."
   },
   {
    "v": "U wilt een verwijsbrief voor het ziekenhuis.",
-   "goed": "huisarts"
+   "goed": "huisarts",
+   "en": "You want a referral letter for the hospital."
   },
   {
    "v": "Uw fiets is gestolen.",
-   "goed": "politie"
+   "goed": "politie",
+   "en": "Your bike has been stolen."
   },
   {
    "v": "U wilt aangifte doen.",
-   "goed": "politie"
+   "goed": "politie",
+   "niet": [
+    "belasting",
+    "gemeente"
+   ],
+   "en": "You want to report a crime."
   },
   {
    "v": "U wilt weten wanneer u kinderbijslag krijgt.",
-   "goed": "svb"
+   "goed": "svb",
+   "en": "You want to know when you get child benefit (kinderbijslag)."
   },
   {
    "v": "U bent 67 jaar en hebt een vraag over uw AOW.",
-   "goed": "svb"
+   "goed": "svb",
+   "en": "You are 67 and have a question about your state pension (AOW)."
   },
   {
    "v": "U zoekt een sociale huurwoning.",
-   "goed": "corporatie"
+   "goed": "corporatie",
+   "en": "You are looking for a social rented home."
   },
   {
    "v": "De verwarming in uw huurwoning is kapot.",
-   "goed": "corporatie"
+   "goed": "corporatie",
+   "niet": [
+    "huurcommissie"
+   ],
+   "en": "The heating in your rented home is broken."
   },
   {
    "v": "U begint een eigen bedrijf.",
-   "goed": "kvk"
+   "goed": "kvk",
+   "en": "You are starting your own business."
   },
   {
-   "v": "U hebt een probleem met uw werkgever en wilt gratis hulp bij vragen over uw rechten.",
-   "goed": "loket"
+   "v": "U verdient weinig. U hebt een probleem met uw werkgever en wilt gratis hulp bij vragen over uw rechten.",
+   "goed": "loket",
+   "en": "You earn little. You have a problem with your employer and want free help with questions about your rights."
+  },
+  {
+   "v": "U hebt kinderen en een laag inkomen. U wilt kindgebonden budget aanvragen.",
+   "goed": "toeslagen",
+   "niet": [
+    "belasting",
+    "svb"
+   ],
+   "en": "You have children and a low income. You want to apply for the child budget (kindgebonden budget)."
+  },
+  {
+   "v": "U wilt Nederlander worden. Waar vraagt u naturalisatie aan?",
+   "goed": "gemeente",
+   "niet": [
+    "ind"
+   ],
+   "en": "You want to become a Dutch citizen. Where do you apply for naturalisation?"
+  },
+  {
+   "v": "U hebt naturalisatie aangevraagd. Wie bepaalt of u Nederlander wordt?",
+   "goed": "ind",
+   "niet": [
+    "gemeente"
+   ],
+   "en": "You have applied for naturalisation. Who decides whether you become a Dutch citizen?"
+  },
+  {
+   "v": "U woont in Nederland en wilt een verblijfsvergunning aanvragen.",
+   "goed": "ind",
+   "niet": [
+    "gemeente"
+   ],
+   "en": "You live in the Netherlands and want to apply for a residence permit."
+  },
+  {
+   "v": "U vindt uw huur te hoog. Uw verhuurder vindt van niet. Wie bepaalt wie gelijk heeft?",
+   "goed": "huurcommissie",
+   "niet": [
+    "corporatie",
+    "loket"
+   ],
+   "en": "You think your rent is too high. Your landlord thinks it is not. Who decides who is right?"
+  },
+  {
+   "v": "Er zijn veel problemen in uw gezin. U zoekt hulp bij u in de wijk.",
+   "goed": "wijkteam",
+   "niet": [
+    "gemeente",
+    "cjg",
+    "kinderbescherming"
+   ],
+   "en": "There are many problems in your family. You are looking for help in your neighbourhood."
+  },
+  {
+   "v": "U hebt het UWV een klacht gestuurd. Na zes weken hebt u nog geen antwoord.",
+   "goed": "ombudsman",
+   "niet": [
+    "uwv",
+    "gemeente",
+    "loket"
+   ],
+   "en": "You sent the UWV a complaint. After six weeks you still have no answer."
+  },
+  {
+   "v": "Uw zoon van 9 jaar luistert vaak niet. U hebt vragen over de opvoeding.",
+   "goed": "cjg",
+   "niet": [
+    "wijkteam",
+    "consultatiebureau",
+    "gemeente",
+    "huisarts"
+   ],
+   "en": "Your 9-year-old son often does not listen. You have questions about raising him."
+  },
+  {
+   "v": "Een kind is thuis niet veilig. Wie onderzoekt dat voor de rechter?",
+   "goed": "kinderbescherming",
+   "niet": [
+    "cjg",
+    "wijkteam",
+    "politie",
+    "gemeente"
+   ],
+   "en": "A child is not safe at home. Who investigates this for the judge?"
+  },
+  {
+   "v": "U wilt zelf een plan maken voor uw geld. U zoekt informatie.",
+   "goed": "nibud",
+   "niet": [
+    "gemeente",
+    "wijkteam",
+    "loket"
+   ],
+   "en": "You want to make a plan for your money yourself. You are looking for information."
+  },
+  {
+   "v": "U hebt deze week geen geld voor eten.",
+   "goed": "voedselbank",
+   "niet": [
+    "gemeente",
+    "wijkteam"
+   ],
+   "en": "You have no money for food this week."
+  },
+  {
+   "v": "U hebt een diploma uit uw land. U wilt weten welk niveau dat is in Nederland.",
+   "goed": "idw",
+   "niet": [
+    "duo"
+   ],
+   "en": "You have a diploma from your country. You want to know what level it is in the Netherlands."
+  },
+  {
+   "v": "U hebt een vraag over de rekening van uw drinkwater.",
+   "goed": "waterbedrijf",
+   "niet": [
+    "energie"
+   ],
+   "en": "You have a question about the bill for your drinking water."
+  },
+  {
+   "v": "U wilt een contract voor gas in uw nieuwe huis.",
+   "goed": "energie",
+   "niet": [
+    "waterbedrijf"
+   ],
+   "en": "You want a contract for gas in your new home."
+  },
+  {
+   "v": "U koopt een huis. Wie regelt de papieren voor de koop?",
+   "goed": "notaris",
+   "niet": [
+    "loket",
+    "gemeente"
+   ],
+   "en": "You are buying a house. Who arranges the papers for the purchase?"
+  },
+  {
+   "v": "U bent zwanger. Bij wie maakt u de eerste afspraak?",
+   "goed": "verloskundige",
+   "niet": [
+    "huisarts",
+    "consultatiebureau"
+   ],
+   "en": "You are pregnant. With whom do you make the first appointment?"
+  },
+  {
+   "v": "Uw baby is 1 maand. U hebt vragen over eten en groeien.",
+   "goed": "consultatiebureau",
+   "niet": [
+    "cjg",
+    "huisarts",
+    "verloskundige",
+    "wijkteam"
+   ],
+   "en": "Your baby is 1 month old. You have questions about feeding and growing."
+  },
+  {
+   "v": "De huisarts geeft u een recept. Waar haalt u het medicijn?",
+   "goed": "apotheek",
+   "niet": [
+    "huisarts"
+   ],
+   "en": "The GP gives you a prescription. Where do you get the medicine?"
   }
  ]
 }

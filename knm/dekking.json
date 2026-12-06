@@ -1,0 +1,853 @@
+{
+ "onderwezen": {
+  "1.1.1": {
+   "thema": "werk",
+   "boek": [
+    "5.2"
+   ],
+   "les": [
+    "3-werk:b:map-inburgering"
+   ]
+  },
+  "1.1.2": {
+   "thema": "werk",
+   "boek": [
+    "5.2",
+    "5.3"
+   ],
+   "les": [
+    "3-werk:d:werk-zoeken",
+    "3-werk:d:sollicitatiegesprek",
+    "3-werk:d:uitzendbureau"
+   ]
+  },
+  "1.1.3": {
+   "thema": "werk",
+   "boek": [
+    "5.1",
+    "5.3"
+   ],
+   "les": [
+    "3-werk:d:talent-vaardigheid",
+    "3-werk:d:sollicitatiegesprek",
+    "3-werk:d:evc-certificaat"
+   ]
+  },
+  "1.1.4": {
+   "thema": "werk",
+   "boek": [
+    "5.1"
+   ],
+   "les": [
+    "3-werk:d:idw-diploma",
+    "3-werk:d:evc-certificaat"
+   ]
+  },
+  "1.1.5": {
+   "thema": "werk",
+   "boek": [
+    "5.1"
+   ],
+   "les": [
+    "3-werk:d:talent-vaardigheid",
+    "3-werk:a:het talent",
+    "3-werk:a:de bijscholing"
+   ]
+  },
+  "1.1.6": {
+   "thema": "werk",
+   "boek": [
+    "5.2"
+   ],
+   "les": [
+    "3-werk:c:1"
+   ]
+  },
+  "1.1.7": {
+   "thema": "werk",
+   "boek": [
+    "5.8"
+   ],
+   "les": [
+    "3-werk:b:ww-aanvragen-uwv",
+    "3-werk:b:bijstand-gemeente",
+    "3-werk:c:9",
+    "3-werk:d:wia-uitkering"
+   ]
+  },
+  "1.1.8": {
+   "thema": "werk",
+   "boek": [
+    "5.8"
+   ],
+   "les": [
+    "3-werk:c:8",
+    "3-werk:d:werk-accepteren",
+    "3-werk:d:veranderingen-melden",
+    "3-werk:c:10"
+   ]
+  },
+  "1.2.1": {
+   "thema": "werk",
+   "boek": [
+    "5.4"
+   ],
+   "les": [
+    "3-werk:b:arbeidscontract",
+    "3-werk:b:soorten-contract",
+    "3-werk:b:loon-bij-ziekte",
+    "3-werk:c:2",
+    "3-werk:d-sit:4"
+   ]
+  },
+  "1.2.2": {
+   "thema": "werk",
+   "boek": [
+    "5.6"
+   ],
+   "les": [
+    "3-werk:d:ondernemingsraad",
+    "3-werk:d:cao",
+    "3-werk:c:5"
+   ]
+  },
+  "1.2.3": {
+   "thema": "werk",
+   "boek": [
+    "5.5"
+   ],
+   "les": [
+    "3-werk:d:bruto-inhoudingen",
+    "3-werk:b:bruto-netto"
+   ]
+  },
+  "1.3.1": {
+   "thema": "werk",
+   "boek": [
+    "5.6"
+   ],
+   "les": [
+    "3-werk:d:discriminatie-werk",
+    "3-werk:c:3"
+   ]
+  },
+  "1.4.1": {
+   "thema": "werk",
+   "boek": [
+    "5.7"
+   ],
+   "les": [
+    "3-werk:b:kvk-inschrijven",
+    "3-werk:c:7",
+    "3-werk:d:eigen-bedrijf-regelen",
+    "3-werk:d:zzp-ziek",
+    "3-werk:d:uitkering-eigen-bedrijf"
+   ]
+  },
+  "2.1.2": {
+   "thema": "omgang",
+   "boek": [
+    "4.2",
+    "5.4"
+   ],
+   "les": [
+    "6-omgangsvormen:b:direct-zeggen",
+    "6-omgangsvormen:c:8"
+   ]
+  },
+  "2.1.3": {
+   "thema": "omgang",
+   "boek": [
+    "3.1",
+    "3.4"
+   ],
+   "les": [
+    "6-omgangsvormen:b:afspraak-afzeggen",
+    "6-omgangsvormen:b:te-laat-bellen",
+    "6-omgangsvormen:c:3"
+   ]
+  },
+  "2.1.4": {
+   "thema": "omgang",
+   "boek": [
+    "2.1"
+   ],
+   "les": [
+    "6-omgangsvormen:d:samenwonen",
+    "6-omgangsvormen:d:geregistreerd-partnerschap",
+    "6-omgangsvormen:b:homohuwelijk"
+   ]
+  },
+  "2.1.5": {
+   "thema": "omgang",
+   "boek": [
+    "4.4"
+   ],
+   "les": [
+    "6-omgangsvormen:b:koningsdag",
+    "6-omgangsvormen:b:keti-koti",
+    "6-omgangsvormen:d:suikerfeest",
+    "6-omgangsvormen:d:kerst"
+   ]
+  },
+  "2.2.1": {
+   "thema": "omgang",
+   "boek": [
+    "5.6"
+   ],
+   "les": [
+    "6-omgangsvormen:c:9",
+    "6-omgangsvormen:d:vrijwilligerswerk"
+   ]
+  },
+  "2.2.2": {
+   "thema": "omgang",
+   "boek": [
+    "3.5"
+   ],
+   "les": [
+    "6-omgangsvormen:c:5",
+    "6-omgangsvormen:c:6",
+    "6-omgangsvormen:c:7",
+    "6-omgangsvormen:c:2"
+   ]
+  },
+  "3.1.1": {
+   "thema": "wonen",
+   "boek": [
+    "2.2",
+    "2.3"
+   ],
+   "les": [
+    "2-wonen:b:huurcontract",
+    "2-wonen:c:1"
+   ]
+  },
+  "3.1.2": {
+   "thema": "wonen",
+   "boek": [
+    "2.3"
+   ],
+   "les": [
+    "2-wonen:b:huurcommissie",
+    "2-wonen:b:borg",
+    "2-wonen:d:verhuurder-plichten",
+    "2-wonen:d-sit:4"
+   ]
+  },
+  "3.1.3": {
+   "thema": "wonen",
+   "boek": [
+    "2.1",
+    "2.2"
+   ],
+   "les": [
+    "2-wonen:b:woningcorporatie",
+    "2-wonen:b:sociale-of-vrije-huur",
+    "2-wonen:c:2",
+    "2-wonen:d:koopcontract-bedenktijd"
+   ]
+  },
+  "3.2.1": {
+   "thema": "wonen",
+   "boek": [
+    "2.5"
+   ],
+   "les": [
+    "2-wonen:b:energiecontract",
+    "2-wonen:d:meterstanden-verhuizing",
+    "2-wonen:d:storingsnummer",
+    "2-wonen:d:drinkwaterbedrijf",
+    "2-wonen:d:internet-provider"
+   ]
+  },
+  "3.2.2": {
+   "thema": "wonen",
+   "boek": [
+    "2.5"
+   ],
+   "les": [
+    "2-wonen:d:jaarafrekening",
+    "2-wonen:d:energiebedrijf-wisselen"
+   ]
+  },
+  "3.3.1": {
+   "thema": "wonen",
+   "boek": [
+    "2.6"
+   ],
+   "les": [
+    "2-wonen:d:afval-scheiden",
+    "2-wonen:d:chemisch-afval",
+    "2-wonen:d:afval-verkeerde-dag",
+    "2-wonen:d:statiegeld"
+   ]
+  },
+  "4.1.1": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.1"
+   ],
+   "les": [
+    "1-gezondheid:b:huisarts-eerst",
+    "1-gezondheid:b:praktijkondersteuner",
+    "1-gezondheid:b:beroepsgeheim-huisarts",
+    "1-gezondheid:c:8"
+   ]
+  },
+  "4.1.2": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.3"
+   ],
+   "les": [
+    "1-gezondheid:c:5",
+    "1-gezondheid:d:apotheek-recept",
+    "1-gezondheid:d:herhaalrecept"
+   ]
+  },
+  "4.1.3": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.4"
+   ],
+   "les": [
+    "1-gezondheid:d:huisarts-zelf-kiezen",
+    "1-gezondheid:d:tandarts-controle"
+   ]
+  },
+  "4.1.4": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.5"
+   ],
+   "les": [
+    "1-gezondheid:b:consultatiebureau",
+    "1-gezondheid:c:9",
+    "1-gezondheid:c:10",
+    "1-gezondheid:d:kraamzorg"
+   ]
+  },
+  "4.2.1": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.2"
+   ],
+   "les": [
+    "1-gezondheid:b:verwijsbrief-specialist",
+    "1-gezondheid:d:psycholoog-via-huisarts"
+   ]
+  },
+  "4.3.1": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.1"
+   ],
+   "les": [
+    "1-gezondheid:b:huisartsenpost",
+    "1-gezondheid:c:3"
+   ]
+  },
+  "4.3.2": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.1"
+   ],
+   "les": [
+    "1-gezondheid:b:alarmnummer-112",
+    "1-gezondheid:c:2"
+   ]
+  },
+  "4.4.1": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.6"
+   ],
+   "les": [
+    "1-gezondheid:b:basisverzekering-verplicht",
+    "1-gezondheid:b:eigen-risico",
+    "1-gezondheid:d:zorgverzekering-wisselen",
+    "1-gezondheid:d:kind-gratis-verzekerd"
+   ]
+  },
+  "4.4.2": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.6"
+   ],
+   "les": [
+    "1-gezondheid:d-sit:5",
+    "1-gezondheid:a:declareren"
+   ]
+  },
+  "4.4.4": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.6"
+   ],
+   "les": [
+    "1-gezondheid:d:digid-zorg"
+   ]
+  },
+  "4.5.1": {
+   "thema": "gezondheid",
+   "boek": [
+    "6.4"
+   ],
+   "les": [
+    "1-gezondheid:d:wmo-hulp-thuis",
+    "5-instanties:d:wijkteam"
+   ]
+  },
+  "5.1.1": {
+   "thema": "geschiedenis",
+   "boek": [
+    "1.2",
+    "1.3",
+    "1.4"
+   ],
+   "les": [
+    "8-geschiedenis:b:onder-zeespiegel",
+    "8-geschiedenis:b:voc",
+    "8-geschiedenis:b:slavernij",
+    "8-geschiedenis:d:driehoekshandel",
+    "8-geschiedenis:d:wilhelmus",
+    "8-geschiedenis:d:polders-molens"
+   ]
+  },
+  "5.1.2": {
+   "thema": "geschiedenis",
+   "boek": [
+    "1.5",
+    "1.6"
+   ],
+   "les": [
+    "8-geschiedenis:b:tweede-wereldoorlog",
+    "8-geschiedenis:b:holocaust",
+    "8-geschiedenis:b:bevrijdingsdag",
+    "8-geschiedenis:d:gastarbeiders",
+    "8-geschiedenis:d:navo-vn-eu",
+    "7-staatsinrichting:d:abortus"
+   ]
+  },
+  "5.2.1": {
+   "thema": "geschiedenis",
+   "boek": [
+    "1.1"
+   ],
+   "les": [
+    "8-geschiedenis:b:hoofdstad-amsterdam",
+    "8-geschiedenis:b:twaalf-provincies",
+    "8-geschiedenis:d:hoofdsteden-west-zuid"
+   ]
+  },
+  "5.2.2": {
+   "thema": "geschiedenis",
+   "boek": [
+    "1.1"
+   ],
+   "les": [
+    "8-geschiedenis:b:ov-betalen",
+    "8-geschiedenis:c:5",
+    "8-geschiedenis:d:reis-plannen"
+   ]
+  },
+  "6.1.1": {
+   "thema": "instanties",
+   "boek": [
+    "6.1",
+    "6.3"
+   ],
+   "les": [
+    "5-instanties:b:digid-veilig",
+    "5-instanties:b:bsn",
+    "5-instanties:d:digid"
+   ]
+  },
+  "6.1.2": {
+   "thema": "instanties",
+   "boek": [
+    "6.4"
+   ],
+   "les": [
+    "5-instanties:d:schulden-hulp",
+    "5-instanties:d:wijkteam",
+    "5-instanties:b:juridisch-loket"
+   ]
+  },
+  "6.2.1": {
+   "thema": "instanties",
+   "boek": [
+    "6.1"
+   ],
+   "les": [
+    "5-instanties:b:inschrijven-brp",
+    "5-instanties:d:geboorte-melden",
+    "5-instanties:d:veranderingen-melden",
+    "5-instanties:d:erkennen"
+   ]
+  },
+  "6.2.2": {
+   "thema": "instanties",
+   "boek": [
+    "6.1"
+   ],
+   "les": [
+    "5-instanties:c:1",
+    "5-instanties:d:paspoort-gemeente",
+    "5-instanties:d:verblijf-90-dagen"
+   ]
+  },
+  "6.2.3": {
+   "thema": "instanties",
+   "boek": [
+    "6.1"
+   ],
+   "les": [
+    "5-instanties:b:naturalisatie",
+    "5-instanties:c:9",
+    "5-instanties:d:nationaliteit-opgeven",
+    "5-instanties:d:verblijfsvergunning"
+   ]
+  },
+  "6.2.4": {
+   "thema": "wonen",
+   "boek": [
+    "2.4",
+    "6.1"
+   ],
+   "les": [
+    "2-wonen:d:ozb-eigenaar",
+    "2-wonen:d:afvalbelasting"
+   ]
+  },
+  "6.3.1": {
+   "thema": "werk",
+   "boek": [
+    "5.5"
+   ],
+   "les": [
+    "3-werk:d:loonstrook-jaaropgave",
+    "3-werk:b:bruto-netto"
+   ]
+  },
+  "6.3.2": {
+   "thema": "instanties",
+   "boek": [
+    "6.3"
+   ],
+   "les": [
+    "5-instanties:d:belastingaangifte",
+    "5-instanties:d:belasting-waarvoor"
+   ]
+  },
+  "6.3.3": {
+   "thema": "instanties",
+   "boek": [
+    "4.6",
+    "6.3"
+   ],
+   "les": [
+    "5-instanties:b:toeslagen",
+    "5-instanties:c:6",
+    "4-onderwijs:b:kinderbijslag-svb",
+    "4-onderwijs:d:kindgebonden-budget",
+    "4-onderwijs:b:kinderopvangtoeslag-aanvragen"
+   ]
+  },
+  "6.4.1": {
+   "thema": "instanties",
+   "boek": [
+    "6.2"
+   ],
+   "les": [
+    "5-instanties:d:politie-taken",
+    "5-instanties:b:id-plicht-14",
+    "5-instanties:d:aangifte-verplicht",
+    "5-instanties:d:meld-misdaad-anoniem"
+   ]
+  },
+  "6.5.1": {
+   "thema": "instanties",
+   "boek": [
+    "6.4"
+   ],
+   "les": [
+    "5-instanties:b:ombudsman-klacht",
+    "5-instanties:c:8",
+    "5-instanties:b:bezwaar-belastingdienst"
+   ]
+  },
+  "6.5.2": {
+   "thema": "instanties",
+   "boek": [
+    "6.4"
+   ],
+   "les": [
+    "5-instanties:b:juridisch-loket",
+    "5-instanties:c:7",
+    "5-instanties:d:sociaal-raadslieden"
+   ]
+  },
+  "6.6.1": {
+   "thema": "wonen",
+   "boek": [
+    "2.4"
+   ],
+   "les": [
+    "2-wonen:b:woonhuisverzekering",
+    "2-wonen:b:aansprakelijkheidsverzekering",
+    "2-wonen:d:wa-verplicht",
+    "2-wonen:c:9"
+   ]
+  },
+  "7.1.1": {
+   "thema": "staat",
+   "boek": [
+    "7.1",
+    "7.2"
+   ],
+   "les": [
+    "7-staatsinrichting:b:koning",
+    "7-staatsinrichting:b:minister-president",
+    "7-staatsinrichting:b:tweede-kamer-150",
+    "7-staatsinrichting:d:bestuurslagen"
+   ]
+  },
+  "7.1.2": {
+   "thema": "geschiedenis",
+   "boek": [
+    "1.6"
+   ],
+   "les": [
+    "8-geschiedenis:d:navo-vn-eu",
+    "8-geschiedenis:d:euro-2002"
+   ]
+  },
+  "7.1.3": {
+   "thema": "staat",
+   "boek": [
+    "7.3"
+   ],
+   "les": [
+    "7-staatsinrichting:d:machtenscheiding",
+    "7-staatsinrichting:d:hoger-beroep",
+    "7-staatsinrichting:d:officier-van-justitie",
+    "7-staatsinrichting:c:6"
+   ]
+  },
+  "7.1.4": {
+   "thema": "staat",
+   "boek": [
+    "7.2"
+   ],
+   "les": [
+    "7-staatsinrichting:b:stemmen-gemeenteraad",
+    "7-staatsinrichting:c:7",
+    "7-staatsinrichting:d:actief-passief-kiesrecht",
+    "7-staatsinrichting:d:geen-referendum"
+   ]
+  },
+  "7.2.1": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:c:3",
+    "3-werk:d:gelijk-loon"
+   ]
+  },
+  "7.2.2": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:d:meningsuiting",
+    "7-staatsinrichting:c:9"
+   ]
+  },
+  "7.2.3": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:d:kerk-en-staat",
+    "6-omgangsvormen:d:vrijheid-van-geloof"
+   ]
+  },
+  "7.2.4": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:b:grondwet-artikel-1",
+    "7-staatsinrichting:c:4"
+   ]
+  },
+  "7.2.5": {
+   "thema": "staat",
+   "boek": [
+    "7.4",
+    "6.1"
+   ],
+   "les": [
+    "7-staatsinrichting:d:privacy",
+    "7-staatsinrichting:d-sit:5"
+   ]
+  },
+  "7.2.6": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:d:geweld-strafbaar",
+    "6-omgangsvormen:b:geweld-thuis",
+    "6-omgangsvormen:d:eerwraak"
+   ]
+  },
+  "7.2.7": {
+   "thema": "gezondheid",
+   "boek": [
+    "3.7"
+   ],
+   "les": [
+    "1-gezondheid:b:donorregister",
+    "1-gezondheid:d:donor-keuze"
+   ]
+  },
+  "7.2.8": {
+   "thema": "staat",
+   "boek": [
+    "7.4"
+   ],
+   "les": [
+    "7-staatsinrichting:d:eigen-leven-kiezen",
+    "7-staatsinrichting:d:abortus"
+   ]
+  },
+  "8.1.1": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.1",
+    "4.3"
+   ],
+   "les": [
+    "4-onderwijs:b:vmbo-havo-vwo",
+    "4-onderwijs:c:10",
+    "4-onderwijs:d:mbo-niveaus",
+    "4-onderwijs:d:speciaal-onderwijs"
+   ]
+  },
+  "8.1.2": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.1"
+   ],
+   "les": [
+    "4-onderwijs:d:eigen-school-beginnen"
+   ]
+  },
+  "8.1.3": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.1",
+    "4.4"
+   ],
+   "les": [
+    "4-onderwijs:b:leerplicht-vanaf-5",
+    "4-onderwijs:b:leerplicht-tot-16",
+    "4-onderwijs:d:vrije-dag-toestemming"
+   ]
+  },
+  "8.1.4": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.1",
+    "4.6"
+   ],
+   "les": [
+    "4-onderwijs:b:voorschool",
+    "4-onderwijs:c:2",
+    "4-onderwijs:d:peuteropvang"
+   ]
+  },
+  "8.1.5": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.1"
+   ],
+   "les": [
+    "4-onderwijs:d:seksuele-voorlichting"
+   ]
+  },
+  "8.2.1": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.5"
+   ],
+   "les": [
+    "4-onderwijs:d:ouderlijk-gezag"
+   ]
+  },
+  "8.2.2": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.2"
+   ],
+   "les": [
+    "4-onderwijs:d:oudergesprek",
+    "4-onderwijs:d:ouderavond"
+   ]
+  },
+  "8.2.3": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.5"
+   ],
+   "les": [
+    "4-onderwijs:b:hulp-opvoeding",
+    "4-onderwijs:d:raad-kinderbescherming"
+   ]
+  },
+  "8.3.1": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.6"
+   ],
+   "les": [
+    "4-onderwijs:b:basisschool-gratis",
+    "4-onderwijs:d:schoolboeken-gratis",
+    "4-onderwijs:d:lesgeld-collegegeld"
+   ]
+  },
+  "8.3.2": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.6"
+   ],
+   "les": [
+    "4-onderwijs:d:stichting-leergeld"
+   ]
+  },
+  "8.3.3": {
+   "thema": "onderwijs",
+   "boek": [
+    "4.6"
+   ],
+   "les": [
+    "4-onderwijs:b:studiefinanciering-duo",
+    "4-onderwijs:c:6"
+   ]
+  }
+ },
+ "niet_onderwezen": {
+  "2.1.1": "Geen les leert dat omgangsvormen verschillen per groep, streek of leeftijd, of hoe u dat uitzoekt; de lessen geven de gewoonten zelf (thema Omgangsvormen).",
+  "4.4.3": "Geen les leert in het algemeen dat veel van de zorg online wordt geregeld; de les leert alleen DigiD voor de zorg (4.4.4)."
+ },
+ "nog_niet_gevraagd": []
+}

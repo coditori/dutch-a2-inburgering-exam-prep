@@ -24,14 +24,36 @@
   let stand = App.lees('schrijven-bezig', null);
   if (!stand || stand.les !== id) stand = { les: id, stap: 0, uitslag: {}, tekst: {}, start: Date.now() };
   const bewaar = () => App.schrijf('schrijven-bezig', stand);
-  const verder = () => { stand.stap++; bewaar(); toon(); };
+  // "Oefen de foute": een ronde met alleen de oefeningen die niet de eerste keer goed waren. stand.ronde (mag weg) = { nrs, uitslag, stap, max }:
+  // de nummers van die oefeningen, het eerste antwoord in de ronde, en waar de leerling in de ronde is. stand.stap, max, ver en sprong
+  // blijven van de hele les; in een ronde lopen de balk, Vorige / Volgende en Verder over de stappen van de ronde (een schrijfopdracht: alleen Schrijf).
+  const fout = () => telt.filter((nr) => stand.uitslag[nr] !== true);
+  const rondeStappen = (nrs) => [...stappen.filter((s) => nrs.includes(s.nr) && (s.o.soort !== 'opdracht' || s.soort === 'schrijf')), { soort: 'klaar' }];
+  const actief = () => (stand.ronde ? rondeStappen(stand.ronde.nrs) : stappen);
+  const plek = () => stand.ronde || stand;
+  const verder = () => { plek().stap++; bewaar(); toon(); };
 
   // de balk is klikbaar: terug naar elke stap waar u al was (stand.max)
-  const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, ga: (i) => { App.sprong(stand, i); stand.stap = i; bewaar(); toon(); } });
+  const balk = () => {
+    const lijst = actief(), p = plek();
+    App.balk({ n: lijst.length, nu: p.stap, max: p.max, ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
+      opnieuw: telt.length && lijst[p.stap].soort !== 'klaar' ? opnieuw : null });
+  };
+  // het teken "Begin opnieuw" in de balk: een schone poging vanaf de eerste oefening. Al iets gedaan? Dan eerst één vraag.
+  // De bewaarde uitslag van de les (Schrijven.P) blijft zoals hij is; de nieuwe poging telt pas bij het eindscherm.
+  async function opnieuw() {
+    const iets = Object.keys(stand.uitslag || {}).length || Object.values(stand.tekst || {}).some((t) => String(t || '').trim()) || stand.ronde;
+    if (iets && !(await App.bevestig({ titel: 'Opnieuw beginnen?', titelEn: 'start over', tekst: 'Uw antwoorden in deze les gaan weg. Uw beste score blijft.',
+      en: 'Your answers in this lesson are removed. Your best score stays.', ja: 'Opnieuw', jaEn: 'start over' }))) return;
+    App.tel('les.opnieuw');
+    stand = { les: id, stap: Math.max(0, stappen.findIndex((s) => s.soort !== 'begin')), uitslag: {}, tekst: {}, start: Date.now() };
+    bewaar(); toon();
+  }
   const knopVerder = (uit) => el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'next', disabled: !!uit, onclick: verder }, 'Verder'));
   function metVerder(nr) {
-    const rij = knopVerder(stand.uitslag[nr] == null);
-    return { rij, af: (goed) => { if (stand.uitslag[nr] == null) { stand.uitslag[nr] = !!goed; bewaar(); } rij.firstChild.disabled = false; } };
+    const uit = stand.ronde ? stand.ronde.uitslag : stand.uitslag; // in een ronde telt het eerste antwoord in de ronde; goed is dan ook goed voor de les
+    const rij = knopVerder(uit[nr] == null);
+    return { rij, af: (goed) => { if (uit[nr] == null) { uit[nr] = !!goed; if (goed) stand.uitslag[nr] = true; bewaar(); } rij.firstChild.disabled = false; } };
   }
   const kopje = (s) => pagina.append(el('p', { class: 'zacht klein' }, `Oefening ${s.nr + 1} van ${les.oefeningen.length}`));
 
@@ -60,7 +82,7 @@
     const o = s.o;
     const m = metVerder(s.nr);
     const rij = m.rij;
-    const af = (goed) => { m.af(goed); if (goed) App.goed(rij.firstChild); }; // goed: melding en vanzelf verder
+    const af = (goed) => { m.af(goed); App.goed(rij.firstChild); }; // af komt na elk goed antwoord: melding en vanzelf verder, ook na een fout. goed = de eerste keer goed (de score)
     const vak = el('div');
     pagina.append(vak);
     if (o.uitleg) vak.append(el('p', { en: o.en || '' }, el('b', {}, App.woorden(o.uitleg, nieuw))));
@@ -154,17 +176,28 @@
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Schrijven.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
       Schrijven.bewaar(); stand.geteld = true; bewaar();
+    } else if (Schrijven.P.lessen[les.id] && goed > Schrijven.P.lessen[les.id].score) { // na "Oefen de foute": de score gaat omhoog, het is geen nieuwe poging
+      Object.assign(Schrijven.P.lessen[les.id], { score: goed, beste: Math.max(Schrijven.P.lessen[les.id].beste, goed) });
+      Schrijven.bewaar();
     }
     const ok = goed / totaal >= 0.8;
     const volgende = index[index.findIndex((l) => l.id === les.id) + 1];
     const weg = () => App.schrijf('schrijven-bezig', null);
+    const rest = fout();
+    const oefen = () => { // een nieuwe ronde met wat nog fout is; een schrijfopdracht begint leeg
+      App.tel('les.fouten', ok ? 'gehaald' : 'niet');
+      stand.ronde = { nrs: rest, uitslag: {}, stap: 0, max: 0 };
+      rest.forEach((nr) => { if (les.oefeningen[nr].soort === 'opdracht') delete stand.tekst[nr]; });
+      bewaar(); toon();
+    };
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       el('p', { class: 'zacht klein', en: 'Typing and tiles count when right the first time. A writing task counts when the check is all green without looking at the model.' }, 'Typen en tegels tellen als ze de eerste keer goed zijn. Een schrijfopdracht telt als de controle goed is zonder het voorbeeld.'),
-      el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' }, ok ? '✔ Gehaald. De volgende les is open.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+      el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'Passed. The next lesson is open.' : 'You need 80%. Practise the wrong ones or do the lesson again.' }, ok ? '✔ Gehaald. De volgende les is open.' : 'U hebt 80% nodig. Oefen de foute of doe de les nog een keer.'),
       App.lesVoortgang('schrijven', index.length, ok),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, onclick: weg }, `Volgende les: ${volgende.id}`) : null,
+        rest.length ? el('button', { class: 'knop oefen-fout' + (ok ? ' licht' : ''), en: 'practise the wrong ones', onclick: oefen }, 'Oefen de foute') : null,
         el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
         el('a', { class: 'knop licht', href: 'index.html', onclick: weg }, 'Overzicht'))));
   }
@@ -172,11 +205,15 @@
   function toon() {
     App.sluitPop();
     pagina.textContent = '';
-    stand.stap = Math.max(0, Math.min(stand.stap, stappen.length - 1));
-    stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Schrijven.P.lessen[les.id], stappen.length)); // een les die u al haalde is helemaal open
-    stand.ver = Math.max(stand.ver || 0, stand.stap);
+    const lijst = actief(), p = plek();
+    p.stap = Math.max(0, Math.min(p.stap, lijst.length - 1));
+    if (stand.ronde) p.max = Math.max(p.max || 0, p.stap); // een ronde heeft haar eigen balk
+    else {
+      stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Schrijven.P.lessen[les.id], stappen.length)); // een les die u al haalde is helemaal open
+      stand.ver = Math.max(stand.ver || 0, stand.stap);
+    }
     balk();
-    const s = stappen[stand.stap];
+    const s = lijst[p.stap];
     if (s.soort === 'begin') toonBegin();
     else if (s.soort === 'voorbeeld') toonVoorbeeld(s);
     else if (s.soort === 'bouw') toonBouw(s);

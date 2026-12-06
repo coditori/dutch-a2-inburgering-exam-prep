@@ -1,6 +1,6 @@
 {
  "id": "C",
- "versie": 2,
+ "versie": 4,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets C: zoals het echte examen",
@@ -21,7 +21,6 @@
   "Amira",
   "Pedro",
   "Fenna",
-  "Henk",
   "Rob",
   "Jetten",
   "Dick",
@@ -32,12 +31,10 @@
   "Sara",
   "Joris",
   "Ruud",
-  "Lieke",
   "Lotte",
   "Bram",
   "Daan",
   "Yara",
-  "Mila",
   "Willem-Alexander",
   "BSN",
   "DigiD",
@@ -56,30 +53,23 @@
   "WW",
   "WW-uitkering",
   "KvK",
-  "EVC-certificaat",
+  "EVC",
   "AOW",
   "Huurcommissie",
   "Nibud",
   "Kamer",
   "Koophandel",
   "Tweede",
-  "Eerste",
   "Wereldoorlog",
   "Joden",
   "Duitsers",
   "Holocaust",
-  "Gouden",
-  "Eeuw",
-  "Tachtigjarige",
-  "Oorlog",
+  "Hongerwinter",
+  "Watersnoodramp",
   "Keti",
   "Koti",
   "Suriname",
   "Antillen",
-  "Flevoland",
-  "Utrecht",
-  "Limburg",
-  "Zuiderzee",
   "Turkije",
   "Marokko",
   "Turkse",
@@ -87,11 +77,20 @@
   "Nederlanders",
   "Nederlandse",
   "Koningsdag",
-  "Bevrijdingsdag"
+  "Bevrijdingsdag",
+  "Fatima",
+  "Hamza",
+  "Wendy",
+  "Lisa",
+  "Sem",
+  "Bas",
+  "Amir",
+  "OV-chipkaart"
  ],
  "vragen": [
   {
    "thema": "instanties",
+   "eindterm": "6.2.1",
    "sit": "Elena komt in Nederland wonen. Zij schrijft zich in bij de gemeente.",
    "v": "Wat krijgt zij dan?",
    "o": [
@@ -105,6 +104,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.1.1",
    "sit": "De moeder van Ali spreekt weinig Nederlands. Ali regelt haar toeslag online.",
    "v": "Hoe doet Ali dat op de goede manier?",
    "o": [
@@ -118,6 +118,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "7.2.5",
    "sit": "Bij de gemeente staat een verkeerde geboortedatum van Nora.",
    "v": "Mag Nora dat laten veranderen?",
    "o": [
@@ -131,6 +132,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.2.3",
    "sit": "Yusuf heeft het inburgeringsexamen gehaald. Hij wil Nederlander worden.",
    "v": "Waar vraagt hij dat aan?",
    "o": [
@@ -144,6 +146,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.3.3",
    "sit": "Ouders met een kind tot 18 jaar krijgen kinderbijslag.",
    "v": "Wie betaalt de kinderbijslag?",
    "o": [
@@ -151,12 +154,13 @@
     "De Belastingdienst.",
     "De gemeente."
    ],
-   "w": "De kinderbijslag komt van de SVB. Toeslagen komen van de Belastingdienst.",
+   "w": "De kinderbijslag komt van de SVB. Toeslagen komen van Dienst Toeslagen (vroeger: de Belastingdienst).",
    "beeld": "👶",
    "foto": "A mother and father sit on a sofa at home with a newborn baby and a toddler between them."
   },
   {
    "thema": "instanties",
+   "eindterm": "6.5.1",
    "sit": "Omar is het niet eens met een brief van de gemeente.",
    "v": "Binnen welke tijd maakt hij bezwaar?",
    "o": [
@@ -170,6 +174,7 @@
   },
   {
    "thema": "instanties",
+   "eindterm": "6.6.1",
    "sit": "De zoon van Kees speelt met een bal. Het raam van de buren gaat kapot.",
    "v": "Welke verzekering van Kees betaalt?",
    "o": [
@@ -183,6 +188,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.3.1",
    "sit": "Het is zaterdagavond. De dochter van Sanne heeft hoge koorts.",
    "v": "Wie belt Sanne?",
    "o": [
@@ -196,18 +202,21 @@
   },
   {
    "thema": "gezondheid",
-   "v": "Waarvoor betaalt u geen eigen risico?",
+   "eindterm": "4.1.3",
+   "sit": "Fatima is verhuisd naar een andere stad. Zij zoekt een nieuwe tandarts.",
+   "v": "Wie kiest de tandarts?",
    "o": [
-    "Voor de huisarts.",
-    "Voor het ziekenhuis.",
-    "Voor medicijnen van de apotheek."
+    "Fatima zelf.",
+    "De gemeente.",
+    "Haar huisarts."
    ],
-   "w": "Voor de huisarts betaalt u geen eigen risico. Voor het ziekenhuis en voor medicijnen wel.",
-   "beeld": "💶",
-   "foto": "A middle-aged man talks with a family doctor across a desk in a small, friendly consulting room."
+   "w": "U kiest zelf uw tandarts. Ga ook op controle bij de tandarts: uw tandarts zegt hoe vaak.",
+   "beeld": "🦷",
+   "foto": "A woman sits in the bright waiting room of a dental practice and fills in a registration form on a clipboard."
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.1.1",
    "sit": "De zus van Nadia belt de huisarts. Zij wil weten wat Nadia heeft.",
    "v": "Mag de huisarts dat vertellen?",
    "o": [
@@ -221,18 +230,21 @@
   },
   {
    "thema": "gezondheid",
-   "v": "Hoe vaak mag u een andere zorgverzekering kiezen?",
+   "eindterm": "4.4.2",
+   "sit": "Hamza betaalt zelf de rekening van de fysiotherapeut. Hij heeft een aanvullende verzekering.",
+   "v": "Hoe krijgt hij zijn geld terug?",
    "o": [
-    "Eén keer per jaar.",
-    "Eén keer per maand.",
-    "Eén keer in vijf jaar."
+    "Hij stuurt de rekening naar zijn zorgverzekeraar.",
+    "Hij vraagt het aan de huisarts.",
+    "Hij vraagt het aan de gemeente."
    ],
-   "w": "U mag elk jaar een andere zorgverzekering kiezen. De nieuwe verzekering begint op 1 januari.",
-   "beeld": "🔄",
-   "foto": "A woman sits at a desk at home in the evening, comparing two sheets of paper next to her laptop."
+   "w": "Een rekening naar uw zorgverzekeraar sturen heet declareren. De zorgverzekeraar betaalt dan wat in uw aanvullende verzekering zit.",
+   "beeld": "📨",
+   "foto": "A man sits at his kitchen table and holds a paper bill next to his phone, ready to send it to his health insurer."
   },
   {
    "thema": "gezondheid",
+   "eindterm": "7.2.7",
    "sit": "Tom is 30 jaar. Hij kreeg twee brieven over het Donorregister. Hij vulde niets in.",
    "v": "Wat staat er bij zijn naam?",
    "o": [
@@ -246,6 +258,7 @@
   },
   {
    "thema": "gezondheid",
+   "eindterm": "4.2.1",
    "sit": "Karim heeft al maanden pijn in zijn knie. Hij wil naar een specialist.",
    "v": "Wat heeft hij nodig?",
    "o": [
@@ -259,6 +272,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.1",
    "sit": "Lina moet inburgeren. Zij doet ook de MAP: die gaat over werk.",
    "v": "Waar doet zij de MAP?",
    "o": [
@@ -266,12 +280,13 @@
     "Bij het UWV.",
     "Bij DUO."
    ],
-   "w": "De MAP (Module Arbeidsmarkt en Participatie) is een verplicht deel van de inburgering. U doet de MAP bij de gemeente.",
+   "w": "De MAP (Module Arbeidsmarkt en Participatie) hoort bij de B1-route en de Z-route van de inburgering. U doet de MAP bij de gemeente.",
    "beeld": "🧭",
    "foto": "A small group of adult learners sits around a table with a coach in a community centre room, talking about job ideas."
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.7",
    "sit": "Het bedrijf van Jesse gaat dicht. Hij werkte daar vier jaar.",
    "v": "Waar vraagt hij een uitkering aan?",
    "o": [
@@ -285,6 +300,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.3.1",
    "sit": "Amira solliciteert bij een kantoor. Zij krijgt de baan niet, want zij draagt een hoofddoek.",
    "v": "Mag dat?",
    "o": [
@@ -298,6 +314,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.2",
    "v": "Wie maken samen de afspraken in een cao?",
    "o": [
     "Vakbonden en werkgevers.",
@@ -310,6 +327,7 @@
   },
   {
    "thema": "werk",
+   "eindterm": "1.2.3",
    "sit": "Van het loon van een werknemer gaat belasting af.",
    "v": "Wie betaalt die belasting aan de Belastingdienst?",
    "o": [
@@ -317,25 +335,27 @@
     "De werknemer zelf.",
     "Het UWV."
    ],
-   "w": "De werkgever haalt de belasting en de premies van het bruto loon af. Hij betaalt die aan de Belastingdienst.",
+   "w": "De werkgever haalt de loonbelasting en de premies, onder andere voor de AOW, van het bruto loon af. Hij betaalt die aan de Belastingdienst.",
    "beeld": "🧾",
    "foto": "A payroll administrator works at a computer in a small office, with a calculator and folders on the desk."
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.4",
    "sit": "Pedro werkte tien jaar als kok. Hij heeft geen diploma.",
    "v": "Waarmee laat hij zien wat hij kan?",
    "o": [
-    "Met een EVC-certificaat.",
+    "Met een ervaringscertificaat.",
     "Met een verwijsbrief.",
-    "Met een jaaropgaaf."
+    "Met een jaaropgave."
    ],
-   "w": "Met een EVC-certificaat laat u zien welke werkervaring u hebt, ook zonder diploma.",
+   "w": "Met een ervaringscertificaat (EVC) laat u zien wat u kunt, ook zonder diploma.",
    "beeld": "👨‍🍳",
    "foto": "An experienced cook in a white jacket prepares vegetables at a steel counter in a busy restaurant kitchen."
   },
   {
    "thema": "werk",
+   "eindterm": "1.1.8",
    "sit": "Fenna heeft een WW-uitkering. Zij krijgt werk aangeboden in een winkel.",
    "v": "Moet zij dat werk accepteren?",
    "o": [
@@ -349,19 +369,21 @@
   },
   {
    "thema": "werk",
-   "sit": "Henk wordt 67 jaar. Hij stopt met werken.",
-   "v": "Van wie krijgt hij AOW?",
+   "eindterm": "1.1.3",
+   "sit": "Wendy zoekt werk. Zij kan alleen op dinsdag werken.",
+   "v": "Wat betekent dat voor haar kans op werk?",
    "o": [
-    "Van de SVB.",
-    "Van het UWV.",
-    "Van zijn werkgever."
+    "Haar kans is kleiner.",
+    "Haar kans is groter.",
+    "Dat maakt niet uit."
    ],
-   "w": "De AOW is het pensioen van de overheid voor oudere mensen. De SVB betaalt de AOW.",
-   "beeld": "👴",
-   "foto": "An older man in a cardigan receives a small farewell bouquet from smiling colleagues in an office."
+   "w": "Wanneer en hoe vaak u kunt werken, telt mee. Ook uw opleiding, uw ervaring, uw motivatie en uw Nederlands tellen mee.",
+   "beeld": "🗓️",
+   "foto": "A woman looks at job vacancies on a laptop at her kitchen table, with a paper wall calendar behind her."
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.1",
    "v": "Hoe heet de minister-president van Nederland?",
    "o": [
     "Rob Jetten",
@@ -374,6 +396,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.1.4",
    "sit": "Ayse heeft de Turkse nationaliteit. Zij woont zes jaar met een verblijfsvergunning in Utrecht.",
    "v": "Mag zij stemmen voor de gemeenteraad?",
    "o": [
@@ -387,6 +410,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.2.3",
    "sit": "In sommige geloven mag een man met twee vrouwen trouwen.",
    "v": "Mag dat in Nederland?",
    "o": [
@@ -400,6 +424,7 @@
   },
   {
    "thema": "staat",
+   "eindterm": "7.2.8",
    "sit": "Sara is 22 jaar. Zij wil alleen gaan wonen. Haar vader vindt dat niet goed.",
    "v": "Wie beslist?",
    "o": [
@@ -413,18 +438,21 @@
   },
   {
    "thema": "staat",
-   "v": "Hoeveel leden heeft de Tweede Kamer?",
+   "eindterm": "7.2.1",
+   "sit": "Lisa wil een opleiding voor monteur doen. Haar oom zegt: dat werk is alleen voor mannen.",
+   "v": "Mag Lisa die opleiding doen?",
    "o": [
-    "150",
-    "75",
-    "100"
+    "Ja, dat mag.",
+    "Nee, dat mag niet.",
+    "Alleen als haar oom het goedvindt."
    ],
-   "w": "De Tweede Kamer heeft 150 leden. De Eerste Kamer heeft 75 leden.",
-   "beeld": "🏛️",
-   "foto": "A large semicircular parliament hall with rows of empty blue seats, seen from the public gallery."
+   "w": "Vrouwen en mannen zijn gelijk voor de wet. Een vrouw mag elke opleiding en elk werk kiezen.",
+   "beeld": "🔧",
+   "foto": "A young woman in work overalls repairs a car engine in the workshop of a vocational school while a teacher watches."
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.4",
    "sit": "Joris en Ruud willen een geregistreerd partnerschap.",
    "v": "Waar regelen zij dat?",
    "o": [
@@ -438,6 +466,7 @@
   },
   {
    "thema": "omgang",
+   "eindterm": "2.1.5",
    "v": "Op welke dag is Koningsdag?",
    "o": [
     "27 april",
@@ -450,24 +479,26 @@
   },
   {
    "thema": "omgang",
-   "sit": "Lieke heeft morgen een afspraak bij de tandarts. Zij kan niet.",
-   "v": "Wat doet zij het beste?",
+   "eindterm": "2.1.2",
+   "sit": "De juf zegt tegen de vader van Sem: 'Sem let niet goed op in de klas.'",
+   "v": "Wat betekent dat in Nederland meestal?",
    "o": [
-    "Vandaag bellen en afzeggen.",
-    "Niet gaan en niets zeggen.",
-    "Morgen een uur later komen."
+    "De juf zegt direct wat zij ziet.",
+    "De juf wil Sem niet meer in de klas.",
+    "De vader moet een boete betalen."
    ],
-   "w": "Kunt u niet komen? Zeg de afspraak dan op tijd af, anders moet u soms betalen.",
-   "beeld": "📅",
-   "foto": "A woman stands in her kitchen making a phone call with an apologetic expression."
+   "w": "Veel mensen in Nederland zeggen direct wat zij denken, ook leraren en collega's. Dat is niet slecht bedoeld.",
+   "beeld": "💬",
+   "foto": "A father and a primary school teacher talk at a small table in an empty classroom after school."
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "v": "Hoe heet de moord op miljoenen Joden in de Tweede Wereldoorlog?",
    "o": [
     "De Holocaust",
-    "De Gouden Eeuw",
-    "De Tachtigjarige Oorlog"
+    "De Hongerwinter",
+    "De Watersnoodramp"
    ],
    "w": "De Duitsers hebben in de oorlog miljoenen Joden vermoord, ook de meeste Joden uit Nederland. Dat heet de Holocaust.",
    "beeld": "🕯️",
@@ -475,6 +506,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "sit": "Een man roept op straat slechte dingen over Joden.",
    "v": "Mag dat?",
    "o": [
@@ -488,6 +520,7 @@
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.1",
    "v": "Wat herdenkt Nederland op 1 juli met Keti Koti?",
    "o": [
     "Het einde van de slavernij",
@@ -500,18 +533,21 @@
   },
   {
    "thema": "geschiedenis",
-   "v": "Welke provincie was vroeger water?",
+   "eindterm": "5.2.2",
+   "sit": "Bas reist met de trein. Hij heeft een OV-chipkaart.",
+   "v": "Wat moet hij doen als hij uitstapt?",
    "o": [
-    "Flevoland",
-    "Utrecht",
-    "Limburg"
+    "Uitchecken.",
+    "Inchecken.",
+    "Niets: dat hoeft niet."
    ],
-   "w": "Flevoland is een polder: nieuw land dat vroeger een deel van de Zuiderzee was.",
-   "beeld": "🌾",
-   "foto": "A wide, flat polder landscape with straight canals, long rows of crops and wind turbines on the horizon."
+   "w": "In de trein en de bus checkt u in als u instapt en checkt u uit als u uitstapt. Dat doet u ook met uw eigen betaalpas.",
+   "beeld": "🚆",
+   "foto": "A man holds a card against a card reader on a pole on a train station platform after getting off the train."
   },
   {
    "thema": "geschiedenis",
+   "eindterm": "5.1.2",
    "sit": "Na 1960 kwamen veel mensen uit Turkije en Marokko naar Nederland.",
    "v": "Waarom kwamen zij?",
    "o": [
@@ -519,14 +555,15 @@
     "Om te studeren.",
     "Voor een vakantie."
    ],
-   "w": "Nederland had werknemers nodig in de fabrieken. Veel van deze gastarbeiders zijn in Nederland gebleven.",
+   "w": "Nederland had werknemers nodig in de fabrieken. Veel van deze arbeidsmigranten zijn in Nederland gebleven.",
    "beeld": "🏭",
    "foto": "A group of men in work overalls stands in front of a textile factory, in the style of a 1960s photograph."
   },
   {
    "thema": "wonen",
+   "eindterm": "3.2.1",
    "sit": "Lotte verhuist naar een ander huis.",
-   "v": "Wat geeft zij door aan haar energiebedrijf?",
+   "v": "Wat geeft zij door aan haar energieleverancier?",
    "o": [
     "De meterstanden.",
     "Haar loonstrook.",
@@ -538,6 +575,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.1.2",
    "sit": "Het dak van de huurwoning van Bram lekt. De verhuurder doet niets.",
    "v": "Wie kan Bram helpen?",
    "o": [
@@ -551,6 +589,7 @@
   },
   {
    "thema": "wonen",
+   "eindterm": "3.3.1",
    "v": "Waar brengt u oude batterijen naartoe?",
    "o": [
     "Naar de winkel.",
@@ -563,6 +602,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.1.5",
    "sit": "Daan zit op een christelijke basisschool. De klas krijgt les over seksualiteit en seksuele diversiteit.",
    "v": "Moet de school deze les geven?",
    "o": [
@@ -576,6 +616,7 @@
   },
   {
    "thema": "onderwijs",
+   "eindterm": "8.3.1",
    "sit": "De klas van Yara gaat op schoolreis. Haar ouders kunnen de ouderbijdrage niet betalen.",
    "v": "Mag Yara toch mee?",
    "o": [
@@ -589,16 +630,17 @@
   },
   {
    "thema": "onderwijs",
-   "sit": "Mila is 9 jaar. Haar ouders willen in juni een week naar familie. Het is geen schoolvakantie.",
-   "v": "Mag Mila mee?",
+   "eindterm": "8.3.3",
+   "sit": "Amir is 19 jaar. Hij gaat studeren aan de universiteit.",
+   "v": "Waar vraagt hij studiefinanciering aan?",
    "o": [
-    "Alleen met toestemming van de school.",
-    "Ja, dat mag altijd.",
-    "Nee, dat mag nooit."
+    "Bij DUO.",
+    "Bij het UWV.",
+    "Bij de gemeente."
    ],
-   "w": "Buiten de schoolvakanties mag een kind alleen vrij met toestemming van de school. Anders kunnen de ouders een boete krijgen.",
-   "beeld": "✈️",
-   "foto": "A mother talks with a head teacher across a desk in a small school office with a plant on the windowsill."
+   "w": "Studiefinanciering vraagt u aan bij DUO. Dat kan als u begint met studeren voordat u 30 jaar bent.",
+   "beeld": "🎓",
+   "foto": "A young man sits on a bench outside a university building with a laptop on his knees."
   }
  ]
 }

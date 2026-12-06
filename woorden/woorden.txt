@@ -919,3 +919,23 @@
 3 | officieel | official | omgangsvormen | officiële
 3 | het geboortekaartje | birth announcement card | omgangsvormen | geboortekaartjes
 3 | het vrijwilligerswerk | volunteer work | omgangsvormen
+3 | de arbeidsovereenkomst | employment contract | werk | arbeidsovereenkomsten
+3 | de jaaropgave | annual statement of your wage | werk | jaaropgaven jaaropgaves
+3 | de deeltijd | part-time | werk
+3 | het sollicitatiegesprek | job interview | werk | sollicitatiegesprekken
+3 | de vertrouwenspersoon | confidential adviser | werk | vertrouwenspersonen
+3 | het ondernemingsplan | business plan | werk | ondernemingsplannen
+3 | het ervaringscertificaat | certificate of experience (EVC) | werk | ervaringscertificaten
+3 | het talent | talent | werk | talenten
+3 | de vaardigheid | skill | werk | vaardigheden
+3 | het beoordelingsgesprek | performance review | werk | beoordelingsgesprekken
+3 | de staking | strike | werk | stakingen
+3 | het netwerk | network (people you know) | werk | netwerken
+3 | de bijscholing | further training | werk
+3 | de wijkagent | community police officer | instanties | wijkagenten
+3 | de ombudsman | ombudsman (handles complaints about the government) | instanties
+3 | de ceremonie | ceremony | instanties
+3 | de geboorte | birth | instanties
+3 | geboren | born | instanties
+3 | het wijkteam | neighbourhood support team | instanties | wijkteams
+3 | maatschappelijk | social (het maatschappelijk werk: social work) | instanties

@@ -57,3 +57,5 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .pnt.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .pnt.aan b { background: var(--accent); color: var(--op-accent); }
 @media print { .blad { page-break-after: always; box-shadow: none; } .mail-balk { background: #2f5aa8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* "Oefen de foute" als hoofdknop op het eindscherm van een les (les.js): 48 px hoog */
+.knop.oefen-fout:not(.licht) { min-height: 48px; }
