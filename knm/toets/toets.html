@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=e4db5c2e">
-<script src="../../shared/thema.js?v=e4db5c2e"></script>
-<link rel="stylesheet" href="../knm.css?v=e4db5c2e">
+<link rel="stylesheet" href="../../shared/app.css?v=4aa41a2f">
+<script src="../../shared/thema.js?v=4aa41a2f"></script>
+<link rel="stylesheet" href="../knm.css?v=4aa41a2f">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=e4db5c2e"></script>
-<script src="../../shared/srs.js?v=e4db5c2e"></script>
-<script src="../../shared/audio.js?v=e4db5c2e"></script>
-<script src="../../shared/app.js?v=e4db5c2e"></script>
-<script src="../../lezen/lezen.js?v=e4db5c2e"></script>
-<script src="../knm.js?v=e4db5c2e"></script>
+<script src="../../shared/woorden.js?v=4aa41a2f"></script>
+<script src="../../shared/srs.js?v=4aa41a2f"></script>
+<script src="../../shared/audio.js?v=4aa41a2f"></script>
+<script src="../../shared/app.js?v=4aa41a2f"></script>
+<script src="../../lezen/lezen.js?v=4aa41a2f"></script>
+<script src="../knm.js?v=4aa41a2f"></script>
 <script>
 // KNM-toets zoals het echte examen: 40 vragen per thema, 45 minuten, drie antwoorden, uitslag aan het einde.
 // toets.html?t=A laadt A.json. Antwoorden en klok blijven bewaard als de pagina opnieuw laadt.
@@ -52,6 +52,11 @@
 
   let stand = App.lees('knm-toets-bezig', null);
   if (!stand || stand.id !== id) stand = null;
+  // de toets is veranderd sinds de leerling hem begon (een andere versie, of bewaard door de site van vóór de versies):
+  // de oude antwoorden passen niet meer bij de vragen, dus opnieuw beginnen. Nog niet ingeleverd: met een korte melding.
+  // Al ingeleverd: zonder melding, want de uitslag staat al bij de eerdere cijfers (KNM.P.toets).
+  let veranderd = false;
+  if (stand && stand.versie !== toets.versie) { veranderd = !stand.klaar; stand = null; App.schrijf('knm-toets-bezig', null); }
   const bewaar = () => App.schrijf('knm-toets-bezig', stand);
 
   function welkom() {
@@ -63,10 +68,12 @@
       titel: toets.titel,
       feiten: [['vraag', `${vragen.length} vragen`, 'questions'], ['klok', `${MINUTEN} min`, 'minutes']],
       uitleg: [['Net als het echte examen: vragen per thema, drie antwoorden, geen hulp bij woorden. Met de knop Luister hoort u de vraag. De uitslag ziet u aan het einde.', 'Like the real exam: questions per theme, three answers, no word help. The button Luister reads the question aloud. Result at the end.']],
+      kort: veranderd ? ['Deze toets is veranderd. U begint opnieuw.', 'This test has changed. You start again.'] : null,
       eerder: eerder.length ? 'Eerder: ' + eerder.map((r) => `${App.cijferVan('knm', r.score, r.totaal)} (${r.datum})`).join('; ') : null,
       start: () => {
         // de antwoorden staan op alfabet, zoals op het KNM-examen (getallen en datums op volgorde)
-        stand = { id, start: Date.now(), nu: 0, antwoorden: {}, vlag: {}, volgorde: vragen.map((v) => App.volgorde(v.o, { alfabet: true })) };
+        veranderd = false;
+        stand = { id, versie: toets.versie, start: Date.now(), nu: 0, antwoorden: {}, vlag: {}, volgorde: vragen.map((v) => App.volgorde(v.o, { alfabet: true })) };
         bewaar(); examen();
       } })));
   }
@@ -87,7 +94,7 @@
     pagina.textContent = '';
     pagina.append(vak, el('div', { class: 'voet' },
       el('button', { class: 'knop', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
-      el('span', {}, s.intro ? '' : el('b', {}, `${s.nr + 1} / ${vragen.length} `), App.overzichtKnop(overzicht), s.intro ? null : [' ', App.vlagKnop(stand.vlag, s.nr, bewaar, { map: 'knm', toets: id, v: vragen[s.nr].v })]),
+      el('span', {}, s.intro ? '' : el('b', {}, `${s.nr + 1} / ${vragen.length} `), App.overzichtKnop(overzicht), s.intro ? null : [' ', App.vlagKnop(stand.vlag, s.nr, bewaar, { map: 'knm', toets: id, v: vragen[s.nr].v, sit: vragen[s.nr].sit || '' })]),
       stand.nu < schermen.length - 1 ? el('button', { class: 'knop', onclick: () => ga(stand.nu + 1) }, 'Volgende') : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
     if (s.intro) { vak.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:1.15rem' }, `De volgende vragen gaan over het thema '${THEMA[s.intro] || s.intro}'.`), el('p', { class: 'zacht' }, "Klik op 'Volgende'."))); return; }
     const v = vragen[s.nr];
@@ -133,7 +140,7 @@
     (KNM.P.toets[id] = KNM.P.toets[id] || []).push({ score: stand.score, totaal: vragen.length, datum: new Date().toISOString().slice(0, 10), sec: stand.sec });
     // de gemarkeerde vragen gaan vanzelf naar Mijn vragen: daar vindt de leerling ze later terug
     stand.gemarkeerd = Object.keys(stand.vlag || {}).map(Number).filter((i) => vragen[i]);
-    if (stand.gemarkeerd.length) App.MijnVragen.zetVeel('knm', id, stand.gemarkeerd.map((i) => [i, vragen[i].v]));
+    if (stand.gemarkeerd.length) App.MijnVragen.zetVeel('knm', id, stand.gemarkeerd.map((i) => [i, vragen[i].v, vragen[i].sit || '']));
     KNM.bewaar(); bewaar(); uitslag(); App.vier(App.cijferDeel('knm', stand.score, vragen.length));
   }
   function uitslag(kijk) {
@@ -144,13 +151,13 @@
       ...App.cijferBlok(stand.score, vragen.length, null, { map: 'knm', beantwoord: vragen.filter((_, i) => stand.antwoorden[i] != null).length,
         eerder: (KNM.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('knm', r.score, r.totaal || vragen.length)) }),
       perThema(),
-      App.bewaarVragenRij('knm', id, vragen.map((v, i) => [i, v.v]).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
+      App.bewaarVragenRij('knm', id, vragen.map((v, i) => [i, v.v, v.sit || '']).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
       el('p', { class: 'midden zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} minuten. Klik op een nummer: u ziet de vraag, het goede antwoord en waarom.`),
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: (stand.antwoorden[i] === 0 ? 'goed' : 'fout') + (kijk === i ? ' nu' : ''), onclick: () => uitslag(i) }, String(i + 1)))),
       el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('knm-toets-bezig', null); welkom(); } }, 'Nog een keer'), el('a', { class: 'knop', href: '../index.html' }, 'Naar de thema\'s')))));
     if (kijk != null) {
       const v = vragen[kijk]; const doel = el('div');
-      pagina.append(el('div', { class: 'toetsvak', style: 'padding-bottom:20px' }, el('div', { class: 'kaart' }, el('div', { class: 'kijk-kop' }, el('p', { class: 'zacht klein' }, `Vraag ${kijk + 1}, ${THEMA[v.thema] || v.thema}` + (stand.antwoorden[kijk] == null ? ', niet beantwoord' : '')), App.bewaarVraagKnop('knm', id, kijk, v.v)), el('div', { class: 'kplaat' }, App.foto(v.foto, v.beeld || '🇳🇱')), doel,
+      pagina.append(el('div', { class: 'toetsvak', style: 'padding-bottom:20px' }, el('div', { class: 'kaart' }, el('div', { class: 'kijk-kop' }, el('p', { class: 'zacht klein' }, `Vraag ${kijk + 1}, ${THEMA[v.thema] || v.thema}` + (stand.antwoorden[kijk] == null ? ', niet beantwoord' : '')), App.bewaarVraagKnop('knm', id, kijk, v.v, v.sit || '')), el('div', { class: 'kplaat' }, App.foto(v.foto, v.beeld || '🇳🇱')), doel,
         el('div', { class: 'waarom' }, el('b', {}, 'Waarom? '), App.woorden(v.w || '')))));
       Lezen.vraag(doel, v, { volgorde: stand.volgorde[kijk], gekozen: stand.antwoorden[kijk], toonGoed: true });
     }

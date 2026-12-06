@@ -1,5 +1,6 @@
 {
  "id": "A",
+ "versie": 2,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets A",
@@ -171,7 +172,7 @@
    "o": [
     "Naar de verloskundige.",
     "Naar het consultatiebureau.",
-    "Naar de kraamhulp."
+    "Naar de apotheek."
    ],
    "w": "De verloskundige controleert de vrouw en de baby vóór de geboorte.",
    "beeld": "🤰",
@@ -481,11 +482,11 @@
    "sit": "De zoon van Jet is 3 jaar. Hij spreekt thuis geen Nederlands.",
    "v": "Waar kan hij spelen en Nederlands leren vóór de basisschool?",
    "o": [
-    "Op de peuterspeelzaal.",
+    "Op de peuteropvang.",
     "Op de buitenschoolse opvang.",
     "Op het consultatiebureau."
    ],
-   "w": "Op de peuterspeelzaal spelen kinderen van 2 tot 4 jaar en leren zij Nederlands.",
+   "w": "Op de peuteropvang spelen peuters en leren zij Nederlands, vóór de basisschool. Is extra hulp met de taal nodig? Dan kan het kind naar de voorschoolse educatie.",
    "beeld": "🎒",
    "foto": "Toddlers play with wooden blocks on a colourful carpet in a playgroup room with a teacher."
   },
@@ -511,7 +512,7 @@
     "Naar de universiteit.",
     "Alleen naar het mbo."
    ],
-   "w": "Met een havo-diploma kunt u naar het hbo. Voor de universiteit is het vwo nodig.",
+   "w": "Met een havo-diploma kunt u naar het hbo. Voor de universiteit is een vwo-diploma nodig, of eerst een jaar hbo.",
    "beeld": "🎓",
    "foto": "A smiling seventeen-year-old girl holds a diploma folder outside a secondary school building."
   },
@@ -609,7 +610,7 @@
     "De buurman.",
     "De politie."
    ],
-   "w": "Geweld is verboden. Alleen de rechter mag een straf geven.",
+   "w": "Geweld is verboden. In de rechtbank bepaalt de rechter de straf, niet de politie.",
    "beeld": "⚖️",
    "foto": "A judge in a black robe sits at the bench in a wood-panelled courtroom."
   },

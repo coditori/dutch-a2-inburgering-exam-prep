@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema's en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
-<script src="../shared/thema.js?v=e4db5c2e"></script>
-<link rel="stylesheet" href="knm.css?v=e4db5c2e">
+<link rel="stylesheet" href="../shared/app.css?v=4aa41a2f">
+<script src="../shared/thema.js?v=4aa41a2f"></script>
+<link rel="stylesheet" href="knm.css?v=4aa41a2f">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -32,12 +32,12 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word. Ready when: 32 of 40 or better on all four tests and on both DUO practice exams.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord. Klaar voor het examen: 32 van de 40 of meer op de vier toetsen hier én op de twee oefenexamens van DUO.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="BRONNEN.md">Bronnen van de feiten</a></p>
 </main>
-<script src="../shared/woorden.js?v=e4db5c2e"></script>
-<script src="../shared/srs.js?v=e4db5c2e"></script>
-<script src="../shared/audio.js?v=e4db5c2e"></script>
-<script src="../shared/app.js?v=e4db5c2e"></script>
-<script src="../lezen/lezen.js?v=e4db5c2e"></script>
-<script src="knm.js?v=e4db5c2e"></script>
+<script src="../shared/woorden.js?v=4aa41a2f"></script>
+<script src="../shared/srs.js?v=4aa41a2f"></script>
+<script src="../shared/audio.js?v=4aa41a2f"></script>
+<script src="../shared/app.js?v=4aa41a2f"></script>
+<script src="../lezen/lezen.js?v=4aa41a2f"></script>
+<script src="knm.js?v=4aa41a2f"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -49,6 +49,7 @@
     { id: 'verwar', pagina: 'oefen.html?t=verwar', titel: 'Verwarparen', uitleg: 'WW of bijstand? Eigen risico of premie?', na: '8-geschiedenis-c' },
   ];
   const [themas, toetsen] = await Promise.all([Lezen.json('themes/index.json'), Lezen.json('toets/index.json').catch(() => [])]);
+  KNM.Kaarten.ruim(themas); // kaarten van weetjes die er niet meer zijn: weg, vóór er iets geteld wordt
   const P = KNM.P;
   const alle = KNM.rij(themas);
   const eerste = alle.find((id) => !KNM.gehaald(id) && KNM.isOpen(themas, id));

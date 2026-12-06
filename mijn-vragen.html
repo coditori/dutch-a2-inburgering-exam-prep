@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=e4db5c2e">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=e4db5c2e">
-<link rel="stylesheet" href="knm/knm.css?v=e4db5c2e">
-<script src="shared/thema.js?v=e4db5c2e"></script>
+<link rel="stylesheet" href="shared/app.css?v=4aa41a2f">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=4aa41a2f">
+<link rel="stylesheet" href="knm/knm.css?v=4aa41a2f">
+<script src="shared/thema.js?v=4aa41a2f"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=e4db5c2e"></script>
-<script src="shared/srs.js?v=e4db5c2e"></script>
-<script src="shared/audio.js?v=e4db5c2e"></script>
-<script src="shared/app.js?v=e4db5c2e"></script>
-<script src="lezen/lezen.js?v=e4db5c2e"></script>
-<script src="luisteren/luisteren.js?v=e4db5c2e"></script>
+<script src="shared/woorden.js?v=4aa41a2f"></script>
+<script src="shared/srs.js?v=4aa41a2f"></script>
+<script src="shared/audio.js?v=4aa41a2f"></script>
+<script src="shared/app.js?v=4aa41a2f"></script>
+<script src="lezen/lezen.js?v=4aa41a2f"></script>
+<script src="luisteren/luisteren.js?v=4aa41a2f"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -41,17 +41,31 @@
   const NAAM = { lezen: 'Lezen', luisteren: 'Luisteren', knm: 'KNM' };
   const THEMA = { gezondheid: 'gezondheid en gezondheidszorg', wonen: 'wonen', werk: 'werk en inkomen', onderwijs: 'onderwijs en opvoeding', instanties: 'instanties', omgang: 'omgangsvormen, waarden en normen', staat: 'staatsinrichting en rechtsstaat', geschiedenis: 'geschiedenis en geografie' };
 
+  // KNM: de vraag met dezelfde tekst, ook als hij een ander nummer kreeg. Met sit (bewaard sinds de toetsen een versie hebben):
+  // situatie en vraag samen; zonder sit (ouder): de vraag alleen. Eerst het bewaarde nummer, anders de ene vraag die past.
+  // Past er geen, of meer dan één: null (de pagina zegt dan dat de vraag veranderd is). Een oude vraag zonder sit die vaker in
+  // de toets staat ("Mag dat?") geldt op zijn nummer alleen zolang de toets op versie 1 staat: daarna kan het een andere zijn.
+  // nr = het nummer van nu (de sleutel in Mijn vragen blijft het oude nummer).
+  function knmVraag(x, d) {
+    const zelfde = (q) => !!q && ('sit' in x ? (q.sit || '') === x.sit && q.v === x.v : q.v === x.v);
+    const passen = d.vragen.map((q, i) => (zelfde(q) ? i : -1)).filter((i) => i >= 0);
+    let nr = null;
+    if (zelfde(d.vragen[x.nr]) && ('sit' in x || passen.length === 1 || (d.versie || 1) === 1)) nr = x.nr;
+    else if (passen.length === 1) nr = passen[0];
+    return nr === null ? null : { v: d.vragen[nr], toets: d, nr };
+  }
   // de toetsen ophalen (één keer per toets) en de vraag zelf vinden
   const toetsen = {};
   const haal = (map, t) => (toetsen[map + t] = toetsen[map + t] || fetch(`${map}/toets/${t}.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   async function vraagVan(x) {
     const d = await haal(x.map, x.toets);
     if (!d) return null;
-    if (x.map === 'knm') { const v = d.vragen[x.nr]; return v ? { v, toets: d } : null; }
+    if (x.map === 'knm') return knmVraag(x, d);
     if (x.map === 'lezen') { const l = d.teksten.flatMap((t) => t.vragen.map((v) => ({ v, t }))); return l[x.nr] ? Object.assign({ toets: d }, l[x.nr]) : null; }
     const l = d.items.flatMap((it) => it.vragen.map((v) => ({ v, it }))); return l[x.nr] ? Object.assign({ toets: d }, l[x.nr]) : null;
   }
 
+  const nrVan = (x, q) => (q && q.nr != null ? q.nr : x.nr); // het nummer van de vraag nu (KNM: hij kan verschoven zijn)
   let filter = 'alle';
   const lijst = () => Object.values(MijnVragen.alle()).filter((x) => NAAM[x.map]).sort((a, b) => (b.d || 0) - (a.d || 0) || a.map.localeCompare(b.map) || a.toets.localeCompare(b.toets) || a.nr - b.nr);
   const zichtbaar = () => lijst().filter((x) => filter === 'alle' || x.map === filter);
@@ -90,7 +104,7 @@
       const veranderd = !q || q.v.v !== x.v;
       kaart.append(
         el('div', { class: 'mv-kaart-kop' }, el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(x.map)),
-          el('span', { class: 'klein zacht' }, `${NAAM[x.map]}, toets ${x.toets}, vraag ${x.nr + 1}` + (x.map === 'knm' && q ? `, ${THEMA[q.v.thema] || q.v.thema}` : ''))),
+          el('span', { class: 'klein zacht' }, `${NAAM[x.map]}, toets ${x.toets}, vraag ${nrVan(x, q) + 1}` + (x.map === 'knm' && q ? `, ${THEMA[q.v.thema] || q.v.thema}` : ''))),
         el('p', { class: 'mv-vraag' }, veranderd ? el('span', { class: 'zacht', en: 'this question was changed or removed' }, 'Deze vraag is veranderd of bestaat niet meer.') : [q.v.sit ? q.v.sit + ' ' : '', el('b', {}, q.v.v)]),
         el('div', { class: 'knoppen' },
           veranderd ? null : el('button', { class: 'knop licht klein', 'data-tel': 'vragen.oefen', 'data-tel-code': 'een', en: 'practise this question', onclick: () => oefen([x], 0, []) }, 'Oefen'),
@@ -109,7 +123,7 @@
     if (!q || q.v.v !== x.v) return oefen(rij, i + 1, uitslag);
     const links = el('section'), rechts = el('section'), vraagDoel = el('div'), na = el('div');
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => oefen(rij, i + 1, uitslag) }, i < rij.length - 1 ? 'Volgende vraag' : 'Klaar');
-    const kop = el('p', { class: 'zacht klein' }, `${i + 1} / ${rij.length}: ${NAAM[x.map]}, toets ${x.toets}, vraag ${x.nr + 1}`);
+    const kop = el('p', { class: 'zacht klein' }, `${i + 1} / ${rij.length}: ${NAAM[x.map]}, toets ${x.toets}, vraag ${nrVan(x, q) + 1}`);
     const volgorde = App.volgorde(q.v.o, { alfabet: x.map === 'knm' });
     let blok = null;
     const op = (keuze) => {

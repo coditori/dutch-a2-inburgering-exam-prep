@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
-<script src="../shared/thema.js?v=e4db5c2e"></script>
-<link rel="stylesheet" href="knm.css?v=e4db5c2e">
+<link rel="stylesheet" href="../shared/app.css?v=4aa41a2f">
+<script src="../shared/thema.js?v=4aa41a2f"></script>
+<link rel="stylesheet" href="knm.css?v=4aa41a2f">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=e4db5c2e"></script>
-<script src="../shared/srs.js?v=e4db5c2e"></script>
-<script src="../shared/audio.js?v=e4db5c2e"></script>
-<script src="../shared/app.js?v=e4db5c2e"></script>
-<script src="../shared/woordspel.js?v=e4db5c2e"></script>
-<script src="../lezen/lezen.js?v=e4db5c2e"></script>
-<script src="knm.js?v=e4db5c2e"></script>
+<script src="../shared/woorden.js?v=4aa41a2f"></script>
+<script src="../shared/srs.js?v=4aa41a2f"></script>
+<script src="../shared/audio.js?v=4aa41a2f"></script>
+<script src="../shared/app.js?v=4aa41a2f"></script>
+<script src="../shared/woordspel.js?v=4aa41a2f"></script>
+<script src="../lezen/lezen.js?v=4aa41a2f"></script>
+<script src="knm.js?v=4aa41a2f"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -43,6 +43,7 @@
   let thema, themas;
   try { [thema, themas] = await Promise.all([Lezen.json(`themes/${tid}.json`), Lezen.json('themes/index.json')]); }
   catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
+  KNM.Kaarten.ruim(themas); // kaarten van weetjes die er niet meer zijn: weg
   const les = `${tid}-${stap}`;
   const label = KNM.STAPPEN.find((s) => s[0] === stap);
   document.title = `KNM: ${thema.titel}, ${label[1]}`;
@@ -145,10 +146,10 @@
   }
 
   // ---------- b: weetjes ----------
-  // lijst = de kaarten; voor = begin van de kaart-id ('' of 'm'); klaar(goed) als alle kaarten gedaan zijn
-  function weetjes(lijst, voor, klaar) {
+  // lijst = de kaarten (stap b of d); de kaart heet '<thema>:<id van het weetje>'; klaar(goed) als alle kaarten gedaan zijn
+  function weetjes(lijst, klaar) {
     reeks(lijst.length, (i, al, bewaar, verder) => {
-      const k = lijst[i]; const id = `${tid}:${voor}${i}`;
+      const k = lijst[i]; const id = `${tid}:${k.id}`;
       KNM.Kaarten.voegToe(id);
       const en = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: k.en });
       const achter = el('div', { hidden: !al }, el('div', { class: 'antwoord' }, App.woorden(k.a, nieuw)), el('p', {}, el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { en.hidden = !en.hidden; } }, App.teken('vertaal'))), en);
@@ -191,12 +192,12 @@
   function meer() {
     const m = thema.meer || { weetjes: [], situaties: [] };
     const totaal = m.weetjes.length + m.situaties.length;
-    const kaarten = () => weetjes(m.weetjes, 'm', (g1) => situaties(m.situaties, (g2) => einde(g1 + g2, totaal, komtTerug())));
+    const kaarten = () => weetjes(m.weetjes, (g1) => situaties(m.situaties, (g2) => einde(g1 + g2, totaal, komtTerug())));
     if (extra.length) woorden(extra, kaarten, 'Naar de weetjes'); else kaarten();
   }
   ({
     a: () => woorden(basis, woordTest, 'Naar de test'),
-    b: () => weetjes(thema.weetjes, '', (g) => einde(g, thema.weetjes.length, komtTerug())),
+    b: () => weetjes(thema.weetjes, (g) => einde(g, thema.weetjes.length, komtTerug())),
     c: () => situaties(thema.situaties, (g) => einde(g, thema.situaties.length)),
     d: meer,
   })[stap]();

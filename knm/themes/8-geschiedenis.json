@@ -3,15 +3,13 @@
  "trede": 3,
  "titel": "Geschiedenis en geografie",
  "titel_en": "History and geography",
- "max_nieuw": 23,
+ "max_nieuw": 30,
  "namen": [
   "Geschiedenis",
   "geografie",
   "Tweede",
   "Wereldoorlog",
   "Suriname",
-  "Gouden",
-  "Texel",
   "Rotterdam",
   "Europa",
   "Wilhelmus",
@@ -29,7 +27,6 @@
   "Deltawerken",
   "Willem",
   "Oranje",
-  "Spanje",
   "VOC",
   "Azië",
   "Koninkrijk",
@@ -37,28 +34,24 @@
   "Nederlanden",
   "Nederlanders",
   "Nederlands",
-  "Frankrijk",
   "Utrecht",
   "Maastricht",
   "Indonesië",
   "Engeland",
   "Flevoland",
   "Friesland",
-  "Sinterklaas",
   "Joden",
-  "Joodse",
+  "Joods",
   "Duitsers",
+  "Duitse",
   "Holocaust",
-  "Amerika",
   "Canada",
   "Turkije",
   "Marokko",
   "Rembrandt",
   "Nachtwacht",
+  "Rijksmuseum",
   "Afrika",
-  "Willem-Alexander",
-  "katholiek",
-  "protestant",
   "NAVO",
   "Verenigde",
   "Naties",
@@ -69,14 +62,41 @@
   "Eustatius",
   "Fries",
   "Waddeneilanden",
-  "Veluwe",
-  "Schiphol",
-  "Gelderland",
   "Groningen",
+  "Gelderland",
+  "Drenthe",
+  "Overijssel",
+  "Noord-Holland",
+  "Zuid-Holland",
+  "Noord-Brabant",
+  "West-Brabant",
+  "Limburg",
+  "Leeuwarden",
+  "Assen",
+  "Zwolle",
+  "Lelystad",
+  "Arnhem",
+  "Haarlem",
+  "Middelburg",
+  "s-Hertogenbosch",
+  "Bosch",
+  "Watersnoodramp",
+  "Afsluitdijk",
+  "IJsselmeer",
+  "Waddenzee",
+  "Nederlands-Indië",
+  "Antillen",
+  "Keti",
+  "Koti",
+  "Statuut",
+  "Anne",
+  "Frank",
+  "Achterhuis",
+  "Prinsengracht",
   "OV-chipkaart",
   "OV-pas",
-  "Fatima",
-  "DigiD"
+  "DigiD",
+  "Hongerwinter"
  ],
  "woorden": [
   {
@@ -118,7 +138,7 @@
    "nl": "de eeuw",
    "en": "century",
    "beeld": "💯",
-   "zin": "De tijd van 1600 tot 1700 heet de Gouden {Eeuw}.",
+   "zin": "De tijd van 1600 tot 1700 heet de zeventiende {eeuw}.",
    "thema": "geschiedenis",
    "vormen": [
     "eeuwen"
@@ -135,13 +155,6 @@
    ]
   },
   {
-   "nl": "de zee",
-   "en": "sea",
-   "beeld": "🌊",
-   "zin": "Nederland ligt aan de {zee}.",
-   "thema": "geschiedenis"
-  },
-  {
    "nl": "de polder",
    "en": "polder (land reclaimed from water)",
    "beeld": "🌾",
@@ -149,26 +162,6 @@
    "thema": "geschiedenis",
    "vormen": [
     "polders"
-   ]
-  },
-  {
-   "nl": "het eiland",
-   "en": "island",
-   "beeld": "🏝️",
-   "zin": "Texel is een {eiland} in de zee.",
-   "thema": "geschiedenis",
-   "vormen": [
-    "eilanden"
-   ]
-  },
-  {
-   "nl": "de haven",
-   "en": "harbour / port",
-   "beeld": "🚢",
-   "zin": "Rotterdam heeft de grootste {haven} van Europa.",
-   "thema": "geschiedenis",
-   "vormen": [
-    "havens"
    ]
   },
   {
@@ -203,160 +196,251 @@
    "thema": "geschiedenis"
   },
   {
-   "nl": "het buurland",
-   "en": "neighbouring country",
-   "beeld": "🗺️↔️",
-   "zin": "Duitsland is een {buurland} van Nederland.",
+   "nl": "de zeespiegel",
+   "en": "sea level",
+   "beeld": "🌊📏",
+   "zin": "Een groot deel van Nederland ligt lager dan de {zeespiegel}.",
+   "thema": "geschiedenis"
+  },
+  {
+   "nl": "de arbeidsmigrant",
+   "en": "labour migrant",
+   "beeld": "🧳👷",
+   "zin": "Yusuf kwam als {arbeidsmigrant} naar Nederland.",
    "thema": "geschiedenis",
    "vormen": [
-    "buurlanden"
+    "arbeidsmigranten"
    ]
   },
   {
-   "nl": "het verzet",
-   "en": "the resistance",
-   "beeld": "✊🕯️",
-   "zin": "Mensen van het {verzet} hielpen Joden in de oorlog.",
+   "nl": "de vluchteling",
+   "en": "refugee",
+   "beeld": "🏃🧳",
+   "zin": "Een {vluchteling} is gevlucht voor oorlog.",
+   "thema": "geschiedenis",
+   "vormen": [
+    "vluchtelingen"
+   ]
+  },
+  {
+   "nl": "inchecken",
+   "en": "to check in (with your card)",
+   "beeld": "💳🚌",
+   "zin": "In de bus moet u {inchecken} met uw pas.",
+   "thema": "geschiedenis",
+   "vormen": [
+    "ingecheckt"
+   ]
+  },
+  {
+   "nl": "de bezetting",
+   "en": "occupation (by an enemy army)",
+   "beeld": "🪖🇳🇱",
+   "zin": "Tijdens de {bezetting} was Duitsland de baas in Nederland.",
    "thema": "geschiedenis",
    "meer": true
   },
   {
-   "nl": "de soldaat",
-   "en": "soldier",
-   "beeld": "🪖",
-   "zin": "De {soldaat} vecht in de oorlog.",
+   "nl": "de duin",
+   "en": "dune",
+   "beeld": "🏖️",
+   "zin": "De {duinen} aan de zee houden het water tegen.",
    "thema": "geschiedenis",
    "vormen": [
-    "soldaten"
+    "duinen"
    ],
    "meer": true
   },
   {
-   "nl": "onafhankelijk",
-   "en": "independent",
-   "beeld": "🕊️🗺️",
-   "zin": "Suriname is nu een {onafhankelijk} land.",
-   "thema": "geschiedenis",
-   "meer": true
-  },
-  {
-   "nl": "de gastarbeider",
-   "en": "guest worker",
-   "beeld": "🧳👷",
-   "zin": "Een {gastarbeider} kwam naar Nederland om te werken.",
+   "nl": "de molen",
+   "en": "windmill / mill",
+   "beeld": "🌬️",
+   "zin": "Vroeger haalden {molens} het water uit de polder.",
    "thema": "geschiedenis",
    "vormen": [
-    "gastarbeiders"
+    "molens"
    ],
    "meer": true
   },
   {
-   "nl": "het schilderij",
-   "en": "painting",
-   "beeld": "🖼️",
-   "zin": "De Nachtwacht is een groot {schilderij} van Rembrandt.",
+   "nl": "de plantage",
+   "en": "plantation",
+   "beeld": "🌱☕",
+   "zin": "Op een {plantage} groeit koffie.",
    "thema": "geschiedenis",
    "vormen": [
-    "schilderijen"
+    "plantages"
    ],
    "meer": true
   },
   {
-   "nl": "de slaaf",
-   "en": "slave",
-   "beeld": "⛓️🧍",
-   "zin": "Een {slaaf} moest werken zonder loon en was niet vrij.",
+   "nl": "de driehoekshandel",
+   "en": "triangular trade (Europe, Africa, America)",
+   "beeld": "🔺⛵",
+   "zin": "De {driehoekshandel} ging van Nederland naar Afrika, naar Suriname en terug.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "het schip",
+   "en": "ship",
+   "beeld": "🚢",
+   "zin": "Een {schip} gaat over de zee naar een ander land.",
    "thema": "geschiedenis",
    "vormen": [
-    "slaven"
+    "schepen"
    ],
    "meer": true
   },
   {
-   "nl": "vermoorden",
-   "en": "to murder",
-   "beeld": "🗡️",
-   "zin": "Willem van Oranje is in 1584 {vermoord}.",
+   "nl": "onderduiken",
+   "en": "to go into hiding",
+   "beeld": "🤫🏠",
+   "zin": "In de oorlog moesten veel Joden {onderduiken}.",
    "thema": "geschiedenis",
    "vormen": [
-    "vermoord",
-    "vermoordde",
-    "vermoordden"
+    "ondergedoken"
    ],
    "meer": true
   },
   {
-   "nl": "het leger",
-   "en": "army",
-   "beeld": "🪖🪖",
-   "zin": "In het {leger} werken soldaten.",
+   "nl": "de geallieerden",
+   "en": "the Allies (Second World War)",
+   "beeld": "🤝🪖",
+   "zin": "De {geallieerden} zorgden in 1945 voor de bevrijding.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "het antisemitisme",
+   "en": "antisemitism (hatred of Jews)",
+   "beeld": "🚫✡️",
+   "zin": "Discriminatie van Joden heet {antisemitisme}.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "de gezinshereniging",
+   "en": "family reunification",
+   "beeld": "👨‍👩‍👧",
+   "zin": "Na de {gezinshereniging} woont het hele gezin weer samen.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "uitchecken",
+   "en": "to check out (with your card)",
+   "beeld": "💳👋",
+   "zin": "Als u uitstapt, moet u {uitchecken}.",
    "thema": "geschiedenis",
    "vormen": [
-    "legers"
+    "uitgecheckt"
    ],
+   "meer": true
+  },
+  {
+   "nl": "het saldo",
+   "en": "balance (money on your card)",
+   "beeld": "💶💳",
+   "zin": "Kijk voor de reis hoeveel {saldo} er op uw OV-chipkaart staat.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "rood",
+   "en": "red",
+   "beeld": "🟥",
+   "zin": "De vlag van Nederland is {rood}, wit en blauw.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "wit",
+   "en": "white",
+   "beeld": "⬜",
+   "zin": "De vlag van Nederland is rood, {wit} en blauw.",
+   "thema": "geschiedenis",
+   "meer": true
+  },
+  {
+   "nl": "blauw",
+   "en": "blue",
+   "beeld": "🟦",
+   "zin": "De vlag van Nederland is rood, wit en {blauw}.",
+   "thema": "geschiedenis",
    "meer": true
   }
  ],
  "weetjes": [
   {
+   "id": "hoofdstad-amsterdam",
    "v": "Wat is de hoofdstad van Nederland?",
    "a": "Amsterdam. De regering zit in Den Haag.",
    "en": "What is the capital? Amsterdam. The government sits in The Hague.",
    "beeld": "🏙️"
   },
   {
+   "id": "twaalf-provincies",
    "v": "Hoeveel provincies heeft Nederland?",
-   "a": "Twaalf.",
-   "en": "How many provinces? Twelve.",
+   "a": "Twaalf. In de hoofdstad van een provincie staat het provinciehuis.",
+   "en": "How many provinces? Twelve. The provincial government building stands in the capital of each province.",
    "beeld": "🗺️"
   },
   {
-   "v": "Welke landen zijn de buurlanden van Nederland?",
-   "a": "België en Duitsland.",
-   "en": "Which countries border the Netherlands? Belgium and Germany.",
-   "beeld": "↔️"
+   "id": "onder-zeespiegel",
+   "v": "Waarom zijn dijken en duinen belangrijk in Nederland?",
+   "a": "Een groot deel van Nederland ligt lager dan de zeespiegel. Dijken en duinen beschermen het land tegen het water.",
+   "en": "Why are dikes and dunes important in the Netherlands? A large part of the Netherlands lies below sea level. Dikes and dunes protect the land from the water.",
+   "beeld": "🌊"
   },
   {
+   "id": "watersnood-1953",
+   "v": "Wat gebeurde er in 1953?",
+   "a": "De Watersnoodramp. In Zeeland, Zuid-Holland en West-Brabant braken veel dijken, en meer dan 1800 mensen verloren hun leven. Daarna bouwde Nederland de Deltawerken.",
+   "en": "What happened in 1953? The great flood (Watersnoodramp): many dikes broke in Zeeland, South Holland and West Brabant, and more than 1,800 people died. Afterwards the Delta Works were built.",
+   "beeld": "🌊"
+  },
+  {
+   "id": "ov-betalen",
+   "v": "Hoe betaalt u in de bus en de trein?",
+   "a": "U moet inchecken als u instapt en uitchecken als u uitstapt. Dat kan met een OV-chipkaart met saldo, de nieuwe OV-pas of uw eigen betaalpas. De OV-chipkaart gaat stoppen.",
+   "en": "How do you pay on the bus and train? Check in when you get on and check out when you get off, with an OV-chipkaart with credit, the new OV-pas or your own bank card. The OV-chipkaart is going to stop.",
+   "beeld": "🚌"
+  },
+  {
+   "id": "voc",
+   "v": "Wat was de VOC?",
+   "a": "Een groot Nederlands bedrijf in de zeventiende eeuw. Het had veel schepen en handelde met landen in Azië.",
+   "en": "What was the VOC? A large Dutch company in the seventeenth century. It had many ships and traded with countries in Asia.",
+   "beeld": "⛵"
+  },
+  {
+   "id": "slavernij",
+   "v": "Wat was de slavernij?",
+   "a": "Nederlanders brachten mensen uit Afrika naar Suriname en de eilanden. Deze tot slaaf gemaakte mensen moesten zonder loon op plantages werken. Op 1 juli 1863 verbood Nederland de slavernij. Veel mensen moesten nog tot 1873 op de plantages werken.",
+   "en": "What was slavery? The Dutch took people from Africa to Suriname and the islands. These enslaved people had to work on plantations without pay. On 1 July 1863 the Netherlands banned slavery; many still had to work on the plantations until 1873.",
+   "beeld": "⛓️"
+  },
+  {
+   "id": "tweede-wereldoorlog",
    "v": "Wanneer was de Tweede Wereldoorlog in Nederland?",
-   "a": "Van 1940 tot 1945. Duitsland was in die jaren de baas in Nederland.",
-   "en": "When was WWII in the Netherlands? 1940-1945, under German occupation.",
+   "a": "Van 10 mei 1940 tot 5 mei 1945. Duitsland was in die jaren de baas in Nederland: de bezetting.",
+   "en": "When was the Second World War in the Netherlands? From 10 May 1940 to 5 May 1945. Germany ruled the Netherlands in those years: the occupation.",
    "beeld": "⚔️"
   },
   {
+   "id": "holocaust",
+   "v": "Wat gebeurde er in de Tweede Wereldoorlog met de Joden in Nederland?",
+   "a": "Meer dan 100.000 Joden uit Nederland zijn door de Duitsers vermoord. In heel Europa waren het ongeveer 6.000.000 Joden. Dat heet de Holocaust.",
+   "en": "What happened to the Jews in the Netherlands in the Second World War? More than 100,000 Jews from the Netherlands were murdered by the Germans; in all of Europe about six million Jews. This is called the Holocaust.",
+   "beeld": "🕯️"
+  },
+  {
+   "id": "bevrijdingsdag",
    "v": "Wat viert Nederland op 5 mei?",
    "a": "Bevrijdingsdag: de bevrijding in 1945. Op 4 mei denkt Nederland aan de doden van de oorlog.",
    "en": "What is celebrated on 5 May? Liberation Day (1945). On 4 May the war dead are remembered.",
    "beeld": "🕊️"
-  },
-  {
-   "v": "Wat gebeurde er in 1953?",
-   "a": "Een grote overstroming in Zeeland. Daarna zijn de Deltawerken gebouwd.",
-   "en": "What happened in 1953? A great flood in Zeeland; afterwards the Delta Works were built.",
-   "beeld": "🌊"
-  },
-  {
-   "v": "Wie was Willem van Oranje?",
-   "a": "De leider van de Nederlanders in de oorlog met Spanje (1568-1648). Hij heet 'de vader van het vaderland'.",
-   "en": "Who was William of Orange? Leader of the Dutch in the war against Spain (1568-1648), 'father of the fatherland'.",
-   "beeld": "🍊"
-  },
-  {
-   "v": "Wat was de VOC?",
-   "a": "Een groot Nederlands bedrijf in de Gouden Eeuw. Het handelde met landen in Azië.",
-   "en": "What was the VOC? A large Dutch trading company in the Golden Age, trading with Asia.",
-   "beeld": "⛵"
-  },
-  {
-   "v": "Welke landen horen bij het Koninkrijk der Nederlanden?",
-   "a": "Nederland, Aruba, Curaçao en Sint Maarten.",
-   "en": "Which countries form the Kingdom of the Netherlands? The Netherlands, Aruba, Curaçao and Sint Maarten.",
-   "beeld": "👑"
-  },
-  {
-   "v": "Wat is het Wilhelmus?",
-   "a": "Het volkslied van Nederland.",
-   "en": "What is the Wilhelmus? The national anthem.",
-   "beeld": "🎶"
   }
  ],
  "situaties": [
@@ -364,7 +448,7 @@
    "v": "Waarom heeft Nederland veel dijken?",
    "o": [
     "Zonder dijken komt het water van de zee op het land.",
-    "Om meer land voor huizen te maken.",
+    "Om de zon tegen te houden.",
     "Om de wegen veilig te maken."
    ],
    "w": "Een groot deel van Nederland ligt lager dan de zee. De dijken zorgen dat het land veilig is.",
@@ -392,167 +476,259 @@
    "beeld": "🕯️"
   },
   {
-   "v": "Welk land is een buurland van Nederland?",
+   "sit": "Op 5 mei hangt Daan de vlag van Nederland buiten.",
+   "v": "Welke vlag is dat?",
    "o": [
-    "België",
-    "Frankrijk",
-    "Spanje"
+    "Rood, wit en blauw.",
+    "Rood en wit.",
+    "Blauw en wit."
    ],
-   "w": "Nederland heeft twee buurlanden: België en Duitsland.",
-   "beeld": "🗺️"
+   "w": "De vlag van Nederland is rood, wit en blauw. Op Bevrijdingsdag hangen veel mensen de vlag buiten.",
+   "beeld": "🇳🇱"
   },
   {
-   "v": "Welke stad heeft de grootste haven van Europa?",
+   "sit": "Sara gaat met de trein naar Utrecht. Daarna neemt zij de bus.",
+   "v": "Wat moet zij doen?",
    "o": [
-    "Rotterdam",
-    "Amsterdam",
-    "Den Haag"
+    "Uitchecken op het station en inchecken in de bus.",
+    "Alleen inchecken in de bus.",
+    "Niets, want zij heeft al ingecheckt."
    ],
-   "w": "De haven van Rotterdam is de grootste van Europa.",
-   "beeld": "🚢"
+   "w": "Stapt u over van de trein in de bus? Dan moet u eerst uitchecken en daarna weer inchecken.",
+   "beeld": "🚆"
   },
   {
-   "v": "Welk land was vroeger een kolonie van Nederland?",
+   "sit": "Karim woont in Zeeland. Hij gaat naar de hoofdstad van zijn provincie.",
+   "v": "Naar welke stad gaat hij?",
    "o": [
-    "Indonesië",
-    "Marokko",
-    "Turkije"
+    "Middelburg.",
+    "Den Haag.",
+    "Maastricht."
    ],
-   "w": "Indonesië en Suriname waren vroeger kolonies van Nederland.",
-   "beeld": "🌍"
+   "w": "Middelburg is de hoofdstad van Zeeland. Daar staat het provinciehuis.",
+   "beeld": "🏛️"
   },
   {
-   "v": "Wat is Flevoland?",
+   "sit": "Anna rijdt met de auto van Noord-Holland naar Friesland, over een heel lange dijk.",
+   "v": "Hoe heet deze dijk?",
    "o": [
-    "Een provincie die vroeger water was.",
-    "Een eiland in de zee.",
-    "De hoofdstad van Friesland."
+    "De Afsluitdijk.",
+    "De Deltawerken.",
+    "De Waddeneilanden."
    ],
-   "w": "Flevoland is een polder: nieuw land dat vroeger water was.",
-   "beeld": "🌾"
+   "w": "De Afsluitdijk is klaar vanaf 1932. Hij ligt tussen het IJsselmeer en de Waddenzee.",
+   "beeld": "🛣️"
   },
   {
-   "v": "Wat viert Nederland op 27 april?",
+   "sit": "Op 1 juli gaat Lisa naar het feest Keti Koti.",
+   "v": "Waar denkt Nederland aan op deze dag?",
    "o": [
-    "Koningsdag.",
-    "Bevrijdingsdag.",
-    "Sinterklaas."
+    "Aan het einde van de slavernij.",
+    "Aan de bevrijding in 1945.",
+    "Aan de verjaardag van de koning."
    ],
-   "w": "27 april is de verjaardag van de koning.",
-   "beeld": "👑"
+   "w": "Op 1 juli 1863 verbood Nederland de slavernij. Op Keti Koti denkt Nederland daaraan en viert het feest.",
+   "beeld": "⛓️"
   },
   {
-   "v": "Wat was de Gouden Eeuw?",
+   "sit": "Peter bezoekt het Anne Frank Huis in Amsterdam.",
+   "v": "Wat deed Anne Frank in dit huis?",
    "o": [
-    "Een tijd met veel handel en veel geld voor Nederland.",
-    "Een oorlog met Duitsland.",
-    "Het jaar van de grote overstroming."
+    "Zij zat daar ondergedoken in de oorlog.",
+    "Zij ging daar naar school.",
+    "Zij maakte daar schilderijen."
    ],
-   "w": "In de Gouden Eeuw (1600-1700) verdiende Nederland veel geld met handel.",
-   "beeld": "⛵"
+   "w": "Anne Frank was Joods. Zij en haar familie zaten verstopt in het Achterhuis. Daar schreef zij haar dagboek.",
+   "beeld": "📔"
   },
   {
-   "v": "Wat is waar over Aruba, Curaçao en Sint Maarten?",
+   "sit": "Emma ziet in het centrum van Rotterdam bijna geen oude gebouwen.",
+   "v": "Waarom?",
    "o": [
-    "Zij horen bij het Koninkrijk der Nederlanden.",
-    "Zij zijn provincies van Nederland.",
-    "Zij zijn buurlanden van Nederland."
+    "Het centrum ging kapot in de oorlog.",
+    "Er was een grote overstroming.",
+    "De stad is pas na 2000 gebouwd."
    ],
-   "w": "Het Koninkrijk heeft vier landen: Nederland, Aruba, Curaçao en Sint Maarten.",
-   "beeld": "🏝️"
+   "w": "Op 14 mei 1940 viel het Duitse leger het centrum van Rotterdam aan. Bijna alles ging kapot.",
+   "beeld": "🏙️"
   }
  ],
  "meer": {
   "weetjes": [
    {
-    "v": "Wat gebeurde er in de Tweede Wereldoorlog met de Joden in Nederland?",
-    "a": "De meeste Joden zijn door de Duitsers meegenomen en vermoord. Dat heet de Holocaust. Mensen van het verzet hielpen Joden om zich te verbergen.",
-    "en": "What happened to Dutch Jews in WWII? Most were deported and murdered (the Holocaust). The resistance helped Jews to hide.",
-    "beeld": "🕯️"
+    "id": "buurlanden",
+    "v": "Welke landen zijn de buurlanden van Nederland?",
+    "a": "België en Duitsland.",
+    "en": "Which countries border the Netherlands? Belgium and Germany.",
+    "beeld": "↔️"
    },
    {
-    "v": "Wie zorgden in 1945 voor de bevrijding van Nederland?",
-    "a": "Soldaten uit Engeland, Amerika en Canada.",
-    "en": "Who liberated the Netherlands in 1945? Soldiers from Britain, the United States and Canada.",
-    "beeld": "🪖"
+    "id": "hoofdsteden-noord-oost",
+    "v": "Wat zijn de hoofdsteden van Groningen, Friesland, Drenthe, Overijssel, Flevoland en Gelderland?",
+    "a": "Groningen: Groningen. Friesland: Leeuwarden. Drenthe: Assen. Overijssel: Zwolle. Flevoland: Lelystad. Gelderland: Arnhem.",
+    "en": "Provincial capitals: Groningen: Groningen, Friesland: Leeuwarden, Drenthe: Assen, Overijssel: Zwolle, Flevoland: Lelystad, Gelderland: Arnhem.",
+    "beeld": "🗺️"
    },
    {
-    "v": "Wanneer werden Indonesië en Suriname onafhankelijk?",
-    "a": "Indonesië in 1949 en Suriname in 1975. Daarna kwamen veel mensen uit die landen naar Nederland.",
-    "en": "When did Indonesia and Suriname become independent? 1949 and 1975; many people then came to the Netherlands.",
-    "beeld": "🕊️"
+    "id": "hoofdsteden-west-zuid",
+    "v": "Wat zijn de hoofdsteden van Utrecht, Noord-Holland, Zuid-Holland, Zeeland, Noord-Brabant en Limburg?",
+    "a": "Utrecht: Utrecht. Noord-Holland: Haarlem. Zuid-Holland: Den Haag. Zeeland: Middelburg. Noord-Brabant: 's-Hertogenbosch (Den Bosch). Limburg: Maastricht.",
+    "en": "Provincial capitals: Utrecht: Utrecht, North Holland: Haarlem, South Holland: The Hague, Zeeland: Middelburg, North Brabant: 's-Hertogenbosch (Den Bosch), Limburg: Maastricht.",
+    "beeld": "🗺️"
    },
    {
-    "v": "Wie waren de gastarbeiders?",
-    "a": "Mensen uit Turkije en Marokko die vanaf 1960 naar Nederland kwamen om te werken. Veel gastarbeiders zijn gebleven.",
-    "en": "Who were the guest workers? People from Turkey and Morocco who came to work from the 1960s; many stayed.",
-    "beeld": "🧳"
+    "id": "reis-plannen",
+    "v": "Hoe plant u een reis met de trein of de bus?",
+    "a": "Kijk voor de reis op internet. Daar ziet u hoe laat de trein of de bus gaat en waar u moet overstappen. In de trein en de bus heeft u altijd een kaartje of een pas nodig.",
+    "en": "How do you plan a trip by train or bus? Look online before you travel: you see when the train or bus leaves and where to change. On the train and bus you always need a ticket or a card.",
+    "beeld": "🗺️"
    },
    {
+    "id": "polders-molens",
+    "v": "Wat is een polder?",
+    "a": "Land dat vroeger water was. Vroeger haalden molens het water weg. Noord-Holland en Flevoland hebben veel polders.",
+    "en": "What is a polder? Land that used to be water; in the past windmills took the water away. North Holland and Flevoland have many polders.",
+    "beeld": "🌾"
+   },
+   {
+    "id": "deltawerken",
+    "v": "Wat zijn de Deltawerken?",
+    "a": "Grote werken tegen het water in Zeeland en Zuid-Holland. Nederland bouwde ze na de Watersnoodramp van 1953.",
+    "en": "What are the Delta Works? Big flood defences in Zeeland and South Holland, built after the great flood of 1953.",
+    "beeld": "🌊"
+   },
+   {
+    "id": "zeventiende-eeuw",
+    "v": "Waarom is de zeventiende eeuw bekend in Nederland?",
+    "a": "Van 1600 tot 1700 verdiende Nederland veel geld met handel en schepen. De mooie oude huizen aan het water in Amsterdam komen uit die tijd. Maar er was ook geweld en slavernij in de kolonies. Daarom kijken veel mensen er nu anders naar.",
+    "en": "Why is the seventeenth century known? From 1600 to 1700 the Netherlands earned a lot from trade and ships; the fine old canal houses in Amsterdam date from then. But there was also violence and slavery in the colonies, so many people now see that time differently.",
+    "beeld": "⛵"
+   },
+   {
+    "id": "rembrandt",
     "v": "Wie was Rembrandt?",
-    "a": "Een schilder uit de Gouden Eeuw. Zijn schilderij De Nachtwacht kent bijna iedereen.",
-    "en": "Who was Rembrandt? A Golden Age painter; his Night Watch is world famous.",
+    "a": "Een schilder uit de zeventiende eeuw. Zijn schilderij De Nachtwacht kunt u zien in het Rijksmuseum in Amsterdam.",
+    "en": "Who was Rembrandt? A painter of the seventeenth century. You can see his painting The Night Watch in the Rijksmuseum in Amsterdam.",
     "beeld": "🖼️"
    },
    {
-    "v": "Wat deden Nederlanders vroeger met slaven?",
-    "a": "Zij kochten en verkochten mensen uit Afrika. De slaven moesten zonder loon werken in Suriname en op de eilanden bij Aruba en Curaçao.",
-    "en": "What did the Dutch do with slaves? They traded people from Africa, who had to work unpaid in Suriname and the Antilles.",
+    "id": "kolonies",
+    "v": "Welke kolonies had Nederland?",
+    "a": "Nederlands-Indië (nu Indonesië), Suriname en de Nederlandse Antillen: eilanden als Curaçao en Aruba.",
+    "en": "Which colonies did the Netherlands have? The Dutch East Indies (now Indonesia), Suriname and the Netherlands Antilles: islands such as Curaçao and Aruba.",
+    "beeld": "🌍"
+   },
+   {
+    "id": "driehoekshandel",
+    "v": "Wat was de driehoekshandel?",
+    "a": "Een handel in drie stappen. Eerst gingen schepen van Nederland naar Afrika om mensen te kopen. Dan voeren zij met die tot slaaf gemaakte mensen naar Suriname en de Antillen. Daarna ging koffie van de plantages naar Nederland.",
+    "en": "What was the triangular trade? Trade in three steps: ships went from the Netherlands to Africa to buy people, then sailed with these enslaved people to Suriname and the Antilles, and then coffee from the plantations went to the Netherlands.",
+    "beeld": "🔺"
+   },
+   {
+    "id": "keti-koti",
+    "v": "Wat is Keti Koti?",
+    "a": "Op 1 juli denkt Nederland aan de slavernij en viert het einde van de slavernij. Die dag heet Keti Koti.",
+    "en": "What is Keti Koti? On 1 July the Netherlands remembers slavery and celebrates its end.",
     "beeld": "⛓️"
    },
    {
-    "v": "Wat gebeurde er met Willem van Oranje?",
-    "a": "Hij is in 1584 vermoord. Koning Willem-Alexander komt uit zijn familie.",
-    "en": "What happened to William of Orange? He was murdered in 1584; King Willem-Alexander descends from his family.",
-    "beeld": "🍊"
-   },
-   {
-    "v": "Waarover ging de oorlog met Spanje ook?",
-    "a": "Over geloof. De koning van Spanje was katholiek, veel Nederlanders waren protestant.",
-    "en": "What was the war with Spain also about? Religion: the Spanish king was Catholic, many Dutch were Protestant.",
-    "beeld": "✝️"
-   },
-   {
-    "v": "Waarvan is Nederland lid?",
-    "a": "Van de NAVO (de legers van veel landen werken samen), van de Verenigde Naties en van de Europese Unie.",
-    "en": "What is the Netherlands a member of? NATO (armies cooperate), the United Nations and the European Union.",
-    "beeld": "🌐"
-   },
-   {
-    "v": "Vanaf welk jaar betaalt Nederland met de euro?",
-    "a": "Vanaf 2002. De landen van Europa werken al samen vanaf 1957.",
-    "en": "Since when does the Netherlands pay with the euro? 2002. European cooperation began in 1957.",
-    "beeld": "💶"
-   },
-   {
-    "v": "Wat veranderde er in Nederland na 1960?",
-    "a": "Mensen kregen meer vrijheid en het geloof werd voor veel mensen minder belangrijk.",
-    "en": "What changed after 1960? More personal freedom; religion became less important for many.",
+    "id": "indonesie-1945",
+    "v": "Wanneer werden Indonesië en Suriname onafhankelijk?",
+    "a": "Indonesië op 17 augustus 1945. Suriname op 25 november 1975.",
+    "en": "When did Indonesia and Suriname become independent? Indonesia on 17 August 1945, Suriname on 25 November 1975.",
     "beeld": "🕊️"
    },
    {
+    "id": "statuut-1954",
+    "v": "Wat veranderde er in 1954 voor Suriname en de Antillen?",
+    "a": "Zij werden landen in het Koninkrijk, naast Nederland. Dat staat in het Statuut van het Koninkrijk. De Nederlandse Antillen bestaan vanaf 2010 niet meer.",
+    "en": "What changed in 1954 for Suriname and the Antilles? They became countries in the Kingdom, next to the Netherlands, as set out in the Charter of the Kingdom. The Netherlands Antilles stopped existing in 2010.",
+    "beeld": "📜"
+   },
+   {
+    "id": "koninkrijk-landen",
+    "v": "Welke landen horen bij het Koninkrijk der Nederlanden?",
+    "a": "Nederland, Aruba, Curaçao en Sint Maarten.",
+    "en": "Which countries form the Kingdom of the Netherlands? The Netherlands, Aruba, Curaçao and Sint Maarten.",
+    "beeld": "👑"
+   },
+   {
+    "id": "caribisch-nederland",
     "v": "Wat zijn Bonaire, Saba en Sint Eustatius?",
     "a": "Bijzondere gemeenten van Nederland. Het zijn geen eigen landen.",
     "en": "What are Bonaire, Saba and Sint Eustatius? Special municipalities of the Netherlands, not separate countries.",
     "beeld": "🏝️"
    },
    {
+    "id": "onderduiken-anne-frank",
+    "v": "Wie was Anne Frank?",
+    "a": "Een Joods kind uit Amsterdam. Met haar familie zat zij in de oorlog ondergedoken in het Achterhuis aan de Prinsengracht. Daar schreef zij een dagboek. Zij is in 1945 in Duitsland gestorven.",
+    "en": "Who was Anne Frank? A Jewish girl from Amsterdam. In the war she and her family were in hiding in the Secret Annex on the Prinsengracht, where she wrote a diary. She died in Germany in 1945.",
+    "beeld": "📔"
+   },
+   {
+    "id": "hongerwinter",
+    "v": "Wat was de Hongerwinter?",
+    "a": "De winter van 1944 op 1945. Mensen in Amsterdam, Rotterdam, Den Haag en andere plaatsen in het westen hadden bijna niets te eten. Duizenden mensen stierven.",
+    "en": "What was the Hunger Winter? The winter of 1944 to 1945: people in Amsterdam, Rotterdam, The Hague and other places in the west had almost nothing to eat, and thousands died.",
+    "beeld": "🍽️"
+   },
+   {
+    "id": "bevrijders-1945",
+    "v": "Wie zorgden in 1945 voor de bevrijding van Nederland?",
+    "a": "De geallieerden: soldaten uit Canada, Engeland en andere landen. Samen vochten zij tegen Duitsland.",
+    "en": "Who liberated the Netherlands in 1945? The Allies: soldiers from Canada, Britain and other countries, who fought together against Germany.",
+    "beeld": "🪖"
+   },
+   {
+    "id": "discriminatie-verboden",
+    "v": "Wat zegt de wet over discriminatie en antisemitisme?",
+    "a": "Discriminatie is verboden door de wet. Antisemitisme is discriminatie van Joden. Ook dat is verboden.",
+    "en": "What does the law say about discrimination and antisemitism? Discrimination is forbidden by law. Antisemitism is discrimination against Jews; that is forbidden too.",
+    "beeld": "⚖️"
+   },
+   {
+    "id": "gastarbeiders",
+    "v": "Wie waren de arbeidsmigranten?",
+    "a": "Mensen uit Turkije, Marokko en andere landen. Zij kwamen vanaf de jaren zestig naar Nederland om te werken. Veel van die werknemers zijn nooit meer weggegaan. Hun vrouw en kinderen kwamen later: dat heet gezinshereniging.",
+    "en": "Who were the labour migrants? People from Turkey, Morocco and other countries who came to work in the Netherlands from the 1960s. Many of them never left; their wives and children came later (family reunification).",
+    "beeld": "🧳"
+   },
+   {
+    "id": "migratie-na-oorlog",
+    "v": "Wie kwamen er na de oorlog nog meer naar Nederland?",
+    "a": "Mensen uit Indonesië en later uit Suriname en de Antillen. En vluchtelingen: mensen die voor oorlog of geweld moesten vluchten.",
+    "en": "Who else came to the Netherlands after the war? People from Indonesia and later from Suriname and the Antilles; and refugees, who had to flee from war or violence.",
+    "beeld": "🧳"
+   },
+   {
+    "id": "navo-vn-eu",
+    "v": "Waarvan is Nederland lid?",
+    "a": "Van de NAVO (de legers van veel landen werken samen), van de Verenigde Naties en van de Europese Unie. De Europese Unie maakt ook wetten voor alle landen van de Unie.",
+    "en": "What is the Netherlands a member of? NATO (armies cooperate), the United Nations and the European Union. The European Union also makes laws for all its member countries.",
+    "beeld": "🌐"
+   },
+   {
+    "id": "euro-2002",
+    "v": "Vanaf welk jaar betaalt Nederland met de euro?",
+    "a": "Vanaf 1 januari 2002. Wie de nationaliteit van een land van de Europese Unie heeft, mag vrij naar de andere landen van de Unie reizen en daar wonen en werken. Ook de handel tussen die landen is vrij.",
+    "en": "Since when does the Netherlands pay with the euro? Since 1 January 2002. Anyone with the nationality of an EU country may travel freely to the other EU countries and live and work there, and trade between those countries is free.",
+    "beeld": "💶"
+   },
+   {
+    "id": "wilhelmus",
+    "v": "Wat is het Wilhelmus?",
+    "a": "Het volkslied van Nederland, vanaf 1932. Het gaat over Willem van Oranje. Het heeft 15 delen. Meestal zingen mensen alleen het eerste deel.",
+    "en": "What is the Wilhelmus? The national anthem since 1932. It is about William of Orange; it has 15 verses and usually only the first is sung.",
+    "beeld": "🎶"
+   },
+   {
+    "id": "fries",
     "v": "Welke taal spreken mensen in Friesland ook?",
-    "a": "Fries. Dat is de tweede taal van Nederland.",
-    "en": "Which language is also spoken in Friesland? Frisian, the second official language.",
+    "a": "Fries. In Friesland is Fries, naast het Nederlands, ook een taal van de overheid.",
+    "en": "Which language is also spoken in Friesland? Frisian: in Friesland it is an official language next to Dutch.",
     "beeld": "🗣️"
-   },
-   {
-    "v": "Wat zijn de Waddeneilanden, de Veluwe en Schiphol?",
-    "a": "De Waddeneilanden liggen in de zee boven Friesland en Groningen. De Veluwe is een groot park in Gelderland. Van Schiphol vliegt u naar andere landen.",
-    "en": "The Wadden Islands lie north of Friesland and Groningen; the Veluwe is a large nature area in Gelderland; Schiphol is the main airport.",
-    "beeld": "🗺️"
-   },
-   {
-    "v": "Hoe betaalt u in de bus en de trein?",
-    "a": "Met uw OV-chipkaart, uw bankpas of uw telefoon, als u instapt en als u uitstapt. Let op: de OV-chipkaart stopt in 2027. Daarna is er de OV-pas.",
-    "en": "Paying in bus and train: check in and out with OV-chipkaart, bank card or phone. The OV-chipkaart ends in 2027 (then: OV-pas).",
-    "beeld": "🚌"
    }
   ],
   "situaties": [
@@ -563,7 +739,7 @@
      "Indonesië",
      "Curaçao"
     ],
-    "w": "Suriname is onafhankelijk vanaf 1975, Indonesië vanaf 1949.",
+    "w": "Suriname is onafhankelijk vanaf 1975. Indonesië vanaf 1945.",
     "beeld": "🕊️"
    },
    {
@@ -573,7 +749,7 @@
      "Het volkslied van Nederland.",
      "Een groep van het verzet in de oorlog."
     ],
-    "w": "Rembrandt was een schilder uit de Gouden Eeuw.",
+    "w": "Rembrandt was een schilder uit de zeventiende eeuw. U kunt De Nachtwacht zien in het Rijksmuseum in Amsterdam.",
     "beeld": "🖼️"
    },
    {
@@ -590,12 +766,23 @@
     "sit": "Fatima stapt in de bus.",
     "v": "Waarmee kan zij betalen?",
     "o": [
-     "Met haar bankpas of haar OV-chipkaart.",
+     "Met haar betaalpas of haar OV-chipkaart.",
      "Alleen met geld bij de chauffeur.",
      "Met haar DigiD."
     ],
-    "w": "In de bus en de trein betaalt u met een OV-chipkaart, een bankpas of een telefoon.",
+    "w": "U kunt betalen met een OV-chipkaart met saldo, de nieuwe OV-pas of uw eigen betaalpas.",
     "beeld": "🚌"
+   },
+   {
+    "sit": "Yusuf kwam in 1970 uit Turkije naar Nederland om te werken. Later kwamen zijn vrouw en kinderen ook.",
+    "v": "Hoe heet dat?",
+    "o": [
+     "Gezinshereniging.",
+     "Bevrijding.",
+     "Onderduiken."
+    ],
+    "w": "Het gezin woont weer samen in Nederland: dat is gezinshereniging.",
+    "beeld": "👨‍👩‍👧"
    }
   ]
  }

@@ -837,3 +837,85 @@
 3 | de slaaf | slave | geschiedenis | slaven
 3 | vermoorden | to murder | geschiedenis | vermoord vermoordde vermoordden
 3 | het leger | army | geschiedenis | legers
+3 | de praktijkondersteuner | practice nurse (at the GP) | gezondheid
+3 | de zorgverzekeraar | health insurer | gezondheid
+3 | de kraamzorg | maternity care at home | gezondheid
+3 | de tand | tooth | gezondheid | tanden
+3 | de prik | injection / vaccination | gezondheid | prikken
+3 | de kraamverzorgende | maternity nurse | gezondheid
+3 | de fysiotherapeut | physiotherapist | gezondheid
+3 | het herhaalrecept | repeat prescription | gezondheid
+3 | de afhaalautomaat | pick-up machine (for medicine) | gezondheid
+3 | de mondhygiënist | dental hygienist | gezondheid
+3 | de gynaecoloog | gynaecologist | gezondheid
+3 | de wijkverpleging | district nursing (nursing care at home) | gezondheid
+3 | declareren | to claim (send a bill to the insurer) | gezondheid | declareer declareert declareerde gedeclareerd
+3 | de orgaandonatie | organ donation | gezondheid
+3 | de peuteropvang | playgroup for toddlers | onderwijs
+3 | de seksualiteit | sexuality | onderwijs
+3 | de voorschoolse educatie | early education (for toddlers who need extra help) | onderwijs
+3 | de kwalificatieplicht | duty to learn until a basic diploma (from 16 to 18) | onderwijs
+3 | de diversiteit | diversity | onderwijs
+3 | de stage | work placement (internship) | onderwijs | stages
+3 | de studiedag | study day (no school for the children) | onderwijs | studiedagen
+3 | het kindgebonden budget | child budget (extra money for parents, from Dienst Toeslagen) | onderwijs
+3 | het collegegeld | tuition fees (hbo and university) | onderwijs
+3 | de rechtsstaat | rule of law (a state under the law) | staat
+3 | het rijk | the State (national government) | staat
+3 | de staatssecretaris | state secretary (junior minister) | staat | staatssecretarissen
+3 | de officier van justitie | public prosecutor | staat | officier officieren
+3 | het hoger beroep | appeal (to a higher court) | staat
+3 | strafbaar | punishable (a crime) | staat
+3 | de corruptie | corruption | staat
+3 | het referendum | referendum | staat
+3 | de handicap | disability | staat | handicaps
+3 | de abortus | abortion | staat
+3 | de euthanasie | euthanasia | staat
+3 | de hoofddoek | headscarf | staat | hoofddoeken
+3 | de seksuele intimidatie | sexual harassment | staat
+3 | het eergerelateerd geweld | honour-related violence | staat
+3 | de meisjesbesnijdenis | female genital mutilation (FGM) | staat
+3 | de privacy | privacy | staat
+3 | de borg | deposit (money you pay the landlord at the start) | wonen
+3 | de energieleverancier | energy supplier (the company that sells you gas and electricity) | wonen
+3 | de opstalverzekering | building insurance (for the house itself) | wonen
+3 | variabel | variable (the price can change) | wonen
+3 | het blikje | can (of a drink) | wonen | blikjes
+3 | de huurverhoging | rent increase | wonen | huurverhogingen
+3 | het onderhoud | maintenance | wonen
+3 | het bod | offer (the price you want to pay for a house) | wonen
+3 | het riool | sewer | wonen
+3 | de brommer | moped (scooter up to 45 km per hour) | wonen | brommers
+3 | de motorrijtuigenbelasting | road tax (for a car) | wonen
+3 | de WA-verzekering | third-party insurance (compulsory for a car or a moped) | wonen
+3 | het grofvuil | bulky waste (old furniture and other big things) | wonen
+3 | de milieustraat | municipal recycling centre | wonen | milieustraten
+3 | de jaarafrekening | annual bill (pay extra or get money back) | wonen
+3 | de zeespiegel | sea level | geschiedenis
+3 | de arbeidsmigrant | labour migrant | geschiedenis | arbeidsmigranten
+3 | de vluchteling | refugee | geschiedenis | vluchtelingen
+3 | inchecken | to check in (with your card) | geschiedenis | ingecheckt
+3 | de bezetting | occupation (by an enemy army) | geschiedenis
+3 | de duin | dune | geschiedenis | duinen
+3 | de molen | windmill / mill | geschiedenis | molens
+3 | de plantage | plantation | geschiedenis | plantages
+3 | de driehoekshandel | triangular trade (Europe, Africa, America) | geschiedenis
+3 | het schip | ship | geschiedenis | schepen
+3 | onderduiken | to go into hiding | geschiedenis | ondergedoken
+3 | de geallieerden | the Allies (Second World War) | geschiedenis
+3 | het antisemitisme | antisemitism (hatred of Jews) | geschiedenis
+3 | de gezinshereniging | family reunification | geschiedenis
+3 | uitchecken | to check out (with your card) | geschiedenis | uitgecheckt
+3 | het saldo | balance (money on your card) | geschiedenis
+3 | rood | red | geschiedenis
+3 | wit | white | geschiedenis
+3 | blauw | blue | geschiedenis
+3 | de feestdag | public holiday | omgangsvormen | feestdagen
+3 | de herdenking | remembrance, commemoration | omgangsvormen | herdenkingen
+3 | stil | silent, quiet | omgangsvormen
+3 | eergerelateerd | honour-related | omgangsvormen
+3 | de vrijmarkt | street market on King's Day | omgangsvormen | vrijmarkten
+3 | halfstok | at half-mast | omgangsvormen
+3 | officieel | official | omgangsvormen | officiële
+3 | het geboortekaartje | birth announcement card | omgangsvormen | geboortekaartjes
+3 | het vrijwilligerswerk | volunteer work | omgangsvormen

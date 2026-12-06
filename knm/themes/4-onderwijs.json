@@ -3,13 +3,12 @@
  "trede": 3,
  "titel": "Onderwijs en opvoeding",
  "titel_en": "Education and raising children",
- "max_nieuw": 23,
+ "max_nieuw": 30,
  "namen": [
   "Sara",
   "Tom",
   "Eva",
   "Omar",
-  "Mila",
   "Karim",
   "Noor",
   "Lisa",
@@ -34,7 +33,20 @@
   "doorstroomtoets",
   "Stichting",
   "Leergeld",
-  "Ali"
+  "Ali",
+  "Fatima",
+  "roc",
+  "entree",
+  "Montessori",
+  "Dalton",
+  "Ahmed",
+  "CJG",
+  "Jeugd",
+  "Raad",
+  "Kinderbescherming",
+  "studentenreisproduct",
+  "reisproduct",
+  "OV-chipkaart"
  ],
  "woorden": [
   {
@@ -59,10 +71,10 @@
    "thema": "onderwijs"
   },
   {
-   "nl": "de peuterspeelzaal",
-   "en": "playgroup (2-4 years)",
-   "beeld": "🪁",
-   "zin": "Kinderen van 2 tot 4 jaar kunnen naar de {peuterspeelzaal}.",
+   "nl": "de peuteropvang",
+   "en": "playgroup for toddlers",
+   "beeld": "🧸🎨",
+   "zin": "Kleine kinderen spelen een paar ochtenden per week op de {peuteropvang}.",
    "thema": "onderwijs"
   },
   {
@@ -220,70 +232,142 @@
    "meer": true
   },
   {
-   "nl": "de seksuele voorlichting",
-   "en": "sex education",
+   "nl": "de seksualiteit",
+   "en": "sexuality",
    "beeld": "📖❤️",
-   "zin": "Op school krijgen kinderen {seksuele voorlichting}.",
+   "zin": "Op school krijgen kinderen les over {seksualiteit}.",
+   "thema": "onderwijs",
+   "meer": true
+  },
+  {
+   "nl": "de voorschoolse educatie",
+   "en": "early education (for toddlers who need extra help)",
+   "beeld": "🧸🔤",
+   "zin": "Op de {voorschoolse educatie} leert een kind spelen en praten in het Nederlands.",
+   "thema": "onderwijs",
+   "meer": true
+  },
+  {
+   "nl": "de kwalificatieplicht",
+   "en": "duty to learn until a basic diploma (from 16 to 18)",
+   "beeld": "📜🎒",
+   "zin": "Door de {kwalificatieplicht} leert een jongen van 17 zonder diploma nog door.",
+   "thema": "onderwijs",
+   "meer": true
+  },
+  {
+   "nl": "de diversiteit",
+   "en": "diversity",
+   "beeld": "🌈",
+   "zin": "Op school leren kinderen over seksuele {diversiteit}.",
+   "thema": "onderwijs",
+   "meer": true
+  },
+  {
+   "nl": "de stage",
+   "en": "work placement (internship)",
+   "beeld": "🧑‍🔧📋",
+   "zin": "Tijdens de opleiding werkt de student drie maanden op een {stage}.",
+   "thema": "onderwijs",
+   "vormen": [
+    "stages"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de studiedag",
+   "en": "study day (no school for the children)",
+   "beeld": "🧑‍🏫📚",
+   "zin": "Op een {studiedag} is de school dicht voor de kinderen.",
+   "thema": "onderwijs",
+   "vormen": [
+    "studiedagen"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het kindgebonden budget",
+   "en": "child budget (extra money for parents, from Dienst Toeslagen)",
+   "beeld": "👨‍👩‍👧💶",
+   "zin": "Ouders met kinderen tot 18 jaar kunnen het {kindgebonden budget} aanvragen.",
+   "thema": "onderwijs",
+   "meer": true
+  },
+  {
+   "nl": "het collegegeld",
+   "en": "tuition fees (hbo and university)",
+   "beeld": "🎓💶",
+   "zin": "Een student aan de universiteit betaalt elk jaar {collegegeld}.",
    "thema": "onderwijs",
    "meer": true
   }
  ],
  "weetjes": [
   {
+   "id": "leerplicht-vanaf-5",
    "v": "Vanaf hoeveel jaar moet een kind naar school?",
    "a": "Vanaf 5 jaar. De meeste kinderen gaan al met 4 jaar.",
    "en": "From what age must a child go to school? From 5. Most start at 4.",
    "beeld": "🎒"
   },
   {
+   "id": "leerplicht-tot-16",
    "v": "Tot wanneer moet een kind naar school?",
-   "a": "Tot 16 jaar. Heeft een kind dan nog geen diploma? Dan moet het tot 18 jaar naar school.",
-   "en": "Until when? Until 16; without a basic diploma, until 18.",
+   "a": "Tot 16 jaar. Daarna moet het leren tot het een diploma van havo, vwo of mbo niveau 2 heeft, maar niet langer dan tot 18 jaar. Dat heet de kwalificatieplicht.",
+   "en": "Until when must a child go to school? Until 16. Then it must keep learning until it has a havo, vwo or mbo level 2 diploma, but not after 18: the qualification duty (kwalificatieplicht).",
    "beeld": "📅"
   },
   {
-   "v": "Hoeveel groepen heeft de basisschool?",
-   "a": "Acht: groep 1 tot en met groep 8.",
-   "en": "How many year groups in primary school? Eight.",
-   "beeld": "8️⃣"
+   "id": "voorschool",
+   "v": "Voor wie is de voorschoolse educatie?",
+   "a": "Voor kinderen van 2,5 tot 4 jaar die extra hulp nodig hebben, vaak met de Nederlandse taal. Zij gaan 16 uur per week. De gemeente bepaalt wie mag. U hoort het van het consultatiebureau.",
+   "en": "Who is early education (voorschoolse educatie) for? Children of 2.5 to 4 who need extra help, often with Dutch: 16 hours a week. The municipality decides who may go; the child health clinic tells you.",
+   "beeld": "🔤"
   },
   {
+   "id": "vmbo-havo-vwo",
    "v": "Welke scholen zijn er na de basisschool?",
-   "a": "Het vmbo (4 jaar), de havo (5 jaar) en het vwo (6 jaar).",
-   "en": "Which schools come after primary school? vmbo (4 years), havo (5), vwo (6).",
+   "a": "Het vmbo (4 jaar), de havo (5 jaar) en het vwo (6 jaar). Is het vmbo te moeilijk? Dan is er het praktijkonderwijs.",
+   "en": "Which schools come after primary school? vmbo (4 years), havo (5), vwo (6). If vmbo is too hard, there is practical education (praktijkonderwijs).",
    "beeld": "🏫"
   },
   {
-   "v": "Met welk diploma kan een leerling naar de universiteit?",
-   "a": "Met een diploma van het vwo.",
-   "en": "Which diploma gives access to university? vwo.",
-   "beeld": "🎓"
+   "id": "hulp-opvoeding",
+   "v": "Bij wie vraagt u hulp bij problemen met de opvoeding?",
+   "a": "Bij het CJG (Centrum voor Jeugd en Gezin) of een team van de gemeente. U kunt ook naar de huisarts of de school gaan.",
+   "en": "Where do you ask for help with parenting problems? At the CJG (Centre for Youth and Family) or a team of the municipality. You can also go to the GP or the school.",
+   "beeld": "👪"
   },
   {
+   "id": "kinderbijslag-svb",
    "v": "Wie betaalt de kinderbijslag?",
-   "a": "De Sociale Verzekeringsbank (SVB).",
-   "en": "Who pays child benefit? The Social Insurance Bank (SVB).",
+   "a": "De Sociale Verzekeringsbank (SVB). Voor uw eerste kind vraagt u het zelf aan, na een brief van de SVB. Komt u met een kind in Nederland wonen? Dan meldt u dat zelf bij de SVB.",
+   "en": "Who pays child benefit? The Social Insurance Bank (SVB). For your first child you apply yourself, after a letter from the SVB. Moving to the Netherlands with a child? Tell the SVB yourself.",
    "beeld": "🏛️"
   },
   {
+   "id": "kinderopvangtoeslag-aanvragen",
    "v": "Waar vraagt u kinderopvangtoeslag aan?",
-   "a": "Bij de Belastingdienst (Dienst Toeslagen).",
-   "en": "Where do you apply for childcare allowance? At the tax office (Benefits service).",
+   "a": "Bij Dienst Toeslagen (vroeger: de Belastingdienst). Doe dat binnen 3 maanden na het begin van de opvang.",
+   "en": "Where do you apply for childcare allowance? At the Benefits Service (Dienst Toeslagen, formerly the tax office), within 3 months after the childcare starts.",
    "beeld": "🧸"
   },
   {
+   "id": "studiefinanciering-duo",
    "v": "Waar vraagt iemand die studeert studiefinanciering aan?",
    "a": "Bij DUO.",
    "en": "Where does a student apply for student finance? At DUO.",
    "beeld": "💶"
   },
   {
+   "id": "basisschool-gratis",
    "v": "Is de basisschool gratis?",
-   "a": "Ja. De school mag een ouderbijdrage vragen, maar die is niet verplicht.",
-   "en": "Is primary school free? Yes. The school may ask a parental contribution, but it is voluntary.",
+   "a": "Ja. De school mag een ouderbijdrage vragen, maar die is niet verplicht. Alle kinderen mogen meedoen.",
+   "en": "Is primary school free? Yes. The school may ask a parental contribution, but it is voluntary. All children may take part.",
    "beeld": "🆓"
   },
   {
+   "id": "leerplichtambtenaar",
    "v": "Wat gebeurt er als een kind zonder reden niet naar school gaat?",
    "a": "De leerplichtambtenaar praat met de ouders. De ouders kunnen een boete krijgen.",
    "en": "What happens when a child skips school without reason? The attendance officer talks to the parents; they can be fined.",
@@ -297,7 +381,7 @@
    "o": [
     "Zij moet naar school.",
     "Zij mag naar school, maar het hoeft niet.",
-    "Zij moet naar de peuterspeelzaal."
+    "Zij moet naar de peuteropvang."
    ],
    "w": "De leerplicht begint als een kind 5 jaar is.",
    "beeld": "🎒"
@@ -310,7 +394,7 @@
     "Op de basisschool.",
     "Op de buitenschoolse opvang."
    ],
-   "w": "Het kinderdagverblijf is voor kinderen van 0 tot 4 jaar.",
+   "w": "Het kinderdagverblijf is voor kinderen van 0 tot 4 jaar. U betaalt per uur. De kinderopvangtoeslag helpt met de kosten.",
    "beeld": "🧸"
   },
   {
@@ -325,15 +409,15 @@
    "beeld": "📅"
   },
   {
-   "sit": "Mila zit in groep 8.",
-   "v": "Waar gaat zij volgend jaar naartoe?",
+   "sit": "De zoon van Ali is 3 jaar en spreekt nog bijna geen Nederlands.",
+   "v": "Waar kan hij extra hulp met de taal krijgen?",
    "o": [
-    "Naar het voortgezet onderwijs.",
-    "Naar de universiteit.",
-    "Naar het mbo."
+    "Op de voorschoolse educatie.",
+    "Op de buitenschoolse opvang.",
+    "Op de basisschool."
    ],
-   "w": "Na groep 8 gaan kinderen naar het voortgezet onderwijs: vmbo, havo of vwo.",
-   "beeld": "🏫"
+   "w": "Voorschoolse educatie is voor kinderen van 2,5 tot 4 jaar die extra hulp nodig hebben, vaak met de Nederlandse taal.",
+   "beeld": "🔤"
   },
   {
    "sit": "De zoon van Karim leert niet goed op school. Karim maakt zich zorgen.",
@@ -343,7 +427,7 @@
     "Met de leerplichtambtenaar.",
     "Met de huisarts."
    ],
-   "w": "Bij problemen op school praat u eerst met de juf of de meester.",
+   "w": "Bij problemen op school praat u eerst met de juf of de meester. U mag altijd om een gesprek vragen.",
    "beeld": "👩‍🏫"
   },
   {
@@ -358,14 +442,14 @@
    "beeld": "🎓"
   },
   {
-   "sit": "Lisa en Daan krijgen een baby.",
-   "v": "Welk geld krijgen zij voor de kosten van hun kind?",
+   "sit": "Lisa en Daan krijgen hun eerste kind. Daarna krijgen zij een brief van de SVB.",
+   "v": "Wat moeten zij doen?",
    "o": [
-    "Kinderbijslag van de SVB.",
-    "Kinderbijslag van de Belastingdienst.",
-    "Studiefinanciering van DUO."
+    "Zelf kinderbijslag aanvragen bij de SVB.",
+    "Niets, het geld komt vanzelf.",
+    "Studiefinanciering aanvragen bij DUO."
    ],
-   "w": "Alle ouders met kinderen tot 18 jaar krijgen kinderbijslag van de SVB.",
+   "w": "Voor het eerste kind vraagt u de kinderbijslag zelf aan bij de SVB. U krijgt het tot uw kind 18 jaar is.",
    "beeld": "👶"
   },
   {
@@ -398,107 +482,186 @@
     "Naar het hbo.",
     "Naar de universiteit."
    ],
-   "w": "Na het vmbo gaat u naar het mbo. Voor de universiteit is een vwo-diploma nodig.",
+   "w": "Met een vmbo-diploma gaat u naar het mbo. Voor het hbo is een diploma van havo, vwo of mbo niveau 4 nodig.",
    "beeld": "🎓"
   }
  ],
  "meer": {
   "weetjes": [
    {
+    "id": "groep-8",
     "v": "Wat gebeurt er in groep 8?",
-    "a": "De kinderen krijgen een schooladvies en maken de doorstroomtoets. Daarna kiezen zij een school voor voortgezet onderwijs.",
-    "en": "What happens in group 8? School advice and the 'doorstroomtoets'; then they choose a secondary school.",
+    "a": "Eerst krijgt het kind een advies van de school. Dan maakt het de doorstroomtoets, in januari of februari. Daarna krijgt het het laatste advies. Is de toets beter? Dan kan het advies hoger worden.",
+    "en": "What happens in group 8? First an advice from the school, then the doorstroomtoets (January or February), then the final advice. A better test result can raise the advice.",
     "beeld": "🏫"
    },
    {
+    "id": "vrije-dag-toestemming",
     "v": "Mag u uw kind buiten de schoolvakanties thuis houden voor een vrije dag?",
-    "a": "Nee. Alleen met toestemming van de school, anders kunt u een boete krijgen.",
-    "en": "May you keep your child home outside school holidays? Only with the school's permission, otherwise a fine.",
+    "a": "Nee. Alleen met toestemming van de school. Vraag het op tijd. Zonder toestemming kunt u een boete krijgen.",
+    "en": "May you keep your child home outside school holidays? Only with the school's permission: ask in time. Otherwise you can get a fine.",
     "beeld": "📅"
    },
    {
-    "v": "Mag iedereen een eigen school beginnen?",
-    "a": "Ja. Daarom zijn er veel verschillende scholen, ook scholen die bij een geloof horen.",
-    "en": "May anyone start a school? Yes; that is why there are many kinds of schools, also religious ones.",
+    "id": "eigen-school-beginnen",
+    "v": "Waarom zijn er veel verschillende scholen?",
+    "a": "Door de vrijheid van onderwijs. Er zijn openbare scholen, scholen met een geloof en scholen als Montessori of Dalton. De overheid betaalt voor alle scholen.",
+    "en": "Why are there so many kinds of schools? Freedom of education: public schools, religious schools and schools such as Montessori or Dalton. The government pays for all of them.",
     "beeld": "🏫"
    },
    {
+    "id": "speciaal-onderwijs",
     "v": "Voor wie is het speciaal onderwijs?",
-    "a": "Voor kinderen die veel extra hulp nodig hebben bij het leren.",
-    "en": "Who is special education for? Children who need a lot of extra help.",
+    "a": "Voor kinderen die veel extra hulp nodig hebben bij het leren. De ouders kiezen de school. De school kijkt of het kind kan komen.",
+    "en": "Who is special education for? Children who need a lot of extra help with learning. The parents choose the school; the school checks if the child can come.",
     "beeld": "⭐"
    },
    {
+    "id": "kinderopvangtoeslag-wanneer",
     "v": "Wanneer krijgt u kinderopvangtoeslag?",
     "a": "Als de ouders werken, een opleiding doen of een cursus voor inburgering doen. De toeslag is er niet voor ouders die thuis zijn.",
     "en": "When do you get childcare allowance? When the parents work, study or follow integration; not when they are at home.",
     "beeld": "🧸"
    },
    {
+    "id": "gastouder",
     "v": "Wat doet een gastouder?",
     "a": "Zij zorgt voor een paar kinderen, in haar eigen huis of bij het kind thuis.",
     "en": "What does a childminder do? She looks after a few children at her home or the child's home.",
     "beeld": "🏠"
    },
    {
-    "v": "Voor wie is de voorschool?",
-    "a": "Voor kleine kinderen die extra hulp nodig hebben met de Nederlandse taal, vóór zij naar de basisschool gaan.",
-    "en": "Who is pre-school (voorschool) for? Small children who need extra help with Dutch before primary school.",
-    "beeld": "🔤"
+    "id": "acht-groepen",
+    "v": "Hoeveel groepen heeft de basisschool?",
+    "a": "Acht: groep 1 tot en met groep 8. In groep 1 en 2 spelen en leren de kinderen. Vanaf groep 3 leren zij lezen, schrijven en rekenen.",
+    "en": "How many year groups in primary school? Eight. Groups 1 and 2 play and learn; from group 3 children learn to read, write and do sums.",
+    "beeld": "8️⃣"
    },
    {
-    "v": "Krijgen kinderen op school seksuele voorlichting?",
-    "a": "Ja. Dat is verplicht op alle scholen.",
-    "en": "Do children get sex education at school? Yes, it is compulsory.",
+    "id": "seksuele-voorlichting",
+    "v": "Krijgen kinderen op school les over seksualiteit?",
+    "a": "Ja. Les over seksualiteit en seksuele diversiteit is verplicht op de basisschool en in het voortgezet onderwijs. Ook op een school met een geloof.",
+    "en": "Do children get lessons about sexuality at school? Yes. Lessons about sexuality and sexual diversity are compulsory in primary and secondary school, also at a religious school.",
     "beeld": "📖"
    },
    {
+    "id": "schoolboeken-gratis",
     "v": "Wie betaalt de schoolboeken in het voortgezet onderwijs?",
-    "a": "De school: de boeken zijn gratis. Papier en een tas betalen de ouders zelf.",
-    "en": "Who pays for school books in secondary school? The school; parents pay for stationery and a bag.",
+    "a": "De school: de meeste boeken zijn gratis. Gymkleren en de reis naar school betalen de ouders zelf.",
+    "en": "Who pays for school books in secondary school? The school: most books are free. Parents pay for gym clothes and the travel to school themselves.",
     "beeld": "📚"
    },
    {
+    "id": "stichting-leergeld",
     "v": "Wie helpt ouders met weinig geld met de kosten van school, sport en muziek?",
-    "a": "De gemeente en Stichting Leergeld.",
-    "en": "Who helps low-income parents with school, sport and music costs? The municipality and Stichting Leergeld.",
+    "a": "De gemeente en Stichting Leergeld. Zeg het ook tegen de school.",
+    "en": "Who helps low-income parents with school, sport and music costs? The municipality and Stichting Leergeld. Tell the school too.",
     "beeld": "🎻"
    },
    {
+    "id": "studiefinanciering-wat",
     "v": "Wat kan een student krijgen met studiefinanciering?",
-    "a": "Een beurs, soms een extra beurs als de ouders weinig verdienen, een pas voor bus en trein, en als de student dat wil een lening.",
-    "en": "What can a student get? A basic grant, sometimes a supplementary grant, a public-transport pass, and a loan if wanted.",
+    "a": "Een beurs, soms een extra beurs als de ouders weinig verdienen, het studentenreisproduct voor bus en trein, en als de student dat wil een lening. Voor het reisproduct is een OV-chipkaart op uw eigen naam nodig.",
+    "en": "What can a student get? A basic grant, sometimes a supplementary grant, the student travel product for bus and train, and a loan if wanted. The travel product needs a personal OV-chipkaart in your own name.",
     "beeld": "🎓"
    },
    {
+    "id": "aanmelden-basisschool",
     "v": "Wanneer meldt u uw kind aan bij een basisschool?",
-    "a": "Op tijd: vóór uw kind vier jaar wordt.",
-    "en": "When do you register your child at a primary school? In time, before the child turns four.",
+    "a": "U mag uw kind aanmelden vanaf 3 jaar. Doe het op tijd: minstens 10 weken voordat uw kind 4 jaar wordt.",
+    "en": "When do you register your child at a primary school? You may from age 3. Do it in time: at least 10 weeks before the child turns 4.",
     "beeld": "✍️"
    },
    {
+    "id": "kinderbijslag-leeftijd",
     "v": "Is de kinderbijslag voor elk kind gelijk?",
-    "a": "Nee. Voor een ouder kind krijgt u meer.",
-    "en": "Is child benefit the same for every child? No, more for older children.",
+    "a": "Nee. U krijgt meer als uw kind 6 jaar wordt, en nog meer vanaf 12 jaar. U krijgt het tot uw kind 18 jaar is.",
+    "en": "Is child benefit the same for every child? No: more from age 6 and more again from 12. It stops at 18.",
     "beeld": "💶"
    },
    {
-    "v": "Hoe kunnen ouders meepraten op school?",
-    "a": "Zij gaan naar de ouderavond en kunnen meedoen in een groep van ouders die met de school praat.",
-    "en": "How can parents have a say at school? Parents' evenings and the parents' council.",
+    "id": "ouderavond",
+    "v": "Hoe kunnen ouders meedoen op school?",
+    "a": "Zij gaan naar de ouderavond, helpen in de groep of bij een uitje, en kunnen meedoen in een groep van ouders die met de school praat.",
+    "en": "How can parents take part at school? They go to parents' evenings, help in the class or on a school trip, and can join the parents' council.",
     "beeld": "🗣️"
    },
    {
-    "v": "Bij wie vraagt u hulp bij grote problemen met de opvoeding?",
-    "a": "Bij de huisarts of bij de gemeente.",
-    "en": "Where do you ask help with serious parenting problems? The GP or the municipality.",
-    "beeld": "👪"
+    "id": "vwo-universiteit",
+    "v": "Met welk diploma kan een leerling naar de universiteit?",
+    "a": "Met een diploma van het vwo, of na het eerste jaar van het hbo.",
+    "en": "Which diploma gives access to university? vwo, or the first year of hbo.",
+    "beeld": "🎓"
    },
    {
+    "id": "ouderlijk-gezag",
     "v": "Tot hoeveel jaar hebben ouders het gezag over hun kind?",
-    "a": "Tot 18 jaar. Maakt een kind jonger dan 14 jaar iets kapot? Dan betalen de ouders. Vanaf 16 jaar is een kind daar zelf verantwoordelijk voor.",
-    "en": "Until what age do parents have authority? 18. Damage by a child under 14: parents pay; from 16 the child is liable.",
+    "a": "Tot 18 jaar. Maakt een kind jonger dan 14 jaar iets kapot? Dan betalen de ouders. Is het kind 16 jaar of ouder? Dan betaalt het kind zelf.",
+    "en": "Until what age do parents have authority? 18. Damage by a child under 14: the parents pay. From 16 the child pays itself.",
     "beeld": "⚖️"
+   },
+   {
+    "id": "peuteropvang",
+    "v": "Wat is de peuteropvang?",
+    "a": "Op de peuteropvang spelen en leren kleine kinderen een paar dagdelen per week, voordat zij naar de basisschool gaan. De gemeente betaalt vaak mee.",
+    "en": "What is the playgroup (peuteropvang)? Young children play and learn there a few mornings or afternoons a week, before primary school. The municipality often pays part.",
+    "beeld": "🧸"
+   },
+   {
+    "id": "mbo-niveaus",
+    "v": "Wat is het mbo?",
+    "a": "Een opleiding voor werk, vaak op een roc. Er zijn vier niveaus: de entree (zonder diploma) en niveau 2, 3 en 4. U leert op school en op een stage, of u werkt en leert.",
+    "en": "What is mbo? Vocational training, often at a roc. Four levels: entree (no diploma needed) and levels 2, 3 and 4. You learn at school with work placements, or you work and learn.",
+    "beeld": "🛠️"
+   },
+   {
+    "id": "hbo-hogeschool",
+    "v": "Wie mag naar het hbo?",
+    "a": "Wie een diploma van de havo, het vwo of mbo niveau 4 heeft. Het hbo is op een hogeschool en duurt 4 jaar, vaak met een stage.",
+    "en": "Who may go to hbo? Those with a havo, vwo or mbo level 4 diploma. Hbo is at a university of applied sciences (hogeschool), takes 4 years, often with a work placement.",
+    "beeld": "🏛️"
+   },
+   {
+    "id": "schoolvakanties",
+    "v": "Wie kiest de schoolvakanties?",
+    "a": "De overheid, voor drie delen van Nederland. De school kiest ook een paar vrije dagen voor de kinderen. Op een studiedag is de school dicht. De school vertelt alle vrije dagen voor het begin van het schooljaar.",
+    "en": "Who sets the school holidays? The government, for three regions. The school also chooses a few free days, such as a study day, when the school is closed. The school gives all free days before the school year starts.",
+    "beeld": "🏖️"
+   },
+   {
+    "id": "oudergesprek",
+    "v": "Wat is een oudergesprek?",
+    "a": "Een gesprek met de juf of de meester over uw kind. Dat is een paar keer per jaar. U mag ook zelf om een extra gesprek vragen. De juf of de meester zegt open wat hij of zij ziet.",
+    "en": "What is a parent talk (oudergesprek)? A talk with the teacher about your child, a few times a year. You may also ask for an extra talk yourself. The teacher says openly what he or she sees.",
+    "beeld": "🗣️"
+   },
+   {
+    "id": "raad-kinderbescherming",
+    "v": "Wat doet de Raad voor de Kinderbescherming?",
+    "a": "De Raad onderzoekt of een kind thuis veilig is. Is het niet veilig? Dan bepaalt de kinderrechter wat er moet gebeuren.",
+    "en": "What does the Child Protection Board (Raad voor de Kinderbescherming) do? It looks into whether a child is safe at home. If not, the juvenile judge decides what must happen.",
+    "beeld": "⚖️"
+   },
+   {
+    "id": "kindgebonden-budget",
+    "v": "Wat is het kindgebonden budget?",
+    "a": "Extra geld voor ouders met kinderen tot 18 jaar, als het inkomen niet te hoog is. U vraagt het zelf aan bij Dienst Toeslagen (vroeger: de Belastingdienst). Krijgt u al een andere toeslag? Dan krijgt u vanzelf een brief.",
+    "en": "What is the child budget (kindgebonden budget)? Extra money for parents of children under 18 whose income is not too high. You apply yourself at the Benefits Service (Dienst Toeslagen, formerly the tax office). Already getting another allowance? Then you get a letter by itself.",
+    "beeld": "👨‍👩‍👧💶"
+   },
+   {
+    "id": "lesgeld-collegegeld",
+    "v": "Is school na het voortgezet onderwijs gratis?",
+    "a": "Vaak niet. Voor het mbo betaalt u lesgeld als u 18 jaar of ouder bent. Voor het hbo en de universiteit betaalt u collegegeld.",
+    "en": "Is school after secondary school free? Often not. For mbo you pay tuition (lesgeld) from age 18. For hbo and university you pay tuition fees (collegegeld).",
+    "beeld": "💶"
+   },
+   {
+    "id": "studiefinanciering-voorwaarden",
+    "v": "Wie kan studiefinanciering krijgen?",
+    "a": "Een student die begint voordat hij 30 jaar is. Woont de student niet bij de ouders? Dan krijgt hij meer. Verdienen de ouders weinig? Dan is er een extra beurs.",
+    "en": "Who can get student finance? A student who starts before age 30. Not living with the parents: more money. Parents with a low income: a supplementary grant.",
+    "beeld": "🎓"
    }
   ],
   "situaties": [
@@ -514,15 +677,15 @@
     "beeld": "📅"
    },
    {
-    "sit": "De zoon van Ali is 3 jaar en spreekt nog bijna geen Nederlands.",
-    "v": "Waar kan hij extra hulp met de taal krijgen?",
+    "sit": "Ahmed maakt zich zorgen over de opvoeding van zijn zoon. Hij weet niet wat hij moet doen.",
+    "v": "Waar kan hij hulp vragen?",
     "o": [
-     "Op de voorschool.",
-     "Op de buitenschoolse opvang.",
-     "Op de basisschool."
+     "Bij het CJG.",
+     "Bij DUO.",
+     "Bij de politie."
     ],
-    "w": "De voorschool helpt kleine kinderen met de Nederlandse taal.",
-    "beeld": "🔤"
+    "w": "Het CJG helpt ouders met vragen over de opvoeding. Ook de huisarts en de school kunnen helpen.",
+    "beeld": "👪"
    },
    {
     "sit": "Daan is 12 jaar. Hij maakt een raam van de school kapot.",
@@ -545,6 +708,17 @@
     ],
     "w": "Verdienen de ouders weinig? Dan krijgt een student een extra beurs.",
     "beeld": "🎓"
+   },
+   {
+    "sit": "Fatima is 16 jaar en heeft een vmbo-diploma. Zij wil stoppen met leren.",
+    "v": "Mag dat?",
+    "o": [
+     "Nee, zij moet nog leren.",
+     "Ja, zij heeft al een diploma.",
+     "Ja, als zij werk vindt."
+    ],
+    "w": "Met alleen een vmbo-diploma moet zij nog leren: tot een diploma van havo, vwo of mbo niveau 2, of tot zij 18 jaar is.",
+    "beeld": "📅"
    }
   ]
  }

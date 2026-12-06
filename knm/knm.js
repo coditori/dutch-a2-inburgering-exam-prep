@@ -1,7 +1,7 @@
 // Gedeeld door de pagina's van KNM: voortgang, slot, eigen Leitner-dozen voor de weetjes.
 // De vraag met drie antwoorden komt uit ../lezen/lezen.js (Lezen.vraag): niet twee keer maken.
 window.KNM = (() => {
-  const STAPPEN = [['a', 'Woorden', 'words'], ['b', 'Weetjes', 'facts'], ['c', 'Situaties', 'situations'], ['d', 'Meer weetjes', 'more facts (from your own lesson material)']];
+  const STAPPEN = [['a', 'Woorden', 'words'], ['b', 'Weetjes', 'facts'], ['c', 'Situaties', 'situations'], ['d', 'Meer weetjes', 'more facts']];
   const P = Object.assign({ lessen: {}, toets: {}, trainers: {}, open: false }, App.lees('knm', {}));
   const bewaar = () => App.schrijf('knm', P);
   const gehaald = (id) => { const r = P.lessen[id]; return !!r && r.beste / r.totaal >= 0.8; };
@@ -15,10 +15,78 @@ window.KNM = (() => {
   const isOpen = (themas, id) => { const r = rij(themas); const i = r.indexOf(id); return P.open || i <= 0 || gehaald(r[i - 1]); };
   const allesKlaar = (themas) => P.open || rij(themas).every(gehaald);
 
-  // Leitner-dozen voor de weetjes (eigen opslag, zelfde regels als shared/srs.js)
+  // Leitner-dozen voor de weetjes (eigen opslag, zelfde regels als shared/srs.js).
+  // Een kaart heet '<thema>:<id>': de vaste id van het weetje (knm/themes/*.json), in stap b en in stap d. Zo blijft de doos
+  // bij het feit, ook als de weetjes van plaats veranderen of herschreven worden. Een id wordt nooit opnieuw gebruikt.
+  //
+  // Tot versie 1.38.0 heette een kaart naar de plaats van het weetje: '<thema>:3' = weetje 4 van stap b, '<thema>:m3' = weetje 4
+  // van stap d. OUD_KAARTEN is de kaart van versie 1.38.0: per thema [ids van stap b, ids van stap d] op hun plaats van toen.
+  // VERANDER DEZE LIJST NOOIT, ook niet als de lessen veranderen: een leerling die terugkomt met oude kaarten (of een account dat
+  // oude kaarten terugbrengt) moet zijn doos bij hetzelfde feit vinden als in 1.38.0.
+  const bevries = (o) => { Object.values(o).forEach((x) => { if (typeof x === 'object') bevries(x); }); return Object.freeze(o); };
+  const OUD_KAARTEN = bevries({
+    '1-gezondheid': [
+      ['huisarts-eerst', 'alarmnummer-112', 'basisverzekering-verplicht', 'eigen-risico', 'verwijsbrief-specialist', 'apotheek-recept', 'huisartsenpost', 'consultatiebureau', 'kind-gratis-verzekerd', 'beroepsgeheim-huisarts'],
+      ['tandarts-niet-in-basis', 'afspraak-afzeggen', 'huisarts-telefoon', 'weinig-medicijnen', 'huisarts-zelf-kiezen', 'polikliniek-meenemen', 'spoedeisende-hulp', 'soa-test-ggd', 'psycholoog-via-huisarts', 'kraamhulp', 'bevalling-ziekenhuis', 'mantelzorg', 'wmo-hulp-thuis', 'hoger-eigen-risico', 'zorgverzekering-wisselen']],
+    '2-wonen': [
+      ['woningcorporatie', 'huurtoeslag', 'energiecontract', 'storingsnummer', 'glas-container', 'verhuizing-melden', 'hypotheek', 'aansprakelijkheidsverzekering', 'huurcontract', 'statiegeld'],
+      ['kleine-reparatie-huurder', 'afval-verkeerde-dag', 'chemisch-afval', 'afvalbelasting', 'energie-afgesloten', 'termijnbedrag', 'gaslek', 'woonhuisverzekering', 'hypotheekrente-belasting', 'huurcommissie', 'inschrijfgeld-corporatie', 'meterstanden-verhuizing', 'energiebedrijf-wisselen', 'publieke-omroep', 'beltegoed-of-contract']],
+    '3-werk': [
+      ['ww-aanvragen-uwv', 'ww-uitkering', 'bijstand-gemeente', 'aow', 'bruto-netto', 'kvk-inschrijven', 'idw-diploma', 'uitzendbureau', 'gelijk-loon', 'loon-bij-ziekte'],
+      ['ww-binnen-een-week', 'ww-voorwaarde', 'veranderingen-melden', 'niet-melden-boete', 'werk-accepteren', 'wia-uitkering', 'arbowet', 'bruto-inhoudingen', 'hoog-loon-meer-belasting', 'arbeidscontract', 'cao', 're-integratie', 'evc-certificaat', 'uitkering-eigen-bedrijf', 'zzp-ziek']],
+    '4-onderwijs': [
+      ['leerplicht-vanaf-5', 'leerplicht-tot-16', 'acht-groepen', 'vmbo-havo-vwo', 'vwo-universiteit', 'kinderbijslag-svb', 'kinderopvangtoeslag-aanvragen', 'studiefinanciering-duo', 'basisschool-gratis', 'leerplichtambtenaar'],
+      ['groep-8', 'vrije-dag-toestemming', 'eigen-school-beginnen', 'speciaal-onderwijs', 'kinderopvangtoeslag-wanneer', 'gastouder', 'voorschool', 'seksuele-voorlichting', 'schoolboeken-gratis', 'stichting-leergeld', 'studiefinanciering-wat', 'aanmelden-basisschool', 'kinderbijslag-leeftijd', 'ouderavond', 'hulp-opvoeding', 'ouderlijk-gezag']],
+    '5-instanties': [
+      ['paspoort-gemeente', 'digid', 'bsn', 'id-plicht-14', 'aangifte-diefstal', 'politie-geen-spoed', 'bezwaar-belastingdienst', 'juridisch-loket', 'toeslagen', 'autoverzekering-wa'],
+      ['inschrijven-brp', 'veranderingen-melden', 'paspoort-geldig', 'paspoort-id-rijbewijs', 'geen-id-boete', 'meld-misdaad-anoniem', 'verblijfsvergunning', 'naturalisatie', 'belastingaangifte', 'btw', 'gemeentebelastingen', 'sociaal-raadslieden', 'discriminatie-melden', 'bankpas-gestolen', 'schulden-hulp', 'id-plicht-ov']],
+    '6-omgangsvormen': [
+      ['gefeliciteerd', 'gecondoleerd', 'koningsdag', 'sinterklaas', 'homohuwelijk', 'geweld-thuis', 'afspraak-afzeggen', 'beschuit-met-muisjes', 'vrijheid-van-geloof', 'eten-bij-iemand'],
+      ['ambtenaar-geen-cadeau', 'wachten-op-uw-beurt', 'samenwonen', 'geregistreerd-partnerschap', 'eerwraak', 'slachtofferhulp', 'wapen-verboden', 'eigen-kleren-kiezen', 'vrouwen-blijven-werken', 'kerst', 'sinterklaas-geen-vrij', 'koningsdag-vrijmarkt', 'oudejaarsavond', 'carnaval', 'trouwen-gemeente']],
+    '7-staatsinrichting': [
+      ['koning', 'tweede-kamer-150', 'stemrecht-18', 'verkiezingen-tweede-kamer', 'wetten-maken', 'grondwet-artikel-1', 'rechter-straf', 'regering-den-haag', 'stemmen-gemeenteraad', 'minister-president'],
+      ['drie-machten', 'kerk-en-staat', 'actief-passief-kiesrecht', 'coalitie-oppositie', 'kabinet', 'prinsjesdag', 'koning-geen-wetten', 'kamers-gekozen', 'premier-niet-gekozen', 'andere-verkiezingen', 'commissaris-van-de-koning', 'links-en-rechts', 'eigen-leven-kiezen', 'kind-trouwen-verboden', 'hoe-stemmen']],
+    '8-geschiedenis': [
+      ['hoofdstad-amsterdam', 'twaalf-provincies', 'buurlanden', 'tweede-wereldoorlog', 'bevrijdingsdag', 'watersnood-1953', 'willem-van-oranje', 'voc', 'koninkrijk-landen', 'wilhelmus'],
+      ['holocaust', 'bevrijders-1945', 'indonesie-suriname', 'gastarbeiders', 'rembrandt', 'slavernij', 'oranje-vermoord', 'oorlog-spanje-geloof', 'navo-vn-eu', 'euro-2002', 'na-1960', 'caribisch-nederland', 'fries', 'waddeneilanden-veluwe', 'ov-betalen']]
+  });
+  const OUDE_PLAATS = /^m?[0-9]+$/;
+  // de kaart die blijft als twee kaarten hetzelfde weetje zijn: de hoogste box, bij gelijke box de latere due
+  const beste = (a, b) => ((a.box || 0) !== (b.box || 0) ? ((a.box || 0) > (b.box || 0) ? a : b) : ((a.due || 0) > (b.due || 0) ? a : b));
+  // een oude kaart-id ('<thema>:3' of '<thema>:m3') -> de nieuwe ('<thema>:<id>'); null als hij geen plaats had in 1.38.0
+  const nieuweId = (id) => {
+    const i = id.indexOf(':'), t = id.slice(0, i), plek = id.slice(i + 1);
+    if (i < 0 || !OUDE_PLAATS.test(plek) || !Object.prototype.hasOwnProperty.call(OUD_KAARTEN, t)) return null;
+    const vast = OUD_KAARTEN[t][plek[0] === 'm' ? 1 : 0][+plek.replace('m', '')];
+    return vast ? `${t}:${vast}` : null;
+  };
   const DAGEN = [1, 2, 4, 8, 16];
   const Kaarten = {
-    alle: () => App.lees('knm-kaarten', {}),
+    // alle kaarten. Een oude kaart-id gaat hier naar de nieuwe, bij elke keer lezen (geen vlag "al gedaan"): een account kan oude
+    // ids terugbrengen terwijl de pagina open is. Geschreven wordt alleen als er iets verhuisde, dus twee keer verandert niets.
+    alle() {
+      const ruwe = App.lees('knm-kaarten', {});
+      const k = ruwe && typeof ruwe === 'object' && !Array.isArray(ruwe) ? ruwe : {};
+      if (!Object.keys(k).some((id) => nieuweId(id))) return k;
+      const uit = {};
+      for (const [id, c] of Object.entries(k)) {
+        const nieuw = nieuweId(id) || id;
+        uit[nieuw] = uit[nieuw] ? beste(uit[nieuw], c) : c;
+      }
+      App.schrijf('knm-kaarten', uit);
+      return uit;
+    },
+    // gooi de kaarten weg van weetjes die er niet meer zijn (en oude ids zonder plaats). themas = knm/themes/index.json.
+    // Alleen als elk thema een lijst kaarten heeft: een index die niet laadde, of een oude zonder kaarten, gooit niets weg.
+    ruim(themas) {
+      if (!Array.isArray(themas) || !themas.length || !themas.every((t) => t && Array.isArray(t.kaarten) && t.kaarten.length)) return 0;
+      const bekend = new Set(themas.flatMap((t) => t.kaarten.map((id) => `${t.id}:${id}`)));
+      const k = this.alle(), weg = Object.keys(k).filter((id) => !bekend.has(id));
+      if (!weg.length) return 0;
+      weg.forEach((id) => delete k[id]);
+      App.schrijf('knm-kaarten', k);
+      return weg.length;
+    },
     voegToe(id) { const k = this.alle(); if (!k[id]) { k[id] = { box: 0, due: SRS.vandaag() + 1 }; App.schrijf('knm-kaarten', k); } },
     antwoord(id, goed) {
       const k = this.alle(); const c = k[id] || { box: 0 };
@@ -30,5 +98,5 @@ window.KNM = (() => {
     bekend() { const k = this.alle(); return Object.keys(k).filter((id) => k[id].box >= SRS.BEKEND).length; },
   };
 
-  return { STAPPEN, P, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten };
+  return { STAPPEN, P, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten, OUD_KAARTEN };
 })();

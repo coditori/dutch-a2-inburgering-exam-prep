@@ -3,7 +3,7 @@
  "trede": 3,
  "titel": "Omgangsvormen, waarden en normen",
  "titel_en": "Manners, values and norms",
- "max_nieuw": 23,
+ "max_nieuw": 30,
  "namen": [
   "Tom",
   "Sara",
@@ -18,29 +18,35 @@
   "Peter",
   "Koningsdag",
   "Sinterklaas",
-  "Nederlander",
   "Nederlanders",
   "muisjes",
   "Omgangsvormen",
   "Veilig",
   "Thuis",
-  "Willem-Alexander",
   "Slachtofferhulp",
   "Kerst",
   "Pasen",
-  "Hemelvaart",
-  "Pinksteren",
   "Limburg",
   "Noord-Brabant",
   "Suikerfeest",
   "ramadan",
   "Keti",
   "Koti",
-  "Suriname",
   "carnaval",
   "Tim",
   "Juridisch",
-  "Loket"
+  "Loket",
+  "oranje",
+  "top",
+  "ketenen",
+  "sterretjes",
+  "Paasdag",
+  "Dodenherdenking",
+  "Bevrijdingsdag",
+  "moskee",
+  "eer",
+  "omkoping",
+  "strafbaar"
  ],
  "woorden": [
   {
@@ -112,16 +118,6 @@
    "thema": "omgangsvormen"
   },
   {
-   "nl": "de traditie",
-   "en": "tradition",
-   "beeld": "🎄",
-   "zin": "Sinterklaas is een oude Nederlandse {traditie}.",
-   "thema": "omgangsvormen",
-   "vormen": [
-    "tradities"
-   ]
-  },
-  {
    "nl": "het huwelijk",
    "en": "marriage",
    "beeld": "💍",
@@ -136,24 +132,10 @@
    "thema": "omgangsvormen"
   },
   {
-   "nl": "het respect",
-   "en": "respect",
-   "beeld": "🤝",
-   "zin": "Heb {respect} voor mensen met een ander geloof.",
-   "thema": "omgangsvormen"
-  },
-  {
    "nl": "de koning",
    "en": "king",
    "beeld": "👑",
    "zin": "Op Koningsdag viert Nederland de verjaardag van de {koning}.",
-   "thema": "omgangsvormen"
-  },
-  {
-   "nl": "de bruiloft",
-   "en": "wedding party",
-   "beeld": "🥂",
-   "zin": "Na het trouwen is er een feest: de {bruiloft}.",
    "thema": "omgangsvormen"
   },
   {
@@ -162,6 +144,52 @@
    "beeld": "➡️",
    "zin": "Nederlanders zijn {direct}: zij zeggen wat zij denken.",
    "thema": "omgangsvormen"
+  },
+  {
+   "nl": "de feestdag",
+   "en": "public holiday",
+   "beeld": "🎉📅",
+   "zin": "Koningsdag is een {feestdag} in Nederland.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "feestdagen"
+   ]
+  },
+  {
+   "nl": "de herdenking",
+   "en": "remembrance, commemoration",
+   "beeld": "🕯️",
+   "zin": "Op 4 mei is er een {herdenking} voor de doden van de oorlog.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "herdenkingen"
+   ]
+  },
+  {
+   "nl": "stil",
+   "en": "silent, quiet",
+   "beeld": "🤫",
+   "zin": "Op 4 mei om 20.00 uur is iedereen twee minuten {stil}.",
+   "thema": "omgangsvormen"
+  },
+  {
+   "nl": "de traditie",
+   "en": "tradition",
+   "beeld": "🎄",
+   "zin": "Sinterklaas is een oude Nederlandse {traditie}.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "tradities"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de bruiloft",
+   "en": "wedding party",
+   "beeld": "🥂",
+   "zin": "Na het trouwen is er een feest: de {bruiloft}.",
+   "thema": "omgangsvormen",
+   "meer": true
   },
   {
    "nl": "de ambtenaar",
@@ -213,10 +241,10 @@
    "meer": true
   },
   {
-   "nl": "de eerwraak",
-   "en": "honour-related violence",
+   "nl": "eergerelateerd",
+   "en": "honour-related",
    "beeld": "🚫👪",
-   "zin": "{Eerwraak} is geweld om de naam van de familie.",
+   "zin": "Geweld om de eer van de familie heet {eergerelateerd} geweld.",
    "thema": "omgangsvormen",
    "meer": true
   },
@@ -238,71 +266,152 @@
    "zin": "Vroeger was er op 31 december veel {vuurwerk}.",
    "thema": "omgangsvormen",
    "meer": true
+  },
+  {
+   "nl": "de vrijmarkt",
+   "en": "street market on King's Day",
+   "beeld": "🧡🛍️",
+   "zin": "Op Koningsdag verkoopt Sara oude boeken op de {vrijmarkt}.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "vrijmarkten"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "halfstok",
+   "en": "at half-mast",
+   "beeld": "🏳️⬇️",
+   "zin": "Op 4 mei hangt de vlag {halfstok}.",
+   "thema": "omgangsvormen",
+   "meer": true
+  },
+  {
+   "nl": "officieel",
+   "en": "official",
+   "beeld": "📜",
+   "zin": "Kerst is een {officiële} feestdag.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "officiële"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het geboortekaartje",
+   "en": "birth announcement card",
+   "beeld": "👶💌",
+   "zin": "Is er een baby? Dan sturen de ouders een {geboortekaartje}.",
+   "thema": "omgangsvormen",
+   "vormen": [
+    "geboortekaartjes"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "het vrijwilligerswerk",
+   "en": "volunteer work",
+   "beeld": "🙋🤝",
+   "zin": "Met {vrijwilligerswerk} helpt u anderen en leert u mensen kennen.",
+   "thema": "omgangsvormen",
+   "meer": true
   }
  ],
  "weetjes": [
   {
-   "v": "Wat zegt u als iemand zijn verjaardag heeft?",
-   "a": "Gefeliciteerd!",
-   "en": "What do you say on someone's birthday? Gefeliciteerd!",
-   "beeld": "🎂"
-  },
-  {
-   "v": "Wat zegt u als iemand in de familie van een collega is overleden?",
-   "a": "Gecondoleerd.",
-   "en": "What do you say when a colleague's relative has died? Gecondoleerd.",
-   "beeld": "🖤"
-  },
-  {
+   "id": "koningsdag",
    "v": "Wanneer is Koningsdag?",
-   "a": "Op 27 april. Dan viert Nederland de verjaardag van koning Willem-Alexander.",
-   "en": "When is King's Day? 27 April, the king's birthday.",
+   "a": "Op 27 april: de verjaardag van de koning. Is 27 april een zondag? Dan is het op 26 april. Veel mensen dragen oranje en de koning bezoekt een gemeente.",
+   "en": "When is King's Day? 27 April, the king's birthday (26 April if the 27th is a Sunday). Many people wear orange and the king visits a town.",
    "beeld": "👑"
   },
   {
-   "v": "Wanneer is Sinterklaas?",
-   "a": "Op 5 december. Kinderen krijgen dan cadeaus.",
-   "en": "When is Sinterklaas? 5 December; children get presents.",
-   "beeld": "🎁"
+   "id": "dodenherdenking",
+   "v": "Wat doet Nederland op 4 mei om 20.00 uur?",
+   "a": "Dan is het Dodenherdenking. Heel Nederland is twee minuten stil en denkt aan de doden van de oorlog. De vlag hangt halfstok.",
+   "en": "What does the Netherlands do on 4 May at 8 pm? It is Remembrance of the Dead: the whole country is silent for two minutes and remembers those who died in war. The flag hangs at half-mast.",
+   "beeld": "🕯️"
   },
   {
+   "id": "bevrijdingsdag",
+   "v": "Wat is er op 5 mei?",
+   "a": "Bevrijdingsdag. Nederland viert de vrijheid, er zijn grote feesten en de vlag hangt in top. Bent u die dag vrij van uw werk? Dat staat in uw cao of contract.",
+   "en": "What happens on 5 May? Liberation Day: the country celebrates freedom, there are big festivals and the flag flies at the top of the pole. Whether you have the day off work is in your collective agreement or contract.",
+   "beeld": "🇳🇱"
+  },
+  {
+   "id": "keti-koti",
+   "v": "Wat is er op 1 juli?",
+   "a": "Keti Koti. Dan is er een herdenking en een feest: de slavernij is voorbij. Keti Koti betekent: de ketenen zijn gebroken.",
+   "en": "What happens on 1 July? Keti Koti: the Netherlands remembers and celebrates the end of slavery. Keti Koti means 'the chains are broken'.",
+   "beeld": "⛓️"
+  },
+  {
+   "id": "afspraak-afzeggen",
+   "v": "Wat doet u als u niet op een afspraak kunt komen?",
+   "a": "U belt op tijd om de afspraak af te zeggen. Anders moet u soms betalen.",
+   "en": "What do you do when you cannot make an appointment? Call in time to cancel; otherwise you sometimes have to pay.",
+   "beeld": "📞"
+  },
+  {
+   "id": "te-laat-bellen",
+   "v": "U komt 10 minuten te laat op een afspraak. Wat doet u?",
+   "a": "U belt of u stuurt een bericht. Dat doet u ook als het maar 10 minuten is.",
+   "en": "You will be 10 minutes late for an appointment. What do you do? Call or send a message, even if it is only 10 minutes.",
+   "beeld": "⏰"
+  },
+  {
+   "id": "direct-zeggen",
+   "v": "Zeggen Nederlanders op het werk en op school direct wat zij denken?",
+   "a": "Ja, vaak: collega's en docenten ook. Dat is niet slecht bedoeld. U mag ook zelf zeggen wat u denkt.",
+   "en": "Do Dutch people at work and at school say directly what they think? Yes, often: colleagues and teachers too. It is not meant badly. You may say what you think too.",
+   "beeld": "💬"
+  },
+  {
+   "id": "trouwen-18",
+   "v": "Vanaf welke leeftijd mag u in Nederland trouwen?",
+   "a": "Vanaf 18 jaar: de twee mensen die trouwen, zijn 18 jaar of ouder. U trouwt bij de gemeente.",
+   "en": "From what age may you marry in the Netherlands? From 18: both people who marry must be 18 or older. You marry at the municipality.",
+   "beeld": "💍"
+  },
+  {
+   "id": "homohuwelijk",
    "v": "Mogen twee mannen of twee vrouwen met elkaar trouwen?",
    "a": "Ja. Dat mag in Nederland al vanaf 2001.",
    "en": "May two men or two women marry? Yes, since 2001.",
    "beeld": "💍"
   },
   {
+   "id": "geweld-thuis",
    "v": "Mag een man zijn vrouw of kinderen pijn doen?",
    "a": "Nee. Geweld is verboden, ook thuis. Bel de politie of Veilig Thuis: 0800 - 2000.",
    "en": "May a man hurt his wife or children? No. Violence is forbidden, also at home. Call the police or Veilig Thuis 0800-2000.",
    "beeld": "🚫"
-  },
-  {
-   "v": "Wat doet u als u niet op een afspraak kunt komen?",
-   "a": "U belt op tijd om de afspraak af te zeggen.",
-   "en": "What do you do when you cannot make an appointment? Call in time to cancel.",
-   "beeld": "📞"
-  },
-  {
-   "v": "Wat krijgt het bezoek als er een baby is?",
-   "a": "Beschuit met muisjes.",
-   "en": "What do visitors get when a baby is born? Rusk with aniseed sprinkles.",
-   "beeld": "🍘"
-  },
-  {
-   "v": "Mag iedereen in Nederland zijn eigen geloof kiezen?",
-   "a": "Ja. Er is vrijheid van geloof. Geen geloof hebben mag ook.",
-   "en": "May everyone choose their own religion? Yes; having no religion is fine too.",
-   "beeld": "🕊️"
-  },
-  {
-   "v": "Wat neemt u mee als u bij iemand gaat eten?",
-   "a": "Vaak een klein cadeau. En u komt op tijd.",
-   "en": "What do you bring when invited for dinner? Often a small present. And you arrive on time.",
-   "beeld": "🎁"
   }
  ],
  "situaties": [
+  {
+   "sit": "Het is 4 mei, 20.00 uur. Daan loopt op straat.",
+   "v": "Wat doet hij?",
+   "o": [
+    "Hij is twee minuten stil.",
+    "Hij zet harde muziek aan.",
+    "Hij koopt een oranje vlag."
+   ],
+   "w": "Op 4 mei om 20.00 uur is heel Nederland twee minuten stil. Nederland denkt dan aan de doden van de oorlog.",
+   "beeld": "🕯️"
+  },
+  {
+   "sit": "Bij de buren van Mila hangt de vlag buiten. Aan de vlag hangt een schooltas.",
+   "v": "Wat betekent dat?",
+   "o": [
+    "Een kind is geslaagd voor zijn examen.",
+    "Een kind gaat naar een nieuwe school.",
+    "De school is vandaag dicht."
+   ],
+   "w": "Een vlag met een schooltas betekent: hier is iemand geslaagd voor een examen. Dat is een Nederlandse traditie.",
+   "beeld": "🎓"
+  },
   {
    "sit": "Tom heeft om 10.00 uur een afspraak bij de gemeente. Hij is ziek.",
    "v": "Wat doet hij?",
@@ -311,8 +420,19 @@
     "Hij komt een uur later.",
     "Hij doet niets."
    ],
-   "w": "Kunt u niet komen? Zeg de afspraak dan op tijd af.",
+   "w": "Kunt u niet komen? Zeg de afspraak dan op tijd af. Anders moet u soms betalen.",
    "beeld": "📞"
+  },
+  {
+   "sit": "Lena heeft om 14.00 uur een afspraak met een vriendin. De bus is laat: Lena komt 10 minuten te laat.",
+   "v": "Wat doet zij?",
+   "o": [
+    "Zij belt of stuurt een bericht.",
+    "Niets: 10 minuten is niet erg.",
+    "Zij gaat terug naar huis."
+   ],
+   "w": "Komt u te laat, ook maar 10 minuten? Bel dan of stuur een bericht. Dat doet u ook bij vrienden.",
+   "beeld": "⏰"
   },
   {
    "sit": "De vader van een collega van Sara is overleden.",
@@ -337,59 +457,15 @@
    "beeld": "🍰"
   },
   {
-   "sit": "Lena is uitgenodigd voor het eten bij haar buren om 18.00 uur.",
-   "v": "Hoe laat komt zij?",
+   "sit": "De buurvrouw van Noor heeft een baby gekregen. Noor wil de baby graag zien.",
+   "v": "Wat doet zij eerst?",
    "o": [
-    "Om 18.00 uur.",
-    "Om 19.00 uur.",
-    "Wanneer zij wil."
+    "Zij maakt een afspraak voor een kraamvisite.",
+    "Zij gaat meteen naar de buurvrouw.",
+    "Zij wacht tot de baby een jaar is."
    ],
-   "w": "Op tijd komen is een belangrijke norm in Nederland.",
-   "beeld": "🕕"
-  },
-  {
-   "sit": "Mila en Eva zijn twee vrouwen. Zij willen trouwen.",
-   "v": "Mag dat in Nederland?",
-   "o": [
-    "Ja, dat mag.",
-    "Nee, dat mag niet.",
-    "Alleen als de familie het goedvindt."
-   ],
-   "w": "Twee mannen of twee vrouwen mogen in Nederland trouwen.",
-   "beeld": "💍"
-  },
-  {
-   "sit": "Karim hoort dat zijn buurman zijn vrouw pijn doet.",
-   "v": "Wat is waar?",
-   "o": [
-    "Dat is verboden: Karim kan de politie bellen.",
-    "Dat mag Karim niet melden.",
-    "Dat mag als zij getrouwd zijn."
-   ],
-   "w": "Geweld thuis is verboden. Iedereen mag het melden.",
-   "beeld": "🚫"
-  },
-  {
-   "sit": "Daan vindt een nieuwe regel van de overheid heel slecht.",
-   "v": "Mag hij dat zeggen?",
-   "o": [
-    "Ja, iedereen mag zijn mening geven.",
-    "Nee, slechte dingen zeggen over de overheid is verboden.",
-    "Alleen als hij een Nederlands paspoort heeft."
-   ],
-   "w": "In Nederland is er vrijheid van mening.",
-   "beeld": "🗣️"
-  },
-  {
-   "sit": "Noor krijgt een baby. Haar collega's komen op kraamvisite.",
-   "v": "Wat geeft Noor hun vaak te eten?",
-   "o": [
-    "Beschuit met muisjes.",
-    "Oliebollen.",
-    "Soep met brood."
-   ],
-   "w": "Beschuit met muisjes is de traditie bij een nieuwe baby.",
-   "beeld": "🍘"
+   "w": "Wilt u op kraamvisite? Maak eerst een afspraak en neem een klein cadeau mee. U krijgt vaak beschuit met muisjes.",
+   "beeld": "👶"
   },
   {
    "sit": "Een collega van Yusuf zegt: 'Ik vind jouw idee niet goed.'",
@@ -410,114 +486,210 @@
     "Lid worden van een vakbond.",
     "Lid worden van een partij."
    ],
-   "w": "Bij een vereniging sport u samen en leert u mensen kennen.",
+   "w": "Bij een vereniging sport u samen en leert u mensen kennen. Met vrijwilligerswerk leert u ook nieuwe mensen kennen.",
    "beeld": "⚽"
+  },
+  {
+   "sit": "Karim hoort dat zijn buurman zijn vrouw pijn doet.",
+   "v": "Wat kan Karim doen?",
+   "o": [
+    "Hij kan Veilig Thuis of de politie bellen.",
+    "Niets: dat mag hij niet melden.",
+    "Niets: in een huwelijk mag dat."
+   ],
+   "w": "Geweld thuis is verboden. Iedereen mag het melden bij Veilig Thuis of de politie.",
+   "beeld": "🚫"
   }
  ],
  "meer": {
   "weetjes": [
    {
-    "v": "Mag een ambtenaar van de gemeente een cadeau van u aannemen?",
-    "a": "Nee. Dat mag niet.",
-    "en": "May a civil servant accept a present from you? No.",
+    "id": "sinterklaas",
+    "v": "Wanneer is Sinterklaas?",
+    "a": "Op 5 december. Kinderen krijgen dan cadeaus.",
+    "en": "When is Sinterklaas? 5 December; children get presents.",
     "beeld": "🎁"
    },
    {
-    "v": "Het is druk in de winkel of bij de gemeente. Wat doet u?",
-    "a": "U wacht tot u mag. U gaat niet vóór andere mensen. Soms neemt u een nummer.",
-    "en": "It is busy in a shop or office: wait your turn, do not jump the queue; sometimes you take a number.",
-    "beeld": "🔢"
-   },
-   {
-    "v": "Wonen veel mensen in Nederland samen zonder te trouwen?",
-    "a": "Ja. Afspraken zet u in een samenlevingscontract bij de notaris.",
-    "en": "Do many people live together unmarried? Yes; you can lay down agreements in a cohabitation contract at the notary.",
-    "beeld": "🏠"
-   },
-   {
-    "v": "Wat is een geregistreerd partnerschap?",
-    "a": "U regelt het bij de gemeente. U hebt dan bijna gelijke rechten als bij een huwelijk.",
-    "en": "What is a registered partnership? Arranged at the municipality; almost the same rights as marriage.",
-    "beeld": "💞"
-   },
-   {
-    "v": "Mag eerwraak in Nederland?",
-    "a": "Nee. Alle geweld is verboden, ook in de familie. U kunt altijd de politie bellen.",
-    "en": "Is honour-related violence allowed? No. All violence is forbidden, also within the family.",
-    "beeld": "🚫"
-   },
-   {
-    "v": "Wie helpt slachtoffers van geweld of van een misdaad?",
-    "a": "Slachtofferhulp Nederland. De hulp is gratis.",
-    "en": "Who helps victims of violence or crime? Victim Support Netherlands, for free.",
-    "beeld": "🤝"
-   },
-   {
-    "v": "Mag u in Nederland een wapen dragen?",
-    "a": "Nee. Dat is verboden.",
-    "en": "May you carry a weapon in the Netherlands? No.",
-    "beeld": "🔫"
-   },
-   {
-    "v": "Mag iedereen zelf zijn kleren kiezen?",
-    "a": "Ja. Iedereen kiest zelf zijn kleren en met wie hij samen is. Ook twee mannen of twee vrouwen mogen samen over straat lopen.",
-    "en": "May everyone choose their own clothes? Yes, and who they are with; two men or two women may walk together.",
-    "beeld": "👗"
-   },
-   {
-    "v": "Blijven vrouwen werken als zij een kind hebben?",
-    "a": "De meeste vrouwen wel. Mannen en vrouwen doen samen het huishouden en zorgen samen voor de kinderen.",
-    "en": "Do women keep working after having a child? Most do. Men and women share housework and childcare.",
-    "beeld": "👩‍💼"
-   },
-   {
-    "v": "Op welke dagen is Kerst?",
-    "a": "Op 25 en 26 december. Ook met Pasen, Hemelvaart en Pinksteren zijn veel mensen vrij.",
-    "en": "When is Christmas? 25 and 26 December. Easter, Ascension and Whitsun are also days off for many.",
-    "beeld": "🎄"
-   },
-   {
+    "id": "sinterklaas-geen-vrij",
     "v": "Zijn kinderen en werknemers vrij op 5 december (Sinterklaas)?",
     "a": "Nee. Kinderen zetten hun schoenen klaar en krijgen cadeaus.",
     "en": "Is 5 December (Sinterklaas) a day off? No. Children put out their shoe and get presents.",
     "beeld": "👞"
    },
    {
-    "v": "Wat mag iedereen doen op Koningsdag?",
-    "a": "Op straat oude kleren en boeken verkopen, zonder vergunning.",
-    "en": "What may everyone do on King's Day? Sell second-hand things in the street without a permit.",
-    "beeld": "🧡"
+    "id": "kerst",
+    "v": "Op welke dagen is Kerst?",
+    "a": "Op 25 en 26 december. Dat zijn twee officiële feestdagen.",
+    "en": "When is Christmas? 25 and 26 December: two official holidays.",
+    "beeld": "🎄"
    },
    {
+    "id": "pasen",
+    "v": "Hoeveel dagen is Pasen?",
+    "a": "Twee dagen in het voorjaar: Eerste en Tweede Paasdag. Het zijn officiële feestdagen.",
+    "en": "How many days is Easter? Two days in spring, Easter Sunday and Easter Monday: official holidays.",
+    "beeld": "🐣"
+   },
+   {
+    "id": "oudejaarsavond",
     "v": "Wat eten mensen op 31 december?",
-    "a": "Oliebollen. Let op: vanaf de nacht van 31 december 2026 mag u zelf geen vuurwerk meer gebruiken.",
-    "en": "What do people eat on 31 December? Oliebollen. Note: from New Year's Eve 2026 consumer fireworks are banned.",
+    "a": "Oliebollen. Let op: zelf vuurwerk gebruiken mag niet meer. Alleen sterretjes en ander klein vuurwerk mogen nog. 1 januari is een officiële feestdag.",
+    "en": "What do people eat on 31 December? Oliebollen. Note: you may no longer set off fireworks yourself; only sparklers and other small fireworks are still allowed. 1 January is an official holiday.",
     "beeld": "🍩"
    },
    {
+    "id": "carnaval",
     "v": "Waar is carnaval het grootste feest?",
-    "a": "In Limburg en Noord-Brabant. Het Suikerfeest is het feest na de ramadan. Op 1 juli is het Keti Koti: dan denkt Nederland aan de tijd dat mensen in Suriname niet vrij waren.",
-    "en": "Where is carnival biggest? Limburg and Noord-Brabant. Eid follows Ramadan. Keti Koti (1 July) marks the end of slavery.",
+    "a": "In Limburg en Noord-Brabant. Daar vieren veel mensen een paar dagen feest op straat.",
+    "en": "Where is carnival biggest? In Limburg and Noord-Brabant, where many people celebrate in the street for a few days.",
     "beeld": "🎭"
    },
    {
+    "id": "suikerfeest",
+    "v": "Wat is het Suikerfeest?",
+    "a": "Het feest aan het einde van de ramadan. Er zijn scholen die dan alle kinderen vrij geven. Wilt u dat uw kind thuisblijft? Vertel het op tijd aan de school.",
+    "en": "What is the Sugar Feast (Eid al-Fitr)? The feast at the end of Ramadan. Some schools give all children the day off. Want your child to stay home? Tell the school in good time.",
+    "beeld": "🌙"
+   },
+   {
+    "id": "koningsdag-vrijmarkt",
+    "v": "Wat mag iedereen doen op Koningsdag?",
+    "a": "Op de vrijmarkt oude dingen verkopen: kleren, boeken of speelgoed. De gemeente zegt waar en wanneer.",
+    "en": "What may everyone do on King's Day? Sell old things (clothes, books or toys) at the street market (vrijmarkt). The municipality says where and when.",
+    "beeld": "🧡"
+   },
+   {
+    "id": "gefeliciteerd",
+    "v": "Wat zegt u als iemand zijn verjaardag heeft?",
+    "a": "Gefeliciteerd!",
+    "en": "What do you say on someone's birthday? Gefeliciteerd!",
+    "beeld": "🎂"
+   },
+   {
+    "id": "gecondoleerd",
+    "v": "Wat zegt u als iemand in de familie van een collega is overleden?",
+    "a": "Gecondoleerd.",
+    "en": "What do you say when a colleague's relative has died? Gecondoleerd.",
+    "beeld": "🖤"
+   },
+   {
+    "id": "beschuit-met-muisjes",
+    "v": "Wat krijgt het bezoek als er een baby is?",
+    "a": "Beschuit met muisjes.",
+    "en": "What do visitors get when a baby is born? Rusk with aniseed sprinkles.",
+    "beeld": "🍘"
+   },
+   {
+    "id": "geboortekaartje",
+    "v": "Uw buren hebben een baby gekregen. Wat sturen zij vaak?",
+    "a": "Een geboortekaartje. U kunt ook een kaartje terugsturen. Of u gaat op kraamvisite: u maakt eerst een afspraak en u neemt een klein cadeau mee.",
+    "en": "Your neighbours have had a baby. What do they often send? A birth card. You can send a card back, or visit the baby: first make an appointment and bring a small present.",
+    "beeld": "💌"
+   },
+   {
+    "id": "eten-bij-iemand",
+    "v": "Wat neemt u mee als u bij iemand gaat eten?",
+    "a": "Vaak een klein cadeau. U maakt eerst een afspraak, ook met familie en vrienden. En u komt op tijd.",
+    "en": "What do you bring when invited for dinner? Often a small present. You make an appointment first, also with family and friends. And you arrive on time.",
+    "beeld": "🎁"
+   },
+   {
+    "id": "vrijwilligerswerk",
+    "v": "Waarom doen veel mensen vrijwilligerswerk?",
+    "a": "Zij helpen anderen en leren nieuwe mensen kennen. Die mensen kunnen later ook helpen, met werk of met andere dingen. Dat kan ook bij een vereniging.",
+    "en": "Why do many people do volunteer work? They help others and meet new people. Those people can help later too, with work or other things. A club works the same way.",
+    "beeld": "🙋"
+   },
+   {
+    "id": "wachten-op-uw-beurt",
+    "v": "Het is druk in de winkel of bij de gemeente. Wat doet u?",
+    "a": "U wacht tot u mag. U gaat niet vóór andere mensen. Soms neemt u een nummer.",
+    "en": "It is busy in a shop or office: wait your turn, do not jump the queue; sometimes you take a number.",
+    "beeld": "🔢"
+   },
+   {
+    "id": "ambtenaar-geen-cadeau",
+    "v": "U wilt dat een ambtenaar u sneller helpt. Mag u de ambtenaar geld of een cadeau geven?",
+    "a": "Nee. Dat is omkoping, en omkoping is strafbaar.",
+    "en": "You want a civil servant to help you faster. May you give the civil servant money or a present? No. That is bribery, and bribery is a crime.",
+    "beeld": "🎁"
+   },
+   {
+    "id": "samenwonen",
+    "v": "Wonen veel mensen in Nederland samen zonder te trouwen?",
+    "a": "Ja, dat komt veel voor. Afspraken kunt u zetten in een samenlevingscontract. Dat maakt u samen of bij de notaris.",
+    "en": "Do many people live together unmarried? Yes, that is common. You can put agreements in a cohabitation contract, which you make yourselves or at a notary.",
+    "beeld": "🏠"
+   },
+   {
+    "id": "geregistreerd-partnerschap",
+    "v": "Wat is een geregistreerd partnerschap?",
+    "a": "U regelt het bij de gemeente. U hebt dan bijna gelijke rechten als bij een huwelijk.",
+    "en": "What is a registered partnership? Arranged at the municipality; almost the same rights as marriage.",
+    "beeld": "💞"
+   },
+   {
+    "id": "trouwen-gemeente",
     "v": "Waar moet u trouwen?",
-    "a": "Bij de gemeente. Daarna mag er ook een feest van uw geloof zijn.",
-    "en": "Where must you marry? At the municipality; afterwards a religious ceremony is possible.",
+    "a": "Eerst bij de gemeente. Pas daarna mag u ook trouwen in een kerk of moskee.",
+    "en": "Where must you marry? First at the municipality; only after that may you also marry in a church or mosque.",
     "beeld": "💍"
+   },
+   {
+    "id": "vrijheid-van-geloof",
+    "v": "Mag iedereen in Nederland zijn eigen geloof kiezen?",
+    "a": "Ja. Er is vrijheid van geloof. Geen geloof hebben mag ook.",
+    "en": "May everyone choose their own religion? Yes; having no religion is fine too.",
+    "beeld": "🕊️"
+   },
+   {
+    "id": "eigen-kleren-kiezen",
+    "v": "Mag iedereen zelf zijn kleren kiezen?",
+    "a": "Ja. Iedereen kiest zelf zijn kleren en met wie hij samen is. Ook twee mannen of twee vrouwen mogen samen over straat lopen.",
+    "en": "May everyone choose their own clothes? Yes, and who they are with; two men or two women may walk together.",
+    "beeld": "👗"
+   },
+   {
+    "id": "vrouwen-blijven-werken",
+    "v": "Blijven vrouwen werken als zij een kind hebben?",
+    "a": "De meeste vrouwen wel. Mannen en vrouwen doen samen het huishouden en zorgen samen voor de kinderen.",
+    "en": "Do women keep working after having a child? Most do. Men and women share housework and childcare.",
+    "beeld": "👩‍💼"
+   },
+   {
+    "id": "eerwraak",
+    "v": "Mag eergerelateerd geweld in Nederland?",
+    "a": "Nee. Geweld om de eer van de familie is verboden en strafbaar. Alle geweld is verboden, ook in de familie. U kunt altijd de politie of Veilig Thuis bellen.",
+    "en": "Is honour-related violence allowed in the Netherlands? No. Violence for the family's honour is forbidden and a crime. All violence is forbidden, also within the family. You can always call the police or Veilig Thuis.",
+    "beeld": "🚫"
+   },
+   {
+    "id": "slachtofferhulp",
+    "v": "Wie helpt slachtoffers van geweld of van een misdaad?",
+    "a": "Slachtofferhulp Nederland. De hulp is gratis.",
+    "en": "Who helps victims of violence or crime? Victim Support Netherlands, for free.",
+    "beeld": "🤝"
+   },
+   {
+    "id": "wapen-verboden",
+    "v": "Mag u in Nederland een wapen dragen?",
+    "a": "Nee. Een wapen dragen op straat is verboden.",
+    "en": "May you carry a weapon in the Netherlands? No. Carrying a weapon in the street is forbidden.",
+    "beeld": "🔫"
    }
   ],
   "situaties": [
    {
-    "sit": "Lena is blij met de hulp van een medewerker van de gemeente. Zij wil de medewerker een cadeau geven.",
-    "v": "Mag de ambtenaar dat aannemen?",
+    "sit": "Het is Tweede Paasdag, een officiële feestdag. Daan werkt in een supermarkt.",
+    "v": "Is hij die dag vrij?",
     "o": [
-     "Nee, dat mag niet.",
-     "Ja, altijd.",
-     "Ja, als het goedkoop is."
+     "Dat staat in zijn cao of contract.",
+     "Ja, de wet zegt: iedereen is vrij.",
+     "Nee, op een feestdag werkt iedereen."
     ],
-    "w": "Ambtenaren mogen geen cadeaus aannemen.",
-    "beeld": "🎁"
+    "w": "Pasen is een officiële feestdag. Maar de wet geeft u geen vrije dag: dat staat in uw cao of contract.",
+    "beeld": "🐣"
    },
    {
     "sit": "In de winkel staan vijf mensen te wachten. Omar heeft weinig tijd.",
@@ -531,14 +703,25 @@
     "beeld": "🔢"
    },
    {
+    "sit": "Lena wacht al lang op een nieuw paspoort. Zij wil de ambtenaar van de gemeente geld geven. Dan gaat het misschien sneller.",
+    "v": "Mag dat?",
+    "o": [
+     "Nee, dat is omkoping.",
+     "Ja, als zij het zelf wil.",
+     "Ja, als de ambtenaar ja zegt."
+    ],
+    "w": "Een ambtenaar geld of een cadeau geven voor snellere hulp is omkoping. Dat is strafbaar.",
+    "beeld": "🎁"
+   },
+   {
     "sit": "Noor en Tim wonen samen. Zij willen niet trouwen, maar wel afspraken maken over hun huis en hun geld.",
     "v": "Wat kunnen zij doen?",
     "o": [
-     "Een samenlevingscontract maken bij de notaris.",
+     "Een samenlevingscontract maken, samen of bij de notaris.",
      "Zich samen inschrijven bij de gemeente: meer is niet nodig.",
      "Niets: dat kan alleen als u trouwt."
     ],
-    "w": "Afspraken over samenwonen staan in een samenlevingscontract.",
+    "w": "Afspraken over samenwonen zet u in een samenlevingscontract. U maakt het samen of bij de notaris.",
     "beeld": "🏠"
    },
    {

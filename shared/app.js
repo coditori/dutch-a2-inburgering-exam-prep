@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.38.0';
+  const VERSIE = '1.39.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1624,7 +1624,7 @@ window.App = (() => {
     return vak;
   }
   // Een vraag markeren (DUO: een bladwijzer). vlaggen = { nummer: true } in de stand van de toets.
-  // mv = { map, toets, v } (Lezen, Luisteren, KNM): de gemarkeerde vraag staat meteen ook in Mijn vragen, en gaat eraf als de vlag weg is.
+  // mv = { map, toets, v, sit } (Lezen, Luisteren, KNM; sit alleen bij KNM): de gemarkeerde vraag staat meteen ook in Mijn vragen, en gaat eraf als de vlag weg is.
   function vlagKnop(vlaggen, nr, bewaar, mv) {
     const k = el('button', { type: 'button', class: 'voet-icoon vlag-knop', title: mv ? 'Markeer deze vraag: u ziet hem in het overzicht en in Mijn vragen' : 'Markeer deze vraag: u ziet hem in het overzicht', 'aria-label': 'markeer deze vraag', 'aria-pressed': String(!!vlaggen[nr]) }, teken('bewaar'));
     k.addEventListener('click', () => {
@@ -1632,7 +1632,7 @@ window.App = (() => {
       k.setAttribute('aria-pressed', String(!!vlaggen[nr]));
       bewaar();
       if (mv) {
-        MijnVragen.zet(mv.map, mv.toets, nr, mv.v, !!vlaggen[nr]);
+        MijnVragen.zet(mv.map, mv.toets, nr, mv.v, !!vlaggen[nr], mv.sit);
         if (vlaggen[nr]) toast('Gemarkeerd: ook in Mijn vragen', 'marked: also in My questions', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-vragen.html' });
       }
     });
@@ -1640,29 +1640,31 @@ window.App = (() => {
   }
   // ---------- Mijn vragen: vragen uit de oefenexamens die de leerling bewaarde, om later te oefenen (pagina mijn-vragen.html) ----------
   // Uit elk examen samen in één lijst. Sleutel "map|toets|nummer"; v = de tekst van de vraag, zodat de pagina ziet of de vraag nog dezelfde is.
+  // sit = de situatie bij een KNM-vraag ('' als er geen is): met v samen vindt de pagina de vraag terug, ook op een ander nummer.
+  // Lezen en Luisteren geven geen sit (undefined): dan staat er ook geen sit in de lijst.
   // Alleen in deze browser (net als de voortgang zonder account).
   const MijnVragen = {
     alle() { const v = ruw('mijn-vragen', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
     sleutel: (map, toets, nr) => `${map}|${toets}|${nr}`,
     heeft(map, toets, nr) { return !!this.alle()[this.sleutel(map, toets, nr)]; },
-    zet(map, toets, nr, v, aan) {
+    zet(map, toets, nr, v, aan, sit) {
       const a = this.alle(), k = this.sleutel(map, toets, nr);
-      if (aan) a[k] = { map, toets, nr, v, d: window.SRS.vandaag() }; else delete a[k];
+      if (aan) a[k] = Object.assign({ map, toets, nr, v }, sit === undefined ? {} : { sit }, { d: window.SRS.vandaag() }); else delete a[k];
       schrijf('mijn-vragen', a);
       document.dispatchEvent(new CustomEvent('mijn-vragen'));
     },
-    // meer vragen tegelijk (de foute vragen, of de gemarkeerde): lijst = [[nr, vraagtekst], ...]; geeft hoeveel er nieuw bij kwamen
+    // meer vragen tegelijk (de foute vragen, of de gemarkeerde): lijst = [[nr, vraagtekst, sit], ...] (sit alleen bij KNM); geeft hoeveel er nieuw bij kwamen
     zetVeel(map, toets, lijst) {
       const a = this.alle(); let nieuw = 0;
-      for (const [nr, v] of lijst) { const k = this.sleutel(map, toets, nr); if (!a[k]) { a[k] = { map, toets, nr, v, d: window.SRS.vandaag() }; nieuw++; } }
+      for (const [nr, v, sit] of lijst) { const k = this.sleutel(map, toets, nr); if (!a[k]) { a[k] = Object.assign({ map, toets, nr, v }, sit === undefined ? {} : { sit }, { d: window.SRS.vandaag() }); nieuw++; } }
       schrijf('mijn-vragen', a);
       document.dispatchEvent(new CustomEvent('mijn-vragen'));
       return nieuw;
     },
     tel() { return Object.keys(this.alle()).length; },
   };
-  // de bladwijzer bij een vraag na het oefenexamen: bewaar de vraag in Mijn vragen, of haal hem eraf
-  function bewaarVraagKnop(map, toets, nr, v) {
+  // de bladwijzer bij een vraag na het oefenexamen: bewaar de vraag in Mijn vragen, of haal hem eraf (sit: zie MijnVragen)
+  function bewaarVraagKnop(map, toets, nr, v, sit) {
     const k = el('button', { type: 'button', class: 'knop licht klein bewaar-vraag' });
     const zet = () => {
       const aan = MijnVragen.heeft(map, toets, nr);
@@ -1672,7 +1674,7 @@ window.App = (() => {
     };
     k.addEventListener('click', () => {
       const aan = !MijnVragen.heeft(map, toets, nr);
-      MijnVragen.zet(map, toets, nr, v, aan);
+      MijnVragen.zet(map, toets, nr, v, aan, sit);
       if (aan) tel('toets.bewaar');
       zet();
       if (aan) toast('Bewaard in Mijn vragen', 'saved in My questions', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-vragen.html' });
@@ -1681,7 +1683,7 @@ window.App = (() => {
     return k;
   }
   // op de uitslag: de foute vragen in één klik bewaren. De gemarkeerde vragen staan al in Mijn vragen (bij het inleveren, gemarkeerd = aantal).
-  // fout = [[nr, vraagtekst], ...]
+  // fout = [[nr, vraagtekst], ...], bij KNM [[nr, vraagtekst, sit], ...]
   function bewaarVragenRij(map, toets, fout, gemarkeerd) {
     if (!fout.length && !gemarkeerd) return null;
     const bekijk = el('a', { href: WORTEL + 'mijn-vragen.html', en: 'view' }, 'Bekijk');

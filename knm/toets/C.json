@@ -1,5 +1,6 @@
 {
  "id": "C",
+ "versie": 2,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets C: zoals het echte examen",
@@ -232,14 +233,14 @@
   },
   {
    "thema": "gezondheid",
-   "sit": "Tom is 30 jaar. Hij heeft nooit iets ingevuld in het Donorregister.",
+   "sit": "Tom is 30 jaar. Hij kreeg twee brieven over het Donorregister. Hij vulde niets in.",
    "v": "Wat staat er bij zijn naam?",
    "o": [
     "Geen bezwaar tegen orgaandonatie.",
     "Geen orgaandonatie.",
     "Zijn familie beslist."
    ],
-   "w": "Wie niets invult, staat in het Donorregister met 'geen bezwaar'. Na de dood kunnen de organen dan naar een patiënt gaan.",
+   "w": "Wie na twee brieven niets invult, staat in het Donorregister met 'geen bezwaar'. Na de dood kunnen de organen dan naar een patiënt gaan.",
    "beeld": "🫀",
    "foto": "A young man sits on a sofa reading a letter with a thoughtful look, a laptop open on the coffee table beside him."
   },
@@ -431,7 +432,7 @@
     "Bij de notaris.",
     "Bij de rechter."
    ],
-   "w": "Een geregistreerd partnerschap en een huwelijk regelt u bij de gemeente. Een samenlevingscontract maakt u bij de notaris.",
+   "w": "Een geregistreerd partnerschap en een huwelijk regelt u bij de gemeente. Een samenlevingscontract maakt u zelf of bijvoorbeeld bij de notaris.",
    "beeld": "💞",
    "foto": "Two men in neat suits sign a document at a table in a bright municipal ceremony room while a registrar looks on."
   },

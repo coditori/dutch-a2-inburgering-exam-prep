@@ -1,5 +1,6 @@
 {
  "id": "B",
+ "versie": 2,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets B",
@@ -486,7 +487,7 @@
    "v": "Waar kan haar dochter na school naartoe?",
    "o": [
     "Naar de buitenschoolse opvang.",
-    "Naar de peuterspeelzaal.",
+    "Naar de peuteropvang.",
     "Naar het kinderdagverblijf."
    ],
    "w": "De buitenschoolse opvang is voor kinderen van de basisschool, vóór en na school.",
@@ -502,7 +503,7 @@
     "Ja, na 16 jaar mag alles.",
     "Ja, als hij een uitkering aanvraagt."
    ],
-   "w": "Jongeren zonder diploma moeten tot 18 jaar onderwijs volgen.",
+   "w": "Jongeren zonder diploma van havo, vwo of mbo (niveau 2) moeten tot 18 jaar onderwijs volgen.",
    "beeld": "🎒",
    "foto": "A sixteen-year-old boy sits on a school bench looking bored, a backpack at his feet."
   },

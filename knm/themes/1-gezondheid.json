@@ -3,7 +3,7 @@
  "trede": 3,
  "titel": "Gezondheid",
  "titel_en": "Health",
- "max_nieuw": 23,
+ "max_nieuw": 30,
  "namen": [
   "Yara",
   "Tim",
@@ -12,7 +12,6 @@
   "Lena",
   "Noor",
   "Karim",
-  "Eva",
   "Sam",
   "Fatima",
   "GGD",
@@ -22,16 +21,16 @@
   "Tom",
   "Mila",
   "Duitsland",
-  "Engels"
+  "Rosa",
+  "Jamal",
+  "Petra",
+  "Donorregister",
+  "DigiD",
+  "GGZ",
+  "Dienst",
+  "Toeslagen"
  ],
  "woorden": [
-  {
-   "nl": "de gezondheid",
-   "en": "health",
-   "beeld": "💚",
-   "zin": "Bewegen is goed voor uw {gezondheid}.",
-   "thema": "gezondheid"
-  },
   {
    "nl": "de basisverzekering",
    "en": "basic health insurance",
@@ -106,13 +105,6 @@
    "thema": "gezondheid"
   },
   {
-   "nl": "de drogist",
-   "en": "chemist / drugstore",
-   "beeld": "🧴🏪",
-   "zin": "Bij de {drogist} koopt u medicijnen zonder recept.",
-   "thema": "gezondheid"
-  },
-  {
    "nl": "de eigen bijdrage",
    "en": "own contribution (part you pay yourself)",
    "beeld": "🪙",
@@ -127,30 +119,25 @@
    "thema": "gezondheid"
   },
   {
-   "nl": "de controle",
-   "en": "check-up / check",
-   "beeld": "🔍",
-   "zin": "Ga twee keer per jaar naar de tandarts voor {controle}.",
-   "thema": "gezondheid",
-   "vormen": [
-    "controles"
-   ]
+   "nl": "de praktijkondersteuner",
+   "en": "practice nurse (at the GP)",
+   "beeld": "🧑‍⚕️",
+   "zin": "De {praktijkondersteuner} van de huisarts helpt mensen die lang ziek zijn.",
+   "thema": "gezondheid"
   },
   {
-   "nl": "de polikliniek",
-   "en": "outpatient clinic (in a hospital)",
-   "beeld": "🏥🚪",
-   "zin": "In de {polikliniek} van het ziekenhuis hebt u een afspraak met de specialist.",
-   "thema": "gezondheid",
-   "meer": true
+   "nl": "de zorgverzekeraar",
+   "en": "health insurer",
+   "beeld": "🏢🛡️",
+   "zin": "U betaalt de premie aan uw {zorgverzekeraar}.",
+   "thema": "gezondheid"
   },
   {
-   "nl": "de kraamhulp",
+   "nl": "de kraamzorg",
    "en": "maternity care at home",
    "beeld": "👩‍🍼",
-   "zin": "De {kraamhulp} helpt thuis in de eerste week met de baby.",
-   "thema": "gezondheid",
-   "meer": true
+   "zin": "De {kraamzorg} helpt thuis in de eerste week na de bevalling.",
+   "thema": "gezondheid"
   },
   {
    "nl": "de mantelzorg",
@@ -158,17 +145,6 @@
    "beeld": "🤲👵",
    "zin": "{Mantelzorg} is zorg door familie, vrienden of buren.",
    "thema": "gezondheid",
-   "meer": true
-  },
-  {
-   "nl": "het verzorgingshuis",
-   "en": "care home for the elderly",
-   "beeld": "🏠👴",
-   "zin": "Opa woont nu in een {verzorgingshuis}.",
-   "thema": "gezondheid",
-   "vormen": [
-    "verzorgingshuizen"
-   ],
    "meer": true
   },
   {
@@ -194,84 +170,181 @@
    "nl": "de bevalling",
    "en": "childbirth",
    "beeld": "👶🏥",
-   "zin": "Na de {bevalling} komt de kraamhulp.",
+   "zin": "De {bevalling} kan thuis zijn of in het ziekenhuis.",
    "thema": "gezondheid",
    "meer": true
   },
   {
-   "nl": "hoog",
-   "en": "high",
-   "beeld": "⬆️",
-   "zin": "Het eigen risico kan {hoog} of laag zijn.",
+   "nl": "de tand",
+   "en": "tooth",
+   "beeld": "🦷",
+   "zin": "De tandarts kijkt naar uw {tanden}.",
    "thema": "gezondheid",
    "vormen": [
-    "hoge",
-    "hoger",
-    "hoogste"
+    "tanden"
    ],
+   "meer": true
+  },
+  {
+   "nl": "de prik",
+   "en": "injection / vaccination",
+   "beeld": "💉",
+   "zin": "Op het consultatiebureau krijgt uw kind een {prik} tegen ziektes.",
+   "thema": "gezondheid",
+   "vormen": [
+    "prikken"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de kraamverzorgende",
+   "en": "maternity nurse",
+   "beeld": "👩‍⚕️👶",
+   "zin": "De {kraamverzorgende} komt na de bevalling bij u thuis.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "de fysiotherapeut",
+   "en": "physiotherapist",
+   "beeld": "🦵",
+   "zin": "Met pijn in uw rug kunt u naar de {fysiotherapeut}.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "het herhaalrecept",
+   "en": "repeat prescription",
+   "beeld": "🔁💊",
+   "zin": "Hebt u uw medicijn weer nodig? Vraag dan een {herhaalrecept}.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "de afhaalautomaat",
+   "en": "pick-up machine (for medicine)",
+   "beeld": "🏧💊",
+   "zin": "Uit de {afhaalautomaat} van de apotheek haalt u uw medicijnen, ook 's avonds.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "de mondhygiënist",
+   "en": "dental hygienist",
+   "beeld": "🪥",
+   "zin": "Bij de tandarts maakt de {mondhygiënist} uw tanden schoon.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "de gynaecoloog",
+   "en": "gynaecologist",
+   "beeld": "🩺🤰",
+   "zin": "Zijn er problemen als u zwanger bent? Dan helpt de {gynaecoloog} in het ziekenhuis.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "de wijkverpleging",
+   "en": "district nursing (nursing care at home)",
+   "beeld": "🏠🩺",
+   "zin": "De {wijkverpleging} helpt zieke mensen thuis, ook met wassen.",
+   "thema": "gezondheid",
+   "meer": true
+  },
+  {
+   "nl": "declareren",
+   "en": "to claim (send a bill to the insurer)",
+   "beeld": "🧾📤",
+   "zin": "U kunt de rekening bij uw zorgverzekeraar {declareren}.",
+   "thema": "gezondheid",
+   "vormen": [
+    "declareer",
+    "declareert",
+    "declareerde",
+    "gedeclareerd"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de orgaandonatie",
+   "en": "organ donation",
+   "beeld": "🫀",
+   "zin": "In het Donorregister kiest u ja of nee voor {orgaandonatie}.",
+   "thema": "gezondheid",
    "meer": true
   }
  ],
  "weetjes": [
   {
+   "id": "huisarts-eerst",
    "v": "Bij wie maakt u eerst een afspraak als u ziek bent?",
    "a": "Bij de huisarts. Niet bij het ziekenhuis.",
    "en": "Who do you see first when you are ill? The GP, not the hospital.",
    "beeld": "🩺"
   },
   {
+   "id": "alarmnummer-112",
    "v": "Welk nummer belt u bij brand of als iemand heel snel hulp nodig heeft?",
    "a": "112. Bel dit nummer alleen als er snel hulp moet komen.",
    "en": "Which number for fire or urgent help? 112, only for emergencies.",
    "beeld": "🚨"
   },
   {
-   "v": "Welke verzekering is voor iedereen verplicht?",
-   "a": "De basisverzekering. U kiest zelf een zorgverzekering.",
-   "en": "Which insurance is mandatory for everyone? Basic health insurance; you choose the insurer.",
-   "beeld": "🛡️"
+   "id": "huisartsenpost",
+   "v": "Wie belt u als u 's nachts of in het weekend snel een dokter nodig hebt?",
+   "a": "De huisartsenpost. Uw eigen huisarts is op werkdagen overdag open. 's Avonds, 's nachts, in het weekend en op feestdagen belt u de huisartsenpost. Bel altijd eerst.",
+   "en": "Who do you call at night or at the weekend for a doctor? The out-of-hours GP service. Your own GP is open on weekdays during the day. In the evening, at night, at the weekend and on public holidays you call the huisartsenpost. Always call first.",
+   "beeld": "🌙"
   },
   {
-   "v": "Wat is het eigen risico?",
-   "a": "Het eerste deel van de kosten van zorg in een jaar betaalt u zelf. Voor de huisarts betaalt u geen eigen risico.",
-   "en": "What is the 'eigen risico'? You pay the first part of your care costs each year yourself. The GP is not included.",
-   "beeld": "💶"
+   "id": "praktijkondersteuner",
+   "v": "Wie helpt u bij de huisarts als u lang ziek bent?",
+   "a": "De praktijkondersteuner. Die helpt als u lang ziek bent, en ook bij problemen in uw hoofd. Ook de praktijkondersteuner heeft een beroepsgeheim.",
+   "en": "Who helps you at the GP practice when you are ill for a long time? The practice nurse (praktijkondersteuner). They help when you are ill for a long time, and also with mental health problems (such as depression). The practice nurse also has professional secrecy.",
+   "beeld": "🧑‍⚕️"
   },
   {
+   "id": "verwijsbrief-specialist",
    "v": "Wat hebt u nodig om naar een specialist in het ziekenhuis te gaan?",
    "a": "Een verwijsbrief van de huisarts.",
    "en": "What do you need to see a hospital specialist? A referral from the GP.",
    "beeld": "📨"
   },
   {
-   "v": "Waar haalt u medicijnen met een recept?",
-   "a": "Bij de apotheek. Bij de drogist krijgt u geen medicijnen op recept.",
-   "en": "Where do you get prescription medicine? At the pharmacy, not at the drugstore.",
-   "beeld": "💊"
+   "id": "basisverzekering-verplicht",
+   "v": "Welke verzekering is voor iedereen verplicht?",
+   "a": "De basisverzekering. Vanaf 18 jaar hebt u een eigen zorgverzekering. U kiest zelf de zorgverzekeraar.",
+   "en": "Which insurance is mandatory for everyone? Basic health insurance. From 18 you have your own health insurance. You choose the insurer yourself.",
+   "beeld": "🛡️"
   },
   {
-   "v": "Wie belt u als u 's nachts of in het weekend snel een dokter nodig hebt?",
-   "a": "De huisartsenpost. Bel altijd eerst.",
-   "en": "Who do you call at night or in the weekend for a doctor? The out-of-hours GP service. Always call first.",
-   "beeld": "🌙"
+   "id": "eigen-risico",
+   "v": "Wat is het eigen risico?",
+   "a": "Het eerste deel van de kosten van zorg in een jaar betaalt u zelf. Voor de huisarts, de huisartsenpost, de verloskundige, de kraamzorg en de wijkverpleging betaalt u geen eigen risico.",
+   "en": "What is the 'eigen risico'? You pay the first part of your care costs each year yourself. Not for the GP, the out-of-hours GP service, the midwife, maternity care and district nursing.",
+   "beeld": "💶"
   },
   {
+   "id": "consultatiebureau",
    "v": "Voor wie is het consultatiebureau?",
-   "a": "Voor baby's en kinderen van 0 tot 4 jaar. Het is gratis.",
-   "en": "Who is the consultatiebureau for? Babies and children aged 0-4. It is free.",
+   "a": "Voor baby's en kinderen van 0 tot 4 jaar. Het is gratis. De prikken zijn ook gratis, maar niet verplicht.",
+   "en": "Who is the consultatiebureau for? Babies and children from 0 to 4 years. It is free. The vaccinations are free too, but not compulsory.",
    "beeld": "👶"
   },
   {
-   "v": "Betaalt u premie voor de zorgverzekering van uw kind van 10 jaar?",
-   "a": "Nee. Kinderen tot 18 jaar zijn gratis verzekerd.",
-   "en": "Do you pay a premium for a 10-year-old child? No, children under 18 are insured for free.",
-   "beeld": "🧒"
-  },
-  {
+   "id": "beroepsgeheim-huisarts",
    "v": "Mag de huisarts met uw werkgever over uw gezondheid praten?",
    "a": "Nee. De huisarts heeft een beroepsgeheim.",
    "en": "May the GP talk to your employer about your health? No: professional secrecy.",
    "beeld": "🤐"
+  },
+  {
+   "id": "donorregister",
+   "v": "Wanneer krijgt u een brief van het Donorregister?",
+   "a": "Als u 18 jaar wordt. Komt u later naar Nederland? Dan na 3 jaar in Nederland. Vult u na twee brieven niets in? Dan staat bij uw naam 'geen bezwaar' tegen orgaandonatie.",
+   "en": "When do you get a letter from the Donor Register? When you turn 18. If you come to the Netherlands later, after 3 years here. If you fill in nothing after two letters, your name says 'no objection' to organ donation.",
+   "beeld": "🫀"
   }
  ],
  "situaties": [
@@ -310,11 +383,11 @@
   },
   {
    "sit": "Omar komt uit Duitsland. Daar had hij een zorgverzekering. Nu woont en werkt hij in Nederland.",
-   "v": "Wat is waar?",
+   "v": "Welke zorgverzekering neemt hij?",
    "o": [
-    "Een zorgverzekering is verplicht en Omar moet een Nederlandse basisverzekering nemen.",
-    "Een zorgverzekering is verplicht, maar Omar mag de verzekering uit Duitsland houden.",
-    "Een zorgverzekering is niet verplicht: Omar mag zelf kiezen."
+    "Een Nederlandse basisverzekering.",
+    "Zijn verzekering uit Duitsland.",
+    "Geen: dat is niet verplicht."
    ],
    "w": "Wie in Nederland woont of werkt, moet een Nederlandse basisverzekering nemen. De verzekering uit een ander land kunt u niet houden.",
    "beeld": "🛡️"
@@ -342,28 +415,6 @@
    "beeld": "👶"
   },
   {
-   "sit": "Karim heeft pijn in zijn rug. Hij wil naar een specialist in het ziekenhuis.",
-   "v": "Wat heeft hij nodig?",
-   "o": [
-    "Een verwijsbrief van de huisarts.",
-    "Een recept van de huisarts.",
-    "Niets: hij kan zelf een afspraak maken."
-   ],
-   "w": "Zonder verwijsbrief van de huisarts kunt u niet naar de specialist.",
-   "beeld": "📨"
-  },
-  {
-   "sit": "De baas van Eva belt haar huisarts. Hij vraagt waarom Eva ziek is.",
-   "v": "Wat doet de huisarts?",
-   "o": [
-    "Hij vertelt niets: hij heeft beroepsgeheim.",
-    "Hij vertelt het, want de baas betaalt het loon van Eva.",
-    "Hij vertelt alleen hoe lang Eva ziek blijft."
-   ],
-   "w": "De huisarts heeft een beroepsgeheim. Hij vertelt niets aan uw baas.",
-   "beeld": "🤐"
-  },
-  {
    "sit": "Sam is 8 jaar. Hij gaat naar de tandarts voor controle.",
    "v": "Wie betaalt de tandarts?",
    "o": [
@@ -375,108 +426,208 @@
    "beeld": "🦷"
   },
   {
-   "sit": "Fatima spreekt nog weinig Nederlands. Zij heeft een belangrijk gesprek in het ziekenhuis.",
-   "v": "Wat kan het ziekenhuis doen?",
+   "sit": "Fatima spreekt nog weinig Nederlands. Zij belt de huisarts voor een afspraak.",
+   "v": "Wat vraagt zij?",
    "o": [
-    "Een tolk regelen.",
-    "Vragen of haar kind van 10 jaar helpt met de taal.",
-    "Het gesprek in het Engels doen."
+    "Of de huisarts een tolk kan regelen.",
+    "Of haar zoon van 10 jaar mag helpen met de taal.",
+    "Of zij meteen naar het ziekenhuis mag."
    ],
-   "w": "Een tolk helpt bij het gesprek als u de taal nog niet goed spreekt.",
+   "w": "De huisarts kan een tolk regelen. De tolk kan ook aan de telefoon helpen. Vraag het als u de afspraak maakt. Neem uw kind niet mee als tolk.",
    "beeld": "🗣️"
+  },
+  {
+   "sit": "Rosa heeft vandaag een test gedaan. Zij is zwanger.",
+   "v": "Wie belt zij nu?",
+   "o": [
+    "De verloskundige.",
+    "Het consultatiebureau.",
+    "De spoedeisende hulp."
+   ],
+   "w": "Bent u zwanger? Maak dan meteen een afspraak bij de verloskundige. De verloskundige controleert u en de baby.",
+   "beeld": "🤰"
+  },
+  {
+   "sit": "Mila is drie maanden zwanger.",
+   "v": "Wat regelt zij nu al?",
+   "o": [
+    "De kraamzorg.",
+    "Het consultatiebureau.",
+    "De thuiszorg."
+   ],
+   "w": "Na de bevalling helpt de kraamverzorgende u thuis. Regel de kraamzorg op tijd, het liefst vóór week 16.",
+   "beeld": "👩‍🍼"
   }
  ],
  "meer": {
   "weetjes": [
    {
+    "id": "tandarts-niet-in-basis",
     "v": "Zit de tandarts voor volwassenen in de basisverzekering?",
-    "a": "Nee. Daarvoor kunt u een tandartsverzekering nemen. Die is niet verplicht.",
-    "en": "Is the dentist covered by basic insurance for adults? No; separate dental insurance, not mandatory.",
+    "a": "Meestal niet. De controle bij de tandarts betaalt u zelf. Daarvoor kunt u een tandartsverzekering nemen. Die is niet verplicht.",
+    "en": "Is the dentist covered by basic insurance for adults? Mostly not: you pay for the check-up yourself. You can take separate dental insurance; it is not mandatory.",
     "beeld": "🦷"
    },
    {
+    "id": "afspraak-afzeggen",
     "v": "U kunt niet naar uw afspraak bij de huisarts of de tandarts. Wat doet u?",
     "a": "U zegt de afspraak op tijd af, meestal 24 uur vóór de afspraak. Anders moet u soms betalen.",
     "en": "You cannot make your appointment: cancel in time (usually 24 hours before), otherwise you may still have to pay.",
     "beeld": "📞"
    },
    {
+    "id": "huisarts-telefoon",
     "v": "Hoe stelt u een kleine vraag aan de huisarts?",
     "a": "U belt tijdens het spreekuur aan de telefoon. Bij heel zieke of oude mensen komt de huisarts op huisbezoek.",
     "en": "A short question for the GP: call during the telephone consultation hour. For very ill or old people the GP makes a home visit.",
     "beeld": "☎️"
    },
    {
+    "id": "weinig-medicijnen",
     "v": "Geeft de huisarts altijd medicijnen?",
     "a": "Nee. Nederlandse huisartsen geven niet snel medicijnen. Vaak gaat een klacht weg zonder medicijn.",
     "en": "Does the GP always prescribe medicine? No. Dutch GPs are careful; complaints often pass by themselves.",
     "beeld": "💊"
    },
    {
+    "id": "huisarts-zelf-kiezen",
     "v": "Wie kiest uw huisarts en uw tandarts?",
-    "a": "U zelf. Het liefst dicht bij uw huis.",
-    "en": "Who chooses your GP and dentist? You do, preferably near your home.",
+    "a": "U zelf. Het liefst dicht bij uw huis. U schrijft zich zelf in bij een huisarts. Neemt de praktijk geen nieuwe mensen? Probeer dan een andere huisarts.",
+    "en": "Who chooses your GP and dentist? You do, preferably near your home. You register with a GP yourself. Does the practice take no new patients? Then try another GP.",
     "beeld": "🩺"
    },
    {
+    "id": "polikliniek-meenemen",
     "v": "Wat neemt u mee naar de polikliniek van het ziekenhuis?",
     "a": "De verwijsbrief, het pasje van uw zorgverzekering en een identiteitsbewijs.",
     "en": "What do you bring to the outpatient clinic? The referral, your insurance card and ID.",
     "beeld": "🏥"
    },
    {
+    "id": "spoedeisende-hulp",
     "v": "Hebt u een afspraak nodig bij de spoedeisende hulp?",
     "a": "Nee. Wie de hulp het meest nodig heeft, wordt het eerst geholpen.",
     "en": "Do you need an appointment at A&E? No. The most urgent patient is helped first.",
     "beeld": "🚑"
    },
    {
+    "id": "soa-test-ggd",
     "v": "Waar kunt u zonder verwijsbrief een soa-test laten doen?",
     "a": "Bij de GGD.",
     "en": "Where can you get an STD test without referral? At the GGD (municipal health service).",
     "beeld": "🧪"
    },
    {
+    "id": "psycholoog-via-huisarts",
     "v": "Wie stuurt u naar een psycholoog?",
-    "a": "De huisarts. Zonder verwijsbrief betaalt de verzekering meestal niet.",
-    "en": "Who refers you to a psychologist? The GP. Without referral the insurance usually does not pay.",
+    "a": "De huisarts. Hebt u veel zorgen of slaapt u slecht? Ga dan eerst naar de huisarts. Zonder verwijsbrief betaalt de verzekering meestal niet.",
+    "en": "Who refers you to a psychologist? The GP. A lot of worries or stress, or sleeping badly? Go to the GP first. Without a referral the insurance usually does not pay.",
     "beeld": "🧠"
    },
    {
-    "v": "Wie helpt thuis in de eerste week na de bevalling?",
-    "a": "De kraamhulp. Die regelt u zelf, vóór de bevalling.",
-    "en": "Who helps at home in the first week after childbirth? Maternity care; you arrange it yourself before the birth.",
-    "beeld": "👩‍🍼"
-   },
-   {
+    "id": "bevalling-ziekenhuis",
     "v": "Waar krijgt een zwangere vrouw haar baby als er problemen zijn?",
-    "a": "In het ziekenhuis, bij een specialist. Zonder problemen kan het ook thuis, met de verloskundige.",
-    "en": "Where does a pregnant woman give birth if there are problems? In hospital with a specialist; otherwise also at home with the midwife.",
+    "a": "In het ziekenhuis, bij de gynaecoloog. Zonder problemen kiest u zelf: thuis of in het ziekenhuis, met de verloskundige.",
+    "en": "Where does a pregnant woman give birth if there are problems? In hospital, with the gynaecologist. Without problems you choose: at home or in hospital, with the midwife.",
     "beeld": "🤰"
    },
    {
+    "id": "mantelzorg",
     "v": "Wat is mantelzorg?",
-    "a": "Zorg door familie, vrienden of buren, zonder loon. Oude mensen wonen het liefst lang thuis. Pas later gaan zij naar een verzorgingshuis.",
+    "a": "Zorg door familie, vrienden of buren, zonder loon. Oude mensen wonen het liefst lang thuis.",
     "en": "What is 'mantelzorg'? Unpaid care by family, friends or neighbours. Elderly people stay at home as long as they can.",
     "beeld": "🤲"
    },
    {
+    "id": "wmo-hulp-thuis",
     "v": "Waar vraagt u hulp aan voor het schoonmaken van uw huis als u oud of ziek bent?",
     "a": "Bij de gemeente (Wmo). Eerst komt iemand van de gemeente bij u thuis voor een gesprek.",
     "en": "Where do you apply for help at home when old or ill? At the municipality (Wmo); first someone visits you for a talk.",
     "beeld": "🧹"
    },
    {
+    "id": "hoger-eigen-risico",
     "v": "Kunt u kiezen voor een hoger eigen risico?",
     "a": "Ja. Dan betaalt u minder premie per maand, maar meer als u zorg nodig hebt.",
     "en": "Can you choose a higher 'eigen risico'? Yes: lower premium, but you pay more when you need care.",
     "beeld": "💶"
    },
    {
+    "id": "zorgverzekering-wisselen",
     "v": "Wanneer mag u een andere zorgverzekering kiezen?",
     "a": "Elk jaar. U zegt de oude verzekering op vóór 1 januari en u kiest de nieuwe uiterlijk 31 januari.",
     "en": "When may you switch health insurer? Every year: cancel before 1 January, choose the new one by 31 January.",
     "beeld": "📅"
+   },
+   {
+    "id": "apotheek-recept",
+    "v": "Waar haalt u medicijnen met een recept?",
+    "a": "Bij de apotheek. Bij de drogist krijgt u geen medicijnen op recept. U kiest zelf uw apotheek.",
+    "en": "Where do you get prescription medicine? At the pharmacy, not at the drugstore. You choose your pharmacy yourself.",
+    "beeld": "💊"
+   },
+   {
+    "id": "kind-gratis-verzekerd",
+    "v": "Betaalt u premie voor de zorgverzekering van uw kind?",
+    "a": "Nee. Kinderen tot 18 jaar zijn gratis verzekerd. Schrijf uw baby binnen 4 maanden na de bevalling in bij uw zorgverzekeraar.",
+    "en": "Do you pay a premium for your child's health insurance? No, children under 18 are insured for free. Register your baby with your health insurer within 4 months of the birth.",
+    "beeld": "🧒"
+   },
+   {
+    "id": "kraamzorg",
+    "v": "Wie helpt u thuis in de eerste week na de bevalling?",
+    "a": "De kraamverzorgende. U regelt de kraamzorg zelf, het liefst voordat u 16 weken zwanger bent. U betaalt een eigen bijdrage per uur.",
+    "en": "Who helps you at home in the first week after the birth? The maternity nurse (kraamverzorgende). You arrange this maternity care yourself, preferably before week 16 of your pregnancy. You pay a contribution per hour.",
+    "beeld": "👩‍🍼"
+   },
+   {
+    "id": "herhaalrecept",
+    "v": "U hebt uw medicijn weer nodig. Hoe krijgt u het?",
+    "a": "U vraagt bij de huisartsenpraktijk een herhaalrecept. U haalt het medicijn bij uw apotheek. Soms heeft de apotheek een afhaalautomaat: daar kunt u het ook halen als de apotheek dicht is.",
+    "en": "You need your medicine again. How do you get it? You ask the GP practice for a repeat prescription and collect the medicine at your pharmacy. Sometimes the pharmacy has a pick-up machine: there you can also collect it when the pharmacy is closed.",
+    "beeld": "🔁"
+   },
+   {
+    "id": "tandarts-controle",
+    "v": "Hoe vaak gaat u naar de tandarts voor controle?",
+    "a": "Dat zegt uw tandarts. Soms gaat u ook naar de mondhygiënist: die maakt uw tanden schoon.",
+    "en": "How often do you go to the dentist for a check-up? Your dentist tells you. Sometimes you also see the dental hygienist, who cleans your teeth.",
+    "beeld": "🪥"
+   },
+   {
+    "id": "eigen-risico-in-delen",
+    "v": "Kunt u het eigen risico in delen betalen?",
+    "a": "Vaak wel. Vraag het aan uw zorgverzekeraar. Het eigen risico is per jaar.",
+    "en": "Can you pay the 'eigen risico' in parts? Often you can. Ask your health insurer. The 'eigen risico' is per year.",
+    "beeld": "🗓️"
+   },
+   {
+    "id": "basispakket",
+    "v": "Wat betaalt de basisverzekering?",
+    "a": "De huisarts en de huisartsenpost, de wijkverpleging, de verloskundige, hulp bij problemen in uw hoofd (GGZ), veel medicijnen, het ziekenhuis en nog meer.",
+    "en": "What does basic health insurance pay for? The GP and the out-of-hours GP service, district nursing, the midwife, mental health care (GGZ), many medicines, the hospital and more.",
+    "beeld": "🛡️"
+   },
+   {
+    "id": "fysiotherapeut",
+    "v": "Hebt u een verwijsbrief nodig voor de fysiotherapeut?",
+    "a": "Nee. Volwassenen betalen de fysiotherapeut meestal zelf of met een aanvullende verzekering. Voor kinderen tot 18 jaar betaalt de basisverzekering de eerste keren, maar niet alles.",
+    "en": "Do you need a referral for the physiotherapist? No. Adults usually pay for it themselves or through additional insurance. For children under 18 the basic insurance pays for the first treatments, but not for everything.",
+    "beeld": "🦵"
+   },
+   {
+    "id": "donor-keuze",
+    "v": "Kunt u later iets anders kiezen in het Donorregister?",
+    "a": "Ja, altijd. Kiest u 'ja'? Dan kunt u ook kiezen wat u wel en niet geeft. Soms kan de familie na uw dood nog bezwaar maken.",
+    "en": "Can you choose something else in the Donor Register later? Yes, always. If you choose 'yes', you can also choose which organs you do and do not give. Sometimes the family can still object after your death.",
+    "beeld": "📝"
+   },
+   {
+    "id": "digid-zorg",
+    "v": "Waar gebruikt u DigiD voor uw zorg?",
+    "a": "Soms op de website van uw zorgverzekeraar of uw ziekenhuis. Geef uw DigiD nooit aan een ander.",
+    "en": "Where do you use DigiD for your care? Sometimes on the website of your health insurer or your hospital. Never give your DigiD to anyone else.",
+    "beeld": "🔐"
    }
   ],
   "situaties": [
@@ -488,7 +639,7 @@
      "De basisverzekering betaalt alles.",
      "De basisverzekering, na het eigen risico."
     ],
-    "w": "Voor volwassenen zit de tandarts niet in de basisverzekering.",
+    "w": "Voor volwassenen zit de controle bij de tandarts niet in de basisverzekering.",
     "beeld": "🦷"
    },
    {
@@ -503,26 +654,37 @@
     "beeld": "📞"
    },
    {
-    "sit": "Mila krijgt over twee maanden een baby.",
-    "v": "Wat regelt zij nu al?",
-    "o": [
-     "De kraamhulp.",
-     "Het consultatiebureau.",
-     "De thuiszorg."
-    ],
-    "w": "De kraamhulp regelt u zelf, vóór de bevalling.",
-    "beeld": "👩‍🍼"
-   },
-   {
     "sit": "De vader van Karim is oud. Karim doet elke week boodschappen voor zijn vader en maakt het huis schoon.",
     "v": "Hoe heet deze hulp?",
     "o": [
      "Mantelzorg.",
      "Thuiszorg.",
-     "Kraamhulp."
+     "Kraamzorg."
     ],
     "w": "Zorg door familie zonder loon heet mantelzorg.",
     "beeld": "🤲"
+   },
+   {
+    "sit": "Jamal heeft een laag inkomen. Hij vindt de premie van zijn zorgverzekering hoog.",
+    "v": "Wat kan hij aanvragen?",
+    "o": [
+     "Zorgtoeslag.",
+     "Huurtoeslag.",
+     "Kinderbijslag."
+    ],
+    "w": "Met een laag inkomen kunt u zorgtoeslag krijgen. U vraagt die aan bij Dienst Toeslagen (vroeger: de Belastingdienst). Verandert uw inkomen? Geef het meteen door.",
+    "beeld": "💶"
+   },
+   {
+    "sit": "Petra heeft een aanvullende verzekering. Zij krijgt een rekening van de fysiotherapeut.",
+    "v": "Naar wie stuurt zij de rekening?",
+    "o": [
+     "Naar haar zorgverzekeraar.",
+     "Naar de huisarts.",
+     "Naar de gemeente."
+    ],
+    "w": "Een rekening naar uw zorgverzekeraar sturen heet declareren. De zorgverzekeraar betaalt dan wat in uw aanvullende verzekering zit.",
+    "beeld": "🧾"
    }
   ]
  }

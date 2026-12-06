@@ -25,6 +25,39 @@ window.Schrijven = (() => {
     return los(a) === los(b) ? 'bijna' : 'fout';
   }
 
+  // ---------- na Controleer ----------
+  // De cursor uit het vak van deze oefening: op een telefoon gaat het toetsenbord dan dicht en ziet de leerling de uitslag.
+  // Een tik op het vak brengt de cursor terug.
+  const uitVak = (...vakken) => { const a = document.activeElement; if (a && vakken.some((v) => v.contains(a))) a.blur(); };
+  // Daarna de uitslag helemaal in beeld, met zo weinig mogelijk schuiven: niet onder de kop bovenaan of de balk met Verder
+  // onderaan (telefoon); scrollIntoView ziet die balken niet. Staat hij al helemaal in beeld, dan schuift er niets.
+  // Op een aanraakscherm eerst wachten tot het toetsenbord dicht is (visualViewport wordt groter), of hoogstens 0,6 s.
+  function toonUitslag(e) {
+    const vv = window.visualViewport;
+    let gedaan = false;
+    const doe = () => {
+      if (gedaan) return;
+      gedaan = true;
+      if (vv) vv.removeEventListener('resize', doe);
+      if (!e || !e.isConnected) return;
+      let boven = 0, onder = 0;
+      for (const x of document.querySelectorAll('body > *, body > header > *, #pagina > .knoppen')) {
+        const pos = getComputedStyle(x).position;
+        if ((pos !== 'fixed' && pos !== 'sticky') || x.contains(e)) continue;
+        const b = x.getBoundingClientRect();
+        if (!b.height || b.height > innerHeight / 3) continue;
+        if (b.top <= 4) boven = Math.max(boven, b.bottom); else if (b.bottom >= innerHeight - 4) onder = Math.max(onder, innerHeight - b.top);
+      }
+      const r = e.getBoundingClientRect(), rand = 12;
+      let dy = 0;
+      if (r.top < boven) dy = r.top - boven - rand;
+      else if (r.bottom > innerHeight - onder) dy = Math.min(r.bottom - innerHeight + onder + rand, r.top - boven - rand);
+      if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
+    };
+    if (vv) vv.addEventListener('resize', doe);
+    setTimeout(doe, matchMedia('(pointer: coarse)').matches ? 600 : 100);
+  }
+
   // ---------- oefening: typ de zin (overschrijven, uit het hoofd, of verbeteren) ----------
   // o = { toon, goed?, geheugen?, vraag? }   klaar(eersteKeerGoed)
   function typ(doel, o, klaar) {
@@ -43,6 +76,7 @@ window.Schrijven = (() => {
     invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') kijk(); });
     function kijk() {
       if (invoer.disabled) return;
+      uitVak(invoer); // vóór disabled: anders houdt Safari een uitgeschakeld vak met de cursor
       pogingen++;
       const r = vergelijk(invoer.value, goed);
       uit.textContent = '';
@@ -52,11 +86,13 @@ window.Schrijven = (() => {
         invoer.disabled = true; knop.remove(); kijkKnop.remove(); voorbeeld.classList.remove('dicht');
         if (goed !== o.toon) { voorbeeld.textContent = goed; }
         uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
+        toonUitslag(uit.firstChild);
         klaar(pogingen === 1);
       } else {
         uit.append(el('p', { class: 'uitslag fout', en: r === 'bijna' ? 'Almost. Check the capital letter, the full stop or the question mark.' : 'Not right yet. Look at the sentence and try again.' },
           r === 'bijna' ? '✘ Bijna goed. Kijk naar de hoofdletter, de punt of het vraagteken.' : '✘ Nog niet goed. Kijk naar de zin en probeer het nog een keer.'));
         if (pogingen >= 3) { voorbeeld.classList.remove('dicht'); voorbeeld.textContent = goed; }
+        toonUitslag(uit.firstChild);
       }
     }
   }
@@ -144,6 +180,7 @@ window.Schrijven = (() => {
     });
     const uit = el('div');
     const knop = el('button', { class: 'knop', en: 'check', onclick: () => {
+      uitVak(...rijen.map((r) => r.vak));
       pogingen++;
       let fout = 0;
       rijen.forEach((r) => {
@@ -160,6 +197,7 @@ window.Schrijven = (() => {
       uit.textContent = '';
       if (!fout) { knop.remove(); rijen.forEach((r) => r.rij.querySelectorAll('input').forEach((i) => { i.disabled = true; })); uit.append(el('p', { class: 'uitslag goed' }, '✔ Het formulier is goed ingevuld.')); klaar(pogingen === 1); }
       else uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`));
+      toonUitslag(uit.firstChild);
     } }, 'Controleer');
     doel.append(el('div', { class: 'taak' }, el('h3', {}, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null,
       f.plaatjes ? el('div', { class: 'plaatjes' }, f.plaatjes.map((p) => el('span', {}, p))) : null, rijen.map((r) => r.rij)), el('div', { class: 'knoppen' }, knop), uit);
@@ -235,6 +273,7 @@ window.Schrijven = (() => {
     const lijst = el('ul', { class: 'controle' });
     const na = el('div');
     const knop = el('button', { class: 'knop', en: 'check', onclick: () => {
+      uitVak(vak);
       const r = controleer(vak.value, t, o);
       const ok = r.filter((x) => x.ok).length;
       const punten = r.filter((x) => x.punt);
@@ -245,6 +284,7 @@ window.Schrijven = (() => {
       na.textContent = '';
       na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'All points are there.' : 'Look at the red lines, change your text and check again.' }, goed ? '✔ Alle punten staan erin.' : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
         el('p', { class: 'zacht klein', en: 'The computer only checks fixed rules. It does not see every mistake.' }, 'De computer kijkt alleen naar vaste regels. De computer ziet niet alle fouten.'));
+      toonUitslag(na.firstChild);
       if (klaar) klaar(goed, eerste, vak.value);
     } }, 'Controleer');
     if (o.opInvoer) vak.addEventListener('input', () => o.opInvoer(vak.value));

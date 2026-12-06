@@ -233,60 +233,70 @@
  ],
  "weetjes": [
   {
+   "id": "paspoort-gemeente",
    "v": "Waar vraagt u een paspoort of een rijbewijs aan?",
    "a": "Bij de gemeente.",
    "en": "Where do you apply for a passport or driving licence? At the municipality.",
    "beeld": "🪪"
   },
   {
+   "id": "digid",
    "v": "Wat is DigiD?",
    "a": "Met DigiD laat u op websites van de overheid zien wie u bent.",
    "en": "What is DigiD? Your secure login for government websites.",
    "beeld": "🔐"
   },
   {
+   "id": "bsn",
    "v": "Wat is het BSN?",
    "a": "Het burgerservicenummer: uw eigen nummer bij de overheid. Het staat op uw paspoort.",
    "en": "What is the BSN? Your personal number with the government; it is on your passport.",
    "beeld": "🔢"
   },
   {
+   "id": "id-plicht-14",
    "v": "Vanaf hoeveel jaar moet u een identiteitsbewijs kunnen laten zien?",
    "a": "Vanaf 14 jaar.",
    "en": "From what age must you be able to show ID? From 14.",
    "beeld": "🪪"
   },
   {
+   "id": "aangifte-diefstal",
    "v": "Wat doet u als er iets van u gestolen is?",
    "a": "U doet aangifte bij de politie. Dat kan vaak ook online.",
    "en": "What do you do when something is stolen? Report it to the police, often possible online.",
    "beeld": "👮"
   },
   {
+   "id": "politie-geen-spoed",
    "v": "Welk nummer belt u voor de politie als het niet snel hoeft?",
    "a": "0900 - 8844.",
    "en": "Which police number when it is not urgent? 0900-8844.",
    "beeld": "📞"
   },
   {
+   "id": "bezwaar-belastingdienst",
    "v": "Wat doet u als u het niet eens bent met een brief van de Belastingdienst?",
    "a": "U maakt bezwaar. Dat doet u binnen zes weken.",
    "en": "What if you disagree with a decision of the tax office? File an objection within six weeks.",
    "beeld": "✋"
   },
   {
+   "id": "juridisch-loket",
    "v": "Waar krijgt u gratis hulp bij vragen over de wet en uw rechten?",
    "a": "Bij het Juridisch Loket.",
    "en": "Where do you get free legal advice? At the Juridisch Loket.",
    "beeld": "⚖️"
   },
   {
+   "id": "toeslagen",
    "v": "Welke toeslagen kunt u bij de Belastingdienst aanvragen?",
    "a": "Zorgtoeslag, huurtoeslag en kinderopvangtoeslag.",
    "en": "Which allowances can you apply for at the tax office? Care, rent and childcare allowance.",
    "beeld": "💶"
   },
   {
+   "id": "autoverzekering-wa",
    "v": "Welke verzekering is verplicht als u een auto hebt?",
    "a": "Een autoverzekering (WA).",
    "en": "Which insurance is mandatory when you own a car? Third-party car insurance (WA).",
@@ -408,96 +418,112 @@
  "meer": {
   "weetjes": [
    {
+    "id": "inschrijven-brp",
     "v": "Waar moet iedereen die in Nederland woont zich inschrijven?",
     "a": "Bij de gemeente, in de BRP. Daar krijgt u ook uw burgerservicenummer.",
     "en": "Where must everyone living in the Netherlands register? At the municipality (BRP); you also get your BSN there.",
     "beeld": "🏛️"
    },
    {
+    "id": "veranderingen-melden",
     "v": "Welke veranderingen meldt u nog meer bij de gemeente?",
     "a": "Een scheiding, en als iemand in uw gezin is overleden.",
     "en": "What else do you report to the municipality? A divorce and a death in the family.",
     "beeld": "📣"
    },
    {
+    "id": "paspoort-geldig",
     "v": "Hoe lang is een paspoort of een identiteitskaart geldig?",
     "a": "Voor volwassenen 10 jaar, voor kinderen tot 18 jaar 5 jaar.",
     "en": "How long is a passport or ID card valid? 10 years for adults, 5 years under 18.",
     "beeld": "🪪"
    },
    {
+    "id": "paspoort-id-rijbewijs",
     "v": "Wat is het verschil tussen een paspoort, een identiteitskaart en een rijbewijs?",
     "a": "Met een paspoort reist u naar alle landen, met een identiteitskaart alleen in Europa. Met een rijbewijs kunt u niet reizen, maar het is wel een identiteitsbewijs.",
     "en": "Passport: all countries. ID card: Europe only. Driving licence: not for travel, but valid ID.",
     "beeld": "✈️"
    },
    {
+    "id": "geen-id-boete",
     "v": "Wat kan er gebeuren als u aan de politie geen identiteitsbewijs kunt laten zien?",
     "a": "U kunt een boete krijgen.",
     "en": "No ID to show the police: you can be fined.",
     "beeld": "👮"
    },
    {
+    "id": "meld-misdaad-anoniem",
     "v": "U wilt een misdaad melden, maar niet uw naam zeggen. Welk nummer belt u?",
     "a": "0800 - 7000: Meld Misdaad Anoniem.",
     "en": "Reporting a crime anonymously: call 0800-7000.",
     "beeld": "🕶️"
    },
    {
+    "id": "verblijfsvergunning",
     "v": "Is een verblijfsvergunning altijd tijdelijk?",
     "a": "Nee. Eerst is hij tijdelijk. Na vijf jaar wonen in Nederland kunt u een vergunning voor altijd aanvragen. Dat doet u bij de IND, niet bij de gemeente.",
     "en": "Is a residence permit always temporary? First yes; after five years you can apply for a permanent one, at the IND (not the municipality).",
     "beeld": "📄"
    },
    {
+    "id": "naturalisatie",
     "v": "Wat is nodig voor naturalisatie?",
     "a": "U woont meestal minstens vijf jaar in Nederland en u hebt het inburgeringsexamen gehaald. Soms moet u uw andere nationaliteit opgeven.",
     "en": "What is needed for naturalisation? Usually five years' residence and the integration exam; sometimes giving up your other nationality.",
     "beeld": "🇳🇱"
    },
    {
+    "id": "belastingaangifte",
     "v": "Wanneer doet u aangifte van uw inkomen bij de Belastingdienst?",
     "a": "Elk jaar tussen 1 maart en 1 mei, met DigiD.",
     "en": "When do you file your tax return? Every year between 1 March and 1 May, with DigiD.",
     "beeld": "📅"
    },
    {
+    "id": "btw",
     "v": "Wat is btw?",
     "a": "Belasting op wat u koopt. Op bijna alles wat u koopt zit 21% btw.",
     "en": "What is btw (VAT)? Tax on purchases; 21% on most things.",
     "beeld": "🧾"
    },
    {
+    "id": "gemeentebelastingen",
     "v": "Welke belastingen heeft de gemeente?",
     "a": "Belasting voor afval, voor uw huis en soms voor uw hond. Wie heel weinig verdient, kan kwijtschelding vragen.",
     "en": "Which municipal taxes are there? For waste, property and sometimes dogs; remission possible with a very low income.",
     "beeld": "🏛️"
    },
    {
+    "id": "sociaal-raadslieden",
     "v": "Wie helpt gratis met brieven, formulieren en bezwaar?",
     "a": "De sociaal raadslieden van de gemeente. Een advocaat is niet gratis; wie weinig verdient, betaalt minder.",
     "en": "Who helps for free with letters, forms and objections? The municipal social advisers. A lawyer costs money (less with a low income).",
     "beeld": "📝"
    },
    {
+    "id": "discriminatie-melden",
     "v": "Waar meldt u discriminatie?",
     "a": "Bij Discriminatie.nl of bij de politie.",
     "en": "Where do you report discrimination? At Discriminatie.nl or the police.",
     "beeld": "🚫"
    },
    {
+    "id": "bankpas-gestolen",
     "v": "Uw bankpas is gestolen. Wat doet u?",
     "a": "U laat de pas meteen blokkeren bij de bank en u doet aangifte bij de politie.",
     "en": "Bank card stolen: block it at once and report it to the police.",
     "beeld": "🔒"
    },
    {
+    "id": "schulden-hulp",
     "v": "Waar vraagt u hulp bij schulden?",
     "a": "Bij de gemeente. De voedselbank geeft gratis eten aan mensen met heel weinig geld.",
     "en": "Where do you get help with debts? At the municipality. The food bank gives free food to people with very little money.",
     "beeld": "🥫"
    },
    {
+    "id": "id-plicht-ov",
     "v": "Vanaf hoeveel jaar moet u in de bus of de trein een identiteitsbewijs laten zien?",
     "a": "De regel is: vanaf 14 jaar. In de bus en de trein geldt het al vanaf 12 jaar, als u geen geldig kaartje hebt.",
     "en": "ID in public transport: general rule from 14; in bus and train from 12 if you have no valid ticket.",

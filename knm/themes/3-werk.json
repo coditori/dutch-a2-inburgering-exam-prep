@@ -231,60 +231,70 @@
  ],
  "weetjes": [
   {
+   "id": "ww-aanvragen-uwv",
    "v": "Waar vraagt u een WW-uitkering aan?",
    "a": "Bij het UWV.",
    "en": "Where do you apply for unemployment benefit (WW)? At the UWV.",
    "beeld": "🏛️"
   },
   {
+   "id": "ww-uitkering",
    "v": "Wat is een WW-uitkering?",
    "a": "Geld voor mensen die werk hadden en nu werkloos zijn. U moet wel solliciteren.",
    "en": "What is WW? Money for people who had a job and are now unemployed. You must keep applying for jobs.",
    "beeld": "💶"
   },
   {
+   "id": "bijstand-gemeente",
    "v": "Waar vraagt u bijstand aan?",
    "a": "Bij de gemeente.",
    "en": "Where do you apply for social assistance? At the municipality.",
    "beeld": "🏛️"
   },
   {
+   "id": "aow",
    "v": "Wat is de AOW?",
    "a": "Geld van de overheid voor oudere mensen. In 2026 krijgt u het vanaf 67 jaar.",
    "en": "What is AOW? The state pension. In 2026 it starts at age 67.",
    "beeld": "👵"
   },
   {
+   "id": "bruto-netto",
    "v": "Wat is het verschil tussen bruto en netto loon?",
    "a": "Bruto is vóór de belasting. Netto krijgt u op uw rekening. Netto is minder.",
    "en": "Gross vs net pay? Gross is before tax; net is what you receive. Net is less.",
    "beeld": "💵"
   },
   {
+   "id": "kvk-inschrijven",
    "v": "Waar moet u zich inschrijven als u een eigen bedrijf begint?",
    "a": "Bij de Kamer van Koophandel (KvK).",
    "en": "Where must you register when you start your own business? At the Chamber of Commerce (KvK).",
    "beeld": "🏪"
   },
   {
+   "id": "idw-diploma",
    "v": "Waar kunt u een diploma uit een ander land laten controleren?",
    "a": "Bij IDW: Internationale Diplomawaardering.",
    "en": "Where can you have a foreign diploma evaluated? At IDW.",
    "beeld": "🎓"
   },
   {
+   "id": "uitzendbureau",
    "v": "Wat doet een uitzendbureau?",
    "a": "Het zoekt tijdelijk werk voor u bij verschillende bedrijven.",
    "en": "What does a temp agency do? It finds temporary work for you at various companies.",
    "beeld": "🔎"
   },
   {
+   "id": "gelijk-loon",
    "v": "Mag een werkgever een vrouw minder loon geven dan een man voor gelijk werk?",
    "a": "Nee. Dat is verboden.",
    "en": "May an employer pay a woman less than a man for equal work? No, that is forbidden.",
    "beeld": "⚖️"
   },
   {
+   "id": "loon-bij-ziekte",
    "v": "Wie betaalt uw loon als u ziek bent?",
    "a": "Uw werkgever. U krijgt ook loon als u ziek bent.",
    "en": "Who pays your wage when you are ill? Your employer keeps paying.",
@@ -406,90 +416,105 @@
  "meer": {
   "weetjes": [
    {
+    "id": "ww-binnen-een-week",
     "v": "Wanneer vraagt u een WW-uitkering aan?",
     "a": "Snel: uiterlijk één week na uw eerste dag zonder werk. Dat doet u online bij het UWV.",
     "en": "When do you apply for WW? Within one week after your first day without work, online at the UWV.",
     "beeld": "⏱️"
    },
    {
+    "id": "ww-voorwaarde",
     "v": "Krijgt iedereen zonder werk een WW-uitkering?",
     "a": "Nee. U moet eerst minstens 26 weken hebben gewerkt in de laatste 36 weken.",
     "en": "Does everyone without work get WW? No: you must have worked at least 26 of the last 36 weeks.",
     "beeld": "📆"
    },
    {
+    "id": "veranderingen-melden",
     "v": "U hebt een uitkering en er verandert iets: werk, inkomen, samenwonen of verhuizen. Wat doet u?",
     "a": "U meldt elke verandering: bij het UWV (WW) of bij de gemeente (bijstand).",
     "en": "On benefits and something changes? Report it: UWV for WW, municipality for bijstand.",
     "beeld": "📣"
    },
    {
+    "id": "niet-melden-boete",
     "v": "Wat gebeurt er als u een verandering niet meldt?",
     "a": "U krijgt een boete of een lagere uitkering. De uitkering kan ook stoppen.",
     "en": "Not reporting a change: a fine, lower benefit, or the benefit stops.",
     "beeld": "⚠️"
    },
    {
+    "id": "werk-accepteren",
     "v": "U hebt een uitkering en u krijgt werk aangeboden. Moet u dat accepteren?",
     "a": "Ja, ook als het niet het werk is dat u het liefst doet.",
     "en": "On benefits and offered a job: you must accept it, even if it is not your dream job.",
     "beeld": "🤝"
    },
    {
+    "id": "wia-uitkering",
     "v": "Welke uitkering is er voor mensen die lang ziek zijn en niet meer kunnen werken?",
     "a": "De WIA-uitkering van het UWV. Deze mensen zijn arbeidsongeschikt.",
     "en": "Which benefit for people who are long-term ill and cannot work? WIA, from the UWV.",
     "beeld": "🤕"
    },
    {
+    "id": "arbowet",
     "v": "Wat staat er in de Arbowet?",
     "a": "Regels voor veilig en gezond werken.",
     "en": "What is in the Arbowet? Rules for safe and healthy work.",
     "beeld": "🦺"
    },
    {
+    "id": "bruto-inhoudingen",
     "v": "Wat gaat er van uw bruto loon af?",
     "a": "Belasting en premies. De premies zijn voor de WW, de AOW en het pensioen.",
     "en": "What is deducted from gross pay? Tax and contributions (for WW, AOW and pension).",
     "beeld": "🧾"
    },
    {
+    "id": "hoog-loon-meer-belasting",
     "v": "Wie betaalt meer belasting: iemand met een hoog loon of iemand met een laag loon?",
     "a": "Iemand met een hoog loon.",
     "en": "Who pays more tax: high or low earners? High earners.",
     "beeld": "⚖️"
    },
    {
+    "id": "arbeidscontract",
     "v": "Wat staat er nog meer in het arbeidscontract?",
     "a": "Het vakantiegeld, de uren per week en de vrije dagen. Een hele werkweek is 36 tot 40 uur.",
     "en": "What else is in the contract? Holiday pay, hours per week, days off. A full week is 36-40 hours.",
     "beeld": "📝"
    },
    {
+    "id": "cao",
     "v": "Wie maakt de afspraken in de cao?",
     "a": "De vakbonden onderhandelen met de werkgevers. Elke sector heeft een eigen cao.",
     "en": "Who makes the cao? Unions negotiate with employers; each sector has its own.",
     "beeld": "✊"
    },
    {
+    "id": "re-integratie",
     "v": "Wat doet een re-integratiebedrijf?",
     "a": "Het helpt mensen die lang geen werk hebben om weer werk te vinden.",
     "en": "What does a reintegration company do? It helps long-term unemployed people back to work.",
     "beeld": "🔄"
    },
    {
+    "id": "evc-certificaat",
     "v": "Wat laat u zien met een EVC-certificaat?",
     "a": "Welke werkervaring u al hebt, ook zonder diploma.",
     "en": "What does an EVC certificate show? Your work experience, even without a diploma.",
     "beeld": "📜"
    },
    {
+    "id": "uitkering-eigen-bedrijf",
     "v": "U hebt een uitkering en u wilt een eigen bedrijf beginnen. Wat doet u eerst?",
     "a": "U vraagt toestemming aan het UWV of u meldt het bij de gemeente.",
     "en": "On benefits and starting a business: first ask the UWV for permission or report it to the municipality.",
     "beeld": "🏪"
    },
    {
+    "id": "zzp-ziek",
     "v": "Krijgt een zzp'er een uitkering als hij ziek is?",
     "a": "Nee. Daarvoor kan hij zelf een verzekering nemen (AOV).",
     "en": "Does a self-employed person get sick pay? No; he can take out his own insurance (AOV).",

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: weetjes herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=e4db5c2e">
-<script src="../shared/thema.js?v=e4db5c2e"></script>
-<link rel="stylesheet" href="knm.css?v=e4db5c2e">
+<link rel="stylesheet" href="../shared/app.css?v=4aa41a2f">
+<script src="../shared/thema.js?v=4aa41a2f"></script>
+<link rel="stylesheet" href="knm.css?v=4aa41a2f">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=e4db5c2e"></script>
-<script src="../shared/srs.js?v=e4db5c2e"></script>
-<script src="../shared/audio.js?v=e4db5c2e"></script>
-<script src="../shared/app.js?v=e4db5c2e"></script>
-<script src="../lezen/lezen.js?v=e4db5c2e"></script>
-<script src="knm.js?v=e4db5c2e"></script>
+<script src="../shared/woorden.js?v=4aa41a2f"></script>
+<script src="../shared/srs.js?v=4aa41a2f"></script>
+<script src="../shared/audio.js?v=4aa41a2f"></script>
+<script src="../shared/app.js?v=4aa41a2f"></script>
+<script src="../lezen/lezen.js?v=4aa41a2f"></script>
+<script src="knm.js?v=4aa41a2f"></script>
 <script>
 // Weetjes herhalen met Leitner-dozen: fout = morgen terug, goed = over 2, 4, 8, 16 dagen.
 (async () => {
@@ -35,15 +35,15 @@
   App.kop('Weetjes herhalen', 'index.html');
   const pagina = document.getElementById('pagina');
   const themas = await Lezen.json('themes/index.json');
+  KNM.Kaarten.ruim(themas); // kaarten van weetjes die er niet meer zijn: weg, vóór er iets geteld wordt
   const data = {};
   await Promise.all(themas.map(async (t) => { data[t.id] = await Lezen.json(`themes/${t.id}.json`); }));
-  // id: '<thema>:3' = weetje 4 van het thema, '<thema>:m3' = weetje 4 van "Meer weetjes"
+  // id: '<thema>:<id>' = het weetje met die id, in stap b (weetjes) of stap d (meer.weetjes) van het thema
   const kaart = (id) => {
-    const [t, i] = id.split(':');
-    if (!data[t]) return null;
-    const lijst = i[0] === 'm' ? ((data[t].meer || {}).weetjes || []) : data[t].weetjes;
-    const k = lijst[+i.replace('m', '')];
-    return k ? Object.assign({ id, thema: data[t].titel }, k) : null;
+    const i = id.indexOf(':'), t = id.slice(0, i), wid = id.slice(i + 1);
+    if (i < 0 || !Object.prototype.hasOwnProperty.call(data, t)) return null;
+    const k = [...(data[t].weetjes || []), ...((data[t].meer || {}).weetjes || [])].find((x) => x.id === wid);
+    return k ? Object.assign({}, k, { id, thema: data[t].titel }) : null;
   };
   let rij = [], goed = 0, gedaan = 0, echt = true;
 

@@ -1,5 +1,6 @@
 {
  "id": "D",
+ "versie": 2,
  "trede": 4,
  "na": "8-geschiedenis",
  "titel": "Toets D: zoals het echte examen",
@@ -387,20 +388,20 @@
     "Karim zelf.",
     "De school."
    ],
-   "w": "Kinderen tot 18 jaar zijn gratis verzekerd, ook voor de tandarts. Volwassenen betalen de tandarts zelf of nemen een extra verzekering.",
+   "w": "Kinderen tot 18 jaar zijn gratis verzekerd, ook voor de tandarts. Volwassenen betalen de controle bij de tandarts zelf of nemen een extra verzekering.",
    "beeld": "🦷",
    "foto": "A boy of about nine sits in a dentist's chair with his mouth open while a dentist in a mask checks his teeth."
   },
   {
    "thema": "gezondheid",
-   "sit": "Iris is zes maanden zwanger.",
-   "v": "Wie regelt de kraamhulp voor na de bevalling?",
+   "sit": "Iris is drie maanden zwanger.",
+   "v": "Wie regelt de kraamzorg voor na de bevalling?",
    "o": [
     "Iris zelf.",
     "De gemeente.",
     "Het ziekenhuis."
    ],
-   "w": "De kraamhulp helpt de eerste week na de bevalling thuis. Die regelt u zelf, op tijd vóór de bevalling.",
+   "w": "Na de bevalling helpt de kraamverzorgende thuis. De kraamzorg regelt u zelf, het liefst vóór week 16.",
    "beeld": "🤰",
    "foto": "A pregnant woman sits on a sofa with one hand on her belly, making a phone call."
   },

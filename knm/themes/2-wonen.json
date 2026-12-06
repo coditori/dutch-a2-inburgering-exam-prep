@@ -3,7 +3,7 @@
  "trede": 3,
  "titel": "Wonen",
  "titel_en": "Housing",
- "max_nieuw": 23,
+ "max_nieuw": 30,
  "namen": [
   "Daan",
   "Emma",
@@ -14,15 +14,17 @@
   "Tom",
   "Noor",
   "Peter",
-  "Mila",
   "Yusuf",
   "UWV",
   "Huurcommissie",
-  "NPO",
-  "RTL",
-  "SBS",
   "Tim",
-  "Lena"
+  "Omar",
+  "Fatima",
+  "Juridisch",
+  "Karim",
+  "AVP",
+  "OZB",
+  "WA"
  ],
  "woorden": [
   {
@@ -37,10 +39,10 @@
    ]
   },
   {
-   "nl": "de wachtlijst",
-   "en": "waiting list",
-   "beeld": "📋⏳",
-   "zin": "Voor een huurwoning staat u vaak lang op de {wachtlijst}.",
+   "nl": "de borg",
+   "en": "deposit (money you pay the landlord at the start)",
+   "beeld": "💰🔑",
+   "zin": "Aan het begin betaalt u een {borg}. Aan het einde krijgt u die terug.",
    "thema": "wonen"
   },
   {
@@ -100,17 +102,17 @@
    "thema": "wonen"
   },
   {
-   "nl": "de energie",
-   "en": "energy (gas and electricity)",
-   "beeld": "⚡",
-   "zin": "U sluit zelf een contract af voor {energie}.",
+   "nl": "de energieleverancier",
+   "en": "energy supplier (the company that sells you gas and electricity)",
+   "beeld": "⚡🏢",
+   "zin": "U kiest zelf een {energieleverancier} voor uw huis.",
    "thema": "wonen"
   },
   {
    "nl": "de meterstand",
    "en": "meter reading",
    "beeld": "🔢⚡",
-   "zin": "U geeft elk jaar de {meterstand} door aan het energiebedrijf.",
+   "zin": "Als u verhuist, geeft u de {meterstand} door.",
    "thema": "wonen"
   },
   {
@@ -154,165 +156,237 @@
    "meer": true
   },
   {
-   "nl": "de woonhuisverzekering",
-   "en": "building insurance (for home owners)",
+   "nl": "de opstalverzekering",
+   "en": "building insurance (for the house itself)",
    "beeld": "🏠🛡️",
-   "zin": "Een {woonhuisverzekering} is voor mensen met een koophuis.",
+   "zin": "Een {opstalverzekering} betaalt schade aan het huis zelf, ook bij brand.",
    "thema": "wonen",
    "meer": true
   },
   {
-   "nl": "de zender",
-   "en": "(TV / radio) channel",
-   "beeld": "📺",
-   "zin": "NPO 1 is een {zender} van de overheid.",
+   "nl": "variabel",
+   "en": "variable (the price can change)",
+   "beeld": "📈",
+   "zin": "Bij een {variabel} contract kan de prijs veranderen.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "het blikje",
+   "en": "can (of a drink)",
+   "beeld": "🥫",
+   "zin": "Op een {blikje} met drinken zit ook statiegeld.",
    "thema": "wonen",
    "vormen": [
-    "zenders"
+    "blikjes"
    ],
    "meer": true
   },
   {
-   "nl": "het beltegoed",
-   "en": "prepaid phone credit",
-   "beeld": "📱💶",
-   "zin": "Met {beltegoed} betaalt u eerst en belt u daarna.",
-   "thema": "wonen",
-   "meer": true
-  },
-  {
-   "nl": "het gas",
-   "en": "gas",
-   "beeld": "🔥",
-   "zin": "Wij koken op {gas}.",
-   "thema": "wonen",
-   "meer": true
-  },
-  {
-   "nl": "chemisch",
-   "en": "chemical",
-   "beeld": "☣️",
-   "zin": "Klein {chemisch} afval mag niet bij het andere afval.",
-   "thema": "wonen",
-   "meer": true
-  },
-  {
-   "nl": "de lamp",
-   "en": "lamp",
-   "beeld": "💡",
-   "zin": "De {lamp} in de keuken is kapot.",
+   "nl": "de huurverhoging",
+   "en": "rent increase",
+   "beeld": "🏠📈",
+   "zin": "In een sociale huurwoning komt de {huurverhoging} meestal op 1 juli.",
    "thema": "wonen",
    "vormen": [
-    "lampen"
+    "huurverhogingen"
    ],
+   "meer": true
+  },
+  {
+   "nl": "het onderhoud",
+   "en": "maintenance",
+   "beeld": "🛠️",
+   "zin": "Het grote {onderhoud} van een huurwoning is voor de verhuurder.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "het bod",
+   "en": "offer (the price you want to pay for a house)",
+   "beeld": "🏡💬",
+   "zin": "Zij doen een {bod} op het huis.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "het riool",
+   "en": "sewer",
+   "beeld": "🚰⬇️",
+   "zin": "Het water uit de keuken en de badkamer gaat naar het {riool}.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "de brommer",
+   "en": "moped (scooter up to 45 km per hour)",
+   "beeld": "🛵",
+   "zin": "Karim gaat met de {brommer} naar zijn werk.",
+   "thema": "wonen",
+   "vormen": [
+    "brommers"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de motorrijtuigenbelasting",
+   "en": "road tax (for a car)",
+   "beeld": "🚗💶",
+   "zin": "Voor een auto betaalt u {motorrijtuigenbelasting}.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "de WA-verzekering",
+   "en": "third-party insurance (compulsory for a car or a moped)",
+   "beeld": "🚗🛡️",
+   "zin": "Voor een auto moet u een {WA-verzekering} hebben.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "het grofvuil",
+   "en": "bulky waste (old furniture and other big things)",
+   "beeld": "🛋️🗑️",
+   "zin": "Een oude kast is {grofvuil}.",
+   "thema": "wonen",
+   "meer": true
+  },
+  {
+   "nl": "de milieustraat",
+   "en": "municipal recycling centre",
+   "beeld": "🏭♻️",
+   "zin": "Chemisch afval brengt u naar de {milieustraat}.",
+   "thema": "wonen",
+   "vormen": [
+    "milieustraten"
+   ],
+   "meer": true
+  },
+  {
+   "nl": "de jaarafrekening",
+   "en": "annual bill (pay extra or get money back)",
+   "beeld": "🧾",
+   "zin": "Met de {jaarafrekening} krijgt Sara geld terug.",
+   "thema": "wonen",
    "meer": true
   }
  ],
  "weetjes": [
   {
+   "id": "woningcorporatie",
    "v": "Waar schrijft u zich in voor een sociale huurwoning?",
-   "a": "Bij een woningcorporatie.",
-   "en": "Where do you register for social housing? At a housing association.",
+   "a": "Bij een woningcorporatie. Daarna reageert u zelf op woningen op de website.",
+   "en": "Where do you register for social housing? At a housing association. Then you react to homes on the website yourself.",
    "beeld": "🏘️"
   },
   {
-   "v": "Wie kan huurtoeslag krijgen?",
-   "a": "Mensen die weinig verdienen en een woning huren. U vraagt het aan bij de Belastingdienst.",
-   "en": "Who can get rent allowance? People with a low income who rent. You apply at the tax office.",
-   "beeld": "💶"
+   "id": "sociale-of-vrije-huur",
+   "v": "Wat is het verschil tussen een sociale huurwoning en een woning in de vrije sector?",
+   "a": "Voor een sociale huurwoning mag uw inkomen niet te hoog zijn. De huur mag daar ook niet te hoog zijn. In de vrije sector is de huur vrij en vaak hoger.",
+   "en": "What is the difference between social housing and a home in the private sector? For social housing your income may not be too high, and the rent may not be too high either. In the private sector the rent is free and often higher.",
+   "beeld": "🏘️"
   },
   {
-   "v": "Wie regelt het contract voor energie in uw woning?",
-   "a": "U zelf. U kiest zelf een energiebedrijf.",
-   "en": "Who arranges the energy contract for your home? You do; you choose the company.",
-   "beeld": "⚡"
-  },
-  {
-   "v": "Wat doet u als er in uw straat geen energie is?",
-   "a": "U belt het storingsnummer: 0800 - 9009. Dat is gratis.",
-   "en": "What do you do in a power or gas outage? Call the national outage number 0800-9009 (free).",
-   "beeld": "🔌"
-  },
-  {
-   "v": "Waar brengt u oud glas naartoe?",
-   "a": "Naar de container voor glas. Niet bij het andere afval.",
-   "en": "Where does old glass go? In the glass container, not with other waste.",
-   "beeld": "🍾"
-  },
-  {
-   "v": "Moet u de gemeente vertellen dat u verhuist?",
-   "a": "Ja. U geeft uw nieuwe adres door, uiterlijk vijf dagen na de dag dat u verhuist.",
-   "en": "Must you tell the municipality that you move? Yes, at the latest five days after moving.",
-   "beeld": "🚚"
-  },
-  {
-   "v": "Wat is een hypotheek?",
-   "a": "Geld dat u van de bank leent om een huis te kopen.",
-   "en": "What is a mortgage? Money you borrow from the bank to buy a house.",
-   "beeld": "🏦"
-  },
-  {
-   "v": "Waarvoor is een aansprakelijkheidsverzekering?",
-   "a": "Als u iets van iemand anders kapot maakt, betaalt deze verzekering.",
-   "en": "What is liability insurance for? It pays when you damage something of someone else.",
-   "beeld": "🛡️"
-  },
-  {
+   "id": "huurcontract",
    "v": "Wat staat er in een huurcontract?",
-   "a": "De huur, de opzegtermijn en de regels van de woning.",
-   "en": "What is in a rental contract? The rent, the notice period and the rules.",
+   "a": "De huur, de servicekosten, de borg, de opzegtermijn en de regels van de woning.",
+   "en": "What is in a rental contract? The rent, the service charges, the deposit, the notice period and the rules of the home.",
    "beeld": "📄"
   },
   {
-   "v": "Wat krijgt u als u plastic flessen terugbrengt naar de supermarkt?",
-   "a": "Statiegeld.",
-   "en": "What do you get when you return plastic bottles to the supermarket? The deposit.",
-   "beeld": "♻️"
+   "id": "borg",
+   "v": "Hoe hoog mag de borg voor een huurwoning zijn?",
+   "a": "Hoogstens 2 maanden huur, zonder de servicekosten. Stopt het contract? Dan krijgt u de borg binnen 14 dagen terug.",
+   "en": "How high may the deposit for a rented home be? At most 2 months of rent, without the service charges. When the contract ends, you get the deposit back within 14 days.",
+   "beeld": "💰"
+  },
+  {
+   "id": "huurtoeslag",
+   "v": "Wie kan huurtoeslag krijgen?",
+   "a": "Mensen die weinig verdienen en een woning huren. U vraagt het aan bij Dienst Toeslagen (vroeger: de Belastingdienst).",
+   "en": "Who can get rent allowance? People with a low income who rent. You apply at the Benefits Office (Dienst Toeslagen, formerly the tax office).",
+   "beeld": "💶"
+  },
+  {
+   "id": "huurcommissie",
+   "v": "U huurt een sociale huurwoning. De huur is te hoog of de verhuurder repareert niets. Wie helpt?",
+   "a": "Eerst schrijft u een brief aan de verhuurder. Komt u er samen niet uit? Dan gaat u naar de Huurcommissie. Die helpt bij de huur, de huurverhoging, de servicekosten en het onderhoud.",
+   "en": "You rent social housing. The rent is too high or the landlord does not repair anything. Who helps? First write a letter to the landlord. If you do not agree, go to the Rent Tribunal (Huurcommissie). It helps with the rent, the rent increase, the service charges and the maintenance.",
+   "beeld": "⚖️"
+  },
+  {
+   "id": "verhuizing-melden",
+   "v": "Moet u de gemeente vertellen dat u verhuist?",
+   "a": "Ja. U geeft uw nieuwe adres door, uiterlijk 5 dagen na de dag dat u verhuist. Dat moet ook als u gaat samenwonen.",
+   "en": "Must you tell the municipality that you move? Yes: give your new address at the latest 5 days after moving. You must also do this when you start living together.",
+   "beeld": "🚚"
+  },
+  {
+   "id": "woonhuisverzekering",
+   "v": "Voor wie is een opstalverzekering?",
+   "a": "Voor mensen met een koophuis. Een ander woord is woonhuisverzekering. De verzekering betaalt schade aan het huis zelf, door brand of water. De wet zegt niet dat het moet. Maar met een hypotheek wil de bank het bijna altijd. Voor alles in uw huis is er de inboedelverzekering.",
+   "en": "Who is building insurance (opstalverzekering, also called woonhuisverzekering) for? For people who own their house. It pays for damage to the house itself, by fire or water. The law does not require it, but with a mortgage the bank almost always does. For everything inside your house there is home contents insurance.",
+   "beeld": "🏠"
+  },
+  {
+   "id": "aansprakelijkheidsverzekering",
+   "v": "Waarvoor is een aansprakelijkheidsverzekering (AVP)?",
+   "a": "Maakt u schade bij een ander, aan iets of aan iemand? Dan betaalt deze verzekering. De verzekering is niet verplicht.",
+   "en": "What is liability insurance (AVP) for? It pays when you cause damage to someone else, to their things or to them. It is not compulsory.",
+   "beeld": "🛡️"
+  },
+  {
+   "id": "energiecontract",
+   "v": "Wie regelt het contract voor energie in uw woning?",
+   "a": "U zelf. U kiest zelf een energieleverancier (een energiebedrijf).",
+   "en": "Who arranges the energy contract for your home? You do: you choose an energy supplier yourself.",
+   "beeld": "⚡"
   }
  ],
  "situaties": [
   {
-   "sit": "Daan zoekt een goedkope huurwoning.",
-   "v": "Waar schrijft hij zich in?",
+   "sit": "Daan mag een sociale huurwoning bekijken. Hij wil de woning graag huren.",
+   "v": "Wat moet hij tekenen?",
    "o": [
-    "Bij een woningcorporatie.",
-    "Bij een makelaar.",
-    "Bij de gemeente."
+    "Het huurcontract.",
+    "Een koopcontract.",
+    "Een hypotheek bij de bank."
    ],
-   "w": "Sociale huurwoningen zijn van woningcorporaties. Daar schrijft u zich in.",
+   "w": "Voor een huurwoning tekent u een huurcontract met de verhuurder. Een koopcontract en een hypotheek zijn voor een koophuis.",
    "beeld": "🏘️"
   },
   {
    "sit": "Emma en Bas willen een huis kopen.",
-   "v": "Wie helpt bij het zoeken en kopen?",
+   "v": "Wie helpt bij het zoeken naar een huis?",
    "o": [
     "Een makelaar.",
     "De woningcorporatie.",
     "De notaris."
    ],
-   "w": "Een makelaar helpt bij het kopen en verkopen van huizen.",
+   "w": "Een makelaar helpt bij het zoeken en kopen van een huis. Een makelaar kost geld: u kiest zelf of u er een neemt.",
    "beeld": "🏠"
   },
   {
-   "sit": "Lisa verhuist naar een andere stad.",
+   "sit": "Lisa gaat twee jaar in het buitenland wonen.",
    "v": "Wat moet zij doen?",
    "o": [
-    "Haar nieuwe adres doorgeven aan de gemeente.",
-    "Niets: de verhuurder geeft het door aan de gemeente.",
-    "Haar nieuwe adres doorgeven aan de Belastingdienst."
+    "Haar vertrek melden bij de gemeente.",
+    "Niets: de verhuurder meldt het.",
+    "Haar vertrek melden bij de politie."
    ],
-   "w": "Een nieuw adres geeft u zelf door aan de gemeente waar u gaat wonen.",
-   "beeld": "🚚"
+   "w": "Woont u langer dan 8 maanden in het buitenland? Dan meldt u dat bij de gemeente, vanaf 5 dagen voor u vertrekt.",
+   "beeld": "✈️"
   },
   {
    "sit": "Ali huurt een woning. Hij verdient weinig en de huur is te duur.",
    "v": "Wat kan hij aanvragen?",
    "o": [
-    "Huurtoeslag bij de Belastingdienst.",
+    "Huurtoeslag bij Dienst Toeslagen.",
     "Huurtoeslag bij de gemeente.",
     "Huurtoeslag bij de woningcorporatie."
    ],
-   "w": "Huurtoeslag is geld van de overheid voor huurders die weinig verdienen.",
+   "w": "Huurtoeslag is geld van de overheid voor huurders die weinig verdienen. U vraagt het aan bij Dienst Toeslagen.",
    "beeld": "💶"
   },
   {
@@ -332,7 +406,7 @@
    "o": [
     "De verhuurder.",
     "Tom zelf: de huurder betaalt alle reparaties.",
-    "Het energiebedrijf."
+    "De energieleverancier."
    ],
    "w": "Grote reparaties zijn voor de verhuurder. Meld het bij de verhuurder of de woningcorporatie.",
    "beeld": "🔧"
@@ -345,7 +419,7 @@
     "De sleutel in de brievenbus doen en weggaan.",
     "Stoppen met het betalen van de huur."
    ],
-   "w": "U zegt de huur op met een brief. Tijdens de opzegtermijn betaalt u nog huur.",
+   "w": "U zegt de huur op met een brief. De opzegtermijn staat in het contract, meestal 1 maand. Tot die tijd betaalt u nog huur.",
    "beeld": "📆"
   },
   {
@@ -356,19 +430,19 @@
     "De politie bellen.",
     "De woningcorporatie bellen."
    ],
-   "w": "Eerst zelf praten. Helpt dat niet? Ga dan naar de woningcorporatie of de politie.",
+   "w": "Eerst zelf met de buren praten. Helpt dat niet? Ga dan naar de verhuurder, de gemeente of de politie. Een huurder betaalt de huur op tijd en geeft geen overlast.",
    "beeld": "🔊"
   },
   {
-   "sit": "Mila heeft veel oud papier.",
-   "v": "Waar doet zij dat?",
+   "sit": "Karim koopt een brommer. De brommer rijdt hoogstens 45 kilometer per uur.",
+   "v": "Wat is verplicht voor zijn brommer?",
    "o": [
-    "In de container voor papier.",
-    "Bij het gft-afval.",
-    "In de container voor glas."
+    "Een WA-verzekering.",
+    "Motorrijtuigenbelasting.",
+    "Een opstalverzekering."
    ],
-   "w": "Papier, glas, plastic en gft-afval gaan elk in een eigen container.",
-   "beeld": "📦"
+   "w": "Voor een brommer is een WA-verzekering verplicht. Motorrijtuigenbelasting betaalt u niet voor een brommer tot 45 kilometer per uur.",
+   "beeld": "🛵"
   },
   {
    "sit": "Het kind van Yusuf maakt bij de buren een raam kapot.",
@@ -385,94 +459,179 @@
  "meer": {
   "weetjes": [
    {
+    "id": "inschrijfgeld-corporatie",
+    "v": "Kost inschrijven bij een woningcorporatie geld?",
+    "a": "Vaak wel. Het bedrag is niet in elke plaats gelijk. Schrijf u op tijd in: wie het langst ingeschreven staat, krijgt meestal de woning.",
+    "en": "Does registering with a housing association cost money? Often it does; the amount is not the same in every place. Register early: the person who has been registered longest usually gets the home.",
+    "beeld": "📋"
+   },
+   {
+    "id": "huurverhoging-1-juli",
+    "v": "Wanneer wordt de huur van een sociale huurwoning meestal hoger?",
+    "a": "Op 1 juli. De huur mag niet te veel stijgen: daar zijn regels voor. In de vrije sector staat in het contract wanneer de huur hoger wordt.",
+    "en": "When does the rent of social housing usually go up? On 1 July. It may not rise too much: there are rules for that. In the private sector the contract says when the rent goes up.",
+    "beeld": "📅"
+   },
+   {
+    "id": "verhuurder-plichten",
+    "v": "Wat moet de verhuurder doen?",
+    "a": "Hij zorgt voor het onderhoud van de woning. Discriminatie van huurders mag niet: de gemeente kan de verhuurder dan een boete geven.",
+    "en": "What must the landlord do? He takes care of the maintenance of the home. Discriminating against tenants is not allowed: the municipality can then give the landlord a fine.",
+    "beeld": "🔑"
+   },
+   {
+    "id": "kleine-reparatie-huurder",
     "v": "Wie betaalt een nieuwe lamp of een andere kleine reparatie in een huurwoning?",
     "a": "De huurder zelf. Grote reparaties zijn voor de verhuurder.",
     "en": "Who pays small repairs in a rented home? The tenant. Big repairs are for the landlord.",
     "beeld": "💡"
    },
    {
-    "v": "U zet het afval op een andere dag buiten dan de dag van het ophalen. Wat kan er gebeuren?",
-    "a": "U kunt een boete krijgen van de gemeente.",
-    "en": "Putting rubbish out on the wrong day: you can get a fine from the municipality.",
-    "beeld": "🗑️"
+    "id": "hypotheek",
+    "v": "Wat is een hypotheek?",
+    "a": "Geld dat u van de bank leent om een huis te kopen. De bank wil meestal dat u vast werk of een vast inkomen heeft.",
+    "en": "What is a mortgage? Money you borrow from the bank to buy a house. The bank usually wants you to have a steady job or a steady income.",
+    "beeld": "🏦"
    },
    {
-    "v": "Mag klein chemisch afval bij het andere afval?",
-    "a": "Nee. U brengt het zelf naar een plaats van de gemeente of terug naar de winkel.",
-    "en": "May small chemical waste go with other waste? No: take it to the municipal collection point or back to the shop.",
-    "beeld": "☣️"
+    "id": "koopcontract-bedenktijd",
+    "v": "U wilt een huis kopen. Hoe gaat dat?",
+    "a": "U doet een bod. Zijn u en de verkoper het eens over de prijs? Dan tekent u het koopcontract. Daarna heeft u 3 dagen bedenktijd. Bij de notaris tekent u de laatste papieren: dan is het huis van u.",
+    "en": "You want to buy a house. How does it work? You make an offer. When you and the seller agree on the price, you sign the purchase contract. Then you have 3 days to change your mind. At the notary you sign the transfer deed: then the house is yours.",
+    "beeld": "🏡"
    },
    {
-    "v": "Moet iedereen belasting betalen aan de gemeente voor het ophalen van afval?",
-    "a": "Ja. Wie heel weinig verdient, kan kwijtschelding vragen: dan hoeft u niet te betalen.",
-    "en": "Must everyone pay municipal waste tax? Yes; with a very low income you can ask for remission.",
-    "beeld": "🏛️"
-   },
-   {
-    "v": "Wat gebeurt er als u de rekening voor energie niet betaalt?",
-    "a": "Eerst krijgt u een brief. Betaalt u dan nog niet? Dan kan het energiebedrijf de energie afsluiten.",
-    "en": "Not paying the energy bill: first a warning letter, then the supplier can cut you off.",
-    "beeld": "⚡"
-   },
-   {
-    "v": "Wat is het termijnbedrag?",
-    "a": "Het bedrag dat u elke maand voor energie betaalt.",
-    "en": "What is the 'termijnbedrag'? The amount you pay each month for energy.",
-    "beeld": "💶"
-   },
-   {
-    "v": "Er komt gas uit de verwarming of in de keuken. Wat doet u?",
-    "a": "Doe de hoofdkraan dicht, zet de ramen open en bel het storingsnummer: 0800 - 9009.",
-    "en": "A gas leak: close the main tap, open windows and call 0800-9009.",
-    "beeld": "🔥"
-   },
-   {
-    "v": "Voor wie is een woonhuisverzekering?",
-    "a": "Voor mensen met een koophuis. De verzekering betaalt als het huis kapot gaat door brand of water.",
-    "en": "Who needs building insurance? Home owners; it pays for damage to the house by fire or water.",
-    "beeld": "🏠"
-   },
-   {
+    "id": "hypotheekrente-belasting",
     "v": "Mensen met een hypotheek betalen rente aan de bank. Wat betekent dat voor de belasting?",
     "a": "Zij betalen dan minder belasting.",
     "en": "Mortgage interest: home owners may deduct it and pay less tax.",
     "beeld": "🏦"
    },
    {
-    "v": "Wie helpt als de huur te duur is of de verhuurder niets repareert?",
-    "a": "De Huurcommissie.",
-    "en": "Who helps when the rent is too high or the landlord does not repair? The Rent Tribunal (Huurcommissie).",
-    "beeld": "⚖️"
+    "id": "ozb-eigenaar",
+    "v": "Wie betaalt de OZB voor een huis?",
+    "a": "Wie het huis heeft gekocht. Een huurder betaalt geen OZB. De gemeente vraagt ook belasting voor het riool, het afval, parkeren en een hond. Elke gemeente kiest zelf hoeveel.",
+    "en": "Who pays the property tax (OZB) on a home? The person who bought the house; a tenant pays no OZB. The municipality also has taxes for the sewer, waste, parking and a dog. Each municipality decides how much.",
+    "beeld": "🏛️"
    },
    {
-    "v": "Kost inschrijven bij een woningcorporatie geld?",
-    "a": "Vaak wel. U betaalt een klein bedrag en u moet elk jaar weer betalen om op de wachtlijst te blijven.",
-    "en": "Does registering with a housing association cost money? Often a small yearly fee to stay on the waiting list.",
-    "beeld": "📋"
+    "id": "afvalbelasting",
+    "v": "Moet iedereen belasting betalen aan de gemeente voor het ophalen van afval?",
+    "a": "Ja, wie in het huis woont, ook een huurder. Wie heel weinig verdient, kan kwijtschelding vragen: dan hoeft u niet te betalen.",
+    "en": "Must everyone pay the municipal tax for waste collection? Yes, whoever lives in the home, also a tenant. With a very low income you can ask for remission: then you do not have to pay.",
+    "beeld": "🏛️"
    },
    {
-    "v": "Wat geeft u door als u verhuist?",
-    "a": "De meterstanden van gas en water en van de andere energie.",
-    "en": "What do you report when you move? The meter readings of gas, water and electricity.",
-    "beeld": "🔢"
+    "id": "wa-verplicht",
+    "v": "Welke verzekering moet u hebben voor een auto of een brommer?",
+    "a": "Een WA-verzekering: die is verplicht. Motorrijtuigenbelasting betaalt u voor een auto, niet voor een brommer tot 45 kilometer per uur.",
+    "en": "Which insurance must you have for a car or a moped? Third-party insurance (WA): it is compulsory. Road tax (motorrijtuigenbelasting) you pay for a car, not for a moped up to 45 kilometres per hour.",
+    "beeld": "🛵"
    },
    {
-    "v": "Mag u naar een ander energiebedrijf gaan?",
-    "a": "Ja. U kiest zelf. Er zijn contracten met een vaste prijs en contracten met een prijs die kan veranderen.",
-    "en": "May you switch energy supplier? Yes. There are fixed-price and variable-price contracts.",
+    "id": "storingsnummer",
+    "v": "Wat doet u als er in uw straat geen energie is?",
+    "a": "U belt het storingsnummer: 0800 - 9009. Dat is gratis, dag en nacht.",
+    "en": "What do you do when there is no energy in your street? Call the national outage number 0800-9009: free, day and night.",
+    "beeld": "🔌"
+   },
+   {
+    "id": "gaslek",
+    "v": "Er komt gas uit de verwarming of in de keuken. Wat doet u?",
+    "a": "Doe de hoofdkraan dicht, zet de ramen en deuren open en bel het storingsnummer: 0800 - 9009. Ga dan naar buiten.",
+    "en": "A gas leak: close the main tap, open the windows and doors and call 0800-9009. Then go outside.",
+    "beeld": "🔥"
+   },
+   {
+    "id": "energiebedrijf-wisselen",
+    "v": "Mag u naar een andere energieleverancier gaan?",
+    "a": "Ja. Een vast contract is voor een vaste tijd, vaak 1, 2 of 3 jaar. Een variabel contract kunt u altijd stoppen, zonder boete. De opzegtermijn is hoogstens 1 maand.",
+    "en": "May you switch to another energy supplier? Yes. A fixed contract is for a fixed time, often 1, 2 or 3 years. A variable contract you can stop at any time, without a fine. The notice period is at most 1 month.",
     "beeld": "🔁"
    },
    {
-    "v": "Wie betaalt de zenders NPO 1, 2 en 3?",
-    "a": "De overheid. RTL en SBS zijn zenders van bedrijven: zij krijgen geen geld van de overheid.",
-    "en": "Who pays for NPO 1, 2 and 3? The government (public channels). RTL and SBS are commercial.",
-    "beeld": "📺"
+    "id": "energie-afgesloten",
+    "v": "Wat gebeurt er als u de rekening voor energie niet betaalt?",
+    "a": "Eerst krijgt u brieven dat u moet betalen. U kunt ook vragen om in delen te betalen. Betaalt u dan nog niet? Dan kan de energie worden afgesloten.",
+    "en": "Not paying the energy bill: first you get letters that you must pay. You can also ask to pay in parts. If you still do not pay, the energy can be cut off.",
+    "beeld": "⚡"
    },
    {
-    "v": "Hoe kunt u betalen voor uw mobiele telefoon?",
-    "a": "Met beltegoed: u betaalt eerst en belt daarna. Of met een contract: u betaalt elke maand.",
-    "en": "Paying for a mobile phone: prepaid credit, or a monthly contract.",
-    "beeld": "📱"
+    "id": "jaarafrekening",
+    "v": "Wat is de jaarafrekening voor energie?",
+    "a": "Eén keer per jaar kijkt de energieleverancier hoeveel energie u gebruikt heeft. U betaalt extra of u krijgt geld terug. Daarna betaalt u een nieuw maandbedrag.",
+    "en": "What is the annual energy bill? Once a year the energy supplier looks at how much energy you used. You pay extra or you get money back. Then you pay a new monthly amount.",
+    "beeld": "🧾"
+   },
+   {
+    "id": "meterstanden-verhuizing",
+    "v": "Wat geeft u door als u verhuist?",
+    "a": "De meterstanden van gas, water en de andere energie. U geeft ze door voor uw oude en uw nieuwe huis.",
+    "en": "What do you report when you move? The meter readings of gas, water and electricity, for your old and your new home.",
+    "beeld": "🔢"
+   },
+   {
+    "id": "cv-ketel-onderhoud",
+    "v": "U heeft een koophuis. Wie zorgt voor het onderhoud van de verwarming?",
+    "a": "U zelf. Met een onderhoudscontract komt er op tijd een monteur. In een huurwoning doet de verhuurder het grote onderhoud.",
+    "en": "You own your house. Who takes care of the maintenance of the heating? You do. With a maintenance contract a technician comes on time. In a rented home the landlord does the big maintenance.",
+    "beeld": "🔥"
+   },
+   {
+    "id": "drinkwaterbedrijf",
+    "v": "Van wie krijgt u water in huis?",
+    "a": "Van het bedrijf voor drinkwater bij u in de buurt. Uw adres bepaalt welk bedrijf dat is. Verhuist u? Geef het door aan dat bedrijf.",
+    "en": "Who gives you water at home? The drinking water company of your area. Your address decides which company it is. When you move, tell that company.",
+    "beeld": "🚰"
+   },
+   {
+    "id": "internet-provider",
+    "v": "Hoe krijgt u internet, tv en telefoon in huis?",
+    "a": "U kiest zelf een bedrijf en sluit een contract af. U betaalt elke maand.",
+    "en": "How do you get internet, TV and phone at home? You choose a company yourself and take a subscription. You pay every month.",
+    "beeld": "📶"
+   },
+   {
+    "id": "afval-scheiden",
+    "v": "In welke containers doet u uw afval?",
+    "a": "Gft-afval, papier, glas en plastic gaan elk in een eigen container. Oude kleding en schoenen gaan in de container voor kleding, ook als ze kapot zijn. Ze moeten wel schoon zijn. Wat overblijft, gaat bij het andere afval.",
+    "en": "Which containers do you put your waste in? Organic waste, paper, glass and plastic each go in their own container. Old clothes and shoes go in the clothes container, also when they are torn, but they must be clean. What is left goes with the other waste.",
+    "beeld": "♻️"
+   },
+   {
+    "id": "glas-container",
+    "v": "Waar brengt u oud glas naartoe?",
+    "a": "Naar de container voor glas. Niet bij het andere afval.",
+    "en": "Where does old glass go? In the glass container, not with other waste.",
+    "beeld": "🍾"
+   },
+   {
+    "id": "statiegeld",
+    "v": "U brengt plastic flessen en blikjes terug naar de winkel. Wat krijgt u?",
+    "a": "Statiegeld. U doet de flessen en blikjes in de automaat in de winkel.",
+    "en": "You return plastic bottles and cans to the shop. What do you get? The deposit (statiegeld). You put the bottles and cans in a machine in the shop.",
+    "beeld": "♻️"
+   },
+   {
+    "id": "chemisch-afval",
+    "v": "Mag klein chemisch afval bij het andere afval?",
+    "a": "Nee. U brengt het naar de milieustraat van de gemeente. Soms kunt u het ook terugbrengen naar de winkel.",
+    "en": "May small chemical waste go with other waste? No: take it to the municipal recycling centre (milieustraat). Sometimes you can also take it back to the shop.",
+    "beeld": "☣️"
+   },
+   {
+    "id": "grofvuil",
+    "v": "Wat doet u met een oude kast?",
+    "a": "Dat is grofvuil. U maakt een afspraak met de gemeente: dan halen zij het op. Of u brengt het zelf naar de milieustraat.",
+    "en": "What do you do with an old cupboard? It is bulky waste (grofvuil). Make an appointment with the municipality to have it collected, or take it to the recycling centre (milieustraat) yourself.",
+    "beeld": "🛋️"
+   },
+   {
+    "id": "afval-verkeerde-dag",
+    "v": "U zet het afval op een andere dag buiten dan de dag van het ophalen. Wat kan er gebeuren?",
+    "a": "U kunt een boete krijgen van de gemeente. Op de website van de gemeente ziet u wanneer het afval wordt opgehaald.",
+    "en": "Putting rubbish out on the wrong day: you can get a fine from the municipality. The municipality's website shows when the rubbish is collected.",
+    "beeld": "🗑️"
    }
   ],
   "situaties": [
@@ -499,26 +658,37 @@
     "beeld": "🏛️"
    },
    {
-    "sit": "Lena denkt dat zij te veel huur betaalt. Praten met de verhuurder helpt niet.",
-    "v": "Waar kan zij naartoe?",
-    "o": [
-     "Naar de Huurcommissie.",
-     "Naar de notaris.",
-     "Naar de Belastingdienst."
-    ],
-    "w": "De Huurcommissie kijkt of de huur klopt.",
-    "beeld": "⚖️"
-   },
-   {
     "sit": "Bas heeft de rekening voor energie al drie maanden niet betaald.",
     "v": "Wat kan er gebeuren?",
     "o": [
-     "Het energiebedrijf sluit de energie af.",
+     "De energie kan worden afgesloten.",
      "De gemeente betaalt de rekening.",
      "De verhuurder betaalt de rekening."
     ],
-    "w": "Na een brief mag het energiebedrijf de energie afsluiten.",
+    "w": "Eerst krijgt Bas brieven. Hij kan vragen om in delen te betalen. Betaalt hij dan nog niet? Dan kan de energie worden afgesloten.",
     "beeld": "⚡"
+   },
+   {
+    "sit": "Omar huurt een woning. Hij gaat een jaar naar het buitenland en wil zijn hele woning aan een ander verhuren.",
+    "v": "Mag dat?",
+    "o": [
+     "Nee, dat is verboden.",
+     "Ja, dat mag altijd.",
+     "Ja, als hij het aan de gemeente vertelt."
+    ],
+    "w": "De hele huurwoning aan een ander verhuren is bij de wet verboden. Eén kamer verhuren mag alleen als het contract en de verhuurder het goed vinden.",
+    "beeld": "🧳"
+   },
+   {
+    "sit": "Fatima is verhuisd. Haar oude verhuurder geeft de borg niet terug. Zij heeft weinig geld.",
+    "v": "Waar krijgt zij gratis hulp?",
+    "o": [
+     "Bij het Juridisch Loket.",
+     "Bij de notaris.",
+     "Bij de makelaar."
+    ],
+    "w": "Het Juridisch Loket helpt gratis als u een laag inkomen en weinig geld op de bank heeft.",
+    "beeld": "⚖️"
    }
   ]
  }
