@@ -1253,6 +1253,85 @@ body:has(.voet) #toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   .stap.nu::before, .stap.fout::before { top: 18px; }
 }
 
+/* ---------- Meld een probleem: de vlag in de kop en het blad (App: meldBlad) ----------
+   De vlag blijft op elke breedte in de kop (niet in het menu zoals Delen) en is altijd minstens 44 x 44, ook bij kleine tekst.
+   Het blad is "Weet u het zeker?" (dialog.vraagvenster): op de telefoon van onder, op een groot scherm in het midden. */
+.kop .rond.meld { min-width: 44px; min-height: 44px; }
+.meld-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.meld-chip { min-height: 44px; flex-wrap: wrap; max-width: 100%; text-align: start; }
+.meld-veld { display: block; width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); font: inherit; line-height: 1.45; resize: none; }
+.meld-veld::placeholder { color: var(--zacht); opacity: 1; }
+.meld-status { margin: 8px 0 0; color: var(--fout); font-weight: 500; }
+.meld-status:empty { display: none; }
+dialog.meldvenster .knoppen { margin-top: 16px; }
+dialog.meldvenster .knoppen .knop { min-height: 48px; }
+@media (max-width: 600px) {
+  /* het toetsenbord bedekt de onderkant van het scherm: zodra de leerling typt, staat het blad bovenaan */
+  dialog.meldvenster.typt { margin: 0 0 auto; border-radius: 0 0 24px 24px; padding-top: max(16px, env(safe-area-inset-top)); }
+  /* en compacter, zodat Verstuur boven het toetsenbord blijft, ook met de hulp: de vraag is al gekozen, het veld iets lager */
+  dialog.meldvenster.typt h3 { display: none; }
+  dialog.meldvenster.typt .meld-chips { gap: 6px; margin-bottom: 10px; }
+  dialog.meldvenster.typt .knoppen { margin-top: 10px; }
+  dialog.meldvenster .knoppen .knop { min-height: 50px; }
+  /* met grotere tekst (Instellingen: Groot, Extra groot) en de hulp past het blad niet altijd boven het toetsenbord (de onderste 40%):
+     dan eindigt het blad bij het toetsenbord (60vh; Verstuur 8 px erboven, de rand eronder is 16 px) en geeft het veld hoogte terug,
+     tot twee regels. En in een keuze die over twee regels gaat, staat de hulp er dicht onder. Past het blad wel (zoals met gewone
+     tekst), dan verandert er niets aan het veld. */
+  dialog.meldvenster.typt[open] { display: flex; flex-direction: column; max-height: calc(60vh + 8px + env(safe-area-inset-bottom)); }
+  dialog.meldvenster.typt > * { flex: none; }
+  dialog.meldvenster.typt .meld-veld { flex: 0 1 auto; min-height: calc(2.9em + 22px); }
+  body.en dialog.meldvenster.typt .meld-chip[data-en] { row-gap: 0; line-height: 1.2; }
+  body.en dialog.meldvenster.typt .meld-chip[data-en]::after { font-size: .85em; }
+}
+/* een telefoon dwars (een laag scherm en een vinger): daar bedekt het toetsenbord nog meer. Tijdens het typen staat het venster
+   bovenaan en breder, het veld twee regels hoog met Sluiten en Verstuur ernaast: zo blijft Verstuur boven het toetsenbord, ook met de hulp */
+@media (max-height: 500px) and (pointer: coarse) {
+  dialog.meldvenster.typt[open] { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: end;
+    margin: 0 auto auto; width: min(880px, calc(100vw - 32px)); max-width: none; border-radius: 0 0 24px 24px; padding-block: 10px; }
+  dialog.meldvenster.typt h3 { display: none; }
+  dialog.meldvenster.typt .meld-chips { grid-area: 1 / 1 / 2 / -1; gap: 6px; margin: 0; }
+  dialog.meldvenster.typt .meld-veld { grid-area: 2 / 1; min-height: 0; height: calc(2.9em + 22px); }
+  dialog.meldvenster.typt .knoppen { grid-area: 2 / 2; margin: 0; }
+  dialog.meldvenster.typt .meld-status { grid-area: 3 / 1 / 4 / -1; margin: 0; }
+  /* met de hulp: in een keuze staat de hulp onder het Nederlands, zoals in een knop: zo blijven de keuzes op twee rijen, ook op een
+     kleine telefoon. En het veld is drie regels hoog: de vraag en haar hulp passen erin, ook als de vraag over twee regels gaat */
+  body.en dialog.meldvenster.typt .meld-chip[data-en] { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; }
+  body.en dialog.meldvenster.typt .meld-chip[data-en]::after { font-size: .85em; }
+  body.en dialog.meldvenster.typt .meld-veld { height: calc(4.35em + 22px); }
+  /* met grotere tekst wordt het veld lager, tot twee regels, zodat Verstuur boven het toetsenbord blijft (de onderste 40%, dus 60vh).
+     Boven het veld staan de rand (10 px), twee rijen keuzes met hun hulp (elk 2rem + 10 px, 6 px ertussen) en 8 px: samen 4rem + 44 px */
+  body.en dialog.meldvenster.typt .meld-veld { height: clamp(calc(2.9em + 22px), calc(60vh - 4rem - 50px), calc(4.35em + 22px)); }
+}
+/* een oefenexamen onder 900 px: de klok staat in de rij van de kop en de vlag kost de titel 44 px. De klok geeft die terug: smallere
+   rand en marges, en met de hulp aan (de hulp klein onder de wekker, zie de klok hierboven) 6rem breed in plaats van 9rem; de hulp
+   loopt dan zo nodig over twee regels. Zo breekt de titel (Luisteren: Toets A) nooit midden in een woord, ook op 375 px met Perzisch.
+   Met grotere tekst (Instellingen: Groot, Extra groot) groeien de titel en de klok mee, maar de knoppen niet: daarom geeft de kop van
+   een gestart examen ook zijn eigen ruimte terug (smallere rand, geen tussenruimte, de titel zonder marge), staat de tijd in de klok
+   in plaats van de wekker (de tijd zegt al dat het de klok is; zonder tijd blijft de wekker) en groeit de kleine hulp onder de klok
+   niet mee. Staat de tijd erin, dan staan de tijd en de hulp onder elkaar (een kolom) en is de klok zo breed als de breedste van
+   de twee: zo blijft de Perzische hulp op een regel, zoals naast de wekker. Zo is de titel ook met grotere tekst nergens slechter
+   te lezen dan zonder de vlag.
+   Van 900 px af staat de klok in het midden van de kop. Met de vlag erbij liggen de knoppen rechts 44 px dichter bij het midden, en
+   een klok met de tijd, grotere tekst en de hulp (Extra groot met Perzisch: 275 px breed) bedekte tot 1088 px de knop "zachter".
+   Daarom staat de klok in een kop met de vlag tot 1200 px in de rij, net als onder 900 px (met de hulp van de klok eronder). */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .kop:has(> .meld) .klok { position: static; transform: none; }
+  body.en .kop:has(> .meld) .klok[data-en] { flex-wrap: wrap; justify-content: center; column-gap: 6px; row-gap: 0; max-width: 9rem; padding-block: 2px; line-height: 1.2; }
+  body.en .kop:has(> .meld) .klok[data-en]::after { content: "(" attr(data-en) ")"; flex-basis: 100%; min-width: 0; text-align: center; font-size: .72rem; white-space: normal; }
+  body.en .kop:has(> .meld) .klok[data-en]:has(.klok-tijd:not(:empty))::after { contain: inline-size; }
+  body.en.fa .kop:has(> .meld) .klok[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
+}
+@media (max-width: 1199px) {
+  .kop:has(> .meld) .klok { margin: 0 2px; padding-inline: 6px; gap: 4px; }
+  body.en .kop:has(> .meld) .klok[data-en] { max-width: 6rem; }
+  .kop:has(> .meld):has(> .klok) { gap: 0; padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); }
+  .kop:has(> .meld):has(> .klok) h1 { margin-inline: 0; }
+  .kop:has(> .meld) .klok:has(.klok-tijd:not(:empty)) .icoon { display: none; }
+  body.en .kop:has(> .meld) .klok[data-en]::after { font-size: min(.72rem, 11px); }
+  body.en .kop:has(> .meld) .klok[data-en]:has(.klok-tijd:not(:empty)) { flex-direction: column; align-items: center; justify-content: center; }
+  body.en .kop:has(> .meld) .klok[data-en]:has(.klok-tijd:not(:empty))::after { contain: none; flex-basis: auto; max-width: 100%; }
+}
+
 /* ---------- de lessen van een examen (App.lesPlan): per trede een vak dat opengaat, de lessen als lijst ----------
    Een rij: een rondje (vinkje = gehaald, afspelen = de volgende les, ster = trainer), het nummer en de naam, de score. */
 .lesplan { margin-bottom: 8px; }

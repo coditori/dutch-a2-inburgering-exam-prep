@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.40.0';
+  const VERSIE = '1.41.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -814,6 +814,88 @@ window.App = (() => {
     });
   }
 
+  // ---------- Meld een probleem: de vlag in de kop en een blad met vier keuzes, een kort veld en Verstuur ----------
+  // Op de telefoon een blad van onder (zoals "Weet u het zeker?"), op een groot scherm een venster in het midden. Het blad wordt
+  // bij elke tik nieuw gemaakt, dus het begint altijd leeg. Het schrijft niets in de opslag en de pagina eronder blijft zoals ze was
+  // (ook de klok van een oefenexamen loopt door). Sluiten: de knop Sluiten, Escape, de terugknop van het toestel, of tik ernaast.
+  // Geen data-tel in het blad: de melding gaat alleen via meldProbleem (één Verstuur, één verzoek).
+  const MELD_KNOP = { nl: 'Meld een probleem', en: 'report a problem' };
+  const MELD_VELD = { nl: 'Wat ging er mis? (geen naam of e-mail)', en: 'What went wrong? No name or e-mail.' };
+  const MELD_SOORTEN = [
+    { soort: 'werkt-niet', nl: 'Iets werkt niet', en: 'something does not work' },
+    { soort: 'fout-tekst', nl: 'Fout in een tekst of antwoord', en: 'a mistake in a text or answer' },
+    { soort: 'geluid', nl: 'Het geluid', en: 'the sound' },
+    { soort: 'anders', nl: 'Iets anders', en: 'something else' },
+  ];
+  let meldKnopEl = null;
+  // de naam van de vlag (title en aria-label), met de hulp erachter als de hulp aan staat: de knop heeft alleen een teken
+  const zetMeldNaam = () => {
+    if (!meldKnopEl) return;
+    const n = MELD_KNOP.nl + (hulpAan() ? ` (${hulp(MELD_KNOP.en)})` : '');
+    meldKnopEl.title = n; meldKnopEl.setAttribute('aria-label', n);
+  };
+  document.addEventListener('hulptaal', zetMeldNaam);
+  function meldKnop() {
+    if (!window.HTMLDialogElement) return null; // een heel oude browser: geen blad, dan ook geen vlag
+    meldKnopEl = el('button', { type: 'button', class: 'rond meld', 'aria-haspopup': 'dialog', onclick: meldBlad }, teken('vlag'));
+    zetMeldNaam();
+    return meldKnopEl;
+  }
+  function meldBlad() {
+    sluitKopMenu(); sluitTaalMenu();
+    let soort = null;
+    const veld = el('textarea', { class: 'meld-veld', rows: '3', maxlength: String(MELD_MAX), 'aria-label': MELD_VELD.nl });
+    const zetVeld = () => { veld.placeholder = MELD_VELD.nl + (hulpAan() ? '\n' + hulp(MELD_VELD.en) : ''); };
+    zetVeld();
+    const status = el('p', { class: 'meld-status', role: 'status', 'aria-live': 'polite' });
+    const chips = MELD_SOORTEN.map((s) => el('button', { type: 'button', class: 'mw-chip meld-chip', 'data-soort': s.soort, 'aria-pressed': 'false', en: s.en, onclick: () => kies(s.soort) }, s.nl));
+    const stuur = el('button', { type: 'button', class: 'knop meld-stuur', disabled: true, en: 'send', onclick: () => {
+      if (!soort || stuur.disabled) return;
+      stuur.disabled = true; // één tik, één melding
+      if (meldProbleem(soort, veld.value)) {
+        d.close();
+        toast('Dank u! Wij kijken ernaar.', 'Thank you! We will look at it.');
+        return;
+      }
+      status.textContent = '';
+      status.append(el('span', { en: 'Sending is not possible here.' }, 'Versturen kan hier niet.'));
+      stuur.disabled = false;
+    } }, 'Verstuur');
+    function kies(k) {
+      soort = k;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.soort === k)));
+      stuur.disabled = false;
+    }
+    const d = el('dialog', { class: 'vraagvenster meldvenster', 'aria-labelledby': 'meld-kop' },
+      el('h3', { id: 'meld-kop', en: 'What is wrong?' }, 'Wat is er mis?'),
+      el('div', { class: 'meld-chips', role: 'group', 'aria-labelledby': 'meld-kop' }, chips),
+      veld, status,
+      el('div', { class: 'knoppen' },
+        el('button', { type: 'button', class: 'knop licht meld-sluit', en: 'close', onclick: () => d.close() }, 'Sluiten'),
+        stuur));
+    // op de telefoon: zodra de leerling in het veld tikt (het toetsenbord gaat open) staat het blad bovenaan, met Verstuur in beeld.
+    // Het blijft daar tot het dicht gaat: sprong het terug bij het verlaten van het veld, dan kon een tik op Verstuur ernaast vallen.
+    // Pas na de tik (setTimeout): verschoof het blad al tijdens de tik, dan viel die tik naast het blad.
+    veld.addEventListener('focus', () => setTimeout(() => d.classList.add('typt')));
+    // een tik naast het blad sluit het; een tik op de rand van het blad zelf niet (die rand hoort ook bij de dialog).
+    // Begin en eind van de tik allebei ernaast: een tik die op het blad begon, sluit het nooit.
+    const ernaast = (e) => {
+      const r = d.getBoundingClientRect();
+      return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    };
+    let begonErnaast = false;
+    d.addEventListener('pointerdown', (e) => { begonErnaast = ernaast(e); });
+    d.addEventListener('click', (e) => { if (begonErnaast && ernaast(e)) d.close(); begonErnaast = false; });
+    d.addEventListener('close', () => {
+      document.removeEventListener('hulptaal', zetVeld);
+      d.remove();
+      if (meldKnopEl && meldKnopEl.isConnected) meldKnopEl.focus({ preventScroll: true });
+    });
+    document.addEventListener('hulptaal', zetVeld);
+    document.body.append(d);
+    d.showModal();
+  }
+
   // ---------- opnieuw beginnen ----------
   // wis('lezen') = alles van één examen, wis('herhalen') = de woordkaarten, wis() = alle voortgang.
   // De instellingen (thema, Engels, slot) en de lijst Mijn woorden blijven altijd; uw eigen gegevens voor het formulier blijven bij wis('schrijven').
@@ -915,13 +997,14 @@ window.App = (() => {
       el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: overzicht, en: 'to the overview' }, 'Naar het overzicht'))));
   }
 
-  // kop met terug-pijl, de knop Delen, het menu en de taal van de hulp
+  // kop met terug-pijl, de knop Delen, Meld een probleem, het menu en de taal van de hulp
   function kop(titel, terug) {
     const h = el('header', { class: 'kop' },
       terug ? terugPijl(terug) : el('a', { class: 'merk-link', href: WORTEL + 'index.html', 'aria-label': NAAM + ': de startpagina' }, el('img', { class: 'merk', src: WORTEL + 'shared/icoon.svg?v=' + VERSIE, alt: '', width: 38, height: 38 })),
       el('h1', {}, titel),
       nav(),
       el('button', { class: 'rond deel', title: 'deel deze pagina', 'aria-label': 'deel deze pagina', onclick: () => deel() }, teken('deel')),
+      meldKnop(),
       profielKnop(),
       taalKnop());
     // de kop krijgt een schaduw zodra de pagina rolt
@@ -1486,8 +1569,13 @@ window.App = (() => {
   // alles naar tools/dienst.py (/_tel), dat het laat zien; alleen zonder nummer.
   // Wat weggaat: het nummer van de site, de host, de grootte van het scherm, de taal van de browser, het adres in een vaste vorm
   // (telAdres), alleen de naam van een andere site waar de leerling vandaan kwam, het label (telLabel) en de naam van de handeling.
-  // Nooit: wat na # staat (de naam op een profielkaart), de titel, getypte tekst, iets van het Google-account, een antwoord.
+  // Nooit: wat na # staat (de naam op een profielkaart), de titel, getypte tekst (behalve in een melding, hieronder), iets van het
+  // Google-account, een antwoord.
   // Niet meetellen: Instellingen > Privacy, of één keer ?tel=uit in het adres (de eigen telefoon en laptop); ?tel=aan zet het terug.
+  // Een melding (Meld een probleem, de vlag in de kop) is het enige dat getypte tekst meeneemt: alleen als de leerling zelf op
+  // Verstuur tikt, schoongemaakt (meldSchoon: geen e-mailadres, geen reeks van 6 of meer cijfers, hoogstens 300 tekens), met de
+  // versie, de hulptaal, de grootte van het venster en app of web als gegevens erbij. Ook als tellen uit staat: dan gaat alleen die
+  // melding weg, naar dezelfde plek (telDoel), en tellen blijft uit.
   // Een naam of code die niet in TEL staat, gaat niet weg. Nieuwe handeling? Hier erbij, en tools/controleer_tel.py kijkt het na.
   const TREDEN = ['0', '1', '2', '3', '4'];
   const TEL = {
@@ -1509,6 +1597,7 @@ window.App = (() => {
     'vragen.oefen': ['alle', 'een', ...EXAMENS], 'vragen.weg': [],
     'profiel.deel': ['link', 'account'], 'profiel.naam': [],
     'instel.examens': [], 'instel.door': ['aan', 'uit'], 'instel.opnieuw': ['vak', 'herhalen', 'alles'], 'instel.bestand': ['bewaar', 'lees'],
+    'probleem.meld': ['werkt-niet', 'fout-tekst', 'geluid', 'anders'],
   };
   // hoogstens één keer per pagina (een woord opzoeken doet een leerling tientallen keren: één keer zegt genoeg)
   const TEL_EENS = new Set(['woord.open', 'woord.vertaal', 'geluid.fout', 'spraak.soort', 'spraak.fout', 'mic.fout', 'woorden.zoek', 'woorden.filter', 'toets.hardop', 'les.laadfout']);
@@ -1519,16 +1608,24 @@ window.App = (() => {
     if (code != null && !codes.includes(String(code)) && codes.includes('anders')) code = 'anders';
     return code != null && codes.includes(String(code)) ? `${naam}:${code}` : null;
   };
+  // Waar een telling heen zou gaan, los van de keuze aan of uit: Umami (het nummer op <html data-tel>), of tools/dienst.py
+  // (/_tel) na ?tel=proef in dit tabblad. Anders nergens (null). Een melding (Meld een probleem) gebruikt alleen dit.
+  function telDoel() {
+    try {
+      const r = document.documentElement.dataset;
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.tel || '')) return { id: r.tel, naar: 'https://gateway.umami.is/api/send' };
+      if (!r.tel && sessionStorage.getItem('dutch-exam:tel-proef') === '1') return { id: '00000000-0000-4000-8000-000000000000', naar: WORTEL + '_tel' };
+    } catch (e) { /* geen opslag: nergens heen */ }
+    return null;
+  }
   let telStand = (() => {
     try {
-      const r = document.documentElement.dataset, m = location.search.match(/[?&]tel=(uit|aan|proef)(&|$)/);
+      const m = location.search.match(/[?&]tel=(uit|aan|proef)(&|$)/);
       if (m && m[1] === 'proef') sessionStorage.setItem('dutch-exam:tel-proef', '1');
       else if (m) schrijf('tellen', m[1] === 'aan');
       if (ruw('tellen', true) === false) return null;
-      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.tel || '')) return { id: r.tel, naar: 'https://gateway.umami.is/api/send' };
-      if (!r.tel && sessionStorage.getItem('dutch-exam:tel-proef') === '1') return { id: '00000000-0000-4000-8000-000000000000', naar: WORTEL + '_tel' };
-    } catch (e) { /* geen opslag: niet tellen */ }
-    return null;
+    } catch (e) { return null; } // geen opslag: niet tellen
+    return telDoel();
   })();
   // Het adres in een vaste vorm: alleen de map en de pagina, en de les, het thema of het oefenexamen als die op de lijst passen.
   // lezen/les.html?les=L12 -> /lezen/les/L12, knm/thema.html?t=3-werk&stap=b -> /knm/thema/3-werk-b, lezen/toets/toets.html?t=B -> /lezen/toets/B,
@@ -1547,27 +1644,59 @@ window.App = (() => {
   }
   // Het label bij alles: de hulptaal (nl = geen hulp, en, fa) en of de site als app op het beginscherm staat. Een browser die
   // door een script bestuurd wordt: "automated", zodat die apart staat.
+  const alsApp = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   const telLabel = () => {
     if (navigator.webdriver) return 'automated';
-    const app = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    return `${hulpAan() ? hulptaal() : 'nl'}-${app ? 'app' : 'web'}`;
+    return `${hulpAan() ? hulptaal() : 'nl'}-${alsApp() ? 'app' : 'web'}`;
   };
   let telAantal = 0;
   const telGezien = new Set();
-  function telStuur(naam) {
-    if (!telStand || ++telAantal > 60) return; // een lus in een pagina mag de maand van Umami niet opmaken
+  // melding (mag weg) = { doel, data }: een melding van de leerling zelf (meldProbleem). Die gaat naar doel, ook als tellen uit staat,
+  // met data (de gegevens van Umami bij een gebeurtenis), en telt niet mee voor de grens van 60.
+  function telStuur(naam, melding) {
+    const doel = melding ? melding.doel : telStand;
+    if (!doel || (!melding && ++telAantal > 60)) return; // een lus in een pagina mag de maand van Umami niet opmaken
     try {
-      const payload = { website: telStand.id, hostname: location.hostname, url: telAdres(), screen: `${window.screen.width}x${window.screen.height}`,
+      const payload = { website: doel.id, hostname: location.hostname, url: telAdres(), screen: `${window.screen.width}x${window.screen.height}`,
         language: navigator.language, tag: telLabel() };
       try { const r = new URL(document.referrer); if (r.host !== location.host && /^https?:$/.test(r.protocol)) payload.referrer = r.origin; } catch (e) { /* geen herkomst */ }
       if (naam) payload.name = naam;
+      if (melding) payload.data = melding.data;
       log('tel', naam || 'bekeken', payload.url);
       // keepalive: een klik die de pagina verlaat (Ga verder) gaat toch nog weg. Nooit wachten: de pagina gaat meteen door.
       // text/plain: een eenvoudig verzoek zonder voorvraag (CORS preflight), zodat keepalive in elke browser werkt (ook Safari)
       // en een trage telefoon één rondje minder wacht. Umami leest de JSON net zo (nagekeken op gateway.umami.is, 4 december 2026).
-      fetch(telStand.naar, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      fetch(doel.naar, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
         headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'event', payload }) }).catch(() => {});
     } catch (e) { /* een oude browser of geen verbinding: de pagina werkt gewoon */ }
+  }
+  // ---------- Meld een probleem: wat de leerling typt, zonder e-mailadres en zonder lange nummers ----------
+  // Een e-mailadres (tekst@tekst.domein) en elke reeks van 6 of meer cijfers worden [weg]. Cijfers met één spatie, punt, streepje,
+  // schuine streep of haakje ertussen (en een + ervoor) zijn één reeks: 06 1234 5678, +31 6 12345678, (020) 123 4567.
+  // \p{Nd}: ook Perzische en Arabische cijfers. Daarna hoogstens 300 tekens. Het veld op het scherm houdt wat de leerling typte.
+  const MELD_MAX = 300;
+  function meldSchoon(tekst) {
+    let s = String(tekst || '')
+      .replace(/\S+@\S+\.\S+/gu, '[weg]')
+      .replace(/\+?\(?\p{Nd}(?:(?:[\s./\-‐-―]|\s?[()]\s?)?\p{Nd})*\)?/gu, (m) => ((m.match(/\p{Nd}/gu) || []).length >= 6 ? '[weg]' : m))
+      .trim().slice(0, MELD_MAX);
+    if (/[\uD800-\uDBFF]$/.test(s)) s = s.slice(0, -1); // geen half teken (emoji) aan het eind
+    return s.trim();
+  }
+  // Stuurt één melding: probleem.meld:<soort> op het vaste adres van deze pagina, met de schone tekst (weg als hij leeg is), de
+  // versie, de hulptaal, de grootte van het venster en app of web. Ook als tellen uit staat: de leerling stuurt hem zelf. Tellen
+  // blijft uit. Antwoord: false als hij nergens heen kan (geen nummer van Umami en geen ?tel=proef), anders true.
+  function meldProbleem(soort, tekst) {
+    const doel = telDoel(), naam = telNaam('probleem.meld', soort == null ? null : String(soort));
+    if (!doel || !naam) return false;
+    const data = {}, t = meldSchoon(tekst);
+    if (t) data.tekst = t;
+    data.versie = VERSIE;
+    data.hulp = hulpAan() ? hulptaal() : 'nl';
+    data.scherm = `${window.innerWidth}x${window.innerHeight}`;
+    data.app = alsApp() ? 'app' : 'web'; // niet telLabel: die zegt "automated" in een bestuurde browser
+    telStuur(naam, { doel, data });
+    return true;
   }
   // tel('les.klaar', 'gehaald'): één handeling van de lijst. Een klik op een element met data-tel (en data-tel-code) telt vanzelf.
   const micFout = (e) => { const n = (e && e.name) || ''; return /NotFound|Overconstrained/.test(n) ? 'geen' : /NotAllowed|Security|PermissionDenied/.test(n) ? 'nee' : /NotReadable|TrackStart/.test(n) ? 'bezet' : 'anders'; };
@@ -1870,5 +1999,5 @@ window.App = (() => {
   }
 
   return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis, tel, micFout, telAan, zetTellen };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();
