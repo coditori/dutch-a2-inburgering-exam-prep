@@ -76,22 +76,20 @@
       "p": "Wanneer is uw verjaardag?",
       "model": "Mijn verjaardag is op 14 maart.",
       "val": [
-       "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|zomer|winter"
+       "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|zomer|winter|lente|herfst|\\d"
       ]
      },
      {
       "p": "Wie komen er op uw verjaardag?",
       "model": "Mijn familie en mijn vrienden komen bij mij thuis.",
       "val": [
-       "familie|vriend|buren|kinderen|collega|ouders|broer|zus|niemand|kom"
+       "familie|vriend|buren|buurman|buurvrouw|kinderen|\\bkind|collega|ouders|moeder|vader|broer|\\bzus|\\bman\\b|vrouw|\\bopa\\b|\\boma\\b|\\boom\\b|tante|neef|nicht|gasten|mensen|iedereen|niemand|\\bkom"
       ]
      },
      {
       "p": "Wat doet u op uw verjaardag?",
       "model": "Wij eten samen en wij luisteren naar muziek.",
-      "val": [
-       "eet|eten|dans|muziek|drink|kook|ga |gaan|speel|praat|vier"
-      ]
+      "zelf": true
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
@@ -108,22 +106,20 @@
      {
       "p": "Wat doet u graag op uw vrije dag?",
       "model": "Op mijn vrije dag wandel ik graag.",
-      "val": [
-       "graag|vrije dag|ik "
-      ]
+      "zelf": true
      },
      {
       "p": "Met wie doet u dat?",
       "model": "Ik wandel met mijn man en onze hond.",
       "val": [
-       "met |alleen"
+       "\\bmet\\b|alleen|samen|\\bmee\\b"
       ]
      },
      {
       "p": "Waar doet u dat?",
       "model": "Wij wandelen in het park bij ons huis.",
       "val": [
-       "in |op |bij |naar |thuis"
+       "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|\\bbos\\b|stad|centrum|\\bzee\\b|markt|winkel"
       ]
      }
     ],
@@ -146,21 +142,21 @@
       "p": "Welk feest viert u?",
       "model": "Ik vier elk jaar het feest van het nieuwe jaar.",
       "val": [
-       "feest|vier"
+       "\\w+feest|feest van|\\bheet\\b|\\bvier(?:en|t)?\\s+(?:(?:graag|altijd|ook|elk jaar|ieder jaar|samen)\\s+)*(?!het\\b|dat\\b|dit\\b|met\\b|in\\b|op\\b|de\\b)\\w+|kerst|pasen|nowruz|newroz|bayram|\\beid\\b|diwali|nieuwjaar|nieuwe jaar|oud en nieuw|sinterklaas|carnaval|koningsdag"
       ]
      },
      {
       "p": "Wanneer is het feest?",
       "model": "Het feest is in maart.",
       "val": [
-       "in |op |maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|\\d|zomer|winter|lente|herfst|\\bna de\\b|\\bvoor de\\b|\\bbegin\\b|\\beind\\b|maand"
       ]
      },
      {
       "p": "Wat eet u op het feest?",
       "model": "Wij eten rijst met vis en veel fruit.",
       "val": [
-       "eet|eten"
+       "\\beet\\b|\\beten\\b|gegeten|\\bkook|koken|maaltijd|rijst|vlees|\\bvis\\b|\\bkip\\b|taart|koek|snoep|soep|brood|fruit|groente|lekker|drink"
       ]
      }
     ],

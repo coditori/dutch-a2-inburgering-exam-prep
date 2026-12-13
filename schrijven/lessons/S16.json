@@ -94,22 +94,19 @@
       "p": "Schrijf dat u morgen niet kunt komen.",
       "model": "Ik kan morgen niet naar mijn afspraak komen.",
       "val": [
-       "niet .*kom",
-       "kan .*niet"
+       "niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
       ]
      },
      {
       "p": "Schrijf waarom u niet kunt komen. Bedenk zelf waarom.",
       "model": "Ik moet de hele dag werken.",
-      "val": [
-       "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest"
-      ]
+      "zelf": true
      },
      {
       "p": "Stel een nieuwe dag en tijd voor.",
       "model": "Kan ik op donderdag om tien uur komen?",
       "val": [
-       "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
       ]
      }
     ],
@@ -131,22 +128,19 @@
       "p": "Schrijf dat u morgen niet naar de les komt.",
       "model": "Ik kan morgen niet naar de les komen.",
       "val": [
-       "niet .*(kom|les)",
-       "les .*niet"
+       "niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer|\\bles\\b.*\\bniet\\b|afwezig"
       ]
      },
      {
       "p": "Schrijf waarom u niet komt. Bedenk zelf waarom.",
       "model": "Mijn zoon is ziek en ik moet thuis blijven.",
-      "val": [
-       "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest"
-      ]
+      "zelf": true
      },
      {
       "p": "Vraag wat het huiswerk is.",
       "model": "Kunt u mij het huiswerk sturen?",
       "val": [
-       "huiswerk"
+       "huiswerk|opdracht|oefening|bladzijde|pagina|wat moet ik|wat moeten we|wat doen jullie|wat gaan jullie|wat leren"
       ]
      }
     ],
@@ -170,23 +164,19 @@
       "p": "Schrijf dat u de afspraak wilt verzetten.",
       "model": "Ik wil mijn afspraak van maandag graag verzetten.",
       "val": [
-       "verzet",
-       "andere (dag|afspraak)",
-       "nieuwe afspraak"
+       "verzet|verander|verplaats|wijzig|andere (?:dag|datum|tijd|afspraak)|nieuwe (?:afspraak|datum|dag)|niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
       ]
      },
      {
       "p": "Schrijf waarom u dat wilt.",
       "model": "Ik moet op maandag werken.",
-      "val": [
-       "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest"
-      ]
+      "zelf": true
      },
      {
       "p": "Stel een nieuwe datum voor.",
       "model": "Kan ik op woensdag om 14.00 uur komen?",
       "val": [
-       "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond|morgen))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
       ]
      }
     ],

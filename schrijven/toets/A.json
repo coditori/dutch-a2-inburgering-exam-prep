@@ -37,21 +37,19 @@
      "p": "Schrijf dat u de afspraak wilt verzetten.",
      "model": "Ik wil mijn afspraak van vrijdag graag verzetten.",
      "val": [
-      "verzet|andere (dag|afspraak)|nieuwe afspraak|niet .*kom"
+      "verzet|verander|verplaats|wijzig|andere (?:dag|datum|tijd|afspraak)|nieuwe (?:afspraak|datum|dag)|niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
      ]
     },
     {
      "p": "Schrijf waarom u dat wilt. Bedenk zelf waarom.",
      "model": "Ik moet op vrijdag werken.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest"
-     ]
+     "zelf": true
     },
     {
      "p": "Stel een nieuwe datum voor.",
      "model": "Kan ik op maandag 16 juni om 9.00 uur komen?",
      "val": [
-      "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+      "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond|morgen))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
      ]
     }
    ],
@@ -70,21 +68,21 @@
      "p": "Wie zijn uw buren?",
      "model": "Mijn buren zijn een man en een vrouw met twee jonge kinderen.",
      "val": [
-      "buren|buurman|buurvrouw"
+      "buren|buurman|buurvrouw|naast (?:mij|ons)|gezin|familie|\\bman\\b|vrouw|kinderen|meneer|mevrouw|jongen|meisje|student"
      ]
     },
     {
      "p": "Wat doet u samen met uw buren?",
      "model": "Wij drinken soms samen koffie in de tuin.",
      "val": [
-      "samen|wij|we "
+      "samen|\\bwij\\b|\\bwe\\b|elkaar|help"
      ]
     },
     {
      "p": "Wat vindt u van uw buren?",
      "model": "Ik vind mijn buren heel aardig.",
      "val": [
-      "vind|leuk|aardig|gezellig|lawaai"
+      "vind|leuk|aardig|gezellig|lawaai|\\blief\\b|vriendelijk|behulpzaam|vervelend|\\bgoed\\b|\\bfijn\\b|\\bblij\\b"
      ]
     }
    ],
@@ -156,21 +154,19 @@
      "p": "Schrijf dat u morgen later komt.",
      "model": "Ik kom morgen later op het werk.",
      "val": [
-      "later|laat"
+      "later|\\blaat\\b|niet op tijd"
      ]
     },
     {
      "p": "Schrijf waarom u later komt. Bedenk het zelf.",
      "model": "Ik moet eerst met mijn dochter naar de huisarts.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|huisarts|tandarts|eerst"
-     ]
+     "zelf": true
     },
     {
      "p": "Schrijf hoe laat u er bent.",
      "model": "Ik ben er om elf uur.",
      "val": [
-      "uur|half|kwart|\\d"
+      "^(?=.*(?:\\buur\\b|\\bhalf\\b|\\bkwart\\b|\\d))(?=.*(?:\\bben\\b|\\bkom\\b|\\ber\\b|werk|daar|aanwezig))"
      ]
     }
    ],

@@ -47,22 +47,20 @@
       "p": "Naar welk land gaat u graag op vakantie?",
       "model": "Ik ga graag op vakantie naar Turkije.",
       "val": [
-       "naar |ga |land"
+       "\\bnaar\\b|\\bland\\b|\\bin (?!de |het |een |mijn )\\w+"
       ]
      },
      {
       "p": "Met wie gaat u op vakantie?",
       "model": "Ik ga met mijn vrouw en mijn twee dochters.",
       "val": [
-       "met |alleen"
+       "\\bmet\\b|alleen|samen"
       ]
      },
      {
       "p": "Wat doet u in de vakantie?",
       "model": "Wij zwemmen elke dag en wij bezoeken mijn familie.",
-      "val": [
-       "zwem|bezoek|wandel|eet|ga |gaan|lees|slaap|fiets|kijk"
-      ]
+      "zelf": true
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
@@ -172,21 +170,21 @@
       "p": "Wat eet u het liefst?",
       "model": "Ik eet het liefst rijst met kip en groente.",
       "val": [
-       "eet"
+       "^(?!.*\\bdit\\b)(?=.*(?:\\beet\\b|\\beten\\b|liefst|lekker|favoriet|lievelings))"
       ]
      },
      {
       "p": "Wie kookt er bij u thuis?",
       "model": "Mijn man kookt meestal bij ons thuis.",
       "val": [
-       "kook"
+       "\\bkook|koken|\\bmaakt\\b"
       ]
      },
      {
       "p": "Wanneer eet u dit?",
       "model": "Wij eten dit vaak op zondag.",
       "val": [
-       "op |in |elke|vaak|soms|altijd|avond|weekend"
+       "elke|vaak|soms|altijd|\\bavond|middag|ochtend|weekend|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|feest|verjaardag|\\bdagen\\b|week|\\bkeer\\b"
       ]
      }
     ],

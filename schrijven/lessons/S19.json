@@ -77,21 +77,21 @@
       "p": "",
       "model": "Wil je de keuken schoonmaken?",
       "val": [
-       "schoon|keuken"
+       "schoon|keuken|veeg|vegen|bezem|dweil|poets|opruim|ruim .*\\bop\\b|vloer"
       ]
      },
      {
       "p": "",
       "model": "Leg het nieuwe brood op de tafel bij de kassa.",
       "val": [
-       "brood"
+       "bro+d|bakker"
       ]
      },
      {
       "p": "",
       "model": "Doe de deur dicht en geef de sleutel aan de baas.",
       "val": [
-       "sleutel|deur|dicht"
+       "sleutel|deur|\\bdicht\\b|sluit|slot"
       ]
      }
     ],
@@ -117,21 +117,21 @@
       "p": "",
       "model": "Wil je elke dag de brieven uit de brievenbus halen?",
       "val": [
-       "brief|brieven|bus"
+       "brief|brieven|\\bbus\\b|\\bpost\\b"
       ]
      },
      {
       "p": "",
       "model": "Wil je de tuin twee keer water geven?",
       "val": [
-       "water|tuin"
+       "water|tuin|plant|bloem|sproei|gieter"
       ]
      },
      {
       "p": "",
       "model": "Zet op woensdag de container buiten.",
       "val": [
-       "container|afval"
+       "container|afval|vuilnis|\\bvuil|kliko|prullenbak|\\bbak\\b"
       ]
      }
     ],
@@ -155,21 +155,21 @@
       "p": "Vraag of Daan mee wil gaan.",
       "model": "Ga je zaterdag mee zwemmen?",
       "val": [
-       "mee|zwem"
+       "\\bmee\\b|meegaan|zin om|zin in|samen|\\b(?:wil|ga|gaan|kom|kun|kan) (?:je|jij|we|wij)\\b|zwemmen"
       ]
      },
      {
       "p": "Schrijf hoe laat u wilt gaan.",
       "model": "Ik wil om tien uur gaan.",
       "val": [
-       "uur|half|kwart|\\d"
+       "\\buur\\b|half|kwart|\\d|ochtend|middag|avond|vroeg|\\blaat\\b"
       ]
      },
      {
       "p": "Schrijf waar u elkaar ziet.",
       "model": "Wij zien elkaar bij de ingang van het zwembad.",
       "val": [
-       "bij |in |op |voor |ingang|station|thuis"
+       "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|ingang|station|zwembad|kassa|ophalen|haal .*\\bop\\b|zien elkaar|zie je|ontmoeten"
       ]
      }
     ],

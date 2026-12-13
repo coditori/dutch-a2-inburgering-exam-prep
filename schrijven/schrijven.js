@@ -267,38 +267,187 @@ window.Schrijven = (() => {
     return vak;
   }
 
-  // de controle zonder computer-intelligentie: vaste regels per punt + hoofdletters, punten, aanhef, afsluiting
+  // ---------- de controle van een schrijftaak ----------
+  // Zonder computer-intelligentie: vaste regels per punt + hoofdletters, punten, aanhef, afsluiting. Test: node tools/test_schrijven_controle.js
+  // Elk punt heeft een eigen zin nodig, of een eigen deel van een zin: "Ik kan morgen niet komen, want ik ben ziek." telt voor twee punten.
+  // p.val: woorden die bij het punt horen (reguliere expressies, hoofdletters tellen niet).
+  // p.zelf: de leerling bedenkt de inhoud zelf (een reden, wat u doet). Dan telt elke echte zin die geen ander punt nodig heeft.
+  const GROET = /^(?:beste|lieve|hallo|hoi|hey|hi|dag|geachte|goedemorgen|goedemiddag|goedenavond)\b/i;
+  const SLOT = /^(?:(?:met )?(?:vriendelijke |hartelijke |lieve |veel |warme )?groet(?:en|jes)?|mvg|liefs)\b\s*[,.!]?\s*(.*)$/i;
+  const NAAM = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’. -]{0,40}$/;
+  // zinnen die in elke e-mail kunnen staan: geen antwoord op een punt dat de leerling zelf bedenkt
+  const VAST = /^(?:(?:heel |hartelijk |alvast )*(?:bedankt|dank (?:u|je|jullie)(?: wel)?)\b.*|ik schrijf (?:u|je|jou|jullie)(?: (?:een|deze) (?:e-?mail|mail|brief|briefje))?(?: omdat ik een vraag heb)?|ik (?:heb )?een vraag(?: heb)?|tot (?:ziens|snel|dan|straks|later)|hoe gaat het(?: met (?:u|je|jou))?|met mij gaat (?:het )?goed|ik hoop (?:dat (?:het|dit) (?:kan|goed is|lukt)|op (?:een )?(?:snel )?antwoord|dat (?:u|je|jij) mij (?:kunt|kan|kunnen) helpen)|ik wacht op (?:uw|je|jouw) (?:antwoord|reactie)|(?:een )?fijne dag(?: nog)?)$/;
+  const VOEGWOORD = /^(?:want|omdat|maar|dus|daarom|zodat|en|of)\s+/i;
+  // een nieuw zinsdeel: na en / of met een eigen onderwerp ("en ik ..."), na een komma met een onderwerp of want, omdat, ...
+  const NA_EN = /^(?:en|of)\s+(?:ik|je|jij|u|hij|zij|ze|wij|we|jullie|er|het (?:is|was|wordt))\b/i;
+  const NA_KOMMA = /^(?:ik|je|jij|u|hij|zij|ze|wij|we|jullie|het|er|dan|daarna|daar|en|of)\b/i;
+  const BIJZIN = /^(?:omdat|als|toen|wanneer|nadat|voordat|terwijl|zodra|want)\b/i;
+  // een zinsdeel met eigen inhoud: na want, omdat, zodat, doordat, of met een eigen onderwerp ("en ik ...", ", ik ...");
+  // vooraan met omdat ("Omdat ..., ..."); vóór dus of daarom. Niet na maar of daarna: dat hoort bij het eerste deel.
+  const EIGEN = /^(?:want|omdat|zodat|doordat)\b|^(?:(?:en|of)\s+)?(?:ik|je|jij|u|hij|zij|ze|wij|we|jullie)\b|^en het (?:is|was|wordt)\b/i;
+  const HOOFDLETTER = /^(?:['’]s )?["'‘(]?[A-ZÀ-Ý0-9]/;
+  const telWoorden = (s) => s.split(/\s+/).filter((w) => /[A-Za-zÀ-ÿ0-9]/.test(w)).length;
+
+  // De tekst in zinnen: na . ! of ? met een spatie of het einde erachter (9.00 uur blijft heel), en bij een nieuwe regel
+  // die met een hoofdletter begint (een zin zonder punt aan het eind van de regel). Een regel met een kleine letter loopt door.
+  function zinnenVan(regels) {
+    const blokken = [];
+    regels.forEach((r) => { if (!blokken.length || HOOFDLETTER.test(r)) blokken.push(r); else blokken[blokken.length - 1] += ' ' + r; });
+    const uit = [];
+    for (const b of blokken) {
+      let begin = 0;
+      for (let i = 0; i < b.length; i++) {
+        if (!/[.!?]/.test(b[i])) continue;
+        let j = i;
+        while (j + 1 < b.length && /[.!?"'’”)]/.test(b[j + 1])) j++;
+        if (j + 1 === b.length || /\s/.test(b[j + 1])) { uit.push(b.slice(begin, j + 1).trim()); begin = j + 1; }
+        i = j;
+      }
+      if (b.slice(begin).trim()) uit.push(b.slice(begin).trim());
+    }
+    return uit.filter(Boolean);
+  }
+
+  // Elke zin in stukken: bij een komma en vóór want, omdat, maar, dus, daarom, zodat, en, of. Een stuk na want of omdat,
+  // of met een eigen onderwerp ("en ik ...", ", ik ..."), begint een nieuw zinsdeel.
+  // Een punt met woorden (val) kan de hele zin krijgen, een zinsdeel, of een los stuk ("Maak de keuken schoon en leg het brood op tafel.").
+  // Een punt dat de leerling zelf bedenkt (zelf) krijgt een hele zin, of een zinsdeel met eigen inhoud ("..., want ik ben ziek.").
+  // Nooit een vraag of een vaste zin (Alvast bedankt.).
+  function delenVan(zinnen) {
+    const delen = [];
+    zinnen.forEach((z, s) => {
+      const stukken = [{ van: 0, nieuw: true }];
+      const re = /,\s+|\s+(?=(?:want|omdat|maar|dus|daarom|zodat|en|of)\s)/gi;
+      let m, deelBegin = 0;
+      while ((m = re.exec(z))) {
+        const na = z.slice(m.index + m[0].length);
+        const nieuw = /^(?:want|omdat|maar|dus|daarom|zodat)\s/i.test(na) || NA_EN.test(na) || (m[0][0] === ',' && (NA_KOMMA.test(na) || BIJZIN.test(z.slice(deelBegin))));
+        stukken[stukken.length - 1].tot = m.index;
+        stukken.push({ van: m.index + m[0].length, nieuw });
+        if (nieuw) deelBegin = m.index + m[0].length;
+      }
+      stukken[stukken.length - 1].tot = z.length;
+      const zinsdelen = [];
+      stukken.forEach((x, k) => { if (x.nieuw) zinsdelen.push([k, k]); else zinsdelen[zinsdelen.length - 1][1] = k; });
+      const stuk = (a, b) => z.slice(stukken[a].van, stukken[b].tot).trim();
+      const gezien = new Set();
+      const voeg = (a, b, soort, reden) => {
+        if (gezien.has(a + ':' + b)) return;
+        gezien.add(a + ':' + b);
+        const tekst = stuk(a, b);
+        const n = telWoorden(tekst);
+        const vraag = /\?\s*$/.test(tekst) && !VOEGWOORD.test(tekst);
+        const kaal = tekst.toLowerCase().replace(/[’‘]/g, "'").replace(VOEGWOORD, '').replace(/[.!?"'”)]+$/, '').trim();
+        // een los stuk alleen na want of omdat: "..., want ik heb een examen en Karim kan voor mij werken."
+        const vrij = !vraag && !VAST.test(kaal) && (soort === 'zin' ? n >= 2 : n >= 3 && (soort === 'deel' ? reden : /^(?:want|omdat|zodat|doordat)\s/i.test(tekst)));
+        delen.push({ zin: s, a, b, tekst, n, vrij, deel: soort !== 'stuk' });
+      };
+      voeg(0, stukken.length - 1, 'zin');
+      if (zinsdelen.length > 1) {
+        zinsdelen.forEach(([a, b], k) => {
+          const tekst = stuk(a, b), volgende = zinsdelen[k + 1] ? stuk(zinsdelen[k + 1][0], zinsdelen[k + 1][1]) : '';
+          voeg(a, b, 'deel', (k > 0 && EIGEN.test(tekst)) || (k === 0 && BIJZIN.test(tekst)) || /^(?:dus|daarom)\b/i.test(volgende));
+        });
+      }
+      if (stukken.length > 1) stukken.forEach((_, k) => voeg(k, k, 'stuk'));
+    });
+    return delen;
+  }
+
+  // Welk deel hoort bij welk punt? Alle verdelingen worden geprobeerd; de beste:
+  // 1. de meeste punten met een eigen deel; 2. in de volgorde van de opdracht (zo schrijven leerlingen);
+  // 3. liever een deel met de woorden van het punt dan een willekeurige zin; 4. het punt met de minste keus eerst.
+  // Zo noemt de controle het punt dat echt geen zin heeft.
+  function verdeel(punten, delen) {
+    const n = punten.length;
+    const zelf = punten.map((p) => !!p.zelf || !p.val);
+    const res = punten.map((p) => (p.val || []).map((x) => new RegExp(x, 'i')));
+    const woord = punten.map((_, i) => delen.map((d) => res[i].some((r) => r.test(d.tekst))));
+    const kan = punten.map((_, i) => delen.map((d, k) => (woord[i][k] ? 2 : zelf[i] && d.vrij ? 1 : 0)));
+    // per punt de delen die het kan krijgen; bij een heel lange tekst alleen de eerste (anders duurt het zoeken te lang)
+    const max = Math.floor(Math.pow(50000, 1 / n)) - 1;
+    const lijst = kan.map((r) => r.map((g, d) => (g ? d : -1)).filter((d) => d >= 0));
+    const keus = lijst.map((l) => l.length);
+    if (keus.reduce((x, k) => x * (k + 1), 1) > 50000) lijst.forEach((l) => l.splice(max));
+    const volgorde = punten.map((_, i) => i).sort((a, b) => keus[a] - keus[b] || a - b);
+    const botst = (x, y) => x.zin === y.zin && x.a <= y.b && y.a <= x.b;
+    const plek = (d) => d.zin * 1000 + d.a;
+    const keuze = new Array(n).fill(-1);
+    let beste = null;
+    (function zoek(k, aantal) {
+      if (beste && aantal + (n - k) < beste.aantal) return;
+      if (k === n) {
+        let terug = 0, gewicht = 0;
+        for (let i = 0; i < n; i++) {
+          if (keuze[i] < 0) continue;
+          gewicht += kan[i][keuze[i]];
+          for (let j = i + 1; j < n; j++) if (keuze[j] >= 0 && plek(delen[keuze[i]]) > plek(delen[keuze[j]])) terug++;
+        }
+        if (!beste || aantal > beste.aantal || (aantal === beste.aantal && (terug < beste.terug || (terug === beste.terug && gewicht > beste.gewicht)))) beste = { aantal, terug, gewicht, keuze: keuze.slice() };
+        return;
+      }
+      const i = volgorde[k];
+      for (const d of lijst[i]) {
+        if (keuze.some((c) => c >= 0 && botst(delen[c], delen[d]))) continue;
+        keuze[i] = d; zoek(k + 1, aantal + 1); keuze[i] = -1;
+      }
+      zoek(k + 1, aantal);
+    })(0, 0);
+    // een punt zonder eigen zin, maar wel met een zin met zijn woorden: die zin telt al voor een ander punt
+    const tip = punten.map((_, i) => {
+      if (beste.keuze[i] >= 0) return null;
+      for (let d = 0; d < delen.length; d++) {
+        if (!woord[i][d]) continue;
+        const j = beste.keuze.findIndex((c) => c >= 0 && botst(delen[c], delen[d]));
+        if (j >= 0) return `Uw zin telt al voor punt ${j + 1}. Schrijf nog een zin.`;
+      }
+      return null;
+    });
+    return { keuze: beste.keuze, tip };
+  }
+
+  // tekst: wat de leerling schreef. opties.voorgedrukt: de aanhef en de afsluiting staan al op het papier (de oefenexamens):
+  // de controle noemt ze niet, maar typt de leerling ze toch over, dan tellen ze niet als zin.
   function controleer(tekst, t, opties) {
     const o = opties || {};
     const uit = [];
-    let midden = tekst;
-    const regels = tekst.split('\n').map((r) => r.trim()).filter(Boolean);
-    if (t.aanhef && !o.voorgedrukt) {
-      const ok = regels.length > 0 && /^(beste|hallo|hoi|dag|geachte)\b.*,$/i.test(regels[0]);
-      uit.push({ naam: 'aanhef (Beste ... , / Hallo ... ,)', ok });
-      if (ok) midden = midden.replace(regels[0], '');
+    let regels = tekst.split('\n').map((r) => r.trim()).filter(Boolean);
+    if (t.aanhef) {
+      // "Beste mevrouw Smit," of "Hoi Noor!"; staat er tekst achter op dezelfde regel, dan telt die als tekst.
+      // Kort (de groet en een naam): "Dag 20 december wil ik vrij zijn." is een zin, geen aanhef.
+      let ok = false;
+      const m = regels.length && GROET.test(regels[0]) && regels[0].match(/^([^,.!?]*)([,.!?]?)\s*(.*)$/);
+      if (m && telWoorden(m[1]) <= 5) {
+        ok = m[2] === ',' || m[2] === '!';
+        if (m[3]) regels[0] = m[3]; else regels.shift();
+      }
+      if (!o.voorgedrukt) uit.push({ naam: 'aanhef (Beste ... , / Hallo ... ,)', ok });
     }
-    if (t.afsluiting && !o.voorgedrukt) {
-      const i = regels.findIndex((r) => /^(met vriendelijke groet|vriendelijke groet|groetjes|groeten|groet)\s*,?$/i.test(r));
-      uit.push({ naam: 'afsluiting (Met vriendelijke groet, / Groetjes,)', ok: i >= 0 });
-      uit.push({ naam: 'uw naam onder de afsluiting', ok: i >= 0 && i < regels.length - 1 });
-      if (i >= 0) midden = regels.slice(regels[0] && /,$/.test(regels[0]) ? 1 : 0, i).join('\n');
+    if (t.afsluiting) {
+      // de laatste regel met de groet; de naam staat eronder of op dezelfde regel ("Groetjes, Ario")
+      let i = -1, naam = false;
+      for (let k = regels.length - 1; k >= 0; k--) {
+        const m = regels[k].match(SLOT);
+        if (m && (!m[1] || NAAM.test(m[1]))) { i = k; naam = !!m[1] || k < regels.length - 1; break; }
+      }
+      if (!o.voorgedrukt) {
+        uit.push({ naam: 'afsluiting (Met vriendelijke groet, / Groetjes,)', ok: i >= 0 });
+        uit.push({ naam: 'uw naam onder de afsluiting', ok: naam });
+      }
+      if (i >= 0) regels = regels.slice(0, i);
     }
-    const zinnen = midden.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]*/g) || [];
-    const echte = zinnen.map((z) => z.trim()).filter((z) => z.split(/\s+/).length >= 2);
-    // elk punt heeft een eigen zin nodig: één zin telt niet voor twee punten
-    const past = t.punten.map((p) => echte.map((z) => (p.val || ['\\w+ \\w+ \\w+']).some((x) => new RegExp(x, 'i').test(z))));
-    let beste = [];
-    (function zoek(i, gebruikt, gevonden) {
-      if (gevonden.filter((x) => x >= 0).length > beste.filter((x) => x >= 0).length || !beste.length) beste = gevonden.slice();
-      if (i >= t.punten.length) return;
-      echte.forEach((_, z) => { if (past[i][z] && !gebruikt.has(z)) { gebruikt.add(z); zoek(i + 1, gebruikt, gevonden.concat(z)); gebruikt.delete(z); } });
-      zoek(i + 1, gebruikt, gevonden.concat(-1));
-    })(0, new Set(), []);
-    t.punten.forEach((p, i) => uit.push({ naam: `punt ${i + 1}: ${p.p || 'een zin over het plaatje'}`, ok: beste[i] >= 0, punt: true }));
-    uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: echte.length >= (t.min || t.punten.length) });
-    uit.push({ naam: 'elke zin begint met een hoofdletter', ok: echte.length > 0 && echte.every((z) => /^["'‘(]?[A-ZÀ-Ý0-9]/.test(z)) });
-    uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', ok: echte.length > 0 && echte.every((z) => /[.!?]$/.test(z)) });
+    // de eerste regel van een tekst ("Dit is mijn tekst over ...:") is geen zin
+    regels = regels.filter((r) => !/:$/.test(r) && !(t.begin && los(r) === los(t.begin)));
+    const zinnen = zinnenVan(regels);
+    const echte = zinnen.filter((z) => z.split(/\s+/).length >= 2);
+    const delen = delenVan(zinnen.slice(0, 40)); // een heel lange tekst: de punten staan in de eerste 40 zinnen
+    const { keuze, tip } = verdeel(t.punten, delen);
+    t.punten.forEach((p, i) => uit.push({ naam: `punt ${i + 1}: ${p.p || 'een zin over het plaatje'}`, ok: keuze[i] >= 0, punt: true, tip: tip[i] }));
+    // "Ik kan niet komen, want ik ben ziek." telt als twee zinnen; heeft elk punt een eigen deel, dan zijn er genoeg zinnen
+    const telt = Math.max(delen.filter((d) => d.deel && d.n >= 2 && !delen.some((e) => e !== d && e.deel && e.zin === d.zin && e.a >= d.a && e.b <= d.b)).length, keuze.filter((c) => c >= 0).length);
+    uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: telt >= (t.min || t.punten.length) });
+    uit.push({ naam: 'elke zin begint met een hoofdletter', ok: echte.length > 0 && echte.every((z) => HOOFDLETTER.test(z)) });
+    uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', ok: echte.length > 0 && echte.every((z) => /[.!?]["'’”)]*$/.test(z)) });
     return uit;
   }
 
@@ -337,7 +486,7 @@ window.Schrijven = (() => {
       const punten = r.filter((x) => x.punt);
       const goed = punten.every((x) => x.ok) && ok >= r.length - 1;
       lijst.textContent = '';
-      r.forEach((x) => lijst.append(el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam)));
+      r.forEach((x) => lijst.append(el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
       na.textContent = '';
       na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'All points are there.' : 'Look at the red lines, change your text and check again.' }, goed ? '✔ Alle punten staan erin.' : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
         el('p', { class: 'zacht klein', en: 'The computer only checks fixed rules. It does not see every mistake.' }, 'De computer kijkt alleen naar vaste regels. De computer ziet niet alle fouten.'));

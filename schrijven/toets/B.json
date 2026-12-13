@@ -37,21 +37,19 @@
      "p": "Schrijf wat u wilt lenen.",
      "model": "Mag ik jouw fiets lenen?",
      "val": [
-      "fiets"
+      "leen|lenen|gebruik|nodig|\\bmag ik\\b|\\b(?:kan|kun) ik\\b"
      ]
     },
     {
      "p": "Schrijf waarom u de fiets wilt lenen.",
      "model": "Mijn fiets is kapot en ik moet morgen naar mijn werk.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|kapot"
-     ]
+     "zelf": true
     },
     {
      "p": "Schrijf wanneer Mila de fiets terugkrijgt. Bedenk zelf wanneer.",
      "model": "Je krijgt de fiets morgenavond terug.",
      "val": [
-      "terug|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+      "terug|\\bweer\\b|krijg|breng (?:ik )?(?:hem|de fiets|je fiets|jouw fiets)"
      ]
     }
    ],
@@ -121,21 +119,19 @@
      "p": "Hoe laat staat u op?",
      "model": "Ik sta elke dag om zeven uur op.",
      "val": [
-      "uur|half|kwart|vroeg|laat"
+      "^(?=.*(?:\\buur\\b|\\bhalf\\b|\\bkwart\\b|\\bvroeg\\b|\\blaat\\b|\\d))(?=.*(?:\\bsta\\b|\\bop\\b|wakker|uit bed|opstaan))"
      ]
     },
     {
      "p": "Wat doet u in de ochtend?",
      "model": "In de ochtend breng ik mijn kinderen naar school.",
-     "val": [
-      "ochtend|morgens|ik "
-     ]
+     "zelf": true
     },
     {
      "p": "Wat doet u in de avond?",
      "model": "In de avond kook ik en daarna kijk ik televisie.",
      "val": [
-      "avond"
+      "avond|\\bnacht|naar bed|slapen|avondeten"
      ]
     }
    ],
@@ -151,28 +147,26 @@
      "p": "Schrijf waarom u de e-mail stuurt.",
      "model": "Ik schrijf u omdat ik morgen niet naar de toets kan komen.",
      "val": [
-      "niet .*kom|kan .*niet|toets"
+      "niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer|toets"
      ]
     },
     {
      "p": "Schrijf waarom u niet kunt komen. Bedenk het zelf.",
      "model": "Ik ben ziek en ik heb koorts.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|koorts"
-     ]
+     "zelf": true
     },
     {
      "p": "Bied uw excuses aan.",
      "model": "Mijn excuses.",
      "val": [
-      "excuses|sorry"
+      "excuse|excuus|sorry|spijt|vergeef"
      ]
     },
     {
      "p": "Vraag wanneer u de toets kunt maken.",
      "model": "Wanneer kan ik de toets maken?",
      "val": [
-      "wanneer|welke dag|kan ik"
+      "wanneer|welke dag|\\bkan ik\\b|\\bkun ik\\b|inhalen|later|nieuwe datum|andere dag"
      ]
     }
    ],

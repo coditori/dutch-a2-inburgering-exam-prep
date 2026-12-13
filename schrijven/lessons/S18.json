@@ -73,21 +73,19 @@
       "p": "Vraag of Lena met u wil ruilen.",
       "model": "Wil jij zaterdag met mij ruilen?",
       "val": [
-       "ruil"
+       "ruil|voor mij|\\b(?:kun|kan|wil) (?:jij|je)\\b"
       ]
      },
      {
       "p": "Schrijf waarom u wilt ruilen. Bedenk het zelf.",
       "model": "Mijn broer geeft zaterdag een feest.",
-      "val": [
-       "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|broer"
-      ]
+      "zelf": true
      },
      {
       "p": "Schrijf op welke dag u wel kunt werken.",
       "model": "Ik kan wel op zondag werken.",
       "val": [
-       "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|volgende week|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}))(?=.*(?:\\bwel\\b|\\bik (?:kan|kun)\\b|\\b(?:kan|kun) ik\\b|\\bik werk\\b|\\bwerk ik\\b|\\bvrij\\b|\\btijd\\b))"
       ]
      }
     ],
@@ -109,21 +107,19 @@
       "p": "Schrijf wat u wilt lenen.",
       "model": "Mag ik zaterdag jouw auto lenen?",
       "val": [
-       "auto"
+       "leen|lenen|gebruik|nodig|\\bmag ik\\b|\\b(?:kan|kun) ik\\b"
       ]
      },
      {
       "p": "Schrijf waarom u de auto wilt lenen.",
       "model": "Ik ga verhuizen en ik heb een grote bank en een kast.",
-      "val": [
-       "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|verhuiz"
-      ]
+      "zelf": true
      },
      {
       "p": "Schrijf wanneer Tom de auto terugkrijgt. Bedenk zelf wanneer.",
       "model": "Je krijgt de auto zaterdagavond terug.",
       "val": [
-       "terug|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "terug|\\bweer\\b|krijg|breng (?:ik )?(?:hem|de auto|je auto|jouw auto)"
       ]
      }
     ],
@@ -147,21 +143,21 @@
       "p": "Schrijf wanneer het feest is.",
       "model": "Ik geef op zaterdag 8 juni een feest voor mijn verjaardag.",
       "val": [
-       "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+       "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\buur\\b|\\bhalf\\b|\\bkwart\\b|\\d{1,2}[.:]\\d{2}|\\bom \\d|avond|middag|ochtend"
       ]
      },
      {
       "p": "Schrijf waar het feest is.",
       "model": "Het feest is bij mij thuis.",
       "val": [
-       "thuis|bij |in |op "
+       "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|huis|zaal"
       ]
      },
      {
       "p": "Vraag of Noor iets wil meenemen.",
       "model": "Wil jij iets te drinken meenemen?",
       "val": [
-       "meenemen|neem|mee"
+       "\\bmee\\b|meenemen|meebrengen|\\bneem|breng"
       ]
      }
     ],

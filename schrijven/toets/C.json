@@ -37,21 +37,19 @@
      "p": "Schrijf wat er kapot is.",
      "model": "De verwarming in mijn woning is kapot.",
      "val": [
-      "verwarming|kapot|werkt niet"
+      "verwarming|kapot|werkt niet|doet het niet|\\bstuk\\b|\\bcv\\b|ketel|kachel|radiator"
      ]
     },
     {
      "p": "Schrijf waarom de monteur snel moet komen. Bedenk het zelf.",
      "model": "Het is heel koud in huis en ik heb een baby.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|koud|baby|winter"
-     ]
+     "zelf": true
     },
     {
      "p": "Schrijf wanneer u thuis bent.",
      "model": "Ik ben morgen de hele dag thuis.",
      "val": [
-      "thuis|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)"
+      "thuis|^(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\buur\\b|ochtend|middag|avond|hele dag))(?=.*(?:\\bben\\b|\\bkan\\b|\\bkunt\\b|\\bkom|\\?|welkom))"
      ]
     }
    ],
@@ -70,22 +68,20 @@
      "p": "Welke sport vindt u leuk?",
      "model": "Ik vind zwemmen een leuke sport.",
      "val": [
-      "sport|zwem|voetbal|fiets|wandel|dans|ren"
+      "\\bsport(?:en)?\\b|zwem(?!bad)|voetbal|fiets|wandel|dans|\\bren(?:nen)?\\b|hardlo|tennis|fitness|yoga|boks|basketbal|volleybal|schaats|badminton|judo|karate|turnen"
      ]
     },
     {
      "p": "Waar doet u deze sport?",
      "model": "Ik zwem in het zwembad in mijn wijk.",
      "val": [
-      "in |op |bij |thuis|buiten"
+      "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|zwembad|sporthal|sportschool|\\bveld\\b|club|vereniging"
      ]
     },
     {
      "p": "Waarom vindt u deze sport leuk?",
      "model": "Ik vind zwemmen leuk, omdat het gezond is.",
-     "val": [
-      "want|omdat|gezond|leuk"
-     ]
+     "zelf": true
     }
    ],
    "opdracht": "Schrijf minimaal drie zinnen op. Schrijf in hele zinnen.",
@@ -162,21 +158,21 @@
      "p": "",
      "model": "Wil je de tafels klaar maken?",
      "val": [
-      "tafel"
+      "tafel|bord|bestek|\\bdek|glazen"
      ]
     },
     {
      "p": "",
      "model": "Maak daarna de keuken schoon.",
      "val": [
-      "schoon|keuken"
+      "schoon|keuken|veeg|vegen|bezem|dweil|poets|opruim|vloer"
      ]
     },
     {
      "p": "",
      "model": "Breng het afval naar de container.",
      "val": [
-      "afval|container"
+      "afval|container|vuilnis|\\bvuil|kliko|prullenbak|\\bbak\\b|gooi"
      ]
     }
    ],

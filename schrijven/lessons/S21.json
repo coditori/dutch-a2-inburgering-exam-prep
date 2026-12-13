@@ -48,21 +48,21 @@
       "p": "Waar woont u?",
       "model": "Ik woon in een rustige buurt in Utrecht.",
       "val": [
-       "woon"
+       "\\bwo(?:on|ont|nen)\\b|mijn (?:huis|adres|straat|flat)"
       ]
      },
      {
       "p": "Wat vindt u leuk in uw buurt?",
       "model": "Ik vind het park leuk, want mijn kinderen spelen daar.",
       "val": [
-       "leuk|mooi|fijn|goed|gezellig"
+       "^(?!.*\\b(?:niet|geen)\\b).*(?:leuk|mooi|fijn|goed|gezellig|rustig|prettig|graag|aardig|\\blief|schoon|groen|dichtbij)"
       ]
      },
      {
       "p": "Wat vindt u niet leuk in uw buurt?",
       "model": "Ik vind het verkeer niet leuk, want de auto's rijden te snel.",
       "val": [
-       "niet|geen|te "
+       "\\bniet\\b|\\bgeen\\b|\\bte (?!\\w+en\\b)\\w+|jammer|vervelend|lawaai|vies|gevaarlijk|saai"
       ]
      }
     ],
@@ -81,21 +81,21 @@
       "p": "Wat voor werk doet u?",
       "model": "Ik werk in de keuken van een restaurant.",
       "val": [
-       "werk"
+       "^(?!.*\\b(?:vind|elke|dagen|weekend|week|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|uur)\\b).*(?:werk|baan|beroep|\\bik ben\\b)"
       ]
      },
      {
       "p": "Op welke dagen werkt u?",
       "model": "Ik werk van dinsdag tot en met zaterdag.",
       "val": [
-       "dag|weekend|week"
+       "dag\\b|dagen|weekend|week|\\buur\\b|elke|altijd|fulltime|parttime|\\d"
       ]
      },
      {
       "p": "Wat vindt u van uw werk?",
       "model": "Ik vind mijn werk leuk, omdat ik graag kook.",
       "val": [
-       "vind|leuk|moeilijk|saai|mooi|graag"
+       "vind|leuk|moeilijk|saai|mooi|graag|zwaar|fijn|druk|gezellig|interessant|prettig|blij|tevreden|aardig|\\bgoed\\b"
       ]
      }
     ],
@@ -118,21 +118,21 @@
       "p": "In wat voor huis woont u?",
       "model": "Ik woon in een woning op de tweede verdieping.",
       "val": [
-       "woon|huis|woning"
+       "\\bwo(?:on|ont|nen)\\b|woning|flat|appartement|rijtjeshuis|vrijstaand|verdieping|etage|huis is|(?:groot|grote|klein|kleine|oud|oude|nieuw|nieuwe|mooi|mooie) (?:huis|woning)"
       ]
      },
      {
       "p": "Hoeveel kamers heeft uw huis?",
       "model": "Mijn huis heeft drie kamers en een keuken.",
       "val": [
-       "kamer"
+       "\\b(?:een|twee|drie|vier|vijf|zes|zeven|acht|\\d+) (?:slaap)?kamers?\\b|kamers"
       ]
      },
      {
       "p": "Welke kamer vindt u het mooist?",
       "model": "Ik vind de woonkamer het mooist, omdat er veel zon is.",
       "val": [
-       "kamer|keuken|tuin"
+       "mooist|leukst|liefst|fijnst|favoriet|\\bvind\\b|lievelings"
       ]
      }
     ],

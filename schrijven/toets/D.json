@@ -37,21 +37,19 @@
      "p": "Waar woont u?",
      "model": "Ik woon in Utrecht.",
      "val": [
-      "woon"
+      "\\bwo(?:on|ont|nen)\\b|mijn (?:stad|dorp) (?:heet|is)"
      ]
     },
     {
      "p": "Wat kunt u doen in uw stad of dorp?",
      "model": "In mijn stad kan ik goed winkelen en er is een mooi park.",
-     "val": [
-      "kan|kunt|er is|er zijn"
-     ]
+     "zelf": true
     },
     {
      "p": "Wat vindt u van uw stad of dorp?",
      "model": "Ik vind mijn stad mooi, maar het is er wel druk.",
      "val": [
-      "vind|mooi|leuk|druk|rustig|gezellig"
+      "vind|mooi|leuk|druk|rustig|gezellig|fijn|saai|lelijk|schoon|vies|prettig|lawaai"
      ]
     }
    ],
@@ -67,21 +65,21 @@
      "p": "Schrijf dat u een cadeau wilt kopen voor Lisa.",
      "model": "Ik wil een cadeau kopen voor de verjaardag van Lisa.",
      "val": [
-      "cadeau"
+      "cadeau|kado|geschenk|bloemen|kopen"
      ]
     },
     {
      "p": "Vraag of Omar mee wil doen.",
      "model": "Doe jij ook mee?",
      "val": [
-      "mee|ook"
+      "\\bmee\\b|meedoen|mee doen|\\book\\b|doe (?:je|jij)\\b|doen jullie"
      ]
     },
     {
      "p": "Schrijf hoeveel geld u vraagt.",
      "model": "Ik vraag vijf euro per persoon.",
      "val": [
-      "euro|€"
+      "euro|€|geld|\\d|betal|vijf|tien|twintig"
      ]
     }
    ],
@@ -156,21 +154,19 @@
      "p": "Schrijf dat uw zoon morgen niet naar school komt.",
      "model": "Mijn zoon Tom kan morgen niet naar school komen.",
      "val": [
-      "niet .*(kom|school)|blijft thuis"
+      "niet\\b.*\\b(?:kom|school)|\\b(?:kan|kom|komt|gaat)\\b.*\\bniet\\b|blijft .*thuis|thuis"
      ]
     },
     {
      "p": "Schrijf waarom hij niet komt.",
      "model": "Hij is ziek en hij heeft koorts.",
-     "val": [
-      "want|omdat|daarom|moet|ziek|werk|afspraak|dokter|kind|zoon|dochter|feest|koorts|pijn|verkouden|griep"
-     ]
+     "zelf": true
     },
     {
      "p": "Schrijf wanneer hij weer naar school komt.",
      "model": "Ik denk dat hij maandag weer naar school komt.",
      "val": [
-      "maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|morgen|vandaag|volgende week|\\d{1,2} (januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|weer|beter"
+      "\\bweer\\b|beter|^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|\\d))(?=.*(?:\\bkomt\\b|\\bgaat\\b|school))"
      ]
     }
    ],
