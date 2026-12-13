@@ -61,7 +61,7 @@
   },
   {
    "soort": "kaart",
-   "vraag": "Wat vindt u leuke muziek?",
+   "vraag": "Wat voor muziek vindt u leuk?",
    "begin": "Ik hou van ...",
    "model": "Ik hou van rustige muziek."
   },

@@ -393,7 +393,7 @@
    "beeld": "👩‍⚖️"
   },
   {
-   "sit": "Sanne en Bram hebben een gelijke baan in een fabriek. Sanne krijgt minder loon, omdat zij een vrouw is.",
+   "sit": "Sanne en Bram doen gelijk werk in een fabriek. Sanne krijgt minder loon, omdat zij een vrouw is.",
    "v": "Mag dat?",
    "o": [
     "Nee, zij moet evenveel loon krijgen.",
@@ -464,9 +464,9 @@
    "o": [
     "Ja, iedereen mag zijn mening laten horen.",
     "Nee, dat is verboden.",
-    "Alleen als de burgemeester ook meedoet."
+    "Alleen als zij Nederlander is."
    ],
-   "w": "In een democratie mag u uw mening laten horen, ook op straat.",
+   "w": "In een democratie mag u uw mening laten horen, ook op straat. Doet u dat met een groep? Meld het dan eerst bij de gemeente.",
    "beeld": "📣"
   },
   {

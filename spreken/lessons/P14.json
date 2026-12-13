@@ -41,7 +41,7 @@
   {
    "soort": "vraag",
    "deel": 1,
-   "vraag": "Wat vindt u leuke muziek? Vertel ook wat u geen leuke muziek vindt.",
+   "vraag": "Welke muziek vindt u leuk? Vertel ook welke muziek u niet leuk vindt.",
    "model": [
     "Ik hou van rustige muziek.",
     "Ik hou niet van harde muziek."

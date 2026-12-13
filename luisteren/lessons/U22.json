@@ -11,7 +11,15 @@
   "Omar",
   "Haddou"
  ],
- "woorden": [],
+ "woorden": [
+  {
+   "nl": "het kopje",
+   "en": "cup",
+   "beeld": "☕",
+   "zin": "Wilt u een kopje koffie?",
+   "thema": "eten"
+  }
+ ],
  "items": [
   {
    "context": "Meneer Bakker belt de praktijk van de huisarts.",
@@ -87,7 +95,7 @@
     },
     {
      "s": "B",
-     "t": "Nee, ik slaap slecht. Ik werk vaak in de nacht."
+     "t": "Nee, ik slaap slecht. Ik werk vaak 's nachts."
     },
     {
      "s": "C",
@@ -95,11 +103,11 @@
     },
     {
      "s": "B",
-     "t": "Ja, zes of zeven koffie per dag."
+     "t": "Ja, zes of zeven kopjes koffie per dag."
     },
     {
      "s": "C",
-     "t": "Dat is te veel. Drink niet meer dan twee koffie per dag en drink meer water. Kom over twee weken terug."
+     "t": "Dat is te veel. Drink niet meer dan twee kopjes koffie per dag en drink meer water. Kom over twee weken terug."
     },
     {
      "s": "B",
@@ -116,7 +124,7 @@
      "o": [
       "minder koffie en meer water drinken",
       "een medicijn halen bij de apotheek",
-      "stoppen met werken in de nacht"
+      "niet meer 's nachts werken"
      ]
     },
     {

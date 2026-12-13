@@ -939,3 +939,4 @@
 3 | geboren | born | instanties
 3 | het wijkteam | neighbourhood support team | instanties | wijkteams
 3 | maatschappelijk | social (het maatschappelijk werk: social work) | instanties
+3 | het kopje | cup | eten

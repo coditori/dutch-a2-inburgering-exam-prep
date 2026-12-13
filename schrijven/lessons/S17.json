@@ -78,7 +78,7 @@
       "zelf": true
      },
      {
-      "p": "Schrijf welke collega uw werk kan doen.",
+      "p": "Schrijf welke collega uw werk kan overnemen.",
       "model": "Mijn collega Karim kan op die dag voor mij werken.",
       "val": [
        "collega|voor mij|mijn werk|\\bkan (?!.*\\bniet\\b).*werk|neemt .*\\bover\\b|overnemen|vervang"
@@ -139,11 +139,11 @@
    "taak": {
     "soort": "email",
     "kop": "Informatie over een cursus",
-    "situatie": "U wilt een cursus Nederlands doen in het buurthuis. U schrijft een e-mail aan meneer Yilmaz van het buurthuis.",
+    "situatie": "U wilt een cursus Nederlands volgen in het buurthuis. U schrijft een e-mail aan meneer Yilmaz van het buurthuis.",
     "punten": [
      {
-      "p": "Schrijf dat u de cursus wilt doen.",
-      "model": "Ik wil graag de cursus Nederlands doen.",
+      "p": "Schrijf dat u de cursus wilt volgen.",
+      "model": "Ik wil graag de cursus Nederlands volgen.",
       "val": [
        "^(?!.*\\b(?:wanneer|hoeveel|welke|hoe|kost|prijs|betalen)\\b).*(?:cursus|leren|meedoen|mee doen|aanmelden|inschrijven|opgeven)"
       ]

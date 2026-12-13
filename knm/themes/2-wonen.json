@@ -332,8 +332,8 @@
   {
    "id": "aansprakelijkheidsverzekering",
    "v": "Waarvoor is een aansprakelijkheidsverzekering (AVP)?",
-   "a": "Maakt u schade bij een ander, aan iets of aan iemand? Dan betaalt deze verzekering. De verzekering is niet verplicht.",
-   "en": "What is liability insurance (AVP) for? It pays when you cause damage to someone else, to their things or to them. It is not compulsory.",
+   "a": "Maakt u iets van een ander kapot? Of doet u iemand pijn? Dan betaalt deze verzekering de schade. De verzekering is niet verplicht.",
+   "en": "What is liability insurance (AVP) for? If you break something that belongs to someone else, or you hurt someone, this insurance pays for the damage. It is not compulsory.",
    "beeld": "🛡️"
   },
   {
@@ -445,7 +445,7 @@
    "beeld": "🛵"
   },
   {
-   "sit": "Het kind van Yusuf maakt bij de buren een raam kapot.",
+   "sit": "Het kind van Yusuf maakt een raam van de buren kapot.",
    "v": "Welke verzekering betaalt het raam?",
    "o": [
     "De aansprakelijkheidsverzekering van Yusuf.",
@@ -654,7 +654,7 @@
      "Huurtoeslag.",
      "Bijstand."
     ],
-    "w": "Met een heel klein inkomen kunt u kwijtschelding vragen bij de gemeente.",
+    "w": "Met een heel klein inkomen kunt u kwijtschelding vragen bij de gemeente: dan betaalt u minder of niets.",
     "beeld": "🏛️"
    },
    {
