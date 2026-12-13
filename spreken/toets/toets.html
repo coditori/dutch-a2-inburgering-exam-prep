@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=b707f2a1">
-<script src="../../shared/thema.js?v=b707f2a1"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=b707f2a1">
+<link rel="stylesheet" href="../../shared/app.css?v=2663fe2c">
+<script src="../../shared/thema.js?v=2663fe2c"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=2663fe2c">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=b707f2a1"></script>
-<script src="../../shared/srs.js?v=b707f2a1"></script>
-<script src="../../shared/audio.js?v=b707f2a1"></script>
-<script src="../../shared/app.js?v=b707f2a1"></script>
-<script src="../../spreken/stilte.js?v=b707f2a1"></script>
-<script src="../../spreken/spreken.js?v=b707f2a1"></script>
+<script src="../../shared/woorden.js?v=2663fe2c"></script>
+<script src="../../shared/srs.js?v=2663fe2c"></script>
+<script src="../../shared/audio.js?v=2663fe2c"></script>
+<script src="../../shared/app.js?v=2663fe2c"></script>
+<script src="../../spreken/stilte.js?v=2663fe2c"></script>
+<script src="../../spreken/spreken.js?v=2663fe2c"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -288,21 +288,64 @@
   // de punten van één vraag (0 tot 12). Geen antwoord op de vraag = 0 voor alles, zoals in het model van DUO.
   const puntenVan = (i) => { const pt = stand.punten[i] || {}; if (!stand.gedaan[i] || !pt.a) return 0; return pt.a + (pt.c || 0) + TAAL.reduce((s, [k]) => s + (stand.taal[k] || 0), 0); };
 
-  function uitslag() {
+  const goedGenoeg = (i) => puntenVan(i) >= 7 && (stand.punten[i] || {}).a >= 2; // het niveau "voldoende"
+  // per onderdeel: hoeveel vragen voldoende, met de les waar de meeste vragen met te weinig punten vandaan komen (it.les = 'P20:0')
+  function deelRijen(lessen) {
+    return [1, 2, 3, 4].map((d) => {
+      const zwak = vragen.map((it, i) => (it.deel === d && !goedGenoeg(i) && it.les ? it.les.split(':')[0] : null)).filter(Boolean);
+      const tel = {}; zwak.forEach((l) => { tel[l] = (tel[l] || 0) + 1; });
+      const les = Object.keys(tel).sort((a, b) => tel[b] - tel[a] || a.localeCompare(b))[0] || null;
+      return { soort: les, naam: ONDERDEEL[d].naam.replace(/^Onderdeel \d: /, ''), en: DEEL_EN[d], goed: vragen.filter((it, i) => it.deel === d && goedGenoeg(i)).length,
+        totaal: vragen.filter((it) => it.deel === d).length, doel: les ? App.oefenDoel('spreken', les, (lessen || []).find((l) => l.id === les)) : null };
+    });
+  }
+  const DEEL_EN = { 1: 'questions with a video', 2: 'questions with 1 picture', 3: 'questions with 2 pictures', 4: 'questions with 3 pictures' };
+  // het punt van het model dat het laagst scoorde, met de les die daarbij helpt (Verbeter uw fouten, in het herstel).
+  // a en c per vraag (alleen vragen met een antwoord), de vier punten van het Nederlands één keer voor alles.
+  const PUNT_LES = { a: ['Antwoord: beide delen', 'answer: both parts', 'P11'], c: ['Samenhang', 'coherence', 'P07'], w: ['Woorden', 'words', 'P13'],
+    g: ['Grammatica', 'grammar', 'P05'], v: ['Vloeiend', 'fluency', 'P08'], u: ['Uitspraak', 'pronunciation', 'P01'] };
+  function zwaksteCriterium(nietLes) {
+    const kwijt = { a: 0, c: 0 }, max = { a: 0, c: 0 };
+    vragen.forEach((_, i) => { const pt = stand.punten[i] || {}; max.a += 3; max.c += 1; kwijt.a += 3 - ((stand.gedaan[i] && pt.a) || 0); kwijt.c += 1 - ((stand.gedaan[i] && pt.a && pt.c) || 0); });
+    for (const [k] of TAAL) { max[k] = 2; kwijt[k] = 2 - (stand.taal[k] || 0); }
+    const volgorde = 'acwgvu';
+    return Object.keys(max).filter((k) => kwijt[k] > 0 && PUNT_LES[k][2] !== nietLes)
+      .sort((x, y) => kwijt[y] / max[y] - kwijt[x] / max[x] || volgorde.indexOf(x) - volgorde.indexOf(y))[0] || null;
+  }
+  // onder de 6,0: het herstel. 1. De les voor het punt dat het laagst scoorde. 2. De les van het zwakste onderdeel. 3. De woorden uit de
+  // vragen en de voorbeeldantwoorden van de vragen die nog niet voldoende waren.
+  function herstel(score, rijen, lessen) {
+    if (App.medaille(App.cijferDeel('spreken', score, TOTAAL))) return null;
+    const poging = App.pogingVan(Spreken.P.toets[id], stand);
+    if (!poging) return null;
+    const z = App.zwaksteRij(rijen), b = App.zwakTaak(z, 'spreken'), k = zwaksteCriterium(z && z.soort);
+    const d = k ? App.oefenDoel('spreken', PUNT_LES[k][2], lessen.find((l) => l.id === PUNT_LES[k][2])) : null;
+    const a = d ? { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: `${PUNT_LES[k][0]} → ${d.naam}`, href: App.WORTEL + d.href, sleutel: d.sleutel }
+      : { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: '', href: '../index.html', bijTik: true };
+    const teksten = vragen.flatMap((it, i) => (goedGenoeg(i) ? [] : [it.sit, it.vraag, ...Spreken.punten(it).model]));
+    return App.herstelKaart({ map: 'spreken', toets: id, poging, P: Spreken.P, a, b, woorden: App.leerWoorden(teksten) });
+  }
+
+  async function uitslag() {
     const score = vragen.reduce((s, _, i) => s + puntenVan(i), 0);
     const eerst = !stand.geteld;
     if (!stand.geteld) {
-      (Spreken.P.toets[id] = Spreken.P.toets[id] || []).push({ score, totaal: TOTAAL, datum: new Date().toISOString().slice(0, 10), sec: stand.sec });
+      const poging = { score, totaal: TOTAAL, datum: new Date().toISOString().slice(0, 10), sec: stand.sec };
+      (Spreken.P.toets[id] = Spreken.P.toets[id] || []).push(poging);
+      stand.poging = App.pogingSleutel(poging); // het herstel (onder de 6,0) hoort bij deze poging
+      const z = App.zwaksteRij(deelRijen());
+      App.zetZwak(Spreken.P, id, z, true); // het zwakste onderdeel, voor de startpagina
       Spreken.bewaar(); stand.geteld = true; bewaar();
-    }
-    const goedGenoeg = (i) => puntenVan(i) >= 7 && (stand.punten[i] || {}).a >= 2; // het niveau "voldoende"
+    } else if (App.zetZwak(Spreken.P, id, App.zwaksteRij(deelRijen()), false)) Spreken.bewaar(); // een uitslag van vóór deze versie
+    const lessen = await Spreken.json('../lessons/index.json').catch(() => []);
+    const rijen = deelRijen(lessen);
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart midden' },
       ...App.cijferBlok(score, TOTAAL, 'punten', { map: 'spreken', zelf: true, eerder: (Spreken.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('spreken', r.score, r.totaal || TOTAAL)) }),
       el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} ${Math.floor(stand.sec / 60) === 1 ? 'minuut' : 'minuten'}. Groen: een vraag met 7 of meer punten en een goed antwoord.`),
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: goedGenoeg(i) ? 'goed' : 'fout', disabled: true, title: `${puntenVan(i)} van 12 punten` }, String(i + 1)))),
-      App.perSoort([1, 2, 3, 4].map((d) => ({ naam: ONDERDEEL[d].naam.replace(/^Onderdeel \d: /, ''), goed: vragen.filter((it, i) => it.deel === d && goedGenoeg(i)).length,
-        totaal: vragen.filter((it) => it.deel === d).length, href: '../index.html', hrefNaam: 'Oefen dit in de lessen' })), 'Per onderdeel'),
+      App.perSoort(rijen, 'Per onderdeel'),
+      herstel(score, rijen, lessen),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('spreken-toets-bezig', null); welkom(); } }, 'Nog een keer'),
         el('a', { class: 'knop', href: '../index.html' }, 'Naar de lessen')))));

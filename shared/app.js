@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.42.0';
+  const VERSIE = '1.43.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1405,16 +1405,35 @@ window.App = (() => {
     luisteren: [0, 16, 19, 22],
   };
   const KANS_TEKST = [['geen kans', 'no chance'], ['een kleine kans', 'a small chance'], ['een redelijke kans', 'a fair chance'], ['een grote kans', 'a good chance']];
+  const KANS_KORT = ['geen', 'klein', 'redelijk', 'groot'];
+  const kansStap = (map, goed, totaal) => { const g = Math.round(goed * 25 / (totaal || 25)); return KANS[map].filter((v) => g >= v).length - 1; };
   // KNM heeft geen balk: de grens van DUO (28 van de 40) is daar de 6,0, en die staat al in de regel onder het cijfer (cijferBlok).
-  function kansBalk(map, goed, totaal) {
+  // metZin = false: alleen de blokjes. De zin over de kans staat dan al in de regel onder het cijfer (kansRegel), samen met geslaagd.
+  function kansBalk(map, goed, totaal, metZin) {
     if (!KANS[map]) return null;
-    const n = (x) => Math.round(x * 25 / (totaal || 25)), g = n(goed), stap = KANS[map].filter((v) => g >= v).length - 1;
+    const stap = kansStap(map, goed, totaal);
     const van = (i) => KANS[map][i] / 25, tot = (i) => (i < 3 ? KANS[map][i + 1] / 25 : 1);
     return el('div', { class: 'kans' },
-      el('p', { class: 'midden klein', en: `DUO practice exam: with this score you have ${KANS_TEKST[stap][1]} to pass the real exam.` },
+      metZin === false ? null : el('p', { class: 'midden klein', en: `DUO practice exam: with this score you have ${KANS_TEKST[stap][1]} to pass the real exam.` },
         'Volgens DUO: ', el('b', {}, KANS_TEKST[stap][0]), ' om te slagen.'),
       el('div', { class: 'kans-balk', dir: 'ltr', role: 'img', 'aria-label': `kans om te slagen: ${KANS_TEKST[stap][0]}` },
         KANS_TEKST.map((t, i) => el('span', { class: `kans-${i}` + (i === stap ? ' nu' : ''), style: `flex:${tot(i) - van(i)}` }, el('small', {}, `${KANS[map][i]}${i < 3 ? '-' + (KANS[map][i + 1] - 1) : '-25'}`)))));
+  }
+  // Lezen en Luisteren: geslaagd (de 6,0) en de kans van DUO in één regel. Eerst stond er "geslaagd" naast "een redelijke kans": dat
+  // leek tegen elkaar in te gaan. Nu: "Geslaagd: 20 van 25. DUO: met 17 tot 22 goed is de kans redelijk, vanaf 23 groot."
+  // De 6,0 ligt op het begin van "redelijk" (CESUUR = KANS[2]), dus de twee zeggen hetzelfde. De hulp heeft geen getallen (shared/fa.js).
+  const KANS_EN = [
+    'Not yet: your right answers out of 25, and how many more you need for a 6.0. DUO: with a few more right answers there is a small chance to pass the real exam; from a 6.0 on a fair chance.',
+    'Not yet: your right answers out of 25, and how many more you need for a 6.0. DUO: with this score the chance to pass the real exam is small; from a 6.0 on it is fair.',
+    'Passed: your right answers out of 25. DUO: with this score the chance to pass the real exam is fair; with a few more right answers it is good.',
+    'Passed: your right answers out of 25. DUO: with this score the chance to pass the real exam is good.'];
+  function kansRegel(map, goed, totaal, geslaagd, nodig) {
+    const K = KANS[map], stap = kansStap(map, goed, totaal);
+    const duo = stap === 3 ? `DUO: vanaf ${K[3]} goed is de kans groot.`
+      : stap === 0 ? `DUO: vanaf ${K[1]} goed is er een kleine kans, vanaf ${K[2]} een redelijke.`
+        : `DUO: met ${K[stap]} tot ${K[stap + 1] - 1} goed is de kans ${KANS_KORT[stap]}, vanaf ${K[stap + 1]} ${KANS_KORT[stap + 1]}.`;
+    return el('p', { class: 'midden uitslag ' + (geslaagd ? 'goed' : 'fout'), en: KANS_EN[stap] },
+      geslaagd ? `Geslaagd: ${goed} van ${totaal}. ` : `Nog niet: ${goed} van ${totaal}, nog ${nodig} erbij voor een 6,0. `, el('span', { class: 'kans-zin' }, duo));
   }
 
   // ---------- medailles voor de oefenexamens ----------
@@ -1567,12 +1586,13 @@ window.App = (() => {
       el('div', { class: 'medaille-groot midden' }, medailleTeken(m)),
       el('div', { class: 'groot midden' }, cijfer(deel, 1), el('span', { class: 'cijfer-van' }, ' / 10')),
       slaagBalk(deel, eerder),
-      m ? el('p', { class: 'midden uitslag goed', en: punten ? 'Congratulations, you passed! Your points out of the total.' : 'Congratulations, you passed! Your right answers out of the total.' },
-        `Gefeliciteerd, u bent geslaagd: ${telling}.`)
-        : el('p', { class: 'midden uitslag fout', en: punten ? 'Not passed yet: your points out of the total, and how many more you need for a 6.0.' : 'Not passed yet: your right answers out of the total, and how many more you need for a 6.0.' },
-          `Nog niet geslaagd: ${telling}, nog ${nodig} erbij.`),
+      KANS[o.map] ? kansRegel(o.map, goed, totaal, !!m, nodig) // Lezen, Luisteren: geslaagd en de kans van DUO in één regel
+        : m ? el('p', { class: 'midden uitslag goed', en: punten ? 'Congratulations, you passed! Your points out of the total.' : 'Congratulations, you passed! Your right answers out of the total.' },
+          `Gefeliciteerd, u bent geslaagd: ${telling}.`)
+          : el('p', { class: 'midden uitslag fout', en: punten ? 'Not passed yet: your points out of the total, and how many more you need for a 6.0.' : 'Not passed yet: your right answers out of the total, and how many more you need for a 6.0.' },
+            `Nog niet geslaagd: ${telling}, nog ${nodig} erbij.`),
       eerder.length && deel > Math.max(...eerder) + 1e-9 ? el('p', { class: 'midden record', en: 'your best mark so far' }, '★ Uw beste cijfer tot nu toe!') : null,
-      kansBalk(o.map, goed, totaal),
+      kansBalk(o.map, goed, totaal, false),
       o.zelf ? el('p', { class: 'midden zacht klein', en: 'You checked this yourself. In the real exam a person marks it.' }, 'U keek dit zelf na. Op het examen kijkt een mens het na.') : null,
       m ? el('p', { class: 'midden' }, el('a', { class: 'knop licht klein', href: WORTEL + 'profiel.html', en: 'share your mark with friends' }, teken('deel'), 'Deel uw cijfer')) : null].filter(Boolean);
   }
@@ -1603,14 +1623,15 @@ window.App = (() => {
     }));
   }
   // de oefenexamens van een examen: A, B, C, D met de medaille en het beste cijfer, net als op de startpagina.
-  // lijst = [{ id, titel, href, beste (0 tot 1, of null) }]. Een toets die half af is krijgt een ring (bezigTeken).
+  // lijst = [{ id, titel, href, beste (0 tot 1, of null) }]. Een toets die half af is krijgt een ring (bezigTeken); een toets waarvan
+  // het herstel klaar is (alle drie de taken na een cijfer onder de 6,0) een vinkje in de andere hoek (herstelTeken).
   function toetsRij(lijst) {
     return el('div', { class: 'toetsknoppen' }, lijst.map((t) => {
       const m = medaille(t.beste);
       const map = (new URL(t.href, location.href).pathname.match(/\/(lezen|luisteren|schrijven|spreken|knm)\/toets\//) || [])[1];
-      return bezigTeken(el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: t.href, title: t.titel,
+      return bezigTeken(herstelTeken(el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: t.href, title: t.titel,
         'aria-label': t.titel + (t.beste == null ? '' : `: ${cijfer(t.beste, 1)}` + (m ? `, ${m}` : ', nog niet geslaagd')) },
-        medailleTeken(m), el('b', {}, t.id), t.beste == null ? null : el('span', {}, cijfer(t.beste, 1))), map, t.id);
+        medailleTeken(m), el('b', {}, t.id), t.beste == null ? null : el('span', {}, cijfer(t.beste, 1))), map, t.id), map, t.id);
     }));
   }
   const sectieKop = (map) => [
@@ -1795,11 +1816,12 @@ window.App = (() => {
     'tempo.kies': ['gewoon', 'langzaam', 'heel-langzaam'],
     'woord.open': [], 'woord.vertaal': [], 'woord.bewaar': [], 'geluid.fout': [], 'app.installeer': [],
     'dag.nieuw': ['1', '2-3', '4-7', '8-30', '31+'],
-    'start.verder': [], 'start.basis': [], 'start.herhaal': [], 'start.ook': ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'],
+    'start.verder': [], 'start.basis': [], 'start.herhaal': [], 'start.ook': ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'], 'start.zwak': [...EXAMENS],
     'account.in': [], 'account.fout': ['venster', 'anders'], 'account.later': [],
     'ladder.ronde': TREDEN, 'ladder.vol': TREDEN, 'ladder.check': ['gehaald', 'veel', 'niet'],
     'les.klaar': ['gehaald', 'niet'], 'les.laadfout': [], 'les.opnieuw': [], 'les.fouten': ['gehaald', 'niet'],
     'toets.start': [], 'toets.tijd': [], 'toets.klaar': ['onder', 'brons', 'zilver', 'goud'], 'toets.bewaar': [], 'toets.hardop': [],
+    'uitslag.oefen': [], 'herstel.fouten': [], 'herstel.fouten-klaar': [], 'herstel.zwak': [], 'herstel.woorden': [],
     'spraak.soort': ['whisper', 'browser', 'opname'],
     'spraak.fout': ['not-allowed', 'service-not-allowed', 'no-speech', 'network', 'audio-capture', 'language-not-supported', 'anders'],
     'mic.fout': ['geen', 'nee', 'bezet', 'anders'],
@@ -2245,22 +2267,255 @@ window.App = (() => {
     const r = VRAAGSOORT.find(([, re]) => re.test(t));
     return r ? { id: r[0], naam: r[2], en: r[3] } : { id: 'rest', naam: 'de tekst begrijpen', en: 'understand the text' };
   }
-  // Na het oefenexamen: per soort vraag hoeveel goed. rijen = [{ naam, en, goed, totaal, href, hrefNaam }]. De zwakste soort krijgt een knop.
-  // Zwakst = de meeste punten verloren (8 van 9 fout weegt zwaarder dan 3 van 3 fout): daar is het meest te winnen.
-  // Gelijk? Dan het laagste deel goed.
+  // Na het oefenexamen: per soort vraag hoeveel goed. rijen = [{ soort, naam, en, goed, totaal, doel }] (doel = oefenDoel).
+  // Elke soort met een fout is een link naar zijn eigen trainer of les: de naam van de trainer staat klein onder de soort.
+  // De zwakste soort is rood. Zwakst = de meeste punten verloren (8 van 9 fout weegt zwaarder dan 3 van 3 fout): daar is het meest
+  // te winnen. Gelijk? Dan het laagste deel goed.
+  function zwaksteRij(rijen) {
+    const z = rijen.filter((r) => r.totaal && r.goed < r.totaal).sort((a, b) => (b.totaal - b.goed) - (a.totaal - a.goed) || a.goed / a.totaal - b.goed / b.totaal)[0];
+    return z || null;
+  }
   function perSoort(rijen, titel) {
     rijen = rijen.filter((r) => r.totaal);
     if (rijen.length < 2) return null;
-    const zwak = rijen.slice().sort((a, b) => (b.totaal - b.goed) - (a.totaal - a.goed) || a.goed / a.totaal - b.goed / b.totaal)[0];
+    const zwak = zwaksteRij(rijen);
     return el('div', { class: 'per-soort' },
       el('h3', { en: 'where did your points go?' }, titel || 'Waar gingen de punten heen?'),
-      rijen.map((r) => el('div', { class: 'ps-rij' + (r === zwak && r.goed < r.totaal ? ' zwak' : '') },
-        el('span', { class: 'ps-naam', en: r.en }, r.naam),
-        el('span', { class: 'ps-balk', role: 'img', 'aria-label': `${r.goed} van ${r.totaal} goed` }, Array.from({ length: r.totaal }, (_, i) => el('i', { class: i < r.goed ? 'goed' : '' }))),
-        el('span', { class: 'ps-tel' }, `${r.goed}/${r.totaal}`))),
-      zwak.goed < zwak.totaal && zwak.href ? el('p', { class: 'knoppen' }, el('a', { class: 'knop licht', href: zwak.href, en: 'practise this' }, zwak.hrefNaam || `Oefen: ${zwak.naam}`)) : null);
+      rijen.map((r) => {
+        const link = !!r.doel && r.goed < r.totaal;
+        const inhoud = [
+          el('span', { class: 'ps-naam' }, el('span', { en: r.en || null }, r.naam),
+            link ? el('small', { class: 'ps-doel', en: r.doel.en || null }, teken('speel'), r.doel.naam) : null),
+          el('span', { class: 'ps-balk', role: 'img', 'aria-label': `${r.goed} van ${r.totaal} goed` }, Array.from({ length: r.totaal }, (_, i) => el('i', { class: i < r.goed ? 'goed' : '' }))),
+          el('span', { class: 'ps-tel' }, `${r.goed}/${r.totaal}`),
+          link ? teken('pijl') : el('span')];
+        const klas = 'ps-rij' + (r === zwak ? ' zwak' : '');
+        return link ? el('a', { class: klas + ' link', href: WORTEL + r.doel.href, 'data-tel': 'uitslag.oefen', 'aria-label': `${r.naam}: ${r.goed} van ${r.totaal} goed. Oefen: ${r.doel.naam}` }, inhoud)
+          : el('div', { class: klas }, inhoud);
+      }));
+  }
+
+  // ---------- waar u een soort vraag oefent: een trainer of een les ----------
+  // Na het oefenexamen (Waar gingen de punten heen?), op de startpagina (de zwakste soort) en in het herstel (oefen uw zwakste soort).
+  // doel = { href (vanaf de hoofdmap), naam, en, sleutel: [examen, 'trainers' | 'lessen', id] }. De sleutel wijst naar het resultaat dat
+  // de trainer of les bewaart, met keer (hoe vaak gedaan): zo ziet het herstel dat de leerling hem echt deed, niet alleen opende.
+  //   Lezen: een tijd of getal snel vinden (Snel zoeken); wat iemand moet doen en de tekst begrijpen hangen vaak aan niet, alleen,
+  //   behalve (Valwoorden); wie, waar en waarom: welk antwoord zoekt de vraag (Vraagwoorden).
+  //   Luisteren: een tijd of getal verstaan (Getallen); doen en begrijpen hangen vaak aan niet of geen (Niet of wel); wie, waar,
+  //   waarom: Vraagwoorden, de trainer van Lezen. KNM: de weetjes van het thema. Schrijven, Spreken: een les (soort = 'S16', 'P20').
+  const trainerDoel = (map, id, naam, en) => ({ href: `${map}/trainers/${id}.html`, naam, en, sleutel: [map, 'trainers', id] });
+  const SNEL = trainerDoel('lezen', 'snelzoeken', 'Snel zoeken', 'find fast: the price in 20 seconds');
+  const VAL = trainerDoel('lezen', 'valwoorden', 'Valwoorden', 'trap words: not, only, except');
+  const VRAAGW = trainerDoel('lezen', 'vraagwoorden', 'Vraagwoorden', 'question words: when = a time');
+  const GETAL = trainerDoel('luisteren', 'getallen', 'Getallen', 'numbers: hear them, type them in digits');
+  const NIETWEL = trainerDoel('luisteren', 'nietwel', 'Niet of wel', 'not or yes: do you hear niet or geen?');
+  const OEFEN_DOEL = {
+    lezen: { tijd: SNEL, getal: SNEL, doen: VAL, rest: VAL, reden: VRAAGW, wie: VRAAGW, waar: VRAAGW },
+    luisteren: { tijd: GETAL, getal: GETAL, doen: NIETWEL, rest: NIETWEL, reden: VRAAGW, wie: VRAAGW, waar: VRAAGW },
+  };
+  // de acht thema's van KNM zoals de toets ze noemt -> de map van het thema, de naam, de hulp
+  const KNM_THEMA = { gezondheid: ['1-gezondheid', 'gezondheid en gezondheidszorg', 'Health'], wonen: ['2-wonen', 'wonen', 'Housing'], werk: ['3-werk', 'werk en inkomen', 'Work and income'],
+    onderwijs: ['4-onderwijs', 'onderwijs en opvoeding', 'Education and raising children'], instanties: ['5-instanties', 'instanties', 'Government agencies'],
+    omgang: ['6-omgangsvormen', 'omgangsvormen, waarden en normen', 'Manners, values and norms'], staat: ['7-staatsinrichting', 'staatsinrichting en rechtsstaat', 'How the state works, and the rule of law'],
+    geschiedenis: ['8-geschiedenis', 'geschiedenis en geografie', 'History and geography'] };
+  // les = { id, titel, titel_en } uit lessons/index.json (mag ook alleen het nummer zijn)
+  function oefenDoel(map, soort, les) {
+    if (/^[A-Z]\d\d$/.test(soort || '')) {
+      const l = les && typeof les === 'object' ? les : null;
+      return { href: `${map}/les.html?les=${soort}`, naam: l && l.titel ? `${soort}: ${l.titel}` : `Les ${soort}`, en: (l && l.titel_en) || 'lesson', sleutel: [map, 'lessen', soort] };
+    }
+    if (map === 'knm') { const t = KNM_THEMA[soort]; return t ? { href: `knm/thema.html?t=${t[0]}&stap=b`, naam: 'Weetjes', en: 'facts', sleutel: ['knm', 'lessen', t[0] + '-b'] } : null; }
+    return (OEFEN_DOEL[map] || {})[soort] || null;
+  }
+
+  // ---------- de zwakste soort van het laatste oefenexamen: voor de startpagina (P.zwak in de voortgang van het examen) ----------
+  // { t: de toets, s: de soort (oefenDoel), n: de naam, en, d: wanneer }. Na het inleveren altijd; bij het openen van een oudere uitslag
+  // alleen als er nog niets staat (een uitslag van vóór deze versie). Alles goed: s = null (dan geen zwakke soort).
+  function zetZwak(P, toets, rij, nieuw) {
+    if (!P || (!nieuw && P.zwak)) return false;
+    P.zwak = { t: toets, s: rij ? rij.soort : null, n: rij ? rij.naam : '', en: (rij && rij.en) || '', d: Date.now() };
+    return true;
+  }
+
+  // ---------- herstel: na een oefenexamen onder de 6,0 drie kleine taken ----------
+  // 1. Verbeter uw fouten   2. Oefen uw zwakste soort   3. Leer de woorden. Elke taak vult een derde van de ring.
+  // Bewaard in de voortgang van het examen (P.herstel: gaat mee naar het account, shared/account.js), per toets voor de laatste poging:
+  //   { p: de poging (pogingSleutel), t: wanneer begonnen, a, b, c: 1 = gedaan,
+  //     av, bv: hoe vaak de les of trainer van taak a of b al gedaan was toen de leerling erop tikte (keer), cn: hoeveel woorden bewaard }
+  // Een les of trainer telt als gedaan zodra hij daarna nog een keer klaar is (keer is hoger): niet al bij het openen.
+  // Een nieuwe poging van dezelfde toets begint een nieuw herstel.
+  const pogingSleutel = (r) => (r && typeof r === 'object' ? [r.datum, r.score, r.totaal, r.sec != null ? r.sec : r.minuten].join('|') : '');
+  // de poging die bij een uitslag hoort: de stand weet hem (stand.poging); een stand van vóór deze versie: de laatste poging met dezelfde score
+  function pogingVan(lijst, stand) {
+    if (stand && stand.poging) return stand.poging;
+    const l = Array.isArray(lijst) ? lijst : [];
+    for (let i = l.length - 1; i >= 0; i--) {
+      const r = l[i];
+      if (r && (!stand || (r.score === stand.score && (stand.sec == null || r.sec == null || r.sec === stand.sec)))) return pogingSleutel(r);
+    }
+    return '';
+  }
+  const keerVan = (s) => { if (!s) return 0; const r = (((ruw(s[0], {}) || {})[s[1]]) || {})[s[2]]; return (r && Number(r.keer)) || 0; };
+  const herstelVan = (map, toets, p) => { const h = ((ruw(map, {}) || {}).herstel || {})[toets]; return h && typeof h === 'object' && h.p === p ? h : null; };
+  // wijzig(h) past het herstel van deze poging aan. P (mag weg) = de voortgang die de pagina zelf vasthoudt (Lezen.P, KNM.P ...):
+  // die krijgt het nieuwe herstel ook, zodat de pagina het later niet met een oude kopie overschrijft. Het herstel komt altijd vers
+  // uit de opslag: een taak die op een andere pagina klaar kwam (Mijn vragen), blijft staan.
+  function herstelZet(map, toets, p, wijzig, P) {
+    if (!p) return null;
+    const vers = ruw(map, {}) || {}, alle = Object.assign({}, vers.herstel || {});
+    const h = Object.assign({}, alle[toets] && alle[toets].p === p ? alle[toets] : { p, t: Date.now() });
+    wijzig(h);
+    alle[toets] = h;
+    const doel = P || vers;
+    doel.herstel = alle;
+    schrijf(map, doel);
+    return h;
+  }
+  // de drie taken van een herstel: welke zijn klaar? Ziet ook een les of trainer die sinds de tik klaar kwam (en bewaart dat).
+  function herstelStand(map, toets, p, taken, P) {
+    const h = herstelVan(map, toets, p) || {};
+    const af = { a: !!h.a, b: !!h.b, c: !!h.c };
+    const nu = {};
+    for (const k of ['a', 'b']) if (!af[k] && taken[k] && taken[k].sleutel && h[k + 'v'] != null && keerVan(taken[k].sleutel) > h[k + 'v']) { af[k] = true; nu[k] = 1; }
+    if (Object.keys(nu).length) herstelZet(map, toets, p, (x) => Object.assign(x, nu), P);
+    return Object.assign(af, { cn: h.cn || 0, n: (af.a ? 1 : 0) + (af.b ? 1 : 0) + (af.c ? 1 : 0) });
+  }
+  // Is het herstel van de laatste poging van deze toets helemaal klaar? Dan een klein teken op de knop van de toets.
+  function hersteld(map, id, P) {
+    P = P || ruw(map, {}) || {};
+    const l = ((P.toets || {})[id]) || [], h = (P.herstel || {})[id];
+    return !!h && !!h.a && !!h.b && !!h.c && !!l.length && h.p === pogingSleutel(l[l.length - 1]);
+  }
+  function herstelTeken(knop, map, id) {
+    if (!hersteld(map, id)) return knop;
+    knop.classList.add('hersteld');
+    knop.setAttribute('aria-label', (knop.getAttribute('aria-label') || id) + ', hersteld');
+    knop.append(el('i', { class: 'herstel-teken', 'aria-hidden': 'true' }, teken('vink')));
+    return knop;
+  }
+  // de ring van drie delen: n = hoeveel taken klaar (0 tot 3)
+  function herstelRing(n) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), R = 20, O = 2 * Math.PI * R, deel = O / 3, gat = 5;
+    s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('class', 'herstel-ring'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = [0, 1, 2].map((i) => `<circle cx="24" cy="24" r="${R}" class="${i < n ? 'aan' : 'uit'}" stroke-dasharray="${(deel - gat).toFixed(2)} ${(O - deel + gat).toFixed(2)}" stroke-dashoffset="${(-i * deel - gat / 2).toFixed(2)}"/>`).join('');
+    return s;
+  }
+  // De woorden uit teksten die in de woordenlijst staan (de betekenis die bij de zin past, zoals het kaartje), voor "Leer de woorden".
+  // Niet trede 0 en 1 (de, het, ik, niet, wat: die kent de leerling al of oefent hij op de ladder) en niet de woorden die al gekend zijn.
+  // Hoogstens max woorden (een kleine taak): eerst de examenwoorden (trede 3 en 4), dan trede 2, elk in de volgorde van de teksten.
+  function leerWoorden(teksten, max = 20) {
+    const st = woordStand(), uit = new Set();
+    for (const ruweTekst of teksten) {
+      if (!ruweTekst) continue;
+      const tekst = String(ruweTekst).replace(/\[\[[a-z-]+\]\]/g, '');
+      for (const w of woordenIn(tekst)) {
+        if (!regelsVan(w.t).length) continue;
+        for (const nr of betekenis(w.t, context(tekst, w.a)).hoofd) if (W.lijst[nr][0] >= 2 && punten(nr, st) < 2) uit.add(nr);
+      }
+    }
+    const l = [...uit];
+    return [...l.filter((nr) => W.lijst[nr][0] >= 3), ...l.filter((nr) => W.lijst[nr][0] === 2)].slice(0, max);
+  }
+  // De kaart onder de uitslag, als het cijfer onder de 6,0 is. o = {
+  //   map, toets, poging, P (de voortgang van de pagina, mag weg),
+  //   a: { naam, en, klein, href, sleutel? }   1. Verbeter uw fouten: Mijn vragen met de foute vragen van deze toets (klaar als ze alle
+  //        gedaan zijn: mijn-vragen.html zet a), of bij Schrijven en Spreken de les voor het punt dat het laagst scoorde (sleutel)
+  //   b: { naam, en, klein, href, sleutel }      2. Oefen uw zwakste soort: de trainer of les (oefenDoel)
+  //   woorden: [nummers in de woordenlijst]       3. Leer de woorden: één tik zet ze in Mijn woorden
+  // }  Alle drie klaar: een vinkje in de ring, en rustig dat er een andere toets is, als de leerling wil. Geen knop, geen klok.
+  function herstelKaart(o) {
+    const taken = { a: o.a, b: o.b };
+    const vak = el('section', { class: 'herstel', 'aria-labelledby': 'herstel-kop' });
+    let ander = null; // een toets van dit examen die de leerling nog niet deed
+    haal(`${o.map}/toets/index.json`).then((l) => {
+      const P = ruw(o.map, {}) || {};
+      ander = (Array.isArray(l) ? l : []).find((t) => t.id !== o.toets && !((P.toets || {})[t.id] || []).length) || null;
+      if (vak.isConnected) teken3();
+    });
+    // de tik op een les of trainer: onthoud hoe vaak hij al gedaan was. Een doel zonder resultaat om naar te kijken (bijTik) telt meteen.
+    const tik = (k) => () => {
+      const x = taken[k];
+      if (x && x.sleutel) herstelZet(o.map, o.toets, o.poging, (h) => { if (!h[k] && h[k + 'v'] == null) h[k + 'v'] = keerVan(x.sleutel); }, o.P);
+      else if (x && x.bijTik) herstelZet(o.map, o.toets, o.poging, (h) => { h[k] = 1; }, o.P);
+    };
+    function bewaarWoorden() {
+      const bron = { b: hierPagina() };
+      for (const nr of o.woorden) Mijn.zet(W.lijst[nr][1], true, bron);
+      herstelZet(o.map, o.toets, o.poging, (h) => { h.c = 1; h.cn = o.woorden.length; }, o.P);
+      tel('herstel.woorden');
+      teken3();
+      if (o.woorden.length) toast(`${o.woorden.length} ${o.woorden.length === 1 ? 'woord' : 'woorden'} bewaard in Mijn woorden`, 'saved in My words', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-woorden.html' });
+    }
+    function rij(nr, af, inhoud, props) {
+      const stip = el('span', { class: 'herstel-nr', 'aria-hidden': 'true' }, af ? teken('vink') : String(nr));
+      return el(props.href ? 'a' : 'button', Object.assign({ class: 'herstel-rij' + (af ? ' af' : '') }, props.href ? {} : { type: 'button' }, props), stip, inhoud, teken('pijl'));
+    }
+    function teken3() {
+      const s = herstelStand(o.map, o.toets, o.poging, taken, o.P), klaar = s.n === 3;
+      const nW = o.woorden.length;
+      vak.textContent = '';
+      vak.classList.toggle('klaar', klaar);
+      // alles via el() of filter(Boolean): append(null) zou het woord "null" op het scherm zetten
+      vak.append(...[
+        el('div', { class: 'herstel-kop' },
+          el('span', { class: 'herstel-ring-vak', role: 'img', 'aria-label': `${s.n} van 3 klaar` }, herstelRing(s.n), el('b', {}, klaar ? teken('vink') : `${s.n}/3`)),
+          el('div', {}, el('h3', { id: 'herstel-kop', en: 'catch up: three small steps' }, 'Herstel: drie kleine stappen'))),
+        el('div', { class: 'herstel-rijen' },
+          rij(1, s.a, el('span', { class: 'herstel-tekst' }, el('b', { en: o.a.en }, o.a.naam), el('small', {}, o.a.klein)),
+            { href: o.a.href, 'data-tel': 'herstel.fouten', onclick: tik('a') }),
+          o.b ? rij(2, s.b, el('span', { class: 'herstel-tekst' }, el('b', { en: o.b.en }, o.b.naam), el('small', {}, o.b.klein)),
+            { href: o.b.href, 'data-tel': 'herstel.zwak', onclick: tik('b') }) : null,
+          s.c ? rij(3, true, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words' }, 'Leer de woorden'),
+            el('small', { en: s.cn ? 'words saved in My words' : 'you know these words already' }, s.cn ? `${s.cn} ${s.cn === 1 ? 'woord' : 'woorden'} bewaard` : 'U kent ze al')), { href: WORTEL + 'mijn-woorden.html' })
+            : rij(3, false, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words: one tap saves them in My words' }, 'Leer de woorden'),
+              el('small', {}, nW ? `${nW} ${nW === 1 ? 'woord' : 'woorden'}: tik om te bewaren` : 'Geen nieuwe woorden')), { onclick: bewaarWoorden })),
+        klaar ? el('p', { class: 'herstel-klaar' }, el('span', { en: 'Done. Well done!' }, '✔ Hersteld. Goed gedaan!'),
+          ander ? [' ', el('span', { en: 'Another practice exam is there when you want it.' }, 'Een andere toets is er, als u wilt: ', el('a', { href: WORTEL + `${o.map}/toets/toets.html?t=${ander.id}` }, ander.titel), '.')] : null) : null].filter(Boolean));
+    }
+    teken3();
+    // terug van een les, trainer of Mijn vragen (de knop Terug, de pagina uit het geheugen van de browser): de ring opnieuw
+    const opnieuw = (e) => { if (!vak.isConnected) { window.removeEventListener('pageshow', opnieuw); document.removeEventListener('visibilitychange', opnieuw); return; } if (e.type === 'pageshow' ? e.persisted : document.visibilityState === 'visible') teken3(); };
+    window.addEventListener('pageshow', opnieuw);
+    document.addEventListener('visibilitychange', opnieuw);
+    return vak;
+  }
+
+  // taak 2 van het herstel: de zwakste soort (zwaksteRij) met zijn trainer of les. Geen doel bekend: het overzicht van het examen.
+  const zwakTaak = (z, map) => (z && z.doel ? { naam: 'Oefen uw zwakste soort', en: 'practise your weakest type', klein: `${z.naam} → ${z.doel.naam}`, href: WORTEL + z.doel.href, sleutel: z.doel.sleutel }
+    : { naam: 'Oefen uw zwakste soort', en: 'practise your weakest type', klein: z ? z.naam : '', href: WORTEL + map + '/index.html', bijTik: true });
+  // Het herstel na Lezen, Luisteren en KNM (vragen met één goed antwoord). o = { map, toets, stand (ingeleverd), P, n (vragen),
+  //   fout: per foute vraag de teksten (vraag, goed antwoord, ...) voor de woorden, rijen: per soort (perSoort) }. Een 6,0 of hoger: null.
+  function herstelNaToets(o) {
+    if (!o.stand || medaille(cijferDeel(o.map, o.stand.score, o.n))) return null;
+    const poging = pogingVan(((o.P || {}).toets || {})[o.toets], o.stand);
+    if (!poging) return null;
+    const n = o.fout.length;
+    return herstelKaart({ map: o.map, toets: o.toets, poging, P: o.P,
+      a: { naam: 'Verbeter uw fouten', en: 'correct your mistakes: do the questions you got wrong again', klein: `${n} ${n === 1 ? 'vraag' : 'vragen'}`,
+        href: WORTEL + `mijn-vragen.html?herstel=${o.map}&t=${encodeURIComponent(o.toets)}` },
+      b: zwakTaak(zwaksteRij(o.rijen), o.map),
+      woorden: leerWoorden(o.fout.flat()) });
+  }
+
+  // ---------- klaar voor het examen: de regel van "Wanneer bent u klaar?" op elk overzicht, als stippen (startpagina) ----------
+  // goed = het deel goed dat telt (Lezen: 20 van 25), null = een 6,0. nodig = zoveel verschillende toetsen; 0 = alle toetsen.
+  // min = hoogstens zoveel minuten. De oefenexamens van DUO zitten er niet in: die doet de leerling buiten deze site.
+  const KLAAR_REGEL = {
+    lezen: { goed: 20 / 25, nodig: 2 },
+    luisteren: { goed: 19 / 25, nodig: 2 },
+    knm: { goed: 32 / 40, nodig: 0 },
+    schrijven: { goed: null, nodig: 1, min: 35 },
+    spreken: { goed: null, nodig: 1 },
+  };
+  // toetsen = [{ id }] van het examen, P = de voortgang. Geeft { af, nodig }: zoveel toetsen haalden de regel al.
+  function klaarStand(map, toetsen, P) {
+    const R = KLAAR_REGEL[map] || { goed: null, nodig: 1 }, lijst = (P && P.toets) || {};
+    const telt = (r) => r && r.totaal && (R.goed == null ? !!medaille(cijferDeel(map, r.score, r.totaal)) : r.score / r.totaal + 1e-9 >= R.goed) && (!R.min || r.minuten == null || r.minuten <= R.min);
+    const af = (toetsen || []).filter((t) => (lijst[t.id] || []).some(telt)).length;
+    const nodig = R.nodig || (toetsen || []).length || 1;
+    return { af: Math.min(af, nodig), nodig };
   }
 
   return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

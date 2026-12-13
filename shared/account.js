@@ -54,11 +54,33 @@ window.Account = (() => {
     }
     return uit;
   };
+  // het herstel na een oefenexamen (App.herstelKaart): per toets. Dezelfde poging: wat op één van de twee klaar is, is klaar.
+  // Een andere poging: de nieuwste (t). Zo verdwijnt geen taak die de leerling op de telefoon deed.
+  const herstelSamen = (a, b) => {
+    const uit = Object.assign({}, b, a);
+    for (const id of Object.keys(b || {})) {
+      const x = (a || {})[id], y = b[id];
+      if (!x || !y || typeof x !== 'object' || typeof y !== 'object') continue;
+      if (x.p !== y.p) { uit[id] = (Number(y.t) || 0) > (Number(x.t) || 0) ? y : x; continue; }
+      const ts = [x.t, y.t].map(Number).filter((n) => n > 0), z = Object.assign({}, y, x, ts.length ? { t: Math.min(...ts) } : {});
+      for (const k of ['a', 'b', 'c']) if (x[k] || y[k]) z[k] = 1;
+      for (const k of ['av', 'bv']) { const v = [x[k], y[k]].filter((n) => n != null); if (v.length) z[k] = Math.min(...v); }
+      if (x.cn || y.cn) z.cn = Math.max(x.cn || 0, y.cn || 0);
+      uit[id] = z;
+    }
+    return uit;
+  };
+  const nieuwste = (x, y) => ((y && Number(y.d)) || 0) > ((x && Number(x.d)) || 0) ? y : x; // de zwakste soort van het laatste oefenexamen
   function voegSamen(sleutel, hier, daar) { // twee teksten (JSON) -> één tekst
     if (daar == null) return hier;
     if (hier == null) return daar;
     const a = json(hier, {}), b = json(daar, {});
-    if (EXAMENS.includes(sleutel)) return JSON.stringify(Object.assign({}, b, a, { lessen: besteVan(a.lessen, b.lessen), trainers: besteVan(a.trainers, b.trainers), toets: toetsenSamen(a.toets, b.toets) }));
+    if (EXAMENS.includes(sleutel)) {
+      const uit = Object.assign({}, b, a, { lessen: besteVan(a.lessen, b.lessen), trainers: besteVan(a.trainers, b.trainers), toets: toetsenSamen(a.toets, b.toets) });
+      if (a.herstel || b.herstel) uit.herstel = herstelSamen(a.herstel, b.herstel);
+      if (a.zwak || b.zwak) uit.zwak = nieuwste(a.zwak, b.zwak);
+      return JSON.stringify(uit);
+    }
     if (sleutel === 'profiel') { // een naam die de leerling zelf typte (zelf) gaat voor een naam van het account; twee getypte namen: de nieuwste
       const rang = (x) => (x.naam ? (x.zelf ? 2 : 1) : 0);
       return JSON.stringify(rang(b) > rang(a) || (rang(b) === 2 && rang(a) === 2 && (b.t || 0) > (a.t || 0)) ? b : a);

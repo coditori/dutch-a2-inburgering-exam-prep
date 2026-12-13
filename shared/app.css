@@ -490,6 +490,9 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#fff calc(var(--p, 0) * 1%), rgba(255,255,255,.2) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 10px)); mask: radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 10px)); }
 .ring b { font-size: 1.7rem; font-weight: 750; letter-spacing: -.03em; }
 .ring span { font-size: .72rem; opacity: .85; }
+/* onder de ring: wat hij telt (lessen + examens), klein. In een eigen kolom met de ring: de hulp eronder duwt niets weg. */
+.ring-vak { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 9rem; }
+.ring-uitleg { font-size: .72rem; line-height: 1.25; text-align: center; opacity: .85; }
 /* drie getallen onder het grote vak */
 .cijfers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; }
 .cijfers > * { display: block; color: var(--tekst); text-decoration: none; transition: box-shadow .2s, border-color .2s, transform .2s; background: var(--vlak); border: 1px solid var(--lijn); border-radius: 20px; padding: 14px 18px; box-shadow: var(--schaduw1); min-width: 0; }
@@ -525,7 +528,7 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
   .ex, .ex:nth-child(-n+2), .ex:last-child:nth-child(odd) { grid-column: span 6; padding: 16px; border-radius: 20px; }
   #vandaag.kaart, #vandaag.kaart.groot-held { padding: 22px 20px; border-radius: 24px; }
   .held-rij { gap: 14px; align-items: flex-start; }
-  .ring { width: 84px; height: 84px; } .ring b { font-size: 1.2rem; } .ring span { font-size: .62rem; }
+  .ring { width: 84px; height: 84px; } .ring b { font-size: 1.2rem; } .ring span { font-size: .62rem; } .ring-vak { max-width: 6.5rem; } .ring-uitleg { font-size: .64rem; }
   .ring::before { -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
   .cijfers { gap: 8px; } .cijfers > * { padding: 12px; border-radius: 16px; } .cijfers b { font-size: 1.25rem; } .cijfers span { font-size: .75rem; }
 }
@@ -931,6 +934,14 @@ a.mw-bron { color: var(--accent); }
   .held-rij > .ring { position: absolute; top: -4px; right: -4px; width: calc(72px * var(--schaal, 1)); height: calc(72px * var(--schaal, 1)); }
   .held-rij > .ring b { font-size: 1.05rem; } .held-rij > .ring span { font-size: .58rem; }
   .held-rij:has(> .ring) h2, .held-rij:has(> .ring) .oogje + h2 + p { padding-right: calc(76px * var(--schaal, 1)); }
+  /* het rondje met "lessen + examens" eronder (.ring-vak): net zo rechtsboven. De hulp bij die twee woorden past hier niet:
+     de hulp van het rondje zelf (ready for the exam) staat er al in. De tekst ernaast houdt plek vrij tot onder de twee woorden. */
+  .held-rij > .ring-vak { position: absolute; top: -4px; right: -4px; width: calc(76px * var(--schaal, 1)); max-width: none; gap: 3px; }
+  .held-rij > .ring-vak > .ring { width: calc(72px * var(--schaal, 1)); height: calc(72px * var(--schaal, 1)); }
+  .held-rij > .ring-vak > .ring b { font-size: 1.05rem; } .held-rij > .ring-vak > .ring span { font-size: .58rem; }
+  .held-rij > .ring-vak .ring-uitleg { font-size: .6rem; }
+  body.en .held-rij > .ring-vak .ring-uitleg[data-en]::after { display: none; }
+  .held-rij:has(> .ring-vak) h2, .held-rij:has(> .ring-vak) .oogje + h2 + p, .held-rij:has(> .ring-vak) .moed-kop { padding-right: calc(80px * var(--schaal, 1)); }
   #vandaag .knoppen { gap: 8px; }
   #vandaag .knoppen > .knop { flex: 1 1 100%; }
   #vandaag .knoppen > .knop.licht { flex: 1 1 0; min-width: 0; padding-inline: 10px; font-size: .9rem; line-height: 1.25; }
@@ -1075,9 +1086,19 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .kans-zin { font-weight: 600; }
 .per-soort { max-width: 520px; margin: 20px auto 6px; text-align: start; }
 .per-soort h3 { margin: 0 0 8px; font-size: 1rem; }
-.ps-rij { display: grid; grid-template-columns: minmax(90px, 9em) 1fr auto; align-items: center; gap: 10px; padding: 5px 0; }
-.ps-rij.zwak .ps-naam { font-weight: 700; color: var(--fout); }
+.ps-rij { display: grid; grid-template-columns: minmax(90px, 9em) 1fr auto 18px; align-items: center; gap: 10px; padding: 5px 0; }
+.ps-rij.zwak .ps-naam > span:first-child { font-weight: 700; color: var(--fout); }
 .ps-naam { font-size: .92rem; overflow-wrap: anywhere; }
+/* een soort met een fout is een link naar zijn trainer of les: de naam van de trainer klein eronder, een pijl aan het eind */
+a.ps-rij { min-height: 48px; margin: 2px -8px; padding: 6px 8px; border-radius: 12px; color: var(--tekst); text-decoration: none; transition: background .15s; }
+a.ps-rij:active { background: var(--vlak2); }
+@media (hover: hover) { a.ps-rij:hover { background: var(--vlak2); } }
+a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
+.ps-doel { display: block; margin-top: 2px; color: var(--accent); font-size: .8rem; font-weight: 600; line-height: 1.25; }
+.ps-doel .icoon { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: 0; }
+@media (min-width: 700px) { .ps-rij { grid-template-columns: minmax(90px, 13em) 1fr auto 18px; } }
+/* Lezen, Luisteren: geslaagd en de kans van DUO in één regel; het stuk van DUO in de gewone kleur */
+.uitslag .kans-zin { color: var(--tekst); font-weight: 500; }
 .ps-balk { display: flex; flex-wrap: wrap; gap: 3px; }
 .ps-balk i { width: 14px; height: 14px; border-radius: 4px; background: var(--fout-zacht); border: 1px solid var(--fout); }
 .ps-balk i.goed { background: var(--goed); border-color: var(--goed); }
@@ -1158,6 +1179,74 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .toetsknop.bezig { position: relative; }
 .bezig-ring { position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent);
   background: conic-gradient(var(--accent) var(--af, 0%), transparent 0); box-shadow: 0 0 0 2px var(--vlak2); }
+/* het herstel na een cijfer onder de 6,0 is helemaal gedaan: een klein groen vinkje links boven op de knop van de toets */
+.toetsknop.hersteld { position: relative; }
+.herstel-teken { position: absolute; top: 3px; left: 3px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--goed); color: var(--vlak); box-shadow: 0 0 0 2px var(--vlak2); }
+.herstel-teken .icoon { width: 11px; height: 11px; stroke-width: 3.2; }
+
+/* ---------- herstel: drie kleine stappen onder een uitslag onder de 6,0 (App.herstelKaart) ---------- */
+.herstel { max-width: 520px; margin: 20px auto 6px; padding: 16px; border-radius: 18px; background: var(--vlak2); text-align: start; }
+.herstel-kop { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.herstel-kop h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.herstel-ring-vak { position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; }
+.herstel-ring-vak > b { position: relative; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.herstel-ring-vak > b .icoon { width: 24px; height: 24px; color: var(--goed); stroke-width: 3; }
+.herstel-ring { position: absolute; inset: 0; width: 56px; height: 56px; transform: rotate(-90deg); }
+.herstel-ring circle { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke .3s; }
+.herstel-ring circle.uit { stroke: var(--lijn); } .herstel-ring circle.aan { stroke: var(--goed); }
+.herstel-rijen { display: flex; flex-direction: column; gap: 6px; }
+.herstel-rij { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 1px solid var(--lijn); border-radius: 14px; background: var(--vlak); color: var(--tekst); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: background .15s, transform .1s; }
+.herstel-rij:active { transform: scale(.98); }
+@media (hover: hover) { .herstel-rij:hover { border-color: var(--accent); } }
+.herstel-rij > .icoon { flex: none; width: 18px; height: 18px; color: var(--zacht); }
+.herstel-nr { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-zacht); color: var(--op-accent-zacht); font-weight: 700; font-size: .9rem; }
+.herstel-rij.af .herstel-nr { background: var(--goed); color: var(--vlak); }
+.herstel-nr .icoon { width: 16px; height: 16px; stroke-width: 3; }
+.herstel-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.herstel-tekst b { font-weight: 650; }
+.herstel-tekst small { color: var(--zacht); font-size: .8rem; overflow-wrap: anywhere; }
+.herstel-rij.af .herstel-tekst b { color: var(--goed); }
+.herstel-klaar { margin: 12px 2px 0; font-size: .92rem; }
+.herstel-klaar > span:first-child { color: var(--goed); font-weight: 650; }
+.herstel.klaar { background: var(--goed-zacht); background: color-mix(in srgb, var(--goed-zacht) 55%, var(--vlak2)); }
+
+/* ---------- klaar voor het examen (startpagina): per examen één regel ---------- */
+.gereed h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.gr-rijen { display: flex; flex-direction: column; }
+.gr-rij { --k: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 52px; border-top: 1px solid var(--lijn); }
+.gr-rij:first-child { border-top: 0; }
+.gr-rij.k-lezen { --k: var(--k-lezen); } .gr-rij.k-luisteren { --k: var(--k-luisteren); } .gr-rij.k-schrijven { --k: var(--k-schrijven); } .gr-rij.k-spreken { --k: var(--k-spreken); } .gr-rij.k-knm { --k: var(--k-knm); }
+.gr-link { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--tekst); text-decoration: none; border-radius: 12px; }
+.gr-rij .ex-icoon { width: 36px; height: 36px; border-radius: 11px; }
+.gr-rij .ex-icoon .icoon { width: calc(20px * var(--schaal, 1)); height: calc(20px * var(--schaal, 1)); }
+.gr-naam { flex: none; width: 5.6em; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-cijfer { flex: none; display: inline-flex; align-items: center; gap: 2px; min-width: 3.6em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gr-cijfer .medaille { width: 22px; height: 22px; vertical-align: 0; }
+.gr-stippen { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.gr-stippen > i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--omtrek); box-sizing: border-box; }
+.gr-stippen > i.aan { background: var(--goed); border-color: var(--goed); }
+.gr-stippen small { margin-left: 2px; color: var(--zacht); font-size: .78rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gr-rij.af .gr-stippen small { color: var(--goed); font-weight: 650; }
+.gr-lessen { flex: 1 1 auto; min-width: 60px; display: flex; align-items: center; gap: 8px; }
+.gr-lessen .balk { flex: 1; min-width: 40px; display: block; }
+.gr-lessen .balk > i { background: var(--k); }
+.gr-tel { flex: none; font-size: .8rem; font-weight: 700; color: var(--zacht); font-variant-numeric: tabular-nums; }
+.gr-wat { flex: none; color: var(--zacht); font-size: .78rem; }
+/* de zwakste soort: een rustige chip in de zachte accentkleur met een speelteken (tik = oefenen). Nooit rood (het is geen alarm) en
+   nooit afgekapt: past hij niet naast het cijfer en de stippen, dan op een eigen regel eronder, met de hele tekst. 44 px om op te tikken. */
+.gr-zwak { flex: 0 1 auto; max-width: 100%; margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--op-accent-zacht); font-size: .82rem; font-weight: 600; text-decoration: none; }
+.gr-zwak > .icoon { flex: none; width: 10px; height: 10px; margin: 0 -20px 0 10px; position: relative; z-index: 1; }
+.gr-zwak > span { min-width: 0; padding: 6px 12px 6px 24px; border-radius: 14px; background: var(--accent-zacht); line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+@media (hover: hover) { .gr-zwak:hover > span { box-shadow: inset 0 0 0 1.5px var(--accent); } .gr-link:hover .gr-naam { color: var(--k); } }
+body.en .gr-zwak { margin-bottom: 6px; }
+@media (max-width: 480px) {
+  .gr-naam { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* op een telefoon zegt het teken het al */
+  .gr-link { gap: 8px; }
+}
+/* telefoon: de chip altijd op een eigen regel, onder het cijfer en de stippen (na het teken van het examen) */
+@media (max-width: 560px) {
+  .gr-zwak { flex: 0 0 calc(100% - 46px); max-width: calc(100% - 46px); margin: -6px 0 6px 46px; font-size: .8rem; }
+}
 .bewaar-vraag .icoon, .bewaar-rij .icoon { width: 18px; height: 18px; }
 .bewaar-vraag[aria-pressed="true"] { color: var(--nieuw); }
 .bewaar-vraag[aria-pressed="true"] .icoon { fill: currentColor; }

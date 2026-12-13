@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b707f2a1">
-<script src="shared/thema.js?v=b707f2a1"></script>
+<link rel="stylesheet" href="shared/app.css?v=2663fe2c">
+<script src="shared/thema.js?v=2663fe2c"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,6 +23,7 @@
 <main>
   <section class="kaart groot-held" id="vandaag"></section>
   <div id="accounttip"></div>
+  <section class="kaart gereed" id="gereed" aria-labelledby="gereed-kop" hidden></section>
   <div class="cijfers" id="cijfers"></div>
   <h2 id="kies" data-en="the five exams">De vijf examens</h2>
   <p class="zacht klein uitleg" data-en="Click the name for the lessons, from zero to exam level. Or click A, B, C or D for a practice exam: like the real exam, with a clock and your mark (up to 10) at the end. You do not need to do the lessons first.">Klik op de naam voor de lessen: van nul tot het examen. Of klik op A, B, C of D voor een oefenexamen: net als het echte examen, met een klok en aan het einde uw cijfer (tot 10). U hoeft niet eerst de lessen te doen.</p>
@@ -33,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count too.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=b707f2a1"></script>
-<script src="shared/srs.js?v=b707f2a1"></script>
-<script src="shared/audio.js?v=b707f2a1"></script>
-<script src="shared/app.js?v=b707f2a1"></script>
-<script src="shared/woordspel.js?v=b707f2a1"></script>
+<script src="shared/woorden.js?v=2663fe2c"></script>
+<script src="shared/srs.js?v=2663fe2c"></script>
+<script src="shared/audio.js?v=2663fe2c"></script>
+<script src="shared/app.js?v=2663fe2c"></script>
+<script src="shared/woordspel.js?v=2663fe2c"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -118,9 +119,54 @@
         App.MijnVragen.tel() ? el('a', { class: 'knop licht', href: 'mijn-vragen.html', en: 'practise the questions you saved' }, `Mijn vragen: ${App.MijnVragen.tel()}`) : null,
         nieuw ? null : el('a', { class: 'knop licht', href: 'profiel.html', en: 'show your friends how far you are' }, teken('deel'), 'Deel uw voortgang')),
       ookVandaag.length ? el('div', { class: 'ook-vandaag' }, el('span', { class: 'ook-kop', en: 'also today' }, 'Ook vandaag:'), ookVandaag) : null),
-    nieuw ? null : el('a', { class: 'ring', href: 'profiel.html', style: `--p:${procent}`, title: 'uw profiel', 'aria-label': `${procent} procent klaar voor het examen. Ga naar uw profiel.` },
-      el('b', {}, `${procent}%`), el('span', { en: 'ready for the exam' }, 'klaar'))));
+    nieuw ? null : el('div', { class: 'ring-vak' }, el('a', { class: 'ring', href: 'profiel.html', style: `--p:${procent}`, title: 'uw profiel', 'aria-label': `${procent} procent klaar voor het examen. Ga naar uw profiel.` },
+      el('b', {}, `${procent}%`), el('span', { en: 'ready for the exam' }, 'klaar')),
+      // wat de ring telt, in twee woorden: per examen de lessen, of een gehaald oefenexamen (App.klaarProcent)
+      el('small', { class: 'ring-uitleg', en: 'from your lessons and practice exams' }, 'lessen + examens'))));
   App.uitleg(document.getElementById('vandaag')); // de uitleg in het blauwe vak staat achter de i naast de kop
+
+  // ---------- klaar voor het examen: per examen dat u nog moet doen één regel ----------
+  // Het teken van het examen, het beste cijfer met de medaille, stippen voor de regel van "Wanneer bent u klaar?" (App.klaarStand:
+  // Lezen 20 van 25 op twee toetsen ...) en de zwakste soort van het laatste oefenexamen (tik: de trainer of les). Nog geen
+  // oefenexamen? Dan de lessen. Nooit een knop of zin die naar een oefenexamen duwt: de leerling kiest zelf.
+  const REGEL = {
+    lezen: ['20 van 25 op 2 toetsen', '20 of 25 on 2 practice exams'], luisteren: ['19 van 25 op 2 toetsen', '19 of 25 on 2 practice exams'],
+    knm: ['32 van 40 op alle toetsen', '32 of 40 on all practice exams'], schrijven: ['een 6,0 in 35 minuten', 'a 6.0 within 35 minutes'], spreken: ['een 6,0', 'a 6.0'],
+  };
+  const gereed = document.getElementById('gereed');
+  const gereedRij = (x) => {
+    const P = App.lees(x.map, {}), gedaan = x.toetsen.filter((t) => t.beste != null);
+    const icoon = el('span', { class: 'ex-icoon', 'aria-hidden': 'true' }, teken(x.map));
+    if (!gedaan.length) { // nog geen oefenexamen: hoe ver de lessen zijn
+      const p = x.n ? Math.round(100 * x.gedaan / x.n) : 0;
+      return el('div', { class: `gr-rij k-${x.map}` }, el('a', { class: 'gr-link', href: x.href, 'aria-label': `${x.naam}: ${x.gedaan} van ${x.n} lessen gehaald` },
+        icoon, el('b', { class: 'gr-naam' }, x.naam),
+        el('span', { class: 'gr-lessen' }, el('span', { class: 'balk' }, el('i', { style: `width:${p}%` })), el('span', { class: 'gr-tel' }, `${x.gedaan}/${x.n}`)),
+        el('small', { class: 'gr-wat', en: 'lessons' }, 'lessen')));
+    }
+    const beste = Math.max(...gedaan.map((t) => t.beste)), m = App.medaille(beste), k = App.klaarStand(x.map, x.toetsen, P);
+    const zwak = P.zwak && P.zwak.s ? App.oefenDoel(x.map, P.zwak.s) : null;
+    return el('div', { class: `gr-rij k-${x.map}` + (k.af >= k.nodig ? ' af' : '') },
+      el('a', { class: 'gr-link', href: x.href, 'aria-label': `${x.naam}: beste cijfer ${App.cijfer(beste, 1)}. Klaar als: ${REGEL[x.map][0]}. ${k.af} van ${k.nodig}.` },
+        icoon, el('b', { class: 'gr-naam' }, x.naam),
+        el('span', { class: 'gr-cijfer' }, App.medailleTeken(m), App.cijfer(beste, 1)),
+        el('span', { class: 'gr-stippen', title: `Klaar als: ${REGEL[x.map][0]}` }, Array.from({ length: k.nodig }, (_, i) => el('i', { class: i < k.af ? 'aan' : '' })),
+          el('small', {}, `${k.af} van ${k.nodig}`))),
+      zwak ? el('a', { class: 'gr-zwak', href: zwak.href, 'data-tel': 'start.zwak', 'data-tel-code': x.map, title: `Oefen: ${zwak.naam}`, 'aria-label': `zwakste soort: ${P.zwak.n}. Oefen: ${zwak.naam}` },
+        teken('speel'), el('span', P.zwak.en ? { en: P.zwak.en } : {}, P.zwak.n)) : null);
+  };
+  if (MIJN.length) {
+    gereed.hidden = false;
+    gereed.append(
+      el('h2', { id: 'gereed-kop', en: 'ready for the exam?' }, 'Klaar voor het examen?'),
+      // de regels achter de i (App.uitleg): wat de stippen tellen. Alleen de oefenexamens hier; die van DUO doet u op inburgeren.nl.
+      el('div', { class: 'uitleg zacht klein' },
+        el('p', { en: 'Each dot is a practice exam here that reached the line of "When are you ready?". Without a practice exam you see your lessons. Your weakest type of question: tap it to practise.' },
+          'Elke stip is een oefenexamen hier dat de grens van "Wanneer bent u klaar?" haalde. Zonder oefenexamen ziet u uw lessen. Uw zwakste soort vraag: tik erop om te oefenen.'),
+        MIJN.map((x) => el('p', { en: REGEL[x.map][1] }, `${x.naam}: ${REGEL[x.map][0]}.`))),
+      el('div', { class: 'gr-rijen' }, MIJN.map(gereedRij)));
+    App.uitleg(gereed);
+  }
 
   // elk getal is een link naar het stuk van de pagina waar het over gaat
   const getal = (n, van, tekst, en, href) => el('a', { href }, el('b', {}, String(n), el('small', {}, ` / ${van}`)), el('span', { en }, tekst));
@@ -175,9 +221,10 @@
           // het beste cijfer als u de toets al deed
           // geslaagd (6,0 of hoger)? Dan de medaille. Anders een lege plek: die is nog te halen. Half af: een ring in de hoek (App.bezigTeken).
           const beste = t.beste, m = App.medaille(beste);
-          return App.bezigTeken(el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: `${x.map}/toets/toets.html?t=${t.id}`, title: t.titel,
+          // het herstel na een cijfer onder de 6,0 helemaal gedaan: een vinkje in de andere hoek (App.herstelTeken)
+          return App.bezigTeken(App.herstelTeken(el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: `${x.map}/toets/toets.html?t=${t.id}`, title: t.titel,
             'aria-label': `${x.naam} ${t.titel}` + (beste == null ? '' : `: ${App.cijfer(beste, 1)}` + (m ? `, ${m}` : ', nog niet geslaagd')) },
-            App.medailleTeken(m), el('b', {}, t.id), beste == null ? null : el('span', {}, App.cijfer(beste, 1))), x.map, t.id);
+            App.medailleTeken(m), el('b', {}, t.id), beste == null ? null : el('span', {}, App.cijfer(beste, 1))), x.map, t.id), x.map, t.id);
         }))) : null);
   };
   document.getElementById('examens').append(...EXAMENS.filter((x) => !isKlaar(x)).map(kaartVan));

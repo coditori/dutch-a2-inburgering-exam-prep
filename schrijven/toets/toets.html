@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=b707f2a1">
-<script src="../../shared/thema.js?v=b707f2a1"></script>
-<link rel="stylesheet" href="../schrijven.css?v=b707f2a1">
+<link rel="stylesheet" href="../../shared/app.css?v=2663fe2c">
+<script src="../../shared/thema.js?v=2663fe2c"></script>
+<link rel="stylesheet" href="../schrijven.css?v=2663fe2c">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=b707f2a1"></script>
-<script src="../../shared/srs.js?v=b707f2a1"></script>
-<script src="../../shared/audio.js?v=b707f2a1"></script>
-<script src="../../shared/app.js?v=b707f2a1"></script>
-<script src="../schrijven.js?v=b707f2a1"></script>
+<script src="../../shared/woorden.js?v=2663fe2c"></script>
+<script src="../../shared/srs.js?v=2663fe2c"></script>
+<script src="../../shared/audio.js?v=2663fe2c"></script>
+<script src="../../shared/app.js?v=2663fe2c"></script>
+<script src="../schrijven.js?v=2663fe2c"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -61,6 +61,12 @@
   const maxVan = (t) => model(t).reduce((n, [, , , rij]) => n + rij[rij.length - 1][0], 0);
   const TOTAAL = set.items.reduce((n, t) => n + maxVan(t), 0);
   const puntenVan = (nr) => { const p = (stand.punten || {})[nr] || {}; return !p.a ? 0 : model(set.items[nr]).reduce((n, [k]) => n + (p[k] || 0), 0); };
+  // de les bij een soort opdracht (Waar gingen de punten heen?, het herstel): een formele e-mail (Beste ...), een informele, een briefje,
+  // een korte tekst, een formulier
+  const SOORT = { email: ['e-mail', 'e-mail'], tekst: ['korte tekst', 'short text'], formulier: ['formulier', 'form'], briefje: ['briefje', 'note'] };
+  const lesVoor = (t) => (t.soort === 'email' ? (/^beste\b/i.test(t.aanhef || '') ? 'S16' : 'S18') : { briefje: 'S19', tekst: 'S20', formulier: 'S22' }[t.soort] || 'S20');
+  // het punt van het beoordelingsmodel en de les die daarbij helpt (Verbeter uw fouten, in het herstel)
+  const PUNT_LES = { a: ['Antwoord op de opdracht', 'answer to the task', 'S19'], g: ['Grammatica', 'grammar', 'S09'], s: ['Spelling', 'spelling', 'S02'], w: ['Woorden', 'words', 'S12'], c: ['Samenhang', 'coherence', 'S14'] };
 
   // ---------- het papier ----------
   function blad(t, nr) {
@@ -144,12 +150,16 @@
           el('button', { class: 'knop', en: 'save the result', onclick: (e) => {
             e.currentTarget.disabled = true; // één keer bewaren, ook bij twee klikken
             const datum = new Date().toISOString().slice(0, 10), deel = App.cijferDeel('schrijven', score, TOTAAL);
-            (Schrijven.P.toets[id] = Schrijven.P.toets[id] || []).push({ score, totaal: TOTAAL, minuten: stand.minuten, datum });
+            const poging = { score, totaal: TOTAAL, minuten: stand.minuten, datum };
+            (Schrijven.P.toets[id] = Schrijven.P.toets[id] || []).push(poging);
             // de les telt als gehaald als de set gehaald is (een 6,0)
             if (les) { const oud = Schrijven.P.lessen[les] || { beste: 0, keer: 0 }; const ok = App.medaille(deel) ? 1 : 0; Schrijven.P.lessen[les] = { score: ok, beste: Math.max(oud.beste || 0, ok), totaal: 1, keer: (oud.keer || 0) + 1, datum }; }
-            Schrijven.bewaar(); App.schrijf('schrijven-toets-bezig', null);
-            App.vier(deel); // een medaille? Dan eerst het feest, daarna naar het overzicht
-            setTimeout(() => { location.href = '../index.html'; }, App.medaille(deel) ? 1900 : 0);
+            // de uitslag blijft staan tot u de set opnieuw begint (net als bij de andere oefenexamens): bewaard, met de poging voor het herstel
+            Object.assign(stand, { bewaard: true, score, poging: App.pogingSleutel(poging) });
+            const z = App.zwaksteRij(taakRijen([]));
+            App.zetZwak(Schrijven.P, id, z && { soort: z.soort, naam: SOORT[z.taak.soort][0], en: SOORT[z.taak.soort][1] }, true); // voor de startpagina
+            Schrijven.bewaar(); bewaar();
+            uitslagScherm(true);
           } }, 'Bewaar de uitslag'),
           el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('schrijven-toets-bezig', null); welkom(); } }, 'Nog een keer')));
     }
@@ -185,7 +195,56 @@
     tekenUitslag();
   }
 
-  if (!stand) welkom(); else if (stand.klaar) nakijken(); else werk();
+  // per opdracht: de punten, met de les voor die soort opdracht (App.perSoort maakt van elke opdracht met verloren punten een link)
+  function taakRijen(lessen) {
+    return set.items.map((t, nr) => ({ soort: lesVoor(t), taak: t, naam: `${nr + 1}. ${t.kop}`, goed: puntenVan(nr), totaal: maxVan(t),
+      doel: App.oefenDoel('schrijven', lesVoor(t), lessen.find((l) => l.id === lesVoor(t))) }));
+  }
+  // het punt van het model waar de leerling (deel van wat kon) de meeste punten verloor. Antwoord 0 = de hele opdracht kwijt.
+  // nietLes: niet de les die al taak 2 van het herstel is.
+  function zwaksteCriterium(nietLes) {
+    const kwijt = {}, max = {};
+    set.items.forEach((t, nr) => {
+      const p = stand.punten[nr] || {};
+      model(t).forEach(([k, , , rij]) => { const m = rij[rij.length - 1][0]; max[k] = (max[k] || 0) + m; kwijt[k] = (kwijt[k] || 0) + (p.a === 0 ? m : m - (p[k] || 0)); });
+    });
+    const volgorde = 'agswc';
+    return Object.keys(max).filter((k) => PUNT_LES[k] && kwijt[k] > 0 && PUNT_LES[k][2] !== nietLes)
+      .sort((x, y) => kwijt[y] / max[y] - kwijt[x] / max[x] || volgorde.indexOf(x) - volgorde.indexOf(y))[0] || null;
+  }
+  // onder de 6,0: het herstel. 1. Verbeter uw fouten: de les voor het punt van het model dat het laagst scoorde. 2. De les voor de soort
+  // opdracht die de meeste punten verloor. 3. De woorden uit de voorbeelden van de opdrachten met verloren punten.
+  function herstel(rijen, lessen) {
+    if (App.medaille(App.cijferDeel('schrijven', stand.score, TOTAAL))) return null;
+    const poging = App.pogingVan(Schrijven.P.toets[id], stand);
+    if (!poging) return null;
+    const b = App.zwakTaak(App.zwaksteRij(rijen), 'schrijven'), k = zwaksteCriterium((App.zwaksteRij(rijen) || {}).soort);
+    const d = k ? App.oefenDoel('schrijven', PUNT_LES[k][2], lessen.find((l) => l.id === PUNT_LES[k][2])) : null;
+    const a = d ? { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: `${PUNT_LES[k][0]} → ${d.naam}`, href: App.WORTEL + d.href, sleutel: d.sleutel }
+      : { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: '', href: '../index.html', bijTik: true };
+    const teksten = set.items.flatMap((t, nr) => (puntenVan(nr) < maxVan(t) ? [t.situatie, ...(t.punten || []).map((x) => x.model), ...(t.velden || []).map((v) => v.model)] : []));
+    return App.herstelKaart({ map: 'schrijven', toets: id, poging, P: Schrijven.P, a, b, woorden: App.leerWoorden(teksten) });
+  }
+  // na "Bewaar de uitslag": het cijfer met de lijn, de punten per opdracht en (onder de 6,0) het herstel. Blijft staan tot u opnieuw begint.
+  async function uitslagScherm(nieuw) {
+    stopKlok();
+    const lessen = await Schrijven.json('../lessons/index.json').catch(() => []);
+    const rijen = taakRijen(lessen), deel = App.cijferDeel('schrijven', stand.score, TOTAAL);
+    const pogingen = Schrijven.P.toets[id] || [], hier = pogingen.map(App.pogingSleutel).lastIndexOf(stand.poging);
+    pagina.textContent = '';
+    pagina.append(el('div', { class: 'kaart midden' },
+      ...App.cijferBlok(stand.score, TOTAAL, 'punten', { map: 'schrijven', zelf: true, eerder: pogingen.filter((_, i) => i !== (hier < 0 ? pogingen.length - 1 : hier)).map((r) => App.cijferDeel('schrijven', r.score, r.totaal || TOTAAL)) }),
+      stand.minuten != null ? el('p', { class: 'zacht' }, `Tijd: ${stand.minuten} ${stand.minuten === 1 ? 'minuut' : 'minuten'}` + (stand.minuten > MINUTEN ? ' (te lang: het examen is 40 minuten)' : '')) : null,
+      App.perSoort(rijen, 'Punten per opdracht'),
+      herstel(rijen, lessen),
+      el('div', { class: 'knoppen', style: 'justify-content:center' },
+        el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('schrijven-toets-bezig', null); welkom(); } }, 'Nog een keer'),
+        el('a', { class: 'knop', href: '../index.html' }, 'Naar de lessen'))));
+    window.scrollTo(0, 0);
+    if (nieuw) App.vier(deel); // een medaille? Dan het feest
+  }
+
+  if (!stand) welkom(); else if (stand.bewaard) uitslagScherm(false); else if (stand.klaar) nakijken(); else werk();
 })();
 </script>
 </body>
