@@ -20,6 +20,8 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .controle { list-style: none; padding: 0; margin: 10px 0; }
 .controle li { padding: 3px 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
 .controle .tip { display: block; padding-left: 1.4em; font-size: .875rem; color: var(--tekst); }
+/* een gele tip over de grammatica (Schrijven.controleer, uit.tips): na de groene en rode regels, telt niet mee */
+.controle li.let { background: var(--geel); color: var(--tekst); border-radius: 10px; padding: 6px 10px; margin-top: 6px; }
 .veld { display: grid; grid-template-columns: 220px 1fr; gap: 6px 12px; align-items: center; margin: 8px 0; }
 .veld .hint { grid-column: 2; font-size: .85rem; color: var(--fout); }
 .vinklijst label { display: block; padding: 4px 0; }
