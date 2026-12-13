@@ -472,6 +472,8 @@ window.Spreken = (() => {
     const lijst = el('div', { class: 'lijstje', hidden: true }, lijstKop, vakjes.map((v) => v.rij));
     const modelVak = el('div', { class: 'model', hidden: true }, o.model.map((z) => el('p', {}, App.woorden(z))),
       el('button', { class: 'knop licht klein', en: 'listen to the model', onclick: () => speel(o.model) }, App.teken('luid'), 'Luister'));
+    // Zeg na: het voorbeeld is de zin die al boven staat, met zijn eigen knop Luister. Dan niet nog een keer (twee knoppen Luister).
+    const zelfdeZin = !!o.zin && o.model.length === 1 && o.model[0] === o.zin;
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => { Spraak.stop(); o.klaar(vakjes.every((v) => v.i.checked), laatste); } }, 'Verder');
     const zelf = el('button', { class: 'knop licht klein', en: 'no microphone: say it aloud and check yourself', onclick: () => toonCheck(null, null) }, 'Zonder microfoon');
 
@@ -482,7 +484,7 @@ window.Spreken = (() => {
     //   herkenning, niets gehoord     "De computer hoorde niets. ..."
     //   res = null (Zonder microfoon, of geenMic: de microfoon deed het niet)   zelf hardop zeggen; de knop blijft "Opnemen"
     function toonCheck(res, u, geenMic) {
-      lijst.hidden = false; modelVak.hidden = false; verder.hidden = false; zelf.hidden = true;
+      lijst.hidden = false; modelVak.hidden = zelfdeZin; verder.hidden = false; zelf.hidden = true;
       lijstKop.hidden = !u;
       uit.textContent = '';
       if (u) { const k = uitslagKaart(u); k.classList.add('in-les'); k.removeAttribute('role'); uit.append(k); } // role=status alleen in het scherm: één keer voorlezen
@@ -496,8 +498,10 @@ window.Spreken = (() => {
       } else if (res.url && !res.tekst) {
         uit.append(el('p', { class: 'tip', en: 'No speech-to-text available: listen to your recording and check yourself.' }, 'De computer kan uw opname nu niet lezen. Luister zelf en zet de vinkjes.'));
       }
-      // "Nog een keer" alleen als er al een opname was
+      // "Nog een keer" alleen als er al een opname was. Zonder opname (Zonder microfoon, of de microfoon deed het niet) zegt u het
+      // hardop en is Verder de grote knop: Opnemen wordt dan een kleine lichte knop, voor wie het toch nog wil proberen.
       knop.textContent = ''; knop.append(App.teken('microfoon'), res ? 'Nog een keer opnemen' : 'Opnemen');
+      knop.className = res ? 'knop' : 'knop licht klein kalm';
       App.zetHulp(knop, res ? 'record again' : 'record');
     }
 

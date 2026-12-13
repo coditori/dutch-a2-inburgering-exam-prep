@@ -25,3 +25,5 @@ input.typ { font: inherit; font-size: 1.4rem; width: 9em; max-width: 100%; paddi
 .speelt { outline: 3px solid #f08c00; outline-offset: 3px; border-radius: 10px; }
 /* de foto bij een fragment (zoals de video of de foto bij DUO) */
 .fragment-beeld .met-foto img { max-width: 100%; max-height: 40vh; width: auto; margin: 0 auto; border-radius: 12px; }
+/* trede 1 en 2: naast de grote knop wat u doet ("Luister eerst. Tik dan op het goede plaatje.") */
+.speler .speel-uitleg { flex: 1 1 10em; margin: 0; color: var(--zacht); }

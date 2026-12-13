@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=b129a71b">
-<script src="../shared/thema.js?v=b129a71b"></script>
+<link rel="stylesheet" href="../shared/app.css?v=c8f94f1d">
+<script src="../shared/thema.js?v=c8f94f1d"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -30,11 +30,11 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 of 25 or better on two tests here and on two DUO practice exams.">Klaar voor het examen: 20 van de 25 of meer op twee toetsen hier én op twee oefenexamens van DUO.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a></p>
 </main>
-<script src="../shared/woorden.js?v=b129a71b"></script>
-<script src="../shared/srs.js?v=b129a71b"></script>
-<script src="../shared/audio.js?v=b129a71b"></script>
-<script src="../shared/app.js?v=b129a71b"></script>
-<script src="lezen.js?v=b129a71b"></script>
+<script src="../shared/woorden.js?v=c8f94f1d"></script>
+<script src="../shared/srs.js?v=c8f94f1d"></script>
+<script src="../shared/audio.js?v=c8f94f1d"></script>
+<script src="../shared/app.js?v=c8f94f1d"></script>
+<script src="lezen.js?v=c8f94f1d"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -56,7 +56,7 @@
   // bovenaan één knop: de volgende les; alle lessen gedaan, dan het volgende oefenexamen. De woordkaarten staan op de startpagina.
   document.getElementById('vandaag').append(
     ...App.sectieKop('lezen'), // het teken en de naam van dit examen: zo ziet u waar u bent
-    el('p', {}, `${klaar} van ${lessen.length} lessen gehaald.`),
+    el('p', { en: 'lessons passed' }, `${klaar} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
       eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));

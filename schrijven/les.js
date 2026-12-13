@@ -226,13 +226,17 @@
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       el('p', { class: 'zacht klein', en: 'Typing and tiles count when right the first time. A writing task counts when the check is all green without looking at the model.' }, 'Typen en tegels tellen als ze de eerste keer goed zijn. Een schrijfopdracht telt als de controle goed is zonder het voorbeeld.'),
-      el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'Passed. The next lesson is open.' : 'You need 80%. Practise the wrong ones or do the lesson again.' }, ok ? '✔ Gehaald. De volgende les is open.' : 'U hebt 80% nodig. Oefen de foute of doe de les nog een keer.'),
+      // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
+      ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+          rest.length ? el('p', { class: 'uitslag', en: 'Just a few more right answers: practise the wrong ones.' }, `Nog ${Math.ceil(totaal * 4 / 5) - goed} goed erbij: oefen de foute.`)
+            : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('schrijven', index.length, ok),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
-        ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, onclick: weg }, `Volgende les: ${volgende.id}`) : null,
+        ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
         rest.length ? el('button', { class: 'knop oefen-fout' + (ok ? ' licht' : ''), en: 'practise the wrong ones', onclick: oefen }, 'Oefen de foute') : null,
         el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', onclick: weg }, 'Overzicht'))));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht'))));
   }
 
   function toon(fris) {

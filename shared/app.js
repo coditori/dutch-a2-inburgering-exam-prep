@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.41.10';
+  const VERSIE = '1.41.11';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -807,12 +807,19 @@ window.App = (() => {
   }
   // de telefoon gedraaid (andere breedte): past elke stap nu wel of niet meer? De balk opnieuw.
   window.addEventListener('resize', () => { if (balkNu && innerWidth !== balkBreed) balk(balkNu); });
-  // Na de uitslag van een les: de stappen met een foute vraag, als knoppen. lijst = [{ naam, ga }]. Leeg: niets (null).
-  // gehaald: de les is gehaald, een paar fouten zijn dan geen alarm. Rustig grijs in plaats van rood, zodat het niet als zakken voelt.
-  const foutKnoppen = (lijst, gehaald) => (lijst.length ? el('div', { class: 'foutlijst' + (gehaald ? ' gehaald' : '') },
-    gehaald ? el('p', { class: 'klein', en: 'You passed. These were wrong: tap one and try again.' }, 'U hebt de les gehaald. Deze waren fout: tik erop en probeer het opnieuw.')
-      : el('p', { class: 'klein', en: 'These were wrong. Tap one and try it again: your score goes up.' }, 'Deze waren fout. Tik erop en probeer het opnieuw: uw score gaat omhoog.'),
-    el('div', { class: 'foutlijst-rij' }, lijst.map((x) => el('button', { type: 'button', class: 'knop klein ' + (gehaald ? 'licht' : 'foutknop'), onclick: x.ga }, x.naam)))) : null);
+  // Na de uitslag van een les: de foute vragen, als knoppen. lijst = [{ naam, kort, ga }]: naam = "Vraag 3", kort (mag weg) = de vraag
+  // in een paar woorden ("Vraag 3: Zij gaat met de fiets…"), zodat de leerling weet welke vraag het is. Leeg: niets (null).
+  // Altijd rustig grijs, nooit een rood blok: een paar fouten zijn geen alarm. Niet gehaald: blauwe knoppen, want dit is wat u nu doet.
+  const foutKnoppen = (lijst, gehaald) => {
+    if (!lijst.length) return null;
+    // hele woorden tot ongeveer n tekens, dan "…": nooit een half woord, emoji of [[plaatje]]
+    const inkort = (s, n) => { const w = s.split(' '); let uit = w[0]; for (const x of w.slice(1)) { if ((uit + ' ' + x).length > n) break; uit += ' ' + x; } return uit === s ? s : uit.replace(/[,.:;?!]+$/, '') + '…'; };
+    return el('div', { class: 'foutlijst gehaald' },
+      gehaald ? el('p', { class: 'klein', en: 'You passed. These were wrong: tap one and try again.' }, 'U hebt de les gehaald. Deze waren fout: tik erop en probeer het opnieuw.')
+        : el('p', { class: 'klein', en: 'Tap a question and try again.' }, 'Tik op een vraag en probeer het opnieuw.'),
+      el('div', { class: 'foutlijst-rij' }, lijst.map((x) => el('button', { type: 'button', class: 'knop klein' + (gehaald ? ' licht' : ''), en: 'question', onclick: x.ga },
+        x.kort ? `${x.naam}: ${inkort(x.kort, 26)}` : x.naam))));
+  };
   // de knop bij een fout antwoord in een les
   const opnieuwKnop = (doe) => el('button', { type: 'button', class: 'knop licht', en: 'try again', onclick: doe }, 'Probeer opnieuw');
   // Een les die u al haalde (80% of meer) is helemaal open: in de balk kunt u naar elke stap, ook als u de les opnieuw opent.

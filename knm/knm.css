@@ -47,3 +47,6 @@
 .bronnen .bron { padding: 10px 0; border-bottom: 1px solid var(--lijn); }
 .bronnen .bron p { margin: 2px 0; }
 .bronnen ul { padding-inline-start: 20px; }
+/* de test van stap a, na het antwoord: de drie woorden met hun betekenis, de knop Vertaling ernaast (bovenaan) */
+.vertaal-rij:has(> .betekenissen) { align-items: flex-start; }
+.betekenissen p { margin: 4px 0; }

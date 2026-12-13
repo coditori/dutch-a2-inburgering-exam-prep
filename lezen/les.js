@@ -160,16 +160,22 @@
       Lezen.bewaar();
     }
     const gehaald = goed / totaal >= 0.8;
-    const fout = les.teksten.map((_, ti) => ti).filter(foutInTekst).map((ti) => ({ naam: `Tekst ${ti + 1}`,
-      ga: () => { vers = new Set(vragen.map((q, nr) => nr).filter((nr) => vragen[nr].ti === ti && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0)); ga(ti + 1); } }));
+    // elke foute vraag een knop "Vraag 3: Zij gaat met de fiets…" (de vraag, of de tekst als de vraag een plaatje is). Een tik opent
+    // die vraag opnieuw, zonder het groene antwoord, en daarna komt u hier terug.
+    const fout = vragen.map((q, nr) => ({ q, nr })).filter((x) => stand.antwoorden[x.nr] != null && stand.antwoorden[x.nr] !== 0).map(({ q, nr }) => ({
+      naam: `Vraag ${nr + 1}`, kort: q.v.v || ((les.teksten[q.ti].tekst || []).find((r) => r.trim()) || '').replace(/^[#-] /, '').replace(/ \| /g, ', '),
+      ga: () => { vers = new Set([nr]); ga(q.ti + 1); } }));
     const plek = index.findIndex((l) => l.id === les.id);
     const volgende = index[plek + 1];
     const opnieuw = el('button', { class: 'knop licht', en: 'again', onclick: () => { App.schrijf('lezen-bezig', null); location.reload(); } }, 'Nog een keer');
     pagina.append(
       el('div', { class: 'kaart midden' },
         el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-        el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : fout.length ? 'You need 80%. Fix the wrong questions, or do the lesson again.' : 'You need 80%. Do the lesson again.' },
-          gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+        // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
+        gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+          : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+            fout.length ? el('p', { class: 'uitslag', en: 'Just a few more right answers: fix the wrong ones.' }, `Nog ${Math.ceil(totaal * 4 / 5) - goed} goed erbij: verbeter de foute.`)
+              : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
           App.lesVoortgang('lezen', index.length, gehaald),
         App.foutKnoppen(fout, gehaald),
         les.trede >= 4 ? el('p', { class: 'zacht klein', en: 'time' }, `Tijd: ${Math.floor(Lezen.P.lessen[les.id].sec / 60)} min ${Lezen.P.lessen[les.id].sec % 60} s`) : null,

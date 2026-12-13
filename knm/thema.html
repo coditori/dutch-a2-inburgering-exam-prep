@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=b129a71b">
-<script src="../shared/thema.js?v=b129a71b"></script>
-<link rel="stylesheet" href="knm.css?v=b129a71b">
+<link rel="stylesheet" href="../shared/app.css?v=c8f94f1d">
+<script src="../shared/thema.js?v=c8f94f1d"></script>
+<link rel="stylesheet" href="knm.css?v=c8f94f1d">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=b129a71b"></script>
-<script src="../shared/srs.js?v=b129a71b"></script>
-<script src="../shared/audio.js?v=b129a71b"></script>
-<script src="../shared/app.js?v=b129a71b"></script>
-<script src="../shared/woordspel.js?v=b129a71b"></script>
-<script src="../lezen/lezen.js?v=b129a71b"></script>
-<script src="knm.js?v=b129a71b"></script>
+<script src="../shared/woorden.js?v=c8f94f1d"></script>
+<script src="../shared/srs.js?v=c8f94f1d"></script>
+<script src="../shared/audio.js?v=c8f94f1d"></script>
+<script src="../shared/app.js?v=c8f94f1d"></script>
+<script src="../shared/woordspel.js?v=c8f94f1d"></script>
+<script src="../lezen/lezen.js?v=c8f94f1d"></script>
+<script src="knm.js?v=c8f94f1d"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -100,7 +100,7 @@
       pagina.textContent = '';
       App.balk({ n: 1, nu: 0 });
       return pagina.append(App.alGehaald(KNM.P.lessen[les], [
-        volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next' }, 'Volgende les') : null,
+        volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next lesson' }, 'Volgende les') : null,
         el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => location.reload() }, 'Doe de les opnieuw'),
         el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht')]));
     }
@@ -111,11 +111,14 @@
     App.balk({ n: 1, nu: 0 });
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'Passed. The next lesson is open.' : 'You need 80%. Do it again.' }, ok ? '✔ Gehaald. De volgende les is open.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+      // niet gehaald: eerst wat goed ging, dan hoeveel genoeg is (rustig, geen rood alarm)
+      ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+          el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('knm', 4 * themas.length, ok),
       extra || null,
       el('div', { class: 'knoppen', style: 'justify-content:center' },
-        ok && volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next' }, 'Volgende les') : null,
+        ok && volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next lesson' }, 'Volgende les') : null,
         el('button', { class: ok && volgende ? 'knop licht' : 'knop', en: 'again', onclick: opnieuw || (() => location.reload()) }, 'Nog een keer'),
         el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht'))));
   }
@@ -123,7 +126,8 @@
   // ---------- a: woorden ----------
   const basis = thema.woorden.filter((w) => !w.meer);   // de 15 woorden van stap a
   const extra = thema.woorden.filter((w) => w.meer);     // de woorden van stap d
-  function woorden(lijst, verder, knop) {
+  // knop = de tekst van de knop onderaan, knopEn = zijn hulp (waar de knop heen gaat: "to the test", niet alleen "next")
+  function woorden(lijst, verder, knop, knopEn) {
     App.balk({ n: 1, nu: 0 });
     const zin = (w) => w.zin.replace(/[{}]/g, '');
     const kaarten = lijst.map((w) => {
@@ -143,9 +147,13 @@
         : el('p', { class: 'zacht', en: 'Tap a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),
       el('div', { class: 'wkaarten' }, kaarten),
       Woordspel.lesSpel(lijst),
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'next', onclick: verder }, knop)));
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: knopEn || 'next', onclick: verder }, knop)));
   }
   // test: 5 zinnen met een gat, kies het goede woord. De vragen staan in stand.test: wie terugkomt, krijgt dezelfde vragen.
+  // Hulp voor wie nog weinig Nederlands leest (EN / FA in de kop), zoals in Lezen: de opdracht in haar taal, en elk woord van de zin is
+  // klikbaar (het kaartje met de vertaling). Wat de drie woorden betekenen, staat er pas na het antwoord: daarvoor zou u de vertaling
+  // kiezen, niet het Nederlandse woord, en dan is het geen test meer. De woorden zelf zag u net op de kaarten, met hun vertaling.
+  // Na het antwoord: de hele zin, de vertaling van de zin (als de les zin_en heeft) en de betekenis van elk woord, ✔ bij het goede.
   const metGat = (i) => !!basis[i] && /\{.+\}/.test(basis[i].zin);
   const testKlopt = (t) => Array.isArray(t) && t.length > 0 && t.every((r) => Array.isArray(r) && r.length && r.every((j) => Number.isInteger(j) && basis[j]) && metGat(r[0]));
   function woordTest() {
@@ -157,21 +165,30 @@
     }
     const items = stand.test.map(([i, ...f]) => {
       const [voor, woord, na] = basis[i].zin.split(/[{}]/);
-      const fout = f.map((j) => kaal(basis[j].nl)).filter((x) => x !== woord);
-      return { voor, woord, na, o: [woord, ...fout] };
+      const fout = f.map((j) => basis[j]).filter((w) => kaal(w.nl) !== woord);
+      return { voor, woord, na, o: [woord, ...fout.map((w) => kaal(w.nl))], en: [basis[i].en, ...fout.map((w) => w.en)], zinEn: basis[i].zin_en };
     });
+    // de drie woorden met hun betekenis, in de volgorde van de knoppen. Hulp uit: pas na een tik op Vertaling (zoals App.vertaling).
+    const betekenissen = (o, en, volgorde) => {
+      const lijst = el('div', { class: 'betekenissen', hidden: !App.hulpAan() }, volgorde.map((nr) => el('p', {},
+        el('b', { lang: 'nl', style: nr === 0 ? 'color:var(--goed)' : null }, (nr === 0 ? '✔ ' : '') + o[nr]), ' = ', el('span', { class: 'vertaling', hulp: en[nr] }))));
+      return el('div', { class: 'vertaal-rij' }, App.vertaalKnop(lijst), lijst);
+    };
     reeks(items.length, 1, (i, al, bewaar, verder) => {
-      const { voor, woord, na, o } = items[i];
+      const { voor, woord, na, o, en, zinEn } = items[i];
       const vraagDoel = el('div'), onder = el('div');
-      pagina.append(el('div', { class: 'tekstvak soort-zin' }, voor, '_____', na), vraagDoel, onder);
-      const uitslag = (keuze, nieuwAntwoord) => {
+      pagina.append(el('div', { class: 'tekstvak soort-zin' }, App.woorden(voor, nieuw), '_____', App.woorden(na, nieuw)), vraagDoel, onder);
+      const uitslag = (keuze, volgorde, nieuwAntwoord) => {
         const knop = el('button', { class: 'knop', en: 'next', onclick: verder }, 'Verder');
-        onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'not right' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed.'), el('p', {}, App.woorden(voor + woord + na, nieuw)), el('div', { class: 'knoppen' }, knop));
+        onder.append(...[el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
+          el('p', {}, App.woorden(voor + woord + na, nieuw)), App.vertaling(zinEn), betekenissen(o, en, volgorde), el('div', { class: 'knoppen' }, knop)].filter(Boolean));
+        if (nieuwAntwoord) Lezen.inBeeld(onder); // op een telefoon stonden de uitslag en Verder onder het scherm
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
       };
       const blok = Lezen.vraag(vraagDoel, { v: 'Welk woord past?', o }, { volgorde: al && al.volgorde, gekozen: al ? al.keuze : undefined, toonGoed: !!al,
-        op: (keuze) => { blok.teken(keuze, true); bewaar({ keuze, goed: keuze === 0, volgorde: blok.volgorde }); uitslag(keuze, true); } });
-      if (al) uitslag(al.keuze, false);
+        op: (keuze) => { blok.teken(keuze, true); bewaar({ keuze, goed: keuze === 0, volgorde: blok.volgorde }); uitslag(keuze, blok.volgorde, true); } });
+      App.zetHulp(vraagDoel.querySelector('.v'), 'Which word fits?'); // de opdracht in de taal van de hulp
+      if (al) uitslag(al.keuze, blok.volgorde, false);
     }, (goed) => einde(goed, items.length));
   }
 
@@ -236,10 +253,10 @@
     const kaarten = () => weetjes(m.weetjes, 1, (g) => { stand.wist = g; sit(); });
     if (stand.deel === 2) sit(); // terug na weggaan: verder waar u was
     else if (stand.deel === 1) kaarten();
-    else if (extra.length) woorden(extra, kaarten, 'Naar de weetjes'); else kaarten();
+    else if (extra.length) woorden(extra, kaarten, 'Naar de weetjes', 'to the facts'); else kaarten();
   }
   ({
-    a: () => (stand.deel === 1 && testKlopt(stand.test) ? woordTest() : woorden(basis, woordTest, 'Naar de test')),
+    a: () => (stand.deel === 1 && testKlopt(stand.test) ? woordTest() : woorden(basis, woordTest, 'Naar de test', 'to the test')),
     b: () => weetjes(thema.weetjes, 0, (g) => einde(thema.weetjes.length, thema.weetjes.length, komtTerug(g, thema.weetjes.length))),
     c: () => situaties(thema.situaties, 0, (g) => einde(g, thema.situaties.length)),
     d: meer,

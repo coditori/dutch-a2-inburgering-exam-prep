@@ -155,13 +155,16 @@
     const weg = () => App.schrijf('spreken-bezig', null);
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' }, ok ? '✔ Gehaald. De volgende les is open.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+      // niet gehaald: eerst wat goed ging, dan hoeveel genoeg is (rustig, geen rood alarm); Nog een keer is dan de grote knop
+      ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+          el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('spreken', index.length, ok),
       el('p', { class: 'zacht klein', en: 'Questions that went wrong come back tomorrow.' }, 'Vragen die fout gingen, komen morgen terug.'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
-        ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, onclick: weg }, `Volgende les: ${volgende.id}`) : null,
-        el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', onclick: weg }, 'Overzicht'))));
+        ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
+        el('button', { class: ok ? 'knop licht' : 'knop', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
+        el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht'))));
   }
 
   function toon() {

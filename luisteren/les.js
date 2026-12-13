@@ -65,11 +65,17 @@
     const herkans = fris.size > 0;
     const daarna = (k) => { if (!herkans) return k + 1; const j = it.vragen.findIndex((_, i) => i > k && fris.has(eersteNr + i)); return j < 0 ? it.vragen.length : j; };
     const nav = el('div'), vraagDoel = el('div'), onder = el('div'), kijk = el('div');
+    // Trede 1 en 2: naast de grote knop wat u doet, kort (een beginner zag alleen een knop). Vanaf trede 3 staat er "Lees eerst de vraag".
+    const speler = Luister.speler(it.regels), v0 = it.vragen[0];
+    const plaatjes = !v0.typ && v0.o.every((x) => !/[A-Za-z]/.test(x.replace(/\[\[[a-z-]+\]\]/g, ''))); // zoals Lezen.vraag: geen letters = plaatjes
+    if (les.trede < 3) speler.append(v0.typ ? el('p', { class: 'speel-uitleg', en: 'Listen first. Then type what you hear.' }, 'Luister eerst. Typ dan wat u hoort.')
+      : plaatjes ? el('p', { class: 'speel-uitleg', en: 'Listen first. Then tap the right picture.' }, 'Luister eerst. Tik dan op het goede plaatje.')
+        : el('p', { class: 'speel-uitleg', en: 'Listen first. Then choose the right answer.' }, 'Luister eerst. Kies dan het goede antwoord.'));
     pagina.append(...[
       el('h2', { en: 'listen, then choose' }, `Luister en kies (${ii + 1} / ${items.length})`),
       les.trede >= 3 ? el('p', { class: 'zacht klein', en: 'Read the question first. Then listen.' }, 'Lees eerst de vraag. Luister daarna.') : null,
       it.context ? el('p', { class: 'context' }, App.woorden(it.context, nieuw)) : null,
-      Luister.speler(it.regels), nav, vraagDoel, onder, kijk].filter(Boolean));
+      speler, nav, vraagDoel, onder, kijk].filter(Boolean));
 
     function toonKijk() {
       const tr = Luister.transcript(it.regels, nieuw);
@@ -200,13 +206,21 @@
       Luister.bewaar();
     }
     const gehaald = goed / totaal >= 0.8;
-    const fout = stappen.map((s, i) => ({ s, i })).filter((x) => x.s.soort === 'item' && foutInItem(x.s.ii)).map((x) => ({ naam: `Fragment ${x.s.ii + 1}`,
-      ga: () => { vers = new Set(vragen.map((q, nr) => nr).filter((nr) => vragen[nr].ii === x.s.ii && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0)); ga(x.i); } }));
+    // elke foute vraag een knop "Vraag 3: Hoe laat begint de les?". Zonder vraagtekst (kies het plaatje): de drie plaatjes, op een vaste
+    // volgorde, zodat het goede er niet aan te zien is. Nooit wat u hoorde: dan hoeft u niet meer te luisteren.
+    const kortVan = (v) => v.v || (v.typ ? '' : v.o.slice().sort().join(' '));
+    const fout = vragen.map((q, nr) => ({ q, nr })).filter((x) => stand.antwoorden[x.nr] != null && stand.antwoorden[x.nr] !== 0).map(({ q, nr }) => ({
+      naam: `Vraag ${nr + 1}`, kort: kortVan(q.v),
+      ga: () => { vers = new Set([nr]); ga(stappen.findIndex((s) => s.soort === 'item' && s.ii === q.ii)); } }));
     const volgende = index[index.findIndex((l) => l.id === les.id) + 1];
     const weg = () => App.schrijf('luisteren-bezig', null);
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : fout.length ? 'You need 80%. Fix the wrong questions, or do the lesson again.' : 'You need 80%. Do the lesson again.' }, gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+      // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
+      gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+          fout.length ? el('p', { class: 'uitslag', en: 'Just a few more right answers: fix the wrong ones.' }, `Nog ${Math.ceil(totaal * 4 / 5) - goed} goed erbij: verbeter de foute.`)
+            : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('luisteren', index.length, gehaald),
       App.foutKnoppen(fout, gehaald),
       dictProcent != null ? el('p', { class: 'zacht', en: 'dictation: words right' }, `Dictee: ${dictProcent}% van de woorden goed`) : null,
