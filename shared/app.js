@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.41.8';
+  const VERSIE = '1.41.9';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1648,14 +1648,14 @@ window.App = (() => {
     new MutationObserver((lijst) => { if (lijst.some((m) => [...m.addedNodes].some(isVoet))) kijk(); }).observe(document.body, { childList: true, subtree: true });
     kijk();
   }
-  // De klok van een oefenexamen, zoals bij DUO: alleen een wekker. Met de muis erop ziet u de tijd in hele minuten ("44 min");
-  // een klik (ook op een telefoon) laat de tijd blijven staan, nog een klik verbergt hem. Een melding bij nog 15 en nog 1 minuut.
-  // verborgen: false = de tijd staat er meteen (Schrijven: het werk is op papier). o = { kop, minuten, start (ms), verborgen, op0() }.
+  // De klok van een oefenexamen: de tijd in hele minuten ("44 min") staat er meteen. Bij DUO staat alleen een wekker, maar leerlingen
+  // dachten dat de klok kapot was (keuze van de eigenaar, 13 december 2026). Een tik verbergt de tijd, nog een tik laat hem weer zien;
+  // verborgen, dan toont de muis erop hem even. Een melding bij nog 15 en nog 1 minuut. o = { kop, minuten, start (ms), verborgen, op0() }.
   function examenKlok(o) {
     volgVoet();
     let vast = !o.verborgen, zweef = false, vorige = null;
     const tijd = el('span', { class: 'klok-tijd' });
-    const knop = el('button', { type: 'button', class: 'klok', title: 'Klik voor continue tijdsweergave', 'aria-label': 'de tijd: klik om hem te laten staan of te verbergen', en: 'time left' }, teken('klok'), tijd);
+    const knop = el('button', { type: 'button', class: 'klok', title: 'Tik om de tijd te verbergen of te laten zien', 'aria-label': 'de tijd: tik om hem te verbergen of te laten zien', en: 'time left' }, teken('klok'), tijd);
     knop.addEventListener('click', () => { vast = !vast; toon(); });
     // alleen een echte muis: een tik op een telefoon geeft ook mouseenter, maar nooit mouseleave (dan ging de tijd niet meer weg)
     knop.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { zweef = true; toon(); } });
