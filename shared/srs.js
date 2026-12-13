@@ -10,7 +10,10 @@ window.SRS = (() => {
 
   const vandaag = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
   const lees = () => { try { return JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) { return {}; } };
-  const schrijf = (k) => { try { localStorage.setItem(SLEUTEL, JSON.stringify(k)); } catch (e) { /* vol of geblokkeerd */ } };
+  const schrijf = (k) => {
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(k)); } catch (e) { /* vol of geblokkeerd */ }
+    document.dispatchEvent(new CustomEvent('opgeslagen', { detail: 'srs' })); // ingelogd? Dan straks naar het account (shared/account.js)
+  };
 
   return {
     BEKEND,

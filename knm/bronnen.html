@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl" data-tel="1c6b311a-826a-4897-86c6-1fb743652682">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNM: bronnen van de feiten | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="knm.css?v=7f0ff4ff">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="KNM: bronnen van de feiten | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/knm/bronnen.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main><div id="pagina" class="bronnen"><p class="zacht">Even wachten...</p></div></main>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script>
+// De bronnen van de feiten: knm/BRONNEN.md als een gewone pagina, met de pijl terug. Op een telefoon wordt elke rij van een tabel een
+// blok (het feit, daaronder de bron), zodat niets opzij rolt. Alleen wat BRONNEN.md gebruikt: koppen, alinea's, lijsten, tabellen en
+// adressen (https://...), die een link worden. De tekst blijft tekst (textContent): geen html uit het bestand.
+(async () => {
+  const { el } = App;
+  App.kop('Bronnen van de feiten', 'index.html');
+  const pagina = document.getElementById('pagina');
+  let tekst;
+  try { const r = await fetch('BRONNEN.md', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); tekst = await r.text(); } // text() leest altijd UTF-8
+  catch (e) {
+    pagina.textContent = '';
+    pagina.append(el('div', { class: 'kaart midden' }, el('p', { en: 'The sources could not be loaded.' }, 'De bronnen laden niet.'),
+      el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: 'index.html', en: 'overview' }, 'Overzicht'))));
+    return;
+  }
+  // een regel tekst: zonder ` en **, met een link voor elk adres (een punt of komma aan het eind hoort niet bij het adres)
+  const regel = (s) => s.replace(/\*\*|`/g, '').split(/(https?:\/\/[^\s)<>|]*[^\s)<>|.,;:])/).map((stuk, i) =>
+    (i % 2 ? el('a', { href: stuk, target: '_blank', rel: 'noopener' }, stuk) : stuk)).filter(Boolean);
+  const cellen = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  const scheiding = (r) => /^\|?[\s:|-]+\|?$/.test(r.trim()) && r.includes('-');
+  const uit = [];
+  const regels = tekst.replace(/\r/g, '').split('\n');
+  for (let i = 0; i < regels.length;) {
+    const r = regels[i];
+    let m;
+    if (!r.trim()) { i++; continue; }
+    if ((m = /^(#{1,4})\s+(.*)$/.exec(r))) { if (m[1].length > 1) uit.push(el(m[1].length === 2 ? 'h2' : 'h3', {}, regel(m[2]))); i++; continue; } // # = de titel: staat al in de kop
+    if (r.trim().startsWith('|')) { // een tabel: de kopregel (gevolgd door |---|) weg, elke andere rij een blok
+      const rijen = [];
+      while (i < regels.length && regels[i].trim().startsWith('|')) rijen.push(regels[i++]);
+      uit.push(el('div', {}, rijen.filter((x, j) => !scheiding(x) && !(rijen[j + 1] && scheiding(rijen[j + 1]))).map((x) => {
+        const c = cellen(x), bron = c.length > 1 ? c.pop() : '';
+        return el('div', { class: 'bron' }, el('p', {}, c.length > 1 ? [el('b', {}, c.shift() + ': ')] : null, regel(c.join(' '))),
+          bron ? el('p', { class: 'zacht klein' }, regel(bron)) : null);
+      })));
+      continue;
+    }
+    if (/^\s*[-*] /.test(r)) { // een lijst; een regel die inspringt hoort bij het punt erboven
+      const punten = [];
+      while (i < regels.length && regels[i].trim() && !/^(#|\|)/.test(regels[i].trim())) {
+        if (/^\s*[-*] /.test(regels[i])) punten.push(regels[i].replace(/^\s*[-*] /, '')); else punten[punten.length - 1] += ' ' + regels[i].trim();
+        i++;
+      }
+      uit.push(el('ul', {}, punten.map((p) => el('li', {}, regel(p)))));
+      continue;
+    }
+    const alinea = [regels[i++].trim()]; // de eerste regel altijd: zo staat de lus nooit stil
+    while (i < regels.length && regels[i].trim() && !/^(#{1,4}\s|\||[-*] )/.test(regels[i].trim())) alinea.push(regels[i++].trim());
+    uit.push(el('p', {}, regel(alinea.join(' '))));
+  }
+  pagina.textContent = '';
+  pagina.append(...uit, el('p', {}, el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht'))); // geen .knoppen: die blijft op een telefoon onder in beeld
+})();
+</script>
+</body>
+</html>

@@ -9,9 +9,11 @@
 // of bij het openen van een profiel-link met #u=.
 window.Account = (() => {
   const VOOR = 'dutch-exam:';
-  // Dit gaat naar het account. Niet: de andere instellingen, half gemaakte lessen en toetsen, en uw eigen gegevens voor het formulier (naam, adres).
+  // Dit gaat naar het account, ook de les en het oefenexamen waar u mee bezig bent (BEZIG): zo gaat u op een ander apparaat verder waar u was.
+  // Niet: de andere instellingen, en uw eigen gegevens voor het formulier (naam, adres).
   const EXAMENS = ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'];
-  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'stem', 'tempo', 'dagen']; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
+  const BEZIG = EXAMENS.flatMap((x) => [x + '-bezig', x + '-toets-bezig']); // per examen de les (bij KNM het thema) en het oefenexamen
+  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
   const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const lees = (k) => { try { return localStorage.getItem(VOOR + k); } catch (e) { return null; } };
   const zet = (k, v) => { try { if (v == null) localStorage.removeItem(VOOR + k); else localStorage.setItem(VOOR + k, v); } catch (e) { /* geen opslag */ } };
@@ -71,6 +73,9 @@ window.Account = (() => {
       }
       return JSON.stringify(uit);
     }
+    // de les of het examen waar u mee bezig bent: de nieuwste stand (t, gezet door App.schrijf; zonder t = de oudste). Ook "weg"
+    // ({ weg: 1, t }) telt: een les die u afmaakte of opnieuw begon, komt zo niet terug van een apparaat met een oudere kopie.
+    if (BEZIG.includes(sleutel)) return (Number(b.t) || 0) > (Number(a.t) || 0) ? daar : hier;
     if (sleutel === 'dagen') return JSON.stringify([...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])].sort((x, y) => x - y).slice(-400)); // de dagen waarop u oefende: van beide apparaten
     if (sleutel === 'stem' || sleutel === 'tempo') return JSON.stringify((b.t || 0) > (a.t || 0) ? b : a); // de keuze die het laatst gemaakt is
     return JSON.stringify(kaartenSamen(a, b));
@@ -124,14 +129,15 @@ window.Account = (() => {
 
   // ---------- gelijk maken: ophalen, samenvoegen, in de browser zetten, terugsturen ----------
   let wolk = null, bezig = null;
+  let tik = 0, eerste = 0, laatste = 0; // de wachttijd na nieuwe voortgang (verderop), en wanneer het laatst gelijk gemaakt
   async function maakGelijk() {
     const g = staat.gebruiker;
     if (!g || !wolk) return;
     zetStatus('bezig');
     try {
-      const hier = alles();
       // Na "Wis alle voortgang" (App.wis) telt alleen wat in de browser staat: anders komt het gewiste terug van het account.
       const daar = lees('account-wis') ? {} : ((await wolk.haal(g.uid)) || {});
+      const hier = alles(); // pas na het ophalen: een antwoord dat u gaf terwijl we wachtten, gaat zo niet verloren
       const samen = {};
       for (const k of SLEUTELS) { const v = voegSamen(k, hier[k], daar[k]); if (v != null) samen[k] = v; }
       // De naam op de kaart. Typte de leerling zelf een naam (profiel.html zet dan zelf: true), dan blijft die altijd.
@@ -147,8 +153,9 @@ window.Account = (() => {
       zetStatus('bewaard');
       if (anders) document.dispatchEvent(new CustomEvent('account-gegevens')); // de pagina kan zich opnieuw tekenen
     } catch (e) { zetStatus('fout', String((e && e.message) || e)); }
+    laatste = Date.now();
   }
-  const sync = () => (bezig = (bezig || Promise.resolve()).then(maakGelijk));
+  const sync = () => { clearTimeout(tik); eerste = 0; laatste = Date.now(); return (bezig = (bezig || Promise.resolve()).then(maakGelijk)); };
 
   // ---------- begin ----------
   const klaar = (async () => {
@@ -176,11 +183,32 @@ window.Account = (() => {
     meld();
   });
 
-  // Verliet de leerling de pagina met nieuwe voortgang? Dan nog één keer bewaren.
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && staat.gebruiker && lees('account-afdruk') !== afdruk(alles())) sync(); });
-  // Mijn woorden: een woord bewaard of een notitie geschreven? Even wachten (de leerling typt nog), dan naar het account.
-  let woordenTik = 0;
-  document.addEventListener('mijn-woorden', () => { clearTimeout(woordenTik); if (staat.gebruiker) woordenTik = setTimeout(sync, 2500); });
+  // Nieuwe voortgang (App.schrijf en SRS melden 'opgeslagen', de dagen 'dagen')? Na een korte pauze naar het account, ook als de pagina
+  // open blijft: zo gaat u op een ander apparaat verder waar u was. Wie blijft typen, wacht hoogstens 30 seconden.
+  // Eén keer gelijk maken = bij Firebase één keer lezen, en twee keer schrijven als er iets veranderde.
+  const PAUZE = 4000, HOOGSTENS = 30000;
+  const straks = (e) => {
+    if (!staat.gebruiker || (e.type === 'opgeslagen' && !SLEUTELS.includes(e.detail))) return;
+    const nu = Date.now();
+    if (!eerste) eerste = nu;
+    clearTimeout(tik);
+    tik = setTimeout(sync, Math.max(0, Math.min(PAUZE, eerste + HOOGSTENS - nu)));
+  };
+  document.addEventListener('opgeslagen', straks);
+  document.addEventListener('dagen', straks);
+  // Verliet de leerling de pagina met nieuwe voortgang? Dan meteen bewaren.
+  // Kwam de leerling terug (ander tabblad, ander venster, telefoon weer aan)? Dan kijken of een ander apparaat verder is.
+  // Blijft de pagina open en in beeld, dan elke minuut, tot een half uur na de laatste tik of toets: zo loopt een laptop die open
+  // bleef niet achter op de telefoon (en schrijft hij bij de volgende tik geen oude stand over de nieuwe heen).
+  const kijk = (na) => { if (staat.gebruiker && document.visibilityState === 'visible' && Date.now() - laatste > na) sync(); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (staat.gebruiker && lees('account-afdruk') !== afdruk(alles())) sync(); } else kijk(5000);
+  });
+  window.addEventListener('focus', () => kijk(5000));
+  window.addEventListener('pageshow', (e) => { if (e.persisted) kijk(0); }); // terug met de knop Terug, uit het geheugen van de browser
+  let invoer = Date.now();
+  for (const s of ['pointerdown', 'keydown']) window.addEventListener(s, () => { invoer = Date.now(); }, { capture: true, passive: true });
+  setInterval(() => { if (Date.now() - invoer < 30 * 60000) kijk(60000); }, 15000);
   let uitloggen = false; // bij uitloggen wissen we de browser, niet het account
   document.addEventListener('gewist', () => { if (staat.gebruiker && !uitloggen) { zet('account-wis', '1'); sync(); } });
 

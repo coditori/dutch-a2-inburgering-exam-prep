@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="../spreken/spreken.css?v=da3b945d">
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="../spreken/spreken.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -36,11 +36,11 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 20 random part-1 questions with two correct sentences each, and a full run inside 35 minutes with both halves answered every time.">Klaar voor het examen: 20 vragen van onderdeel 1 met twee goede zinnen, en een hele toets binnen 35 minuten met op elke vraag twee antwoorden.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> (Chrome of Firefox)</p>
 </main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="../spreken/spreken.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="../spreken/spreken.js?v=7f0ff4ff"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -49,7 +49,8 @@
   const TREDE_EN = { 1: 'sounds and sentences', 2: 'question and answer', 3: 'pictures', 4: 'exam' }; // de hulp bij de naam van een trede
   const [lessen, toetsen] = await Promise.all([Spreken.json('lessons/index.json'), Spreken.json('toets/index.json').catch(() => [])]);
   const P = Spreken.P;
-  const eerste = lessen.find((l, i) => !Spreken.gehaald(l.id) && Spreken.isOpen(lessen, i));
+  const half = App.halfLes('spreken', lessen); // een les die u half maakte (ook op een ander apparaat): daar gaat u verder
+  const eerste = half ? half.les : lessen.find((l, i) => !Spreken.gehaald(l.id) && Spreken.isOpen(lessen, i));
   const terug = Spreken.terug.nu().length;
   const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('spreken', r, t.vragen) : null }; });
   const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
@@ -58,7 +59,7 @@
     ...App.sectieKop('spreken'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', {}, `${lessen.filter((l) => Spreken.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null,
       terug ? el('a', { class: 'knop licht', href: 'les.html?terug=1', en: 'questions that come back today' }, `Terug vandaag: ${terug} ${terug === 1 ? 'vraag' : 'vragen'}`) : null));
 

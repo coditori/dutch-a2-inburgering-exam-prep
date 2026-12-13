@@ -117,60 +117,36 @@ window.Luister = (() => {
     return { vak, opRegel, opTijd };
   }
 
-  // woorden vergelijken voor het dictee: geeft [{ w, goed }] voor de goede zin en het percentage
+  // woorden vergelijken voor het dictee: geeft [{ w, goed, getypt }] voor de goede zin en het percentage
+  // getypt (bij een fout woord): wat de leerling op die plek typte, als dat te vinden is: het getypte woord tussen de goede woorden ervoor en erna
   const kaalWoorden = (s) => App.kaal(s).replace(/[^a-z0-9' -]/g, ' ').split(/\s+/).filter(Boolean);
   function vergelijk(goedeZin, getypt) {
     const typ = kaalWoorden(getypt);
-    const over = typ.slice();
+    const vrij = typ.map(() => true);
     const uit = goedeZin.split(/\s+/).map((w) => {
       const k = kaalWoorden(w)[0];
-      const plek = k == null ? -1 : over.indexOf(k);
-      if (plek >= 0) over.splice(plek, 1);
-      return { w, goed: k == null || plek >= 0 };
+      const plek = k == null ? -1 : typ.findIndex((t, j) => vrij[j] && t === k);
+      if (plek >= 0) vrij[plek] = false;
+      return { w, goed: k == null || plek >= 0, plek };
+    });
+    uit.forEach((x, i) => {
+      if (x.goed) return;
+      const voor = Math.max(-1, ...uit.slice(0, i).map((y) => y.plek));
+      const na = Math.min(typ.length, ...uit.slice(i + 1).filter((y) => y.plek >= 0).map((y) => y.plek));
+      for (let j = voor + 1; j < na; j++) if (vrij[j]) { x.getypt = typ[j]; x.plek = j; vrij[j] = false; break; }
     });
     const telt = uit.filter((x) => kaalWoorden(x.w).length);
-    return { woorden: uit, procent: telt.length ? Math.round(100 * telt.filter((x) => x.goed).length / telt.length) : 100 };
+    return { woorden: uit.map(({ w, goed, getypt }) => ({ w, goed, getypt })), procent: telt.length ? Math.round(100 * telt.filter((x) => x.goed).length / telt.length) : 100 };
   }
+  // de uitslag van één zin van het dictee: elk woord van de goede zin. Een fout woord: wat u typte doorgestreept, dan het goede woord (geel).
+  // Nooit het goede woord doorgestreept.
+  const dicteeRegel = (r) => el('p', { class: 'dictee-uit' }, r.woorden.flatMap((x) => [x.goed ? el('span', { class: 'dw goed' }, x.w)
+    : el('span', { class: 'dw fout' }, x.getypt ? [el('s', {}, x.getypt), ' '] : null, el('b', {}, x.w)), ' ']), el('b', {}, ` ${r.procent}%`));
 
 
   // ---------- trainers: een ronde van n vragen ----------
-  // opties: { id, titel, na, items, n, uitleg, uitlegEn, teken(doel, item, klaar(goed, uitleg)) }
-  function ronde(o) {
-    App.kop(o.titel, '../index.html');
-    const doel = document.getElementById('pagina');
-    if (!naLes(o.na)) { doel.append(el('p', { class: 'kaart' }, `Deze trainer gaat open na les ${o.na}.`)); return; }
-    let rij, goed, nr;
-    const begin = () => { rij = App.schud(o.items).slice(0, o.n); goed = 0; nr = 0; volgende(); };
-    function volgende() {
-      stop();
-      doel.textContent = '';
-      if (nr >= rij.length) {
-        const oud = P.trainers[o.id] || { beste: 0, keer: 0 };
-        P.trainers[o.id] = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
-        App.tel('trainer.klaar');
-        bewaar();
-        doel.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`),
-          el('p', { class: 'zacht' }, `Beste score: ${P.trainers[o.id].beste} / ${rij.length}`),
-          el('div', { class: 'knoppen', style: 'justify-content:center' },
-            el('button', { class: 'knop', en: 'again', onclick: begin }, 'Nog een keer'), el('a', { class: 'knop licht', href: '../index.html' }, 'Naar de lessen'))));
-        return;
-      }
-      doel.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`));
-      const vak = el('div');
-      doel.append(vak);
-      let af = false;
-      o.teken(vak, rij[nr], (ok, uitleg) => {
-        if (af) return;
-        af = true;
-        if (ok) goed++;
-        nr++;
-        const knop = el('button', { class: 'knop', en: 'next', onclick: volgende }, 'Verder');
-        vak.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'right' : 'not right' }, ok ? '✔ Goed!' : '✘ Niet goed.'), uitleg || '', el('div', { class: 'knoppen' }, knop));
-        if (ok) App.goed(knop);
-      });
-    }
-    doel.append(el('div', { class: 'kaart' }, el('p', { en: o.uitlegEn }, o.uitleg), el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: begin }, 'Start'))));
-  }
+  // Dezelfde ronde als bij Lezen (Lezen.ronde: de opties staan daar), maar met de voortgang van Luisteren en het geluid stopt bij elke vraag.
+  const ronde = (o) => Lezen.ronde(o, { P, bewaar, naLes, stop });
 
-  return { P, bewaar, gehaald, isOpen, naLes, speel, stop, speler, examenSpeler, voorLaad, INSTRUCTIE, transcript, vergelijk, ronde, STEM, NAAM };
+  return { P, bewaar, gehaald, isOpen, naLes, speel, stop, speler, examenSpeler, voorLaad, INSTRUCTIE, transcript, vergelijk, dicteeRegel, ronde, STEM, NAAM };
 })();

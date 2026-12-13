@@ -5,32 +5,44 @@
   {
    "id": "tijd",
    "beeld": "🕒",
-   "naam": "een tijd of een dag"
+   "naam": "een tijd of een dag",
+   "en": "a time or a day",
+   "tip": "Wanneer? Hoe laat? Op welke dag?"
   },
   {
    "id": "plaats",
    "beeld": "📍",
-   "naam": "een stad, een straat of een huis"
+   "naam": "een stad, een straat of een huis",
+   "en": "a city, a street or a house",
+   "tip": "Waar? Naar welke stad?"
   },
   {
    "id": "persoon",
    "beeld": "🧑",
-   "naam": "een man, een vrouw of een kind"
+   "naam": "een man, een vrouw of een kind",
+   "en": "a man, a woman or a child",
+   "tip": "Wie? Van wie? Met wie?"
   },
   {
    "id": "reden",
    "beeld": "💡",
-   "naam": "omdat ..."
+   "naam": "omdat ...",
+   "en": "because ...",
+   "tip": "Waarom?"
   },
   {
    "id": "getal",
    "beeld": "🔢",
-   "naam": "een nummer of een prijs"
+   "naam": "een nummer of een prijs",
+   "en": "a number or a price",
+   "tip": "Hoeveel? Welk nummer? Wat is de prijs?"
   },
   {
    "id": "hoe",
    "beeld": "🚲",
-   "naam": "met de bus, goed, snel"
+   "naam": "met de bus, goed, snel",
+   "en": "by bus, well, fast",
+   "tip": "Hoe gaat Sara? Hoe is het weer?"
   }
  ],
  "items": [
@@ -75,7 +87,7 @@
    "soort": "plaats"
   },
   {
-   "v": "Uit welk land komt meneer Bakker?",
+   "v": "Uit welke stad komt meneer Bakker?",
    "soort": "plaats"
   },
   {

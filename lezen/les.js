@@ -30,6 +30,9 @@
   const ga = (i) => { App.sprong(stand, i); stand.stap = i; bewaar(); toon(); };
   const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, ga, staat: (i) => (stappen[i].soort === 'tekst' && foutInTekst(stappen[i].ti) ? 'fout' : null) });
   const naarUitslag = () => ga(stappen.length - 1);
+  // Een knop "Tekst 4" op de uitslag opent de foute vragen van die tekst opnieuw, zonder het groene antwoord: dit zijn hun nummers.
+  // Alleen in het geheugen: wie weggaat zonder te antwoorden, houdt zijn oude antwoord (en de stap blijft rood).
+  let vers = null;
   function verder() { stand.stap++; bewaar(); toon(); }
   const knopVerder = (tekst, en) => el('button', { class: 'knop', en: en || 'next', onclick: verder }, tekst || 'Verder');
 
@@ -51,7 +54,7 @@
     });
     pagina.append(
       el('h2', { en: 'words' }, '1. Woorden'),
-      el('p', { class: 'zacht', en: 'Click a card for a sentence.' }, 'Klik op een kaart: u ziet een zin.'),
+      el('p', { class: 'zacht', en: 'Tap a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),
       el('div', { class: 'wkaarten' }, kaarten),
       Woordspel.lesSpel(les.woorden),
       el('div', { class: 'knoppen' }, knopVerder()));
@@ -62,6 +65,12 @@
     const t = les.teksten[ti];
     const eigen = vragen.filter((q) => q.ti === ti);
     const eersteNr = vragen.findIndex((q) => q.ti === ti);
+    const fris = vers || new Set();
+    vers = null;
+    const antwoord = (nr) => (fris.has(nr) ? null : stand.antwoorden[nr]);
+    // na een vraag: de volgende; bij opnieuw proberen alleen de foute (daarna de uitslag)
+    const herkans = fris.size > 0;
+    const daarna = (k) => { if (!herkans) return k + 1; const j = eigen.findIndex((_, i) => i > k && fris.has(eersteNr + i)); return j < 0 ? eigen.length : j; };
     const tekstDoel = el('div');
     const vraagDoel = el('div');
     const onder = el('div');
@@ -77,22 +86,22 @@
       if (k >= eigen.length) return stand.geteld ? naarUitslag() : verder(); // de les was al klaar: u verbeterde een vraag, terug naar de uitslag
       const nr = eersteNr + k;
       const v = eigen[k].v;
-      const al = stand.antwoorden[nr];
-      // bij meer vragen over één tekst: 1 2 3, klik om een vorige vraag terug te zien
-      const tekenNav = () => { nav.textContent = ''; if (eigen.length > 1) nav.append(App.vraagKnoppen(eigen.length, k, (i) => { const a = stand.antwoorden[eersteNr + i]; return a == null ? null : a === 0 ? 'goed' : 'fout'; }, toonVraag)); };
+      const al = antwoord(nr);
+      // bij meer vragen over één tekst: 1 2 3, tik om een vorige vraag terug te zien
+      const tekenNav = () => { nav.textContent = ''; if (eigen.length > 1) nav.append(App.vraagKnoppen(eigen.length, k, (i) => { const a = antwoord(eersteNr + i); return a == null ? null : a === 0 ? 'goed' : 'fout'; }, toonVraag)); };
       tekenNav();
       const blok = Lezen.vraag(vraagDoel, v, {
         nieuw,
         gekozen: al == null ? undefined : al,
         toonGoed: al != null,
-        op: (keuze) => { stand.antwoorden[nr] = keuze; bewaar(); blok.teken(keuze, true); tekenNav(); balk(); na(keuze, true); },
+        op: (keuze) => { stand.antwoorden[nr] = keuze; fris.delete(nr); bewaar(); blok.teken(keuze, true); tekenNav(); balk(); na(keuze, true); },
       });
       Lezen.markeer(tekstDoel, null);
       if (al != null) na(al);
       function na(keuze, nieuwAntwoord) {
-        Lezen.markeer(tekstDoel, v.b);
+        Lezen.markeer(tekstDoel, v.b, nieuwAntwoord); // een nieuw antwoord: niet naar de gele zin springen, de uitslag komt in beeld (hieronder)
         onder.textContent = '';
-        const knop = el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(k + 1) }, 'Verder');
+        const knop = el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(daarna(k)) }, 'Verder');
         onder.append(...[
           el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
           v.b ? el('p', { class: 'zacht klein', en: 'The yellow sentence in the text holds the answer.' }, 'Het antwoord staat in de gele zin.') : null,
@@ -100,11 +109,12 @@
           App.vertaling(v.b_en || (t.tekst_en || []).filter(Boolean).join(' ')),
           el('div', { class: 'knoppen' }, knop,
             keuze === 0 ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); }))].filter(Boolean));
+        if (nieuwAntwoord) Lezen.inBeeld(onder, tekstDoel.querySelector('.zin.hl')); // op een telefoon stonden Niet goed en Verder onder het scherm
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
       }
     }
-    // eerste vraag van deze tekst die nog niet beantwoord is
-    let k = eigen.findIndex((_, i) => stand.antwoorden[eersteNr + i] == null);
+    // eerste vraag van deze tekst die nog niet beantwoord is (of opnieuw open is)
+    let k = eigen.findIndex((_, i) => antwoord(eersteNr + i) == null);
     toonVraag(k < 0 ? eigen.length - 1 : k);
   }
 
@@ -150,18 +160,19 @@
       Lezen.bewaar();
     }
     const gehaald = goed / totaal >= 0.8;
-    const fout = les.teksten.map((_, ti) => ti).filter(foutInTekst).map((ti) => ({ naam: `Tekst ${ti + 1}`, ga: () => ga(ti + 1) }));
+    const fout = les.teksten.map((_, ti) => ti).filter(foutInTekst).map((ti) => ({ naam: `Tekst ${ti + 1}`,
+      ga: () => { vers = new Set(vragen.map((q, nr) => nr).filter((nr) => vragen[nr].ti === ti && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0)); ga(ti + 1); } }));
     const plek = index.findIndex((l) => l.id === les.id);
     const volgende = index[plek + 1];
     const opnieuw = el('button', { class: 'knop licht', en: 'again', onclick: () => { App.schrijf('lezen-bezig', null); location.reload(); } }, 'Nog een keer');
     pagina.append(
       el('div', { class: 'kaart midden' },
         el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-        el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' },
+        el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : fout.length ? 'You need 80%. Fix the wrong questions, or do the lesson again.' : 'You need 80%. Do the lesson again.' },
           gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
           App.lesVoortgang('lezen', index.length, gehaald),
         App.foutKnoppen(fout, gehaald),
-        les.trede >= 4 ? el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(Lezen.P.lessen[les.id].sec / 60)} min ${Lezen.P.lessen[les.id].sec % 60} s`) : null,
+        les.trede >= 4 ? el('p', { class: 'zacht klein', en: 'time' }, `Tijd: ${Math.floor(Lezen.P.lessen[les.id].sec / 60)} min ${Lezen.P.lessen[les.id].sec % 60} s`) : null,
         el('p', { class: 'zacht klein', en: 'Tomorrow: review the words and sentences.' }, 'Morgen: herhaal de woorden en de zinnen.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           gehaald && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: () => App.schrijf('lezen-bezig', null) }, `Volgende les: ${volgende.id}`) : null,

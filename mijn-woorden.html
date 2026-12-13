@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=da3b945d">
-<script src="shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="shared/app.css?v=7f0ff4ff">
+<script src="shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=da3b945d"></script>
-<script src="shared/srs.js?v=da3b945d"></script>
-<script src="shared/audio.js?v=da3b945d"></script>
-<script src="shared/app.js?v=da3b945d"></script>
-<script src="shared/woordspel.js?v=da3b945d"></script>
+<script src="shared/woorden.js?v=7f0ff4ff"></script>
+<script src="shared/srs.js?v=7f0ff4ff"></script>
+<script src="shared/audio.js?v=7f0ff4ff"></script>
+<script src="shared/app.js?v=7f0ff4ff"></script>
+<script src="shared/woordspel.js?v=7f0ff4ff"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -56,6 +56,28 @@
   const past = (x, q) => !q || kaal(x.nl).includes(q) || (x.regel && kaal(x.regel.en).includes(q)) || kaal(x.n).includes(q) || kaal(x.z || '').includes(q);
   const kern = (nl) => kaal(App.lidwoord(nl)[1]); // voor A tot Z: zonder de of het
 
+  // ---------- waar het woord bewaard werd (x.b, App.Mijn): een link terug naar die les ----------
+  // lezen/les.html?les=L05 -> "De dag en de week" (de titel uit lessons/index.json), knm/thema.html?t=1-gezondheid&stap=a ->
+  // "Gezondheid: Woorden". Een toets krijgt geen link (geen klok die start), alleen de naam. Alleen een adres binnen de site.
+  const EXAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
+  const KNM_STAP = { a: 'Woorden', b: 'Weetjes', c: 'Situaties', d: 'Meer weetjes' };
+  const titels = {}; // examen -> Promise<{ id: titel }>, één keer gehaald
+  const titelsVan = (x) => titels[x] || (titels[x] = fetch(x === 'knm' ? 'knm/themes/index.json' : `${x}/lessons/index.json`)
+    .then((r) => (r.ok ? r.json() : [])).then((l) => Object.fromEntries((Array.isArray(l) ? l : []).map((y) => [y.id, y.titel]))).catch(() => ({})));
+  function bronLink(b) {
+    const m = /^(?:(lezen|luisteren|schrijven|spreken|knm)\/)?([\w/-]+)\.html(?:\?([\w=&-]*))?$/.exec(b || '');
+    if (!m) return null;
+    const [, x, pad] = m, q = new URLSearchParams(m[3] || '');
+    let naam = x ? EXAMEN[x] : { index: 'Start', 'mijn-vragen': 'Mijn vragen' }[pad], titel = null, link = true;
+    if (!naam) return null;
+    if (pad === 'les' && q.get('les')) titel = (t) => t[q.get('les')];
+    else if (x === 'knm' && pad === 'thema' && q.get('t')) titel = (t) => t[q.get('t')] && `${t[q.get('t')]}: ${KNM_STAP[q.get('stap')] || KNM_STAP.a}`;
+    else if (/^toets\//.test(pad)) { naam += q.get('t') ? `: Toets ${q.get('t')}` : ''; link = false; }
+    const tekst = el('span', {}, naam);
+    if (titel) titelsVan(x).then((t) => { const n = titel(t); if (n) tekst.textContent = n; });
+    return el(link ? 'a' : 'span', { class: 'mw-bron', href: link ? b : null }, teken(x || (pad === 'index' ? 'huis' : 'vlag')), tekst);
+  }
+
   // ---------- één woord ----------
   let woordSt = App.woordStand(); // de punten van de woorden (plan 6): opnieuw gelezen bij elke keer tekenen
   function rij(x) {
@@ -77,7 +99,7 @@
       onclick: () => { notitieVak.hidden = false; pas(); notitie.focus(); } }, teken('schrijven'));
     // de zin: waar de leerling het woord bewaarde (met dat woord vet), anders de voorbeeldzin uit de les.
     // Een luisterknop alleen als er een opname van de zin is.
-    const zin = x.z || (r && r.zin) || '';
+    const zin = (x.z || (r && r.zin) || '').replace(/[{}]/g, ''); // zonder {}: een zin die eerder met de haakjes van KNM bewaard werd ({premie})
     let zinRegel = null;
     if (zin) {
       const knop = App.luisterKnop(() => Spraak.zeg(zin), 'luister naar de zin');
@@ -86,12 +108,14 @@
       Spraak.adres(zin).then((u) => { if (!u) knop.hidden = true; });
     }
     return el('li', { class: 'mw-rij' },
-      el('span', { class: 'beeld' + (r && r.beeld ? '' : ' leeg'), 'aria-hidden': 'true' }, (r && r.beeld) || lw || x.nl.slice(0, 1)),
-      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl), nr >= 0 ? Woordspel.stipjes(nr, woordSt) : null), App.delenRegel(x.nl), r ? el('span', { class: 'klein zacht' }, [r.extra, r.thema].filter(Boolean).join(', ')) : null),
+      el('span', { class: 'beeld' + (r && r.beeld ? Woordspel.beeldMaat(r.beeld) : ' leeg'), 'aria-hidden': 'true' }, (r && r.beeld) || lw || x.nl.slice(0, 1)),
+      // onder het woord alleen een vorm (heeft geslapen), geen thema: "mening" onder "leuk" leest als een vertaling
+      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl), nr >= 0 ? Woordspel.stipjes(nr, woordSt) : null), App.delenRegel(x.nl), r && r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null),
       el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(x.nl), 'luister naar ' + x.nl), vertaling ? App.vertaalKnop(vertaling) : null, pen, App.bewaarKnop(x.nl)),
       el('div', { class: 'mw-meer' },
         vertaling,
         zinRegel,
+        bronLink(x.b),
         notitieVak));
   }
 
@@ -120,7 +144,7 @@
       el('ul', { class: 'mw-lijst' }, gevonden.map((r) => {
         const [lw] = App.lidwoord(r[1]);
         return el('li', { class: 'mw-rij' },
-          el('span', { class: 'beeld' + (r[4] ? '' : ' leeg'), 'aria-hidden': 'true' }, r[4] || lw || r[1].slice(0, 1)),
+          el('span', { class: 'beeld' + (r[4] ? Woordspel.beeldMaat(r[4]) : ' leeg'), 'aria-hidden': 'true' }, r[4] || lw || r[1].slice(0, 1)),
           el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), el('span', { class: 'klein zacht', hulp: r[2] })),
           el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(r[1]), 'luister naar ' + r[1]), App.bewaarKnop(r[1], true)));
       }))];

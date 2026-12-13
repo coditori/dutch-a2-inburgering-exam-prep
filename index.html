@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=da3b945d">
-<script src="shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="shared/app.css?v=7f0ff4ff">
+<script src="shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -33,11 +33,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count too.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=da3b945d"></script>
-<script src="shared/srs.js?v=da3b945d"></script>
-<script src="shared/audio.js?v=da3b945d"></script>
-<script src="shared/app.js?v=da3b945d"></script>
-<script src="shared/woordspel.js?v=da3b945d"></script>
+<script src="shared/woorden.js?v=7f0ff4ff"></script>
+<script src="shared/srs.js?v=7f0ff4ff"></script>
+<script src="shared/audio.js?v=7f0ff4ff"></script>
+<script src="shared/app.js?v=7f0ff4ff"></script>
+<script src="shared/woordspel.js?v=7f0ff4ff"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -75,7 +75,14 @@
   const laatst = App.lees('laatst', null);
   const volgendeVan = (x) => { const P = (App.lees(x.map, {}).lessen) || {}; return x.lessen.find((l) => { const r = P[l.id]; return !(r && r.beste / r.totaal >= 0.8); }); };
   let verder = null, verderMap = null;
-  for (const x of [...MIJN.filter((y) => y.map === laatst), ...MIJN.filter((y) => y.map !== laatst)]) {
+  // Was u het laatst bezig met een les die nog niet af is (hier of op een ander apparaat)? Dan gaat u daar verder, met hoe ver u was.
+  const half = App.verderLes(MIJN);
+  if (half) {
+    verder = el('a', { class: 'knop', href: `${half.x.map}/les.html?les=${half.les.id}`, 'data-tel': 'start.verder', en: half.les.titel_en || 'next lesson' },
+      `${half.x.naam} ${half.les.id}: ${half.les.titel}`, App.stapTeken(half));
+    verderMap = half.x.map;
+  }
+  if (!half) for (const x of [...MIJN.filter((y) => y.map === laatst), ...MIJN.filter((y) => y.map !== laatst)]) {
     const l = volgendeVan(x);
     if (l) {
       verder = el('a', { class: 'knop', href: `${x.map}/les.html?les=${l.id}`, 'data-tel': 'start.verder', en: nieuw ? 'start with the first lesson' : l.titel_en || 'next lesson' }, nieuw ? 'Begin met les 1' : `${x.naam} ${l.id}: ${l.titel}`);
@@ -88,7 +95,7 @@
   // De examens die het verst achterlopen (het kleinste deel van de lessen gehaald) eerst. KNM heeft geen lessons/: het overzicht.
   const ookVandaag = nieuw ? [] : MIJN.filter((x) => x.map !== verderMap && x.gedaan < x.n)
     .sort((a, b) => a.gedaan / a.n - b.gedaan / b.n).slice(0, 2).map((x) => {
-      const l = x.lessen.length ? volgendeVan(x) : null;
+      const h = App.halfLes(x.map, x.lessen), l = x.lessen.length ? (h ? h.les : volgendeVan(x)) : null; // een halve les gaat voor
       return el('a', { class: 'ook-les', href: l ? `${x.map}/les.html?les=${l.id}` : x.href, 'data-tel': 'start.ook', 'data-tel-code': x.map },
         el('small', {}, x.naam), el('span', l && l.titel_en ? { en: l.titel_en } : {}, l ? l.titel : 'verder'));
     });
@@ -166,11 +173,11 @@
         el('span', { class: 'klein zacht', en: 'practice exams' }, 'Oefenexamens'),
         el('div', { class: 'toetsknoppen' }, x.toetsen.map((t) => {
           // het beste cijfer als u de toets al deed
-          // geslaagd (6,0 of hoger)? Dan de medaille. Anders een lege plek: die is nog te halen.
+          // geslaagd (6,0 of hoger)? Dan de medaille. Anders een lege plek: die is nog te halen. Half af: een ring in de hoek (App.bezigTeken).
           const beste = t.beste, m = App.medaille(beste);
-          return el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: `${x.map}/toets/toets.html?t=${t.id}`, title: t.titel,
+          return App.bezigTeken(el('a', { class: 'toetsknop' + (m ? ' gedaan' : ''), href: `${x.map}/toets/toets.html?t=${t.id}`, title: t.titel,
             'aria-label': `${x.naam} ${t.titel}` + (beste == null ? '' : `: ${App.cijfer(beste, 1)}` + (m ? `, ${m}` : ', nog niet geslaagd')) },
-            App.medailleTeken(m), el('b', {}, t.id), beste == null ? null : el('span', {}, App.cijfer(beste, 1)));
+            App.medailleTeken(m), el('b', {}, t.id), beste == null ? null : el('span', {}, App.cijfer(beste, 1))), x.map, t.id);
         }))) : null);
   };
   document.getElementById('examens').append(...EXAMENS.filter((x) => !isKlaar(x)).map(kaartVan));

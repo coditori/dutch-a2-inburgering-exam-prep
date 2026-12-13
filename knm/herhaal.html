@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: weetjes herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="knm.css?v=da3b945d">
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="knm.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="../lezen/lezen.js?v=da3b945d"></script>
-<script src="knm.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="knm.js?v=7f0ff4ff"></script>
 <script>
 // Weetjes herhalen met Leitner-dozen: fout = morgen terug, goed = over 2, 4, 8, 16 dagen.
 (async () => {
@@ -45,36 +45,66 @@
     const k = [...(data[t].weetjes || []), ...((data[t].meer || {}).weetjes || [])].find((x) => x.id === wid);
     return k ? Object.assign({}, k, { id, thema: data[t].titel }) : null;
   };
-  let rij = [], goed = 0, gedaan = 0, echt = true;
+  const RONDE = 30; // hoogstens zoveel kaarten per ronde
+  Spraak.map('audio/'); // de vragen van de weetjes staan in knm/audio/, zoals in de lessen
+  let rij = [], goed = 0, gedaan = 0, totaal = 0, echt = true, gemist = [];
+  const weetjes = (n) => `${n} ${n === 1 ? 'weetje' : 'weetjes'}`;
+  const aanDeBeurt = () => KNM.Kaarten.aanDeBeurt().filter(kaart); // alleen kaarten met een weetje in de lessen
 
+  // het begin: hoeveel er vandaag zijn. Niets vandaag? Dan staat er wanneer de volgende komen, en "Toch nu oefenen" is de grote knop.
   function begin() {
-    const nu = KNM.Kaarten.aanDeBeurt();
+    const nu = aanDeBeurt();
     const alle = Object.keys(KNM.Kaarten.alle());
+    const v = KNM.Kaarten.volgende();
     pagina.textContent = '';
     pagina.append(el('div', { class: 'kaart' },
-      el('h3', {}, `Vandaag: ${nu.length} ${nu.length === 1 ? 'weetje' : 'weetjes'}`),
+      el('h3', { en: !alle.length ? 'no facts yet' : nu.length ? 'facts to review today' : 'nothing to review today' },
+        !alle.length ? 'Nog geen weetjes' : nu.length ? `Vandaag: ${weetjes(nu.length)}` : 'Vandaag: klaar'),
       el('p', { class: 'zacht uitleg', en: 'Wrong: back tomorrow. Right: back in 2, 4, 8, 16 days.' }, 'Fout: morgen terug. Goed: terug over 2, 4, 8, 16 dagen.'),
-      el('p', { class: 'zacht klein' }, `${alle.length} weetjes in de dozen, ${KNM.Kaarten.bekend()} gekend.`),
+      !alle.length ? el('p', { en: 'First do the lesson Facts of a theme. Those facts come back here.' }, 'Doe eerst de les Weetjes van een thema. Die weetjes komen hier terug.') : null,
+      !nu.length && v ? el('p', { en: 'when the next facts come back' }, `Volgende: ${KNM.wanneer(v.dag)}, ${weetjes(v.n)}.`) : null,
+      alle.length ? el('div', { class: 'feiten' },
+        el('span', { class: 'feit', en: 'facts you have learned' }, `📚 ${weetjes(alle.length)}`),
+        el('span', { class: 'feit', en: 'facts you know well' }, `⭐ ${KNM.Kaarten.bekend()} gekend`)) : null,
       el('div', { class: 'knoppen' },
-        el('button', { class: 'knop', disabled: !nu.length, onclick: () => start(nu, true) }, 'Begin'),
-        alle.length && !nu.length ? el('button', { class: 'knop licht', en: 'practise anyway', onclick: () => start(alle, false) }, 'Toch nu oefenen') : null,
+        nu.length ? el('button', { class: 'knop', en: 'start', onclick: () => start(nu, true) }, 'Begin')
+          : alle.length ? el('button', { class: 'knop', en: 'practise anyway', onclick: () => start(alle, false) }, 'Toch nu oefenen')
+            : el('a', { class: 'knop', href: 'index.html', en: 'to the lessons' }, 'Naar de lessen'),
         el('a', { class: 'knop licht', href: '../lezen/herhaal.html', en: 'review words' }, 'Woorden herhalen'))));
     App.uitleg(pagina);
   }
-  function start(ids, telt) { rij = App.schud(ids).map(kaart).filter(Boolean).slice(0, 30); goed = 0; gedaan = 0; echt = telt; volgende(); }
+  function start(ids, telt) { rij = App.schud(ids).map(kaart).filter(Boolean).slice(0, RONDE); goed = 0; gedaan = 0; totaal = rij.length; gemist = []; echt = telt; volgende(); }
   function volgende() {
     pagina.textContent = '';
+    window.scrollTo(0, 0);
     const k = rij.shift();
-    if (!k) { if (gedaan) App.tel('herhaal.klaar'); pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${gedaan}`), el('p', {}, 'Klaar voor vandaag.'), el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: 'index.html' }, 'Naar de thema\'s')))); return; }
+    if (!k) return einde();
     const en = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: k.en });
-    const achter = el('div', { hidden: true }, el('div', { class: 'antwoord' }, App.woorden(k.a)), el('p', {}, el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { en.hidden = !en.hidden; } }, App.teken('vertaal'))), en);
-    const klaar = (ok) => { gedaan++; if (ok) goed++; if (echt) KNM.Kaarten.antwoord(k.id, ok); volgende(); };
+    const achter = el('div', { hidden: true }, el('div', { class: 'antwoord' }, App.woorden(k.a)), el('p', {}, App.vertaalKnop(en)), en);
+    const klaar = (ok) => { gedaan++; if (ok) goed++; else gemist.push(k); if (echt) KNM.Kaarten.antwoord(k.id, ok); volgende(); };
     const knoppen = el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', en: 'show the answer', onclick: () => {
       achter.hidden = false; knoppen.textContent = '';
-      knoppen.append(el('button', { class: 'knop licht', onclick: () => klaar(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', onclick: () => klaar(true) }, '✔ Wist ik'));
+      knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => klaar(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => klaar(true) }, '✔ Wist ik'));
     } }, 'Toon het antwoord'));
-    pagina.append(el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}, ${k.thema}`),
-      el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'), el('div', { class: 'vraagtekst' }, App.woorden(k.v)), achter, knoppen));
+    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:6px' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
+      el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}, ${k.thema}`),
+      el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'),
+        el('div', { class: 'vraagtekst' }, App.woorden(k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter, knoppen));
+  }
+  // het einde: de score, en de weetjes die u niet wist, met het antwoord (en de vertaling achter de knop)
+  function einde() {
+    if (gedaan) App.tel('herhaal.klaar');
+    const meer = echt ? aanDeBeurt().length : 0; // meer dan één ronde vandaag
+    pagina.append(el('div', { class: 'kaart midden' },
+      el('div', { class: 'groot' }, `${goed} / ${gedaan}`),
+      el('p', { en: meer ? 'Round done.' : 'Done for today.' }, meer ? 'Ronde klaar.' : 'Klaar voor vandaag.'),
+      gemist.length ? el('div', { class: 'gemist' },
+        el('p', { class: 'klein zacht', en: echt ? 'You did not know these. They come back tomorrow.' : 'You did not know these.' }, echt ? 'Deze wist u niet. Ze komen morgen terug.' : 'Deze wist u niet.'),
+        gemist.map((k) => el('div', { class: 'gemist-item' },
+          el('p', {}, el('b', {}, App.woorden(k.v))), el('p', {}, App.woorden(k.a)), App.vertaling(k.en)))) : null,
+      el('div', { class: 'knoppen', style: 'justify-content:center' },
+        meer ? el('button', { class: 'knop', en: 'next round', onclick: () => start(aanDeBeurt(), true) }, `Nog ${Math.min(RONDE, meer)}`) : null,
+        el('a', { class: meer ? 'knop licht' : 'knop', href: 'index.html', en: 'overview' }, 'Overzicht'))));
   }
   begin();
 })();

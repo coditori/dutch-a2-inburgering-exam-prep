@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="knm.css?v=da3b945d">
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="knm.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="../shared/woordspel.js?v=da3b945d"></script>
-<script src="../lezen/lezen.js?v=da3b945d"></script>
-<script src="knm.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="../shared/woordspel.js?v=7f0ff4ff"></script>
+<script src="../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="knm.js?v=7f0ff4ff"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -52,29 +52,51 @@
   const nieuw = new Set(thema.woorden.map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
   const rij = KNM.rij(themas);
   const volgende = rij[rij.indexOf(les) + 1];
-  let gesprongen = false; // sloeg de leerling kaarten over met de balk?
-  // Een rij kaarten of vragen waarin u terug kunt (klik op de balk, of Vorige).
+  // Waar u was in deze stap (knm-bezig, zoals lezen-bezig bij Lezen): wie weggaat en terugkomt, gaat verder op dezelfde kaart, met de
+  // antwoorden van eerder. Eén stap tegelijk: in een andere stap begint u opnieuw. Bij de uitslag gaat de stand weg.
+  // stand = { les, deel, stap, aantal, antw, max, ver, sprong, wist, test } (t en n zet App.schrijf erbij: wanneer, en de stappen van de balk)
+  //   deel    het stuk van de stap met een rij kaarten: stap a 1 = de test; stap b en c 0; stap d 1 = de weetjes, 2 = de situaties
+  //   stap    de kaart of vraag waar u was (vanaf 0); aantal = de kaarten van dat stuk (veranderde de les, dan begint dat stuk opnieuw)
+  //   antw    de antwoorden; max = de verste kaart; ver = de verste kaart zonder de balk; sprong = u sloeg kaarten over met de balk
+  //   wist    stap d: hoeveel weetjes u al wist; test = stap a: de vragen van de test, als [woord, fout, fout] (plaatsen in de woorden)
+  let stand = App.lees('knm-bezig', null);
+  if (!stand || typeof stand !== 'object' || stand.les !== les) stand = { les };
+  // Bewaard wordt pas als de leerling iets doet, niet bij het openen: anders won de lege stand van een tweede apparaat (de nieuwste t)
+  // van de stand op het eerste. Zo komt de stand van het account binnen en laadt de pagina opnieuw op de plek van daar.
+  let laadt = true;
+  const bewaarStand = () => { if (!laadt) App.schrijf('knm-bezig', stand); };
+  // Een rij kaarten of vragen waarin u terug kunt (tik op de balk, of Vorige).
   // teken(i, al, bewaar, verder): al = het antwoord van eerder ({ goed, ... }) of undefined; bewaar(antwoord) onthoudt het; verder() = volgende.
-  function reeks(n, teken, klaar) {
-    const antw = [];
-    let ver = 0;
-    let max = App.vrijTot(KNM.P.lessen[les], n); // deze stap haalde u al: alle kaarten en vragen zijn open
+  // klaar(goed, antw): goed = zoveel antwoorden goed.
+  function reeks(n, deel, teken, klaar) {
+    if (stand.deel !== deel || stand.aantal !== n || !Array.isArray(stand.antw)) { // een nieuw stuk: wat voor de hele stap geldt, blijft
+      const nieuw = { les, deel, stap: 0, aantal: n, antw: [], max: 0, ver: 0 };
+      for (const k of ['sprong', 'wist'].concat(stand.deel === deel ? ['test'] : [])) if (stand[k] != null) nieuw[k] = stand[k];
+      stand = nieuw;
+    }
+    const antw = stand.antw;
     const ga = (i) => {
-      if (i >= n) return klaar(antw.filter((a) => a && a.goed).length);
-      max = Math.max(max, i);
-      App.balk({ n, nu: i, max, ga: (j) => { if (j > ver) gesprongen = true; ga(j); } }); // een klik in de balk voorbij waar u gewoon kwam: rondkijken
-      ver = Math.max(ver, i);
+      if (i >= n) return klaar(antw.filter((a) => a && a.goed).length, antw);
+      stand.stap = i;
+      stand.max = Math.max(stand.max || 0, App.vrijTot(KNM.P.lessen[les], n), i); // deze stap haalde u al: alle kaarten en vragen zijn open
+      App.balk({ n, nu: i, max: stand.max, ga: (j) => { if (j > (stand.ver || 0)) stand.sprong = true; ga(j); } }); // een tik in de balk voorbij waar u gewoon kwam: rondkijken
+      stand.ver = Math.max(stand.ver || 0, i);
+      bewaarStand();
       App.sluitPop(); Spraak.stop();
       pagina.textContent = '';
-      teken(i, antw[i], (a) => { antw[i] = a; }, () => ga(i + 1));
+      teken(i, antw[i], (a) => { antw[i] = a; bewaarStand(); }, () => ga(i + 1));
       window.scrollTo(0, 0);
     };
-    ga(0);
+    ga(n ? Math.min(Math.max(0, stand.stap | 0), n - 1) : 0);
   }
 
-  function einde(goed, totaal, extra) {
+  // opnieuw (mag weg): wat "Nog een keer" doet; anders de stap van voren af
+  function einde(goed, totaal, extra, opnieuw) {
+    App.schrijf('knm-bezig', null); // de stap is af: de volgende keer begint hij bij de eerste kaart
+    const sprong = stand.sprong;
+    stand = { les };
     // rondgekeken in een stap die al gehaald is (kaarten overgeslagen in de balk): geen nieuwe score
-    if (gesprongen && App.lesGehaald(KNM.P.lessen[les])) {
+    if (sprong && App.lesGehaald(KNM.P.lessen[les])) {
       pagina.textContent = '';
       App.balk({ n: 1, nu: 0 });
       return pagina.append(App.alGehaald(KNM.P.lessen[les], [
@@ -94,7 +116,7 @@
       extra || null,
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         ok && volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next' }, 'Volgende les') : null,
-        el('button', { class: 'knop licht', en: 'again', onclick: () => location.reload() }, 'Nog een keer'),
+        el('button', { class: ok && volgende ? 'knop licht' : 'knop', en: 'again', onclick: opnieuw || (() => location.reload()) }, 'Nog een keer'),
         el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht'))));
   }
 
@@ -117,20 +139,28 @@
     });
     pagina.textContent = '';
     pagina.append(el('h2', { en: 'words of this theme' }, 'Woorden van dit thema'),
-      el('p', { class: 'zacht', en: 'Click a card for a sentence. Then: a short test.' }, 'Klik op een kaart: u ziet een zin. Daarna komt een korte test.'),
+      stap === 'a' ? el('p', { class: 'zacht', en: 'Tap a card for a sentence. Then: a short test.' }, 'Tik op een kaart: u ziet een zin. Daarna komt een korte test.')
+        : el('p', { class: 'zacht', en: 'Tap a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),
       el('div', { class: 'wkaarten' }, kaarten),
       Woordspel.lesSpel(lijst),
       el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'next', onclick: verder }, knop)));
   }
-  // test: 5 zinnen met een gat, kies het goede woord
+  // test: 5 zinnen met een gat, kies het goede woord. De vragen staan in stand.test: wie terugkomt, krijgt dezelfde vragen.
+  const metGat = (i) => !!basis[i] && /\{.+\}/.test(basis[i].zin);
+  const testKlopt = (t) => Array.isArray(t) && t.length > 0 && t.every((r) => Array.isArray(r) && r.length && r.every((j) => Number.isInteger(j) && basis[j]) && metGat(r[0]));
   function woordTest() {
     const kaal = (nl) => nl.replace(/^(de|het|een) /, '');
-    const items = App.schud(basis.filter((w) => /\{.+\}/.test(w.zin))).slice(0, 5).map((w) => {
-      const [voor, woord, na] = w.zin.split(/[{}]/);
-      const fout = App.schud(basis.filter((x) => x !== w)).slice(0, 2).map((x) => kaal(x.nl)).filter((f) => f !== woord);
+    if (stand.deel !== 1 || !testKlopt(stand.test)) {
+      const plaatsen = basis.map((w, i) => i);
+      stand = { les, deel: 1, sprong: stand.sprong, test: App.schud(plaatsen.filter(metGat)).slice(0, 5).map((i) => [i, ...App.schud(plaatsen.filter((j) => j !== i)).slice(0, 2)]) };
+      bewaarStand();
+    }
+    const items = stand.test.map(([i, ...f]) => {
+      const [voor, woord, na] = basis[i].zin.split(/[{}]/);
+      const fout = f.map((j) => kaal(basis[j].nl)).filter((x) => x !== woord);
       return { voor, woord, na, o: [woord, ...fout] };
     });
-    reeks(items.length, (i, al, bewaar, verder) => {
+    reeks(items.length, 1, (i, al, bewaar, verder) => {
       const { voor, woord, na, o } = items[i];
       const vraagDoel = el('div'), onder = el('div');
       pagina.append(el('div', { class: 'tekstvak soort-zin' }, voor, '_____', na), vraagDoel, onder);
@@ -146,9 +176,11 @@
   }
 
   // ---------- b: weetjes ----------
-  // lijst = de kaarten (stap b of d); de kaart heet '<thema>:<id van het weetje>'; klaar(goed) als alle kaarten gedaan zijn
-  function weetjes(lijst, klaar) {
-    reeks(lijst.length, (i, al, bewaar, verder) => {
+  // lijst = de kaarten (stap b of d); de kaart heet '<thema>:<id van het weetje>'; klaar(goed) als alle kaarten gedaan zijn.
+  // "Wist ik" of "Wist ik niet" zegt alleen wanneer het weetje terugkomt (Weetjes herhalen): het is geen score. U leert hier iets
+  // nieuws, dus niet weten is gewoon. De stap is gehaald als u alle kaarten deed; in stap d tellen de situaties (echte vragen).
+  function weetjes(lijst, deel, klaar) {
+    reeks(lijst.length, deel, (i, al, bewaar, verder) => {
       const k = lijst[i]; const id = `${tid}:${k.id}`;
       KNM.Kaarten.voegToe(id);
       const en = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: k.en });
@@ -168,8 +200,8 @@
   }
 
   // ---------- c: situaties ----------
-  function situaties(lijst, klaar) {
-    reeks(lijst.length, (i, al, bewaar, verder) => {
+  function situaties(lijst, deel, klaar) {
+    reeks(lijst.length, deel, (i, al, bewaar, verder) => {
       const s = lijst[i];
       const vraagDoel = el('div'), onder = el('div');
       pagina.append(el('div', { class: 'kplaat' }, s.beeld || '🇳🇱'), vraagDoel, onder);
@@ -187,20 +219,32 @@
   }
 
   if (!KNM.isOpen(themas, les)) { pagina.textContent = ''; pagina.append(el('p', { class: 'kaart' }, 'Deze les is nog dicht. Doe eerst de les ervoor.')); return; }
-  const komtTerug = () => el('p', { class: 'zacht klein', en: 'The facts come back on the review page (tomorrow, then after 2, 4, 8, 16 days).' }, 'De weetjes komen terug bij "Weetjes herhalen".');
-  // d: de extra woorden, dan de extra weetjes, dan de extra situaties; samen één score
+  // onder de uitslag van stap b en d: hoeveel weetjes u al wist, en de knop naar Weetjes herhalen (met wanneer de volgende komen)
+  const komtTerug = (wist, n) => el('div', { class: 'komt-terug' },
+    wist == null ? el('p', { class: 'zacht klein', en: 'Every fact comes back for review.' }, 'Elk weetje komt terug.')
+      : el('p', { class: 'zacht klein', en: 'You knew these facts already. Every fact comes back for review.' }, `✔ ${wist} van de ${n} wist u al. Elk weetje komt terug.`),
+    KNM.herhaalKnop('herhaal.html'));
+  // d: de extra woorden, dan de extra weetjes, dan de extra situaties. De score = de situaties (geen situaties: alle kaarten gedaan).
   function meer() {
     const m = thema.meer || { weetjes: [], situaties: [] };
-    const totaal = m.weetjes.length + m.situaties.length;
-    const kaarten = () => weetjes(m.weetjes, (g1) => situaties(m.situaties, (g2) => einde(g1 + g2, totaal, komtTerug())));
-    if (extra.length) woorden(extra, kaarten, 'Naar de weetjes'); else kaarten();
+    const sit = () => situaties(m.situaties, 2, (g) => {
+      const n = m.situaties.length || m.weetjes.length;
+      // Nog een keer: alleen de situaties (die tellen); de woorden en weetjes komen terug bij het herhalen
+      const situatiesOpnieuw = () => { App.schrijf('knm-bezig', { les, deel: 2 }); location.reload(); };
+      einde(m.situaties.length ? g : n, n, komtTerug(stand.wist, m.weetjes.length), m.situaties.length ? situatiesOpnieuw : null);
+    });
+    const kaarten = () => weetjes(m.weetjes, 1, (g) => { stand.wist = g; sit(); });
+    if (stand.deel === 2) sit(); // terug na weggaan: verder waar u was
+    else if (stand.deel === 1) kaarten();
+    else if (extra.length) woorden(extra, kaarten, 'Naar de weetjes'); else kaarten();
   }
   ({
-    a: () => woorden(basis, woordTest, 'Naar de test'),
-    b: () => weetjes(thema.weetjes, (g) => einde(g, thema.weetjes.length, komtTerug())),
-    c: () => situaties(thema.situaties, (g) => einde(g, thema.situaties.length)),
+    a: () => (stand.deel === 1 && testKlopt(stand.test) ? woordTest() : woorden(basis, woordTest, 'Naar de test')),
+    b: () => weetjes(thema.weetjes, 0, (g) => einde(thema.weetjes.length, thema.weetjes.length, komtTerug(g, thema.weetjes.length))),
+    c: () => situaties(thema.situaties, 0, (g) => einde(g, thema.situaties.length)),
     d: meer,
   })[stap]();
+  laadt = false;
 })();
 </script>
 </body>

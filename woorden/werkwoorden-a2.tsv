@@ -167,7 +167,7 @@ trede	werkwoord	verleden_ev	verleden_mv	hulpww	voltooid	engels
 2	kosten	kostte	kostten	hebben	gekost	to cost
 1	krijgen	kreeg	kregen	hebben	gekregen	to get
 3	kruipen	kroop	kropen	zijn / hebben	gekropen	to crawl
-1	kunnen	kon	konden	hebben	gekund	to can
+1	kunnen	kon	konden	hebben	gekund	can, to be able to
 2	lachen	lachte	lachten	hebben	gelachen	to laugh
 2	laten	liet	lieten	hebben	gelaten	to let
 2	leggen	legde	legden	hebbebn	gelegd	to lay
@@ -199,8 +199,8 @@ trede	werkwoord	verleden_ev	verleden_mv	hulpww	voltooid	engels
 3	mengen	mengde	mengden	hebben	gemengd	to mix
 3	merken	merkte	merkten	hebben	gemerkt	to take note, to discern
 2	missen	miste	misten	hebben	gemist	to miss
-1	moeten	moest	moesten	hebben	gemoeten	to must, to have to
-1	mogen	mocht	mochten	hebben	gemogen	to may, to be allowed to
+1	moeten	moest	moesten	hebben	gemoeten	must, to have to
+1	mogen	mocht	mochten	hebben	gemogen	may, to be allowed to
 3	nadenken	dacht na	dachten na	hebben	nagedacht	to reflect, to think
 3	naderen	naderde	naderden	hebben	genaderd	to approach, to near
 3	neerleggen	legde neer	legden neer	hebben	neergelegd	to lay down
@@ -464,6 +464,6 @@ trede	werkwoord	verleden_ev	verleden_mv	hulpww	voltooid	engels
 2	zoeken	zocht	zochten	hebben	gezocht	to search, to look for
 3	zorgen	zorgde	zorgden	hebben	gezorgd	to make sure, to see to
 3	zuchten	zuchtte	zuchtten	hebben	gezucht	to sigh
-1	zullen	zou	zouden	/	/	to shall / to will
+1	zullen	zou	zouden	/	/	shall / will
 2	zwemmen	zwom	zwommen	zijn / hebben	gezwommen	to swim
 3	zwijgen	zweeg	zwegen	hebben	gezwegen	to be silent

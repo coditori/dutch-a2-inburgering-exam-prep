@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="../shared/woordspel.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="../shared/woordspel.js?v=7f0ff4ff"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -60,24 +60,35 @@
     const stand = App.tredeStand();
     const gekend = () => { const st = App.woordStand(); return [...st.kaarten].filter(([nr, d]) => App.opLadder(App.W.lijst[nr]) && App.punten(nr, st) === 2).map(([nr, d]) => ({ id: d.ids[0], ids: d.ids, nr, soort: 'w', nl: App.W.lijst[nr][1], box: d.box, k: d.k })); };
     const kanOefenen = !n && stand.some((x) => x.bekend);
+    // Niets vandaag: wanneer komt er weer iets? De eerste dag (hoogstens 60 dagen vooruit) waarop Herhalen iets heeft.
+    let over = 0, dan = 0;
+    if (!n) for (let d = 1; d <= 60 && !dan; d++) { dan = Math.min(RONDE, App.herhaalLijst(SRS.vandaag() + d).length); over = d; }
+    const woorden = (x) => `${x} ${x === 1 ? 'woord' : 'woorden'}`;
+    // Begin is alleen de grote knop als er iets is. Anders: de ladder (nieuwe woorden), en wat er te oefenen valt.
+    const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'new words: play on the ladder' }, 'Nieuwe woorden: de ladder');
     pagina.append(
       el('div', { class: 'kaart' },
-        el('h3', {}, n ? `Vandaag: ${n} ${n === 1 ? 'woord' : 'woorden'}` : 'Vandaag: klaar'),
+        el('h3', {}, n ? `Vandaag: ${woorden(n)}` : 'Vandaag: klaar'),
         el('div', { class: 'zacht klein uitleg' }, // achter de i naast de kop
           el('p', { en: 'Here you keep the words you know. You see a sentence with a gap, and choose the word. Do you know a word very well? Then you type it. Never more than 10 at a time.' },
             'Hier houdt u de woorden vast die u kent. U ziet een zin met een gat en kiest het woord. Kent u een woord heel goed? Dan typt u het. Nooit meer dan 10 per keer.'),
           el('p', { en: 'Right: back in 4, 8, 16 days. Wrong: the word comes again in this round, and tomorrow. You still know it: the step stays full.' }, 'Goed: terug over 4, 8, 16 dagen. Fout: het woord komt in deze ronde nog een keer, en morgen weer. U kent het nog steeds: de trede blijft vol.')),
+        // na de uitleg (die hoort bij de kop): niets vandaag? Dan wanneer er weer iets komt, of hoe het hier komt
+        n ? null : dan ? el('p', { class: 'herhaal-later' }, App.teken('klok'),
+          el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${woorden(dan)}` : `Over ${over} dagen: ${woorden(dan)}`))
+          : el('p', { class: 'zacht', en: 'A word you know comes back here. Learn words on the ladder.' }, 'Een woord dat u kent, komt hier terug. Leer woorden op de ladder.'),
         el('div', { class: 'knoppen' },
-          el('button', { class: 'knop', disabled: !n, en: 'start', onclick: () => start(App.herhaalLijst()) }, 'Begin'),
+          n ? el('button', { class: 'knop', en: 'start', onclick: () => start(App.herhaalLijst()) }, 'Begin') : ladder,
           kanOefenen ? el('button', { class: 'knop licht', en: 'practise anyway: 10 words you know (nothing changes)', onclick: () => start(App.schud(gekend()), true) }, 'Toch nu oefenen') : null,
-          el('a', { class: 'knop licht', href: '../index.html#woorden', en: 'new words: play on the ladder' }, 'Nieuwe woorden: de ladder'))),
+          n ? ladder : null)),
       el('h2', { en: 'words you know, per step' }, 'Woorden die u kent'),
       el('p', { class: 'klein zacht uitleg', en: 'Two right answers = known. Still right after 4 days = strong.' }, 'Twee keer goed = gekend. Na 4 dagen nog goed = sterk.'),
+      // de cijfers zonder eigen hulp: de kop en de regel hierboven zeggen wat gekend en sterk is (in een smalle cel werd de hulp vijf regels Perzisch)
       el('table', { class: 'ladder' }, stand.map((s, t) => el('tr', {},
         el('td', { style: 'white-space:nowrap' }, `Trede ${t}`),
         el('td', { style: 'width:50%' }, el('div', { class: 'balk twee', title: `${s.sterk} sterk, ${s.bekend} gekend` },
           el('b', { style: `width:${s.totaal ? (100 * s.sterk / s.totaal).toFixed(1) : 0}%` }), el('i', { style: `width:${s.totaal ? (100 * s.bekend / s.totaal).toFixed(1) : 0}%` }))),
-        el('td', { class: 'klein zacht getal', en: 'known (of all words), strong' }, `${s.bekend} / ${s.totaal}`, el('br'), `${s.sterk} sterk`)))));
+        el('td', { class: 'klein zacht getal' }, `${s.bekend} / ${s.totaal}`, el('br'), `${s.sterk} sterk`)))));
     App.uitleg(pagina);
   }
 
@@ -146,15 +157,18 @@
     if (k.box >= (opLadder ? 3 : 2) && !k.herkans && !k.kiezen) {
       const goede = vormen(r[1]);
       const invoer = el('input', { class: 'gat', style: 'width:min(16em,100%)', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'het Nederlandse woord' });
-      const stuur = () => {
-        if (invoer.disabled) return;
+      const stuur = (weetNiet) => {
+        if (invoer.disabled || (!weetNiet && !invoer.value.trim())) return;
         invoer.disabled = true; knoppen.remove();
-        const ok = goede.includes(kort(invoer.value));
+        const ok = !weetNiet && goede.includes(kort(invoer.value));
         nakijken(k, r, ok, (x) => klaar(x, !x && opLadder), uit, false, !ok && opLadder);
       };
-      const knoppen = el('div', { class: 'knoppen', style: 'justify-content:center' },
-        el('button', { class: 'knop', en: 'check', onclick: stuur }, 'Controleer'),
-        el('button', { class: 'knop licht', en: 'first letter', onclick: () => { invoer.value = r[1].replace(/^(de|het|een) /, '')[0]; invoer.focus(); } }, 'Eerste letter'));
+      const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: () => stuur() }, 'Controleer');
+      const zetKnop = () => { knop.disabled = !invoer.value.trim(); }; // Controleer pas als er iets staat; weet u het niet, dan is er "Ik weet het niet"
+      const knoppen = el('div', { class: 'knoppen', style: 'justify-content:center' }, knop,
+        el('button', { class: 'knop licht', en: 'first letter', onclick: () => { invoer.value = r[1].replace(/^(de|het|een) /, '')[0]; zetKnop(); invoer.focus(); } }, 'Eerste letter'),
+        el('button', { type: 'button', class: 'knop tekst', en: 'I do not know', onclick: () => stuur(true) }, 'Ik weet het niet'));
+      invoer.addEventListener('input', zetKnop);
       invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') stuur(); });
       pagina.append(el('div', { class: 'kaart midden' },
         el('p', { class: 'zacht', en: 'You know this word well. Type it in Dutch.' }, 'Dit woord kent u goed. Typ het in het Nederlands.'),
@@ -203,14 +217,18 @@
       uit.querySelector('.knop').focus();
       if (ok) App.goed(uit.querySelector('.knop'));
     };
-    const knop = el('button', { class: 'knop', en: 'check', onclick: () => { knop.remove(); hint.remove(); controleer(); } }, 'Controleer');
-    const hint = el('button', { class: 'knop licht', en: 'first letter', onclick: () => { invoer.value = woord[0]; invoer.focus(); } }, 'Eerste letter');
-    invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !invoer.disabled) { knop.remove(); hint.remove(); controleer(); } });
+    const stuur = (weetNiet) => { if (invoer.disabled || (!weetNiet && !invoer.value.trim())) return; if (weetNiet) invoer.value = ''; knop.remove(); hint.remove(); weet.remove(); controleer(); };
+    const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: () => stuur() }, 'Controleer');
+    const zetKnop = () => { knop.disabled = !invoer.value.trim(); }; // Controleer pas als er iets staat; weet u het niet, dan is er "Ik weet het niet"
+    const hint = el('button', { class: 'knop licht', en: 'first letter', onclick: () => { invoer.value = woord[0]; zetKnop(); invoer.focus(); } }, 'Eerste letter');
+    const weet = el('button', { type: 'button', class: 'knop tekst', en: 'I do not know', onclick: () => stuur(true) }, 'Ik weet het niet');
+    invoer.addEventListener('input', zetKnop);
+    invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') stuur(); });
     pagina.append(el('div', { class: 'kaart midden' },
       el('p', { class: 'zacht', en: 'Type the missing word.' }, 'Typ het woord in het gat.'),
       el('p', { style: 'font-size:1.2rem' }, voor, invoer, na),
       el('p', { class: 'zacht klein' }, `uit les ${k.les || ''}`),
-      el('div', { class: 'knoppen', style: 'justify-content:center' }, knop, hint), uit));
+      el('div', { class: 'knoppen', style: 'justify-content:center' }, knop, hint, weet), uit));
     invoer.focus();
   }
 

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: snel zoeken | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,21 +21,21 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../lezen.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../lezen.js?v=7f0ff4ff"></script>
 <script>
-// Snel zoeken: vind de prijs / datum / tijd in de tekst binnen 20 seconden. Klik op het antwoord. Inhoud: snelzoeken.json
-// In de tekst staan de klikbare stukjes tussen [haken]; "goed" is het nummer van het goede stukje (0 = eerste).
+// Snel zoeken: vind de prijs / datum / tijd in de tekst binnen 20 seconden. Tik op het antwoord. Inhoud: snelzoeken.json
+// In de tekst staan de stukjes om op te tikken tussen [haken]; "goed" is het nummer van het goede stukje (0 = eerste).
 (async () => {
   const { el } = App;
   const SECONDEN = 20;
   const data = await Lezen.json('snelzoeken.json');
   Lezen.ronde({
     id: 'snelzoeken', titel: 'Snel zoeken', na: data.na, items: data.items, n: 8,
-    uitleg: `Lees eerst de vraag. Zoek het antwoord in de tekst en klik erop. U hebt ${SECONDEN} seconden.`, uitlegEn: 'Read the question first. Find the answer in the text and click it. You have 20 seconds.',
+    uitleg: `Lees eerst de vraag. Zoek het antwoord in de tekst en tik erop. U hebt ${SECONDEN} seconden.`, uitlegEn: 'Read the question first. Find the answer in the text and tap it. You have 20 seconds.', groen: true,
     teken(doel, item, klaar) {
       let nr = 0, af = false;
       const stukjes = [];
@@ -64,7 +64,7 @@
         clearInterval(tik);
         stukjes.forEach((k, i) => { k.disabled = true; if (i === item.goed) k.style.cssText = 'background:var(--goed-zacht);border-color:var(--goed);color:var(--tekst);opacity:1'; });
         if (keuze >= 0 && keuze !== item.goed) stukjes[keuze].style.cssText = 'background:var(--fout-zacht);border-color:var(--fout);color:var(--tekst);opacity:1';
-        klaar(keuze === item.goed, keuze < 0 ? el('p', { class: 'zacht' }, 'De tijd is om.') : null);
+        klaar(keuze === item.goed, keuze < 0 ? el('p', { class: 'zacht', en: 'Time is up.' }, 'De tijd is om.') : null, [item.v, stukjes[item.goed].textContent]);
       }
       doel.append(el('p', { class: 'v', style: 'font-weight:700;font-size:1.2rem' }, App.woorden(item.v)), el('div', { class: 'balk', style: 'margin-bottom:12px' }, balk), vak);
     },

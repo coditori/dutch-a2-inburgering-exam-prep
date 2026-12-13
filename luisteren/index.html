@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="luisteren.css?v=da3b945d">
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="luisteren.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -36,12 +36,12 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: 19 of 25 or better on two tests here and on two DUO practice exams. From trede 3 on, also listen to real people every day: the DUO practice exams, netinnederland.nl, NOS Jeugdjournaal.">Klaar voor het examen: 19 van de 25 of meer op twee toetsen hier én op twee oefenexamens van DUO. Luister vanaf trede 3 ook elke dag naar echte mensen: de oefenexamens van DUO, netinnederland.nl, het NOS Jeugdjournaal.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="https://www.netinnederland.nl" target="_blank" rel="noopener">netinnederland.nl</a></p>
 </main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="../lezen/lezen.js?v=da3b945d"></script>
-<script src="luisteren.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="luisteren.js?v=7f0ff4ff"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -49,13 +49,14 @@
   const TREDE = { 1: 'Trede 1: woorden, getallen, tijden', 2: 'Trede 2: één zin, twee zinnen', 3: 'Trede 3: een gesprek', 4: 'Trede 4: examen' };
   const TREDE_EN = { 1: 'words, numbers, times', 2: 'one sentence, two sentences', 3: 'a conversation', 4: 'exam' }; // de hulp bij de naam van een trede
   const TRAINERS = [
-    { id: 'getallen', titel: 'Getallen', uitleg: 'vijfenveertig = 45', na: 'U05' },
-    { id: 'paren', titel: 'Bijna hetzelfde', uitleg: 'man of maan? zon of zoon?', na: 'U09' },
-    { id: 'nietwel', titel: 'Niet of wel', uitleg: 'Hoort u niet of geen?', na: 'U16' },
+    { id: 'getallen', titel: 'Getallen', uitleg: 'vijfenveertig = 45', en: 'numbers: hear them, type them in digits', na: 'U05' },
+    { id: 'paren', titel: 'Bijna hetzelfde', uitleg: 'man of maan? zon of zoon?', en: 'almost the same: two words that sound alike', na: 'U09' },
+    { id: 'nietwel', titel: 'Niet of wel', uitleg: 'Hoort u niet of geen?', en: 'not or yes: do you hear niet or geen?', na: 'U16' },
   ];
   const [lessen, toetsen] = await Promise.all([Lezen.json('lessons/index.json'), Lezen.json('toets/index.json').catch(() => [])]);
   const P = Luister.P;
-  const eerste = lessen.find((l, i) => !Luister.gehaald(l.id) && Luister.isOpen(lessen, i));
+  const half = App.halfLes('luisteren', lessen); // een les die u half maakte (ook op een ander apparaat): daar gaat u verder
+  const eerste = half ? half.les : lessen.find((l, i) => !Luister.gehaald(l.id) && Luister.isOpen(lessen, i));
   const klaar = lessen.filter((l) => Luister.gehaald(l.id)).length;
   const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('luisteren', r, t.vragen) : null }; });
   const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
@@ -64,10 +65,10 @@
     ...App.sectieKop('luisteren'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', {}, `${klaar} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`)
+      eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
         : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
   // de lessen per trede; een trainer staat na zijn les
-  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
+  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, en: t.en, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
   document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).flatMap((l) => { const r = P.lessen[l.id];
       return [{ label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Luister.gehaald(l.id), nu: !!eerste && eerste.id === l.id },

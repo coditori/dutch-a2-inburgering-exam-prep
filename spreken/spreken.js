@@ -347,7 +347,7 @@ window.Spreken = (() => {
           praat: { nl: 'Ik luister.', en: 'listening' },
           stil: { nl: 'Klaar? De opname stopt zo.', en: 'done? the recording stops soon' },
           niets: { nl: 'Ik hoor nog niets. Spreek wat harder, of dichter bij de microfoon.', en: 'I cannot hear you yet. Speak a bit louder, or closer to the microphone.' },
-          los: { nl: 'De opname loopt. Klik op Stop als u klaar bent.', en: 'recording: click Stop when you are done' },
+          los: { nl: 'De opname loopt. Tik op Stop als u klaar bent.', en: 'recording: tap Stop when you are done' },
           bezig: { nl: 'Even wachten ...', en: 'one moment: the computer checks your recording' },
         }[s];
         status.textContent = tekst.nl;
@@ -465,28 +465,40 @@ window.Spreken = (() => {
     doel.textContent = '';
     let rec = null, laatste = null;
     const knop = el('button', { class: 'knop', en: 'record' }, App.teken('microfoon'), 'Opnemen');
-    const status = el('span', { class: 'zacht klein' });
     const uit = el('div');
     const vakjes = o.punten.map((p) => { const i = el('input', { type: 'checkbox' }); return { i, rij: el('label', { en: p.en }, i, p.tekst) }; });
-    const lijst = el('div', { class: 'lijstje', hidden: true }, el('p', { class: 'zacht klein', en: 'Tick what you did. The computer already ticked what it heard.' }, 'Zet een vinkje bij wat goed ging. De computer heeft al gekeken.'), vakjes.map((v) => v.rij));
+    // "De computer heeft al gekeken" staat er alleen als de computer de vinkjes echt zette (zie toonCheck)
+    const lijstKop = el('p', { class: 'zacht klein', en: 'Tick what you did. The computer already ticked what it heard.' }, 'Zet een vinkje bij wat goed ging. De computer heeft al gekeken.');
+    const lijst = el('div', { class: 'lijstje', hidden: true }, lijstKop, vakjes.map((v) => v.rij));
     const modelVak = el('div', { class: 'model', hidden: true }, o.model.map((z) => el('p', {}, App.woorden(z))),
       el('button', { class: 'knop licht klein', en: 'listen to the model', onclick: () => speel(o.model) }, App.teken('luid'), 'Luister'));
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => { Spraak.stop(); o.klaar(vakjes.every((v) => v.i.checked), laatste); } }, 'Verder');
     const zelf = el('button', { class: 'knop licht klein', en: 'no microphone: say it aloud and check yourself', onclick: () => toonCheck(null, null) }, 'Zonder microfoon');
 
-    // de uitslag in de les: de kaart met de medaille (als de computer iets hoorde), uw opname, de vakjes
-    function toonCheck(res, u) {
+    // de uitslag in de les: de kaart met de medaille (als de computer iets hoorde), uw opname, de vakjes.
+    // Elke stand zegt één ding dat klopt:
+    //   u (de computer keek)          de kaart; boven de vakjes "De computer heeft al gekeken"
+    //   opname, geen tekst            "De computer kan uw opname nu niet lezen. Luister zelf ..."
+    //   herkenning, niets gehoord     "De computer hoorde niets. ..."
+    //   res = null (Zonder microfoon, of geenMic: de microfoon deed het niet)   zelf hardop zeggen; de knop blijft "Opnemen"
+    function toonCheck(res, u, geenMic) {
       lijst.hidden = false; modelVak.hidden = false; verder.hidden = false; zelf.hidden = true;
+      lijstKop.hidden = !u;
       uit.textContent = '';
       if (u) { const k = uitslagKaart(u); k.classList.add('in-les'); k.removeAttribute('role'); uit.append(k); } // role=status alleen in het scherm: één keer voorlezen
       if (res && res.url) uit.append(el('p', {}, el('span', { en: 'your recording' }, 'Uw opname: '), el('audio', { controls: true, src: res.url })));
-      if (res && res.tekst && !u) uit.append(el('div', { class: 'gehoord' }, el('span', { class: 'zacht klein', en: 'the computer heard' }, 'De computer hoorde: '), res.tekst));
-      else if (res && !res.url && !res.tekst) {
+      if (!res) {
+        uit.append(geenMic ? el('p', { class: 'tip', en: 'No microphone. Say it aloud and tick the boxes yourself.' }, 'Geen microfoon. Zeg het hardop en zet zelf de vinkjes.')
+          : el('p', { class: 'tip', en: 'Say it aloud. Then tick the boxes yourself.' }, 'Zeg het hardop. Zet dan zelf de vinkjes.'));
+      } else if (res.tekst && !u) uit.append(el('div', { class: 'gehoord' }, el('span', { class: 'zacht klein', en: 'the computer heard' }, 'De computer hoorde: '), res.tekst));
+      else if (!res.url && !res.tekst) {
         uit.append(el('p', { class: 'tip', en: 'The computer heard nothing. Record again, a bit louder, or tick the boxes yourself.' }, 'De computer hoorde niets. Neem nog een keer op, wat harder, of zet zelf de vinkjes.'));
-      } else if (res && res.url && !res.tekst) {
+      } else if (res.url && !res.tekst) {
         uit.append(el('p', { class: 'tip', en: 'No speech-to-text available: listen to your recording and check yourself.' }, 'De computer kan uw opname nu niet lezen. Luister zelf en zet de vinkjes.'));
       }
-      knop.textContent = ''; knop.append(App.teken('microfoon'), 'Nog een keer opnemen');
+      // "Nog een keer" alleen als er al een opname was
+      knop.textContent = ''; knop.append(App.teken('microfoon'), res ? 'Nog een keer opnemen' : 'Opnemen');
+      App.zetHulp(knop, res ? 'record again' : 'record');
     }
 
     // Na Stop: hoe goed was het? Zet de vakjes, houd uw beste bij (Spreken.P.beste, per oefening) en maak de uitslag.
@@ -520,14 +532,13 @@ window.Spreken = (() => {
     // Opnemen opent het opnamescherm onder in beeld. Stop (of vanzelf, na de stilte): de uitslag staat in het scherm en hier.
     // Annuleer: er verandert niets. De AudioContext tijdens de klik (ook bij "Opnieuw"): anders blijft hij op een iPhone stil.
     async function neemOp(ctx) {
-      knop.disabled = true; status.textContent = '';
+      knop.disabled = true;
       try {
         rec = await opnemer({ herkenning: true });
       } catch (e) {
         if (ctx) ctx.close().catch(() => {});
         knop.disabled = false;
-        status.textContent = 'Geen microfoon. Zeg het antwoord hardop en controleer zelf.';
-        toonCheck(null, null);
+        toonCheck(null, null, true); // geen microfoon: zelf hardop zeggen en de vinkjes zetten
         return;
       }
       if (rec.stand && ctx) { ctx.close().catch(() => {}); ctx = null; } // alleen de herkenning luistert: er is niets te meten
@@ -540,7 +551,7 @@ window.Spreken = (() => {
       if (r.res) uit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     knop.addEventListener('click', () => { if (rec || knop.disabled) return; Spraak.stop(); neemOp(klikContext()); });
-    doel.append(el('div', { class: 'opname' }, knop, zelf, status), uit, lijst, modelVak, el('div', { class: 'knoppen' }, verder));
+    doel.append(el('div', { class: 'opname' }, knop, zelf), uit, lijst, modelVak, el('div', { class: 'knoppen' }, verder));
   }
 
   // de vakjes en de automatische controle bij een item

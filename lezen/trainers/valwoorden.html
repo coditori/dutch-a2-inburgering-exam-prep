@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: valwoorden | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../lezen.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../lezen.js?v=7f0ff4ff"></script>
 <script>
 // Valwoorden-trainer: twee bijna dezelfde zinnen. Bij welke zin hoort de uitspraak? Inhoud: valwoorden.json
 (async () => {
@@ -33,7 +33,7 @@
   const data = await Lezen.json('valwoorden.json');
   Lezen.ronde({
     id: 'valwoorden', titel: 'Valwoorden', na: data.na, items: data.items, n: 10,
-    uitleg: 'U ziet twee zinnen: A en B. Eén klein woord is anders. Bij welke zin past de zin eronder?', uitlegEn: 'Two sentences, one small word differs. Which sentence matches the statement below?',
+    uitleg: 'U ziet een zin en daaronder twee zinnen: A en B. Eén klein woord is anders. Welke zin past?', uitlegEn: 'You see a statement and two sentences under it: A and B. One small word differs. Which sentence matches?', groen: true,
     teken(doel, item, klaar) {
       const om = Math.random() < 0.5; // A en B soms omdraaien
       const zinnen = om ? [item.b, item.a] : [item.a, item.b];
@@ -41,9 +41,9 @@
       const knoppen = zinnen.map((z, i) => el('button', { class: 'optie', onclick: () => {
         knoppen.forEach((k, j) => { k.disabled = true; if (j === goed) k.classList.add('goed'); });
         if (i !== goed) knoppen[i].classList.add('fout');
-        klaar(i === goed, el('p', { class: 'zacht' }, 'Let op het woord: ', el('span', { class: 'gatwoord' }, App.woorden(item.val))));
+        klaar(i === goed, el('p', { class: 'zacht' }, el('span', { en: 'Watch this word:' }, 'Let op het woord:'), ' ', el('span', { class: 'gatwoord' }, App.woorden(item.val))), [item.v, zinnen[goed]]);
       } }, el('span', { class: 'l' }, 'AB'[i]), el('span', {}, z)));
-      doel.append(el('div', { class: 'opties' }, knoppen), el('p', { class: 'v', style: 'font-weight:700;margin-top:16px' }, 'Wat past? ', App.woorden(item.v)));
+      doel.append(el('p', { class: 'v', style: 'font-weight:700' }, 'Wat past? ', App.woorden(item.v)), el('div', { class: 'opties' }, knoppen));
     },
   });
 })();

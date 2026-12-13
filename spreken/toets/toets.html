@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=da3b945d">
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../../spreken/stilte.js?v=da3b945d"></script>
-<script src="../../spreken/spreken.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../../spreken/stilte.js?v=7f0ff4ff"></script>
+<script src="../../spreken/spreken.js?v=7f0ff4ff"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -39,11 +39,13 @@
 (async () => {
   const { el } = App;
   const MINUTEN = 35, MAX_SEC = 60;
+  // per onderdeel: de naam, wat de leerling hier krijgt en doet (kort: de vraag en Opnemen passen samen op een klein scherm)
+  // en de hulp. Bij de eerste vraag van een onderdeel staat deze uitleg in plaats van de korte hint.
   const ONDERDEEL = {
-    1: ['Onderdeel 1: vragen met een video', 'U ziet vier video\'s. Een man of een vrouw vraagt iets. U moet antwoord geven. Op het examen ziet u de persoon in een video; hier hoort u alleen de stem. De vraag staat niet op het scherm.'],
-    2: ['Onderdeel 2: vragen met 1 plaatje', 'U ziet vier vragen met één plaatje. Geef antwoord op de vragen. Gebruik steeds het plaatje.'],
-    3: ['Onderdeel 3: vragen met 2 plaatjes', 'U ziet vier vragen met twee plaatjes. Geef antwoord op de vragen. U kiest steeds één plaatje.'],
-    4: ['Onderdeel 4: vragen met 3 plaatjes', 'U ziet vier vragen met drie plaatjes. Gebruik alle plaatjes. Vertel iets bij elk plaatje.'],
+    1: { naam: 'Onderdeel 1: vragen met een video', uitleg: 'U ziet een foto en hoort een vraag. Geef antwoord. Op het examen is dit een video.', en: 'You see a photo and hear a question. Answer it. In the exam this is a video.' },
+    2: { naam: 'Onderdeel 2: vragen met 1 plaatje', uitleg: 'Gebruik steeds het plaatje in uw antwoord.', en: 'Always use the picture in your answer.' },
+    3: { naam: 'Onderdeel 3: vragen met 2 plaatjes', uitleg: 'Kies steeds één van de twee plaatjes.', en: 'Always choose one of the two pictures.' },
+    4: { naam: 'Onderdeel 4: vragen met 3 plaatjes', uitleg: 'Vertel steeds iets bij elk plaatje.', en: 'Always say something about each picture.' },
   };
   // het beoordelingsmodel van DUO, in eenvoudige woorden. [sleutel, naam, en, [[punten, tekst, en], ...]]
   const ANTWOORD = [[0, 'Geen antwoord, of niet op de vraag', 'no answer, or not about the question'], [1, 'Eén deel, of niet duidelijk', 'one part, or not clear'],
@@ -94,7 +96,9 @@
   }
 
   // de opname van één vraag: zoals de opnemer van DUO. Opnemen, de tijd loopt (tot 1:00), stop, beluister, verwijder en opnieuw.
-  function opnemer(nr) {
+  // speler = de speler van de vraag (App.reeksSpeler): hij staat vooraan in de rij met Opnemen (of Stop), zodat de vraag en
+  // Opnemen samen op het eerste scherm passen, ook op een kleine telefoon (spreken.css).
+  function opnemer(nr, speler) {
     const vak = el('div', { class: 'opnemer' });
     let rec = null, tik = null, begin = 0, meting = null, ctx = null;
     const teller = el('span', { class: 'opn-tijd', 'aria-live': 'off' });
@@ -140,13 +144,13 @@
       const o = opnames[nr];
       if (staat === 'loopt') {
         teller.textContent = `${tijd(0)} / ${tijd(MAX_SEC)}`; balk.style.width = '0%';
-        vak.append(el('div', { class: 'opname' }, el('button', { class: 'knop rood bezig', en: 'stop recording', onclick: stop }, App.teken('stop'), 'Stop'), meting ? niveau : null, teller),
+        vak.append(el('div', { class: 'opname' }, speler, el('button', { class: 'knop rood bezig', en: 'stop recording', onclick: stop }, App.teken('stop'), 'Stop'), meting ? niveau : null, teller),
           el('div', { class: 'opn-balk' }, balk));
         return;
       }
-      if (staat === 'bezig') { vak.append(el('p', { class: 'zacht' }, 'even wachten...'), el('div', { class: 'opn-balk wacht' }, wachtBalk)); return; }
+      if (staat === 'bezig') { vak.append(el('div', { class: 'opname' }, speler, el('p', { class: 'zacht' }, 'even wachten...')), el('div', { class: 'opn-balk wacht' }, wachtBalk)); return; }
       if (o) {
-        vak.append(el('p', { class: 'zacht klein' }, `✔ Uw opname: ${tijd(o.sec || 0)}`),
+        vak.append(el('div', { class: 'opname' }, speler, el('p', { class: 'zacht klein' }, `✔ Uw opname: ${tijd(o.sec || 0)}`)),
           el('audio', { controls: true, src: o.url }),
           el('div', { class: 'opname' }, el('button', { class: 'knop licht', en: 'delete and record again', onclick: async () => {
             const ja = await App.bevestig({ titel: 'Opname verwijderen?', tekst: 'Weet u zeker dat u de opname wilt verwijderen? Daarna kunt u opnieuw opnemen.', en: 'Delete the recording? Then you can record again.', ja: 'Verwijderen' });
@@ -155,11 +159,11 @@
           } }, 'Verwijder de opname')));
         return;
       }
-      vak.append(...[el('div', { class: 'opname' },
-        el('button', { class: 'knop', en: 'record your answer (at most 1 minute)', onclick: start }, App.teken('microfoon'), 'Opnemen'),
-        el('span', { class: 'zacht klein' }, stand.gedaan[nr] ? '✔ antwoord gegeven' : `hoogstens ${tijd(MAX_SEC)}`),
+      vak.append(...[el('div', { class: 'opname' }, speler,
+        el('button', { class: 'knop', en: 'record', onclick: start }, App.teken('microfoon'), 'Opnemen'),
+        el('span', { class: 'zacht klein', en: stand.gedaan[nr] ? 'answer given' : 'at most 1 minute' }, stand.gedaan[nr] ? '✔ antwoord gegeven' : `hoogstens ${tijd(MAX_SEC)}`),
         el('button', { class: 'knop licht klein', 'data-tel': 'toets.hardop', en: 'no microphone: I said it aloud', onclick: () => { stand.gedaan[nr] = true; bewaar(); toon(); } }, 'Hardop gezegd')),
-        staat === 'geen' ? el('p', { class: 'tip' }, 'Geen microfoon: zeg uw antwoord hardop en klik op "Hardop gezegd".') : null].filter(Boolean)); // append(null) zou "null" tonen
+        staat === 'geen' ? el('p', { class: 'tip', en: 'No microphone: say your answer aloud and tap "Hardop gezegd".' }, 'Geen microfoon: zeg uw antwoord hardop en tik op "Hardop gezegd".') : null].filter(Boolean)); // append(null) zou "null" tonen
     }
     toon();
     return { vak, weg: () => { stopTik(); if (rec) { const r = rec; rec = null; r.stop().then((uit) => { opnames[nr] = Object.assign(uit, { sec: Math.min(MAX_SEC, (Date.now() - begin) / 1000) }); stand.gedaan[nr] = true; bewaar(); }); } } };
@@ -173,19 +177,19 @@
     const eersteVanDeel = nr === 0 || vragen[nr - 1].deel !== it.deel;
     // onderdeel 1: de vraag staat niet op het scherm (op het examen zegt iemand hem in een video)
     const tekst = el('div', { hidden: it.deel === 1 }, it.sit ? el('p', {}, it.sit) : null, el('p', { class: 'spreekvraag' }, it.vraag));
-    const hint = { 2: 'Gebruik het plaatje.', 3: 'Kies een van de plaatjes.', 4: 'Gebruik alle plaatjes.' }[it.deel];
-    huidig = opnemer(nr);
+    // de korte hint; bij de eerste vraag van een onderdeel zegt de uitleg bovenaan hetzelfde
+    const hint = eersteVanDeel ? null : { 2: 'Gebruik het plaatje.', 3: 'Kies een van de plaatjes.', 4: 'Gebruik alle plaatjes.' }[it.deel];
     // de vraag speelt vanzelf, zoals bij DUO; terug, spelen en verder met de speler
     const speler = App.reeksSpeler([{ sleutel: Spreken.vraagTekst(it), vast: true }]);
+    huidig = opnemer(nr, speler.vak);
     pagina.textContent = '';
-    // zoals bij DUO van boven naar beneden: eerst de video of de plaatjes, daaronder de vraag en de opname
+    // zoals bij DUO van boven naar beneden: eerst de video of de plaatjes, daaronder de vraag, de speler en de opname
     pagina.append(el('div', { class: 'examen boven-onder' },
       el('section', {},
-        eersteVanDeel ? el('div', { class: 'lees-eerst' }, el('b', {}, ONDERDEEL[it.deel][0]), el('p', { class: 'zacht' }, ONDERDEEL[it.deel][1])) : el('p', { class: 'zacht klein' }, ONDERDEEL[it.deel][0]),
+        eersteVanDeel ? el('div', { class: 'lees-eerst' }, el('b', {}, ONDERDEEL[it.deel].naam), el('p', { class: 'zacht', en: ONDERDEEL[it.deel].en }, ONDERDEEL[it.deel].uitleg)) : el('p', { class: 'zacht klein' }, ONDERDEEL[it.deel].naam),
         Spreken.scene(it.beelden, it.fotos),
         it.deel === 1 ? el('div', { class: 'scene' }, el('div', { class: 'plaat' }, App.foto(it.foto, '🧑‍💼🎥'))) : null),
       el('section', {}, tekst, hint ? el('p', { class: 'zacht' }, hint) : null,
-        speler.vak,
         huidig.vak)),
       el('div', { class: 'voet' },
         el('button', { class: 'knop', disabled: nr === 0, onclick: () => ga(nr - 1) }, 'Vorige'),
@@ -297,7 +301,7 @@
       ...App.cijferBlok(score, TOTAAL, 'punten', { map: 'spreken', zelf: true, eerder: (Spreken.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('spreken', r.score, r.totaal || TOTAAL)) }),
       el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} ${Math.floor(stand.sec / 60) === 1 ? 'minuut' : 'minuten'}. Groen: een vraag met 7 of meer punten en een goed antwoord.`),
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: goedGenoeg(i) ? 'goed' : 'fout', disabled: true, title: `${puntenVan(i)} van 12 punten` }, String(i + 1)))),
-      App.perSoort([1, 2, 3, 4].map((d) => ({ naam: ONDERDEEL[d][0].replace(/^Onderdeel \d: /, ''), goed: vragen.filter((it, i) => it.deel === d && goedGenoeg(i)).length,
+      App.perSoort([1, 2, 3, 4].map((d) => ({ naam: ONDERDEEL[d].naam.replace(/^Onderdeel \d: /, ''), goed: vragen.filter((it, i) => it.deel === d && goedGenoeg(i)).length,
         totaal: vragen.filter((it) => it.deel === d).length, href: '../index.html', hrefNaam: 'Oefen dit in de lessen' })), 'Per onderdeel'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('spreken-toets-bezig', null); welkom(); } }, 'Nog een keer'),

@@ -31,6 +31,9 @@
   const foutInItem = (ii) => vragen.some((q, nr) => q.ii === ii && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0);
   const ga = (i) => { Luister.stop(); App.sprong(stand, i); stand.stap = i; bewaar(); toon(); };
   const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, ga, staat: (i) => (stappen[i].soort === 'item' && foutInItem(stappen[i].ii) ? 'fout' : null) });
+  // Een knop "Fragment 2" op de uitslag opent de foute vragen van dat fragment opnieuw, zonder het goede antwoord en de tekst: dit zijn hun nummers.
+  // Alleen in het geheugen: wie weggaat zonder te antwoorden, houdt zijn oude antwoord (en de stap blijft rood).
+  let vers = null;
 
   // ---------- woorden ----------
   function toonWoorden() {
@@ -47,7 +50,7 @@
       return kaart;
     });
     pagina.append(el('h2', { en: 'words' }, 'Woorden'),
-      el('p', { class: 'zacht', en: 'Listen to every word first. Click a card for a sentence.' }, 'Luister eerst naar elk woord. Klik op een kaart: u ziet een zin.'),
+      el('p', { class: 'zacht', en: 'Listen to every word first. Tap a card for a sentence.' }, 'Luister eerst naar elk woord. Tik op een kaart: u ziet een zin.'),
       el('div', { class: 'wkaarten' }, kaarten), Woordspel.lesSpel(les.woorden), el('div', { class: 'knoppen' }, knopVerder()));
   }
 
@@ -55,6 +58,12 @@
   function toonItem(ii) {
     const it = items[ii];
     const eersteNr = vragen.findIndex((q) => q.ii === ii);
+    const fris = vers || new Set();
+    vers = null;
+    const antwoord = (nr) => (fris.has(nr) ? null : stand.antwoorden[nr]);
+    // na een vraag: de volgende; bij opnieuw proberen alleen de foute (daarna de uitslag)
+    const herkans = fris.size > 0;
+    const daarna = (k) => { if (!herkans) return k + 1; const j = it.vragen.findIndex((_, i) => i > k && fris.has(eersteNr + i)); return j < 0 ? it.vragen.length : j; };
     const nav = el('div'), vraagDoel = el('div'), onder = el('div'), kijk = el('div');
     pagina.append(...[
       el('h2', { en: 'listen, then choose' }, `Luister en kies (${ii + 1} / ${items.length})`),
@@ -66,7 +75,7 @@
       const tr = Luister.transcript(it.regels, nieuw);
       kijk.textContent = '';
       kijk.append(el('h3', { style: 'margin-top:18px', en: 'look: the text' }, 'Kijk: de tekst'),
-        el('p', { class: 'zacht klein', en: 'Play again and read along. Click a word for help.' }, 'Luister nog een keer en lees mee. Klik op een woord voor hulp.'),
+        el('p', { class: 'zacht klein', en: 'Play again and read along. Tap a word for help.' }, 'Luister nog een keer en lees mee. Tik op een woord voor hulp.'),
         Luister.speler(it.regels, { opRegel: tr.opRegel, opTijd: tr.opTijd }), tr.vak,
         el('div', { class: 'knoppen' }, knopVerder()));
     }
@@ -74,30 +83,34 @@
       onder.textContent = '';
       if (k >= it.vragen.length) return toonKijk(); // de laatste vraag blijft staan boven de tekst
       kijk.textContent = '';
-      const nr = eersteNr + k, v = it.vragen[k], al = stand.antwoorden[nr];
-      // bij meer vragen over één fragment: 1 2 3, klik om een vorige vraag terug te zien
-      const tekenNav = () => { nav.textContent = ''; if (it.vragen.length > 1) nav.append(App.vraagKnoppen(it.vragen.length, k, (i) => { const a = stand.antwoorden[eersteNr + i]; return a == null ? null : a === 0 ? 'goed' : 'fout'; }, toonVraag)); };
+      const nr = eersteNr + k, v = it.vragen[k], al = antwoord(nr);
+      // bij meer vragen over één fragment: 1 2 3, tik om een vorige vraag terug te zien
+      const tekenNav = () => { nav.textContent = ''; if (it.vragen.length > 1) nav.append(App.vraagKnoppen(it.vragen.length, k, (i) => { const a = antwoord(eersteNr + i); return a == null ? null : a === 0 ? 'goed' : 'fout'; }, toonVraag)); };
       tekenNav();
       const na = (goed, nieuwAntwoord) => {
-        const laatste = k === it.vragen.length - 1;
+        if (nieuwAntwoord) fris.delete(nr);
+        const laatste = k === it.vragen.length - 1, volg = daarna(k);
         tekenNav(); balk();
         const opnieuw = goed ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); });
         onder.textContent = '';
         onder.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'right' : v.typ ? 'not right' : 'Not right. The right answer is green.' }, goed ? '✔ Goed!' : '✘ Niet goed. ' + (v.typ ? 'Het goede antwoord: ' + v.typ : 'Het goede antwoord is groen.')));
         if (!nieuwAntwoord && laatste) { if (opnieuw) onder.append(el('div', { class: 'knoppen' }, opnieuw)); return toonKijk(); } // terugkijken: de tekst staat er meteen onder
         // was de les al klaar, dan verbeterde u een vraag: na de laatste vraag terug naar de uitslag
-        const knop = stand.geteld && laatste ? el('button', { class: 'knop', en: 'back to the result', onclick: () => ga(stappen.length - 1) }, 'Naar de uitslag')
-          : el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(k + 1) }, 'Verder');
+        const knop = stand.geteld && volg >= it.vragen.length ? el('button', { class: 'knop', en: 'back to the result', onclick: () => ga(stappen.length - 1) }, 'Naar de uitslag')
+          : el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(volg) }, 'Verder');
         onder.append(el('div', { class: 'knoppen' }, knop, opnieuw));
+        if (nieuwAntwoord) Lezen.inBeeld(onder); // op een telefoon stonden Goed en Verder onder het scherm
         if (nieuwAntwoord && goed) App.goed(knop);
       };
       if (v.typ) { // typ wat u hoort (een getal, een tijd)
         const invoer = el('input', { class: 'typ', autocomplete: 'off', inputmode: 'text' });
-        const klaar = () => { if (invoer.disabled) return; invoer.disabled = true; const goed = schoon(invoer.value) === schoon(v.typ); stand.antwoorden[nr] = goed ? 0 : 1; bewaar(); na(goed, true); };
+        const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: () => klaar() }, 'Controleer');
+        const zetKnop = () => { knop.disabled = invoer.disabled || !invoer.value.trim(); }; // Controleer pas als er iets staat: een lege tik is geen fout antwoord
+        const klaar = () => { if (invoer.disabled || !invoer.value.trim()) return; invoer.disabled = true; zetKnop(); const goed = schoon(invoer.value) === schoon(v.typ); stand.antwoorden[nr] = goed ? 0 : 1; bewaar(); na(goed, true); };
+        invoer.addEventListener('input', zetKnop);
         invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') klaar(); });
         vraagDoel.textContent = '';
-        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type the number you hear (digits).' }, v.v || 'Typ het getal dat u hoort (in cijfers).'), invoer, ' ',
-          el('button', { class: 'knop', en: 'check', onclick: klaar }, 'Controleer')));
+        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type the number you hear (digits).' }, v.v || 'Typ het getal dat u hoort (in cijfers).'), invoer, ' ', knop));
         if (al != null) { invoer.value = al === 0 ? v.typ : ''; invoer.disabled = true; na(al === 0); } else invoer.focus();
         return;
       }
@@ -106,7 +119,7 @@
       if (al != null) na(al === 0);
     }
     const schoon = (s) => String(s).toLowerCase().replace(/[\s€-]/g, '').replace(/,/g, '.').replace(/^0+(?=\d)/, '').replace(/[:.]/g, '.').replace(/uur$/, '');
-    const open = it.vragen.findIndex((_, i) => stand.antwoorden[eersteNr + i] == null);
+    const open = it.vragen.findIndex((_, i) => antwoord(eersteNr + i) == null);
     toonVraag(open < 0 ? it.vragen.length - 1 : open);
     if (open >= 0) Luister.speel(it.regels).catch(() => {}); // begint meteen (kan door de browser geblokkeerd zijn: dan ▶)
   }
@@ -119,11 +132,13 @@
       const regels = [{ s: 'A', v: 1, t: zin }];
       const invoer = el('input', { class: 'dictee', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       const uit = el('div');
-      const toonUitslag = (r) => { uit.textContent = ''; uit.append(el('p', {}, r.woorden.flatMap((x) => [el('span', { class: 'dw ' + (x.goed ? 'goed' : 'fout') }, x.w), ' ']), el('b', {}, ` ${r.procent}%`))); };
-      const controleer = () => { const r = Luister.vergelijk(zin, invoer.value); invoer.disabled = true; stand.dictee[i] = { tekst: invoer.value, procent: r.procent }; bewaar(); toonUitslag(r); };
-      invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !invoer.disabled) controleer(); });
-      pagina.append(el('div', { class: 'kaart' }, el('b', {}, `Zin ${i + 1}`), Luister.speler(regels), invoer,
-        el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'check', onclick: () => { if (!invoer.disabled) controleer(); } }, 'Controleer')), uit));
+      const toonUitslag = (r) => { uit.textContent = ''; uit.append(Luister.dicteeRegel(r)); };
+      const knop = el('button', { class: 'knop licht', en: 'check', disabled: true, onclick: () => controleer() }, 'Controleer');
+      const zetKnop = () => { knop.disabled = invoer.disabled || !invoer.value.trim(); }; // Controleer pas als er iets staat
+      const controleer = () => { if (invoer.disabled || !invoer.value.trim()) return; const r = Luister.vergelijk(zin, invoer.value); invoer.disabled = true; zetKnop(); stand.dictee[i] = { tekst: invoer.value, procent: r.procent }; bewaar(); toonUitslag(r); };
+      invoer.addEventListener('input', zetKnop);
+      invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') controleer(); });
+      pagina.append(el('div', { class: 'kaart' }, el('b', {}, `Zin ${i + 1}`), Luister.speler(regels), invoer, el('div', { class: 'knoppen' }, knop), uit));
       if (stand.dictee[i]) { invoer.value = stand.dictee[i].tekst; invoer.disabled = true; toonUitslag(Luister.vergelijk(zin, invoer.value)); }
     });
     pagina.append(el('div', { class: 'knoppen' }, knopVerder()));
@@ -185,15 +200,16 @@
       Luister.bewaar();
     }
     const gehaald = goed / totaal >= 0.8;
-    const fout = stappen.map((s, i) => ({ s, i })).filter((x) => x.s.soort === 'item' && foutInItem(x.s.ii)).map((x) => ({ naam: `Fragment ${x.s.ii + 1}`, ga: () => ga(x.i) }));
+    const fout = stappen.map((s, i) => ({ s, i })).filter((x) => x.s.soort === 'item' && foutInItem(x.s.ii)).map((x) => ({ naam: `Fragment ${x.s.ii + 1}`,
+      ga: () => { vers = new Set(vragen.map((q, nr) => nr).filter((nr) => vragen[nr].ii === x.s.ii && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0)); ga(x.i); } }));
     const volgende = index[index.findIndex((l) => l.id === les.id) + 1];
     const weg = () => App.schrijf('luisteren-bezig', null);
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : 'You need 80%. Do the lesson again.' }, gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
+      el('p', { class: 'uitslag ' + (gehaald ? 'goed' : 'fout'), en: gehaald ? 'Passed. The next lesson is open.' : fout.length ? 'You need 80%. Fix the wrong questions, or do the lesson again.' : 'You need 80%. Do the lesson again.' }, gehaald ? '✔ Gehaald. De volgende les is open.' : fout.length ? 'U hebt 80% nodig. Verbeter de foute vragen, of doe de les nog een keer.' : 'U hebt 80% nodig. Doe de les nog een keer.'),
       App.lesVoortgang('luisteren', index.length, gehaald),
       App.foutKnoppen(fout, gehaald),
-      dictProcent != null ? el('p', { class: 'zacht' }, `Dictee: ${dictProcent}% van de woorden goed`) : null,
+      dictProcent != null ? el('p', { class: 'zacht', en: 'dictation: words right' }, `Dictee: ${dictProcent}% van de woorden goed`) : null,
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         gehaald && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
         el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: de twee kaders | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=da3b945d">
-<script src="../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="schrijven.css?v=da3b945d">
+<link rel="stylesheet" href="../shared/app.css?v=7f0ff4ff">
+<script src="../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="schrijven.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=da3b945d"></script>
-<script src="../shared/srs.js?v=da3b945d"></script>
-<script src="../shared/audio.js?v=da3b945d"></script>
-<script src="../shared/app.js?v=da3b945d"></script>
-<script src="schrijven.js?v=da3b945d"></script>
+<script src="../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../shared/app.js?v=7f0ff4ff"></script>
+<script src="schrijven.js?v=7f0ff4ff"></script>
 <script>
 // De twee e-mail-kaders en de 12 vaste zinnen. Inhoud: trainers/kaders.json. Afdrukken kan met de knop.
 (async () => {
@@ -40,13 +40,18 @@
     const brief = el('div', { class: 'brief' }, k.regels.join('\n'));
     const vak = el('textarea', { class: 'schrijfvak niet-print', hidden: true, spellcheck: 'false' });
     const uit = el('div', { class: 'niet-print' });
+    // Controleer pas als er iets in het vak staat; het vak groeit mee met de tekst
+    const zetKnop = () => { knop.disabled = !vak.hidden && !vak.value.trim(); };
+    const groei = Schrijven.groeiVak(vak);
+    vak.addEventListener('input', zetKnop);
     const knop = el('button', { class: 'knop', en: 'hide it and write it from memory', onclick: () => {
-      if (vak.hidden) { vak.hidden = false; brief.hidden = true; knop.textContent = 'Controleer'; vak.focus(); uit.textContent = ''; return; }
+      if (vak.hidden) { vak.hidden = false; brief.hidden = true; knop.textContent = 'Controleer'; zetKnop(); groei(); vak.focus(); uit.textContent = ''; return; }
+      if (!vak.value.trim()) return;
       const regels = k.regels.filter((r) => r && !r.includes('['));
       const mis = regels.filter((r) => !Schrijven.los(vak.value).includes(Schrijven.los(r)));
       brief.hidden = false; uit.textContent = '';
       uit.append(el('p', { class: 'uitslag ' + (mis.length ? 'fout' : 'goed'), en: mis.length ? 'not right yet' : 'All fixed phrases are right.' }, mis.length ? `✘ ${mis.length} ${mis.length === 1 ? 'regel is' : 'regels zijn'} nog niet goed:` : '✔ Alle vaste regels zijn goed.'), ...mis.map((r) => el('p', { class: 'zacht' }, r)));
-      vak.hidden = true; knop.textContent = 'Nog een keer uit het hoofd';
+      vak.hidden = true; knop.textContent = 'Nog een keer uit het hoofd'; zetKnop();
     } }, 'Verberg en schrijf uit het hoofd');
     pagina.append(el('div', { class: 'taak' }, el('h3', {}, k.titel), el('p', { class: 'zacht' }, k.wanneer), brief, vak, el('div', { class: 'knoppen niet-print' }, knop), uit));
   });

@@ -4,7 +4,8 @@
 .woordtegel { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--omtrek); background: var(--vlak); color: var(--tekst); cursor: pointer; transition: background .15s; }
 @media (hover: hover) { .woordtegel:hover { background: var(--vlak2); } }
 .woordtegel.weg { visibility: hidden; }
-.schrijfvak { width: 100%; min-height: 9.5em; font: inherit; line-height: 1.9; padding: 12px 14px; border: 1px solid var(--omtrek); border-radius: var(--rond); background: var(--vlak); color: var(--tekst); resize: vertical; }
+/* minstens 8 regels; Schrijven.schrijfvak maakt het vak zo hoog als de tekst, dus het schuift niet zelf */
+.schrijfvak { width: 100%; min-height: calc(8 * 1.9em + 26px); font: inherit; line-height: 1.9; padding: 12px 14px; border: 1px solid var(--omtrek); border-radius: var(--rond); background: var(--vlak); color: var(--tekst); resize: none; overflow-y: hidden; }
 input.regel { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
 input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--goed); } input.regel.fout { border-color: var(--fout); box-shadow: inset 0 0 0 1px var(--fout); }
 .voorbeeld { font-size: 1.25rem; font-weight: 600; padding: 14px; background: var(--vlak); border: 1px dashed var(--lijn); border-radius: var(--rond); margin: 10px 0; }

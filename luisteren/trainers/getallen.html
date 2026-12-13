@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: getallen | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="../luisteren.css?v=da3b945d">
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="../luisteren.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../../lezen/lezen.js?v=da3b945d"></script>
-<script src="../luisteren.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="../luisteren.js?v=7f0ff4ff"></script>
 <script>
 // Getallen-trainer: u hoort een getal, een prijs of een tijd en typt het in cijfers. Inhoud: getallen.json
 (async () => {
@@ -38,12 +38,14 @@
     id: 'getallen', titel: 'Getallen', na: data.na, items: data.items, n: 10,
     uitleg: 'U hoort een getal, een prijs of een tijd. Typ het in cijfers. Let op: in het Nederlands komt het laatste cijfer eerst (vijfenveertig = 45).',
     uitlegEn: 'You hear a number, a price or a time. Type it in digits. Note: Dutch says the last digit first (vijfenveertig = 45).',
+    kort: (item) => [item.t, item.goed], // voor de lijst met fouten aan het eind
     teken(doel, item, klaar) {
       const regels = [{ s: 'A', v: 1, t: item.t }];
-      const invoer = el('input', { class: 'typ', autocomplete: 'off' });
-      const af = () => { if (invoer.disabled) return; invoer.disabled = true; knop.remove();
+      const invoer = el('input', { class: 'typ', autocomplete: 'off', inputmode: 'decimal' });
+      const af = () => { if (invoer.disabled || !invoer.value.trim()) return; invoer.disabled = true; knop.remove();
         klaar(schoon(invoer.value) === schoon(item.goed), el('p', {}, el('b', {}, item.goed), ' = ', item.t)); };
-      const knop = el('button', { class: 'knop', en: 'check', onclick: af }, 'Controleer');
+      const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: af }, 'Controleer');
+      invoer.addEventListener('input', () => { knop.disabled = !invoer.value.trim(); }); // Controleer pas als er iets staat
       invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') af(); });
       doel.append(el('p', { class: 'zacht', en: item.soort === 'tijd' ? 'Type the time like 2.45' : item.soort === 'prijs' ? 'Type the price like 3,50' : 'Type the number' },
         item.soort === 'tijd' ? 'Typ de tijd, zo: 2.45' : item.soort === 'prijs' ? 'Typ de prijs, zo: 3,50' : 'Typ het getal'),

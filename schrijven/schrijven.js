@@ -32,7 +32,8 @@ window.Schrijven = (() => {
   // Daarna de uitslag helemaal in beeld, met zo weinig mogelijk schuiven: niet onder de kop bovenaan of de balk met Verder
   // onderaan (telefoon); scrollIntoView ziet die balken niet. Staat hij al helemaal in beeld, dan schuift er niets.
   // Op een aanraakscherm eerst wachten tot het toetsenbord dicht is (visualViewport wordt groter), of hoogstens 0,6 s.
-  function toonUitslag(e) {
+  // meteen: er was geen toetsenbord (tegels): niet wachten. Zo ook Schrijven.inBeeld, voor een nieuw deel van een oefening.
+  function toonUitslag(e, meteen) {
     const vv = window.visualViewport;
     let gedaan = false;
     const doe = () => {
@@ -54,41 +55,51 @@ window.Schrijven = (() => {
       else if (r.bottom > innerHeight - onder) dy = Math.min(r.bottom - innerHeight + onder + rand, r.top - boven - rand);
       if (dy) window.scrollBy({ top: dy, behavior: 'smooth' });
     };
+    if (meteen) return setTimeout(doe, 0);
     if (vv) vv.addEventListener('resize', doe);
     setTimeout(doe, matchMedia('(pointer: coarse)').matches ? 600 : 100);
   }
 
   // ---------- oefening: typ de zin (overschrijven, uit het hoofd, of verbeteren) ----------
-  // o = { toon, goed?, geheugen?, vraag? }   klaar(eersteKeerGoed)
+  // o = { toon, goed?, geheugen?, vraag?, opgelost? }   klaar(eersteKeerGoed)
+  // o.opgelost: de leerling deed deze zin al. Hij staat er af: de goede zin in het vak, groen, zonder Controleer.
+  // Controleer is pas aan als er iets in het vak staat: een lege tik (of Enter) kost geen poging.
   function typ(doel, o, klaar) {
     const goed = o.goed || o.toon;
     let pogingen = 0;
     const voorbeeld = el('div', { class: 'voorbeeld' }, App.woorden(o.toon));
     const invoer = el('input', { class: 'regel', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
     const uit = el('div');
-    const knop = el('button', { class: 'knop', en: 'check', onclick: kijk }, 'Controleer');
-    const kijkKnop = el('button', { class: 'knop licht', en: 'look again', hidden: !o.geheugen, onclick: () => { voorbeeld.classList.remove('dicht'); invoer.value = ''; setTimeout(() => voorbeeld.classList.add('dicht'), 3000); } }, 'Nog een keer kijken');
+    const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: kijk }, 'Controleer');
+    const zetKnop = () => { knop.disabled = !invoer.value.trim(); };
+    const kijkKnop = el('button', { class: 'knop licht', en: 'look again', hidden: !o.geheugen, onclick: () => { voorbeeld.classList.remove('dicht'); invoer.value = ''; zetKnop(); setTimeout(() => voorbeeld.classList.add('dicht'), 3000); } }, 'Nog een keer kijken');
     doel.append(
       el('p', { class: 'zacht', en: o.vraag ? '' : (o.geheugen ? 'Read the sentence. It disappears when you start typing. Type it from memory.' : 'Copy the sentence exactly: capital letter and full stop.') },
         o.vraag || (o.geheugen ? 'Lees de zin. De zin gaat weg als u begint. Typ de zin uit het hoofd.' : 'Schrijf de zin precies over. Let op de hoofdletter en de punt.')),
       voorbeeld, invoer, el('div', { class: 'knoppen' }, knop, kijkKnop), uit);
+    if (o.opgelost) { invoer.value = goed; return opgelost(); }
     if (o.geheugen) invoer.addEventListener('focus', () => voorbeeld.classList.add('dicht'));
+    invoer.addEventListener('input', zetKnop);
     invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') kijk(); });
+    function opgelost() {
+      invoer.disabled = true; invoer.classList.remove('fout'); invoer.classList.add('goed');
+      knop.remove(); kijkKnop.remove(); voorbeeld.classList.remove('dicht');
+      if (goed !== o.toon) { voorbeeld.textContent = goed; }
+      uit.textContent = '';
+      uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
+    }
     function kijk() {
-      if (invoer.disabled) return;
+      if (invoer.disabled || !invoer.value.trim()) return;
       uitVak(invoer); // vóór disabled: anders houdt Safari een uitgeschakeld vak met de cursor
       pogingen++;
       const r = vergelijk(invoer.value, goed);
-      uit.textContent = '';
-      invoer.classList.toggle('goed', r === 'goed');
-      invoer.classList.toggle('fout', r !== 'goed');
       if (r === 'goed') {
-        invoer.disabled = true; knop.remove(); kijkKnop.remove(); voorbeeld.classList.remove('dicht');
-        if (goed !== o.toon) { voorbeeld.textContent = goed; }
-        uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
+        opgelost();
         toonUitslag(uit.firstChild);
         klaar(pogingen === 1);
       } else {
+        invoer.classList.remove('goed'); invoer.classList.add('fout');
+        uit.textContent = '';
         uit.append(el('p', { class: 'uitslag fout', en: r === 'bijna' ? 'Almost. Check the capital letter, the full stop or the question mark.' : 'Not right yet. Look at the sentence and try again.' },
           r === 'bijna' ? '✘ Bijna goed. Kijk naar de hoofdletter, de punt of het vraagteken.' : '✘ Nog niet goed. Kijk naar de zin en probeer het nog een keer.'));
         if (pogingen >= 3) { voorbeeld.classList.remove('dicht'); voorbeeld.textContent = goed; }
@@ -99,7 +110,9 @@ window.Schrijven = (() => {
 
   // ---------- oefening: bouw de zin met tegels ----------
   // zin = "Morgen werk ik niet."   klaar(eersteKeerGoed)
-  function tegels(doel, zin, klaar, uitleg) {
+  // al: de leerling bouwde deze zin al. Hij staat er af: de tegels in de goede volgorde, zonder Controleer.
+  // Controleer is pas aan als alle tegels in de zin staan.
+  function tegels(doel, zin, klaar, uitleg, al) {
     const woorden = strak(zin).split(' ');
     let volgorde = App.schud(woorden.map((_, i) => i));
     if (woorden.length > 1 && volgorde.every((v, i) => v === i)) volgorde.reverse();
@@ -108,43 +121,51 @@ window.Schrijven = (() => {
     const boven = el('div', { class: 'tegelrij antwoord' });
     const onder = el('div', { class: 'tegelrij' });
     const uit = el('div');
-    const knop = el('button', { class: 'knop', en: 'check', onclick: kijk }, 'Controleer');
+    const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: kijk }, 'Controleer');
     const bron = volgorde.map((nr) => { const k = el('button', { class: 'woordtegel', type: 'button' }, woorden[nr]); k.addEventListener('click', () => { if (af) return; gekozen.push(nr); teken(); }); onder.append(k); return k; });
     function teken() {
       boven.textContent = '';
       gekozen.forEach((nr, plek) => { const k = el('button', { class: 'woordtegel', type: 'button' }, woorden[nr]); k.addEventListener('click', () => { if (af) return; gekozen.splice(plek, 1); teken(); }); boven.append(k); });
       bron.forEach((k, i) => k.classList.toggle('weg', gekozen.includes(volgorde[i])));
+      knop.disabled = gekozen.length < woorden.length;
+    }
+    function opgelost() {
+      af = true; knop.remove(); onder.hidden = true; // de rij eronder is nu leeg
+      uit.textContent = '';
+      uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
     }
     function kijk() {
-      if (af) return;
+      if (af || gekozen.length < woorden.length) return;
       pogingen++;
       const goed = gekozen.map((nr) => woorden[nr]).join(' ') === woorden.join(' ');
       uit.textContent = '';
       if (goed) {
-        af = true; knop.remove();
-        uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!'));
+        opgelost();
         klaar(pogingen === 1);
       } else {
         uit.append(el('p', { class: 'uitslag fout', en: 'Not right yet. Click a word in your sentence to take it away.' }, '✘ Nog niet goed. Klik op een woord in uw zin: dan gaat het weg.'));
         if (pogingen >= 3) uit.append(el('p', { class: 'zacht' }, 'De goede zin: ', el('b', {}, woorden.join(' '))));
       }
     }
-    doel.append(el('p', { class: 'zacht', en: 'Put the words in the right order. Click the words.' }, uitleg || 'Zet de woorden in de goede volgorde. Klik op de woorden.'), boven, onder, el('div', { class: 'knoppen' }, knop), uit);
+    doel.append(al ? '' : el('p', { class: 'zacht', en: 'Put the words in the right order. Click the words.' }, uitleg || 'Zet de woorden in de goede volgorde. Klik op de woorden.'), boven, onder, el('div', { class: 'knoppen' }, knop), uit);
+    if (al) { woorden.forEach((_, i) => gekozen.push(i)); teken(); opgelost(); }
   }
 
   // ---------- oefening: kies het woord in het gat ----------
-  // o = { zin: "Ik heb {geen} auto.", opties: ["geen","niet"] }
-  function gat(doel, o, klaar) {
+  // o = { zin: "Ik heb {geen} auto.", opties: ["geen","niet"] }   al: al gedaan, het goede woord staat in het gat
+  function gat(doel, o, klaar, al) {
     const [voor, woord, na] = o.zin.split(/[{}]/);
     let eerste = true;
     const plek = el('span', { class: 'gatwoord' }, ' ___ ');
     const uit = el('div');
+    const opgelost = () => { plek.textContent = woord; knoppen.forEach((k) => { k.disabled = true; }); uit.textContent = ''; uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!')); };
     const knoppen = App.schud(o.opties).map((x) => el('button', { class: 'knop licht', type: 'button', onclick: () => {
-      if (x === woord) { plek.textContent = woord; knoppen.forEach((k) => { k.disabled = true; }); uit.textContent = ''; uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!')); klaar(eerste); }
+      if (x === woord) { opgelost(); klaar(eerste); }
       else { eerste = false; uit.textContent = ''; uit.append(el('p', { class: 'uitslag fout', en: 'Not right. Choose another word.' }, '✘ Niet goed. Kies een ander woord.')); }
     } }, x));
     doel.append(el('p', { class: 'zacht', en: 'Choose the right word.' }, 'Kies het goede woord.'),
       el('div', { class: 'voorbeeld' }, App.woorden(voor), plek, App.woorden(na)), el('div', { class: 'knoppen' }, knoppen), uit);
+    if (al) opgelost();
   }
 
   // ---------- formulier ----------
@@ -162,24 +183,37 @@ window.Schrijven = (() => {
   VELD.geboortedatum = VELD.datum;
   const zinOk = (s) => /^[A-ZÀ-Ý0-9]/.test(s.trim()) && /[.!?]$/.test(s.trim()) && s.trim().split(/\s+/).length >= 3;
 
-  // f = { kop, velden: [{ label, soort, opties?, val? }] }   klaar(alles goed bij de eerste keer)
-  function formulier(doel, f, klaar, eigen) {
+  // f = { kop, velden: [{ label, soort, opties?, val? }] }   klaar(alles goed bij de eerste keer, waarden)
+  // waarden (mag weg): wat de leerling eerder goed invulde. Het formulier staat er dan af: ingevuld, groen, zonder Controleer.
+  // Controleer is pas aan als elk vak is ingevuld en bij elke keuze iets gekozen is. Vult een pagina de vakken zelf,
+  // dan stuurt zij daarna een 'input' (bubbles) zodat de knop het ziet (schrijven/formulier.html).
+  function formulier(doel, f, klaar, eigen, waarden) {
     let pogingen = 0;
     const rijen = f.velden.map((v) => {
       const hint = el('div', { class: 'hint' });
-      let lees, vak;
+      let lees, zet, vak;
       if (v.soort === 'keuze') {
         const naam = 'k' + Math.random().toString(36).slice(2);
         vak = el('div', {}, v.opties.map((o) => el('label', { style: 'display:block' }, el('input', { type: 'radio', name: naam, value: o }), ' ', o)));
         lees = () => { const c = vak.querySelector('input:checked'); return c ? c.value : ''; };
+        zet = (w) => { vak.querySelectorAll('input').forEach((i) => { i.checked = i.value === w; }); };
       } else {
         vak = el('input', { class: 'regel', autocomplete: 'off', spellcheck: 'false' });
         lees = () => vak.value.trim();
+        zet = (w) => { vak.value = w; };
       }
-      return { v, hint, lees, vak, rij: el('div', { class: 'veld' }, el('label', {}, App.woorden(v.label)), vak, hint) };
+      return { v, hint, lees, zet, vak, rij: el('div', { class: 'veld' }, el('label', {}, App.woorden(v.label)), vak, hint) };
     });
     const uit = el('div');
-    const knop = el('button', { class: 'knop', en: 'check', onclick: () => {
+    const vol = () => rijen.every((r) => r.lees());
+    const opgelost = () => {
+      knop.remove();
+      rijen.forEach((r) => { r.hint.textContent = ''; if (r.vak.classList && r.v.soort !== 'keuze') { r.vak.classList.remove('fout'); r.vak.classList.add('goed'); } r.rij.querySelectorAll('input').forEach((i) => { i.disabled = true; }); });
+      uit.textContent = '';
+      uit.append(el('p', { class: 'uitslag goed' }, '✔ Het formulier is goed ingevuld.'));
+    };
+    const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: () => {
+      if (!vol()) return;
       uitVak(...rijen.map((r) => r.vak));
       pogingen++;
       let fout = 0;
@@ -195,12 +229,17 @@ window.Schrijven = (() => {
         if (melding) fout++;
       });
       uit.textContent = '';
-      if (!fout) { knop.remove(); rijen.forEach((r) => r.rij.querySelectorAll('input').forEach((i) => { i.disabled = true; })); uit.append(el('p', { class: 'uitslag goed' }, '✔ Het formulier is goed ingevuld.')); klaar(pogingen === 1); }
+      if (!fout) { opgelost(); klaar(pogingen === 1, rijen.map((r) => r.lees())); }
       else uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`));
       toonUitslag(uit.firstChild);
     } }, 'Controleer');
-    doel.append(el('div', { class: 'taak' }, el('h3', {}, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null,
-      f.plaatjes ? el('div', { class: 'plaatjes' }, f.plaatjes.map((p) => el('span', {}, p))) : null, rijen.map((r) => r.rij)), el('div', { class: 'knoppen' }, knop), uit);
+    const taak = el('div', { class: 'taak' }, el('h3', {}, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null,
+      f.plaatjes ? el('div', { class: 'plaatjes' }, f.plaatjes.map((p) => el('span', {}, p))) : null, rijen.map((r) => r.rij));
+    const zetKnop = () => { knop.disabled = !vol(); };
+    taak.addEventListener('input', zetKnop);
+    taak.addEventListener('change', zetKnop);
+    doel.append(taak, el('div', { class: 'knoppen' }, knop), uit);
+    if (waarden) { rijen.forEach((r, i) => r.zet(waarden[i] || '')); opgelost(); }
   }
 
   // ---------- een schrijftaak (e-mail, tekst, briefje) ----------
@@ -263,32 +302,60 @@ window.Schrijven = (() => {
     return uit;
   }
 
-  // schrijfvak + knop; klaar(goed, aantalOk, aantal)
+  // Een tekstvak dat meegroeit met de tekst: zo hoog als de tekst, nooit lager dan de min-height uit de css (.schrijfvak).
+  // Zo blijft de hele e-mail te zien en schuift het vak niet zelf. Geeft groei() terug: roep die aan na een verandering van buiten.
+  function groeiVak(vak) {
+    const groei = () => {
+      if (!vak.getClientRects().length) return; // nog niet te zien (verborgen, of in een dichte <details>): dan bij focus
+      const y = window.scrollY; // 'auto' maakt het vak even klein: de pagina mag daardoor niet verspringen
+      vak.style.height = 'auto';
+      vak.style.height = (vak.scrollHeight + vak.offsetHeight - vak.clientHeight) + 'px';
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    };
+    vak.addEventListener('input', groei);
+    vak.addEventListener('focus', groei);
+    return groei;
+  }
+
+  // schrijfvak + knop; klaar(goed, eersteKeerGoed, tekst)
+  // opties: { kader, bewaard, opInvoer(tekst), voorgedrukt, nagekeken }. nagekeken: de opdracht is al af; de lijst van de controle
+  // staat er meteen (zonder klaar). Controleer is pas aan als er eigen tekst staat: meer dan de aanhef en de afsluiting van het kader.
+  // Het vak groeit mee met de tekst: de hele e-mail blijft te zien, zonder een klein vak dat zelf schuift.
   function schrijfvak(doel, t, opties, klaar) {
     const o = opties || {};
     let eerste = null;
     const vak = el('textarea', { class: 'schrijfvak', spellcheck: 'false', autocapitalize: 'sentences' });
-    if (o.kader && t.aanhef) vak.value = `${t.aanhef}\n\n\n\n${t.afsluiting}\n`;
+    const kader = o.kader && t.aanhef ? [t.aanhef, t.afsluiting].filter(Boolean).map(strak) : [];
+    if (kader.length) vak.value = `${t.aanhef}\n\n\n\n${t.afsluiting}\n`;
     if (o.bewaard) vak.value = o.bewaard;
+    const eigen = () => vak.value.split('\n').some((r) => r.trim() && !kader.includes(strak(r)));
     const lijst = el('ul', { class: 'controle' });
     const na = el('div');
-    const knop = el('button', { class: 'knop', en: 'check', onclick: () => {
-      uitVak(vak);
+    function toon() {
       const r = controleer(vak.value, t, o);
       const ok = r.filter((x) => x.ok).length;
       const punten = r.filter((x) => x.punt);
       const goed = punten.every((x) => x.ok) && ok >= r.length - 1;
-      if (eerste == null) eerste = goed;
       lijst.textContent = '';
       r.forEach((x) => lijst.append(el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam)));
       na.textContent = '';
       na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'All points are there.' : 'Look at the red lines, change your text and check again.' }, goed ? '✔ Alle punten staan erin.' : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
         el('p', { class: 'zacht klein', en: 'The computer only checks fixed rules. It does not see every mistake.' }, 'De computer kijkt alleen naar vaste regels. De computer ziet niet alle fouten.'));
+      return goed;
+    }
+    const knop = el('button', { class: 'knop', en: 'check', disabled: !eigen(), onclick: () => {
+      if (!eigen()) return;
+      uitVak(vak);
+      const goed = toon();
+      if (eerste == null) eerste = goed;
       toonUitslag(na.firstChild);
       if (klaar) klaar(goed, eerste, vak.value);
     } }, 'Controleer');
-    if (o.opInvoer) vak.addEventListener('input', () => o.opInvoer(vak.value));
+    const groei = groeiVak(vak);
+    vak.addEventListener('input', () => { knop.disabled = !eigen(); if (o.opInvoer) o.opInvoer(vak.value); });
     doel.append(vak, el('div', { class: 'knoppen' }, knop), lijst, na);
+    groei();
+    if (o.nagekeken && eigen()) toon();
     return vak;
   }
 
@@ -299,5 +366,5 @@ window.Schrijven = (() => {
     return d;
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, typ, tegels, gat, formulier, taakKaart, modelKaart, modelTekst, controleer, schrijfvak, vinklijst, kleur, VELD, los };
+  return { P, bewaar, gehaald, isOpen, naLes, json, typ, tegels, gat, formulier, taakKaart, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
 })();

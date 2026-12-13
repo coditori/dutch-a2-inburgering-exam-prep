@@ -32,6 +32,17 @@
   const actief = () => (stand.ronde ? rondeStappen(stand.ronde.nrs) : stappen);
   const plek = () => stand.ronde || stand;
   const verder = () => { plek().stap++; bewaar(); toon(); };
+  // Wat al af is, staat er af als de leerling terugkomt (Vorige, de balk, de pagina opnieuw laden). Per oefening nr:
+  //   uitslag[nr]  de oefening is af (true = de eerste keer goed: de score)
+  //   deel[nr]     een deel is al af: { g1 } de tegels of het gat vóór "Typ de zin" (g1 = de eerste keer goed),
+  //                { bouw } het aantal gebouwde zinnen van een schrijfopdracht, { waarden } het goed ingevulde formulier
+  // In een ronde van "Oefen de foute" staan ze in stand.ronde: daar beginnen ze leeg, dus de oefening begint opnieuw.
+  // Een lesstand van vóór stand.deel heeft geen deel: dan telt alleen uitslag.
+  const uitslagen = () => (stand.ronde ? stand.ronde.uitslag : stand.uitslag);
+  const deelVan = (nr) => (plek().deel || {})[nr] || {};
+  const zetDeel = (nr, x) => { const p = plek(); p.deel = p.deel || {}; p.deel[nr] = Object.assign({}, p.deel[nr], x); bewaar(); };
+  // "Opnieuw" bij een oefening die af is: dezelfde oefening nog een keer, leeg. De score blijft zoals hij is (metVerder telt alleen de eerste keer).
+  const opnieuwKnop = () => el('button', { class: 'knop licht', en: 'again', onclick: () => toon(true) }, App.teken('opnieuw'), 'Opnieuw');
 
   // de balk is klikbaar: terug naar elke stap waar u al was (stand.max)
   const balk = () => {
@@ -42,7 +53,7 @@
   // het teken "Begin opnieuw" in de balk: een schone poging vanaf de eerste oefening. Al iets gedaan? Dan eerst één vraag.
   // De bewaarde uitslag van de les (Schrijven.P) blijft zoals hij is; de nieuwe poging telt pas bij het eindscherm.
   async function opnieuw() {
-    const iets = Object.keys(stand.uitslag || {}).length || Object.values(stand.tekst || {}).some((t) => String(t || '').trim()) || stand.ronde;
+    const iets = Object.keys(stand.uitslag || {}).length || Object.keys(stand.deel || {}).length || Object.values(stand.tekst || {}).some((t) => String(t || '').trim()) || stand.ronde;
     if (iets && !(await App.bevestig({ titel: 'Opnieuw beginnen?', titelEn: 'start over', tekst: 'Uw antwoorden in deze les gaan weg. Uw beste score blijft.',
       en: 'Your answers in this lesson are removed. Your best score stays.', ja: 'Opnieuw', jaEn: 'start over' }))) return;
     App.tel('les.opnieuw');
@@ -77,31 +88,37 @@
     pagina.append(knopVerder(false));
   }
 
-  function toonOefening(s) {
+  // fris: via "Opnieuw": de oefening leeg, ook als hij al af is
+  function toonOefening(s, fris) {
     kopje(s);
-    const o = s.o;
-    const m = metVerder(s.nr);
+    const o = s.o, nr = s.nr;
+    const m = metVerder(nr);
     const rij = m.rij;
     const af = (goed) => { m.af(goed); App.goed(rij.firstChild); }; // af komt na elk goed antwoord: melding en vanzelf verder, ook na een fout. goed = de eerste keer goed (de score)
+    const telt = () => uitslagen()[nr] == null; // nog niet af: wat de leerling doet, wordt bewaard
+    const deel = fris ? {} : deelVan(nr);
+    let al = !fris && !telt(); // al af: alles staat er opgelost
+    if (al && s.soort === 'formulier' && !deel.waarden) al = false; // af in een oude stand, zonder de waarden: een leeg formulier (Verder is aan)
     const vak = el('div');
     pagina.append(vak);
     if (o.uitleg) vak.append(el('p', { en: o.en || '' }, el('b', {}, App.woorden(o.uitleg, nieuw))));
-    if (s.soort === 'typ') Schrijven.typ(vak, o, af);
-    else if (s.soort === 'gat') {
-      Schrijven.gat(vak, o, (g1) => {
-        if (o.typ === false) return af(g1);
-        const tweede = el('div', { style: 'margin-top:18px' });
-        vak.append(tweede);
-        Schrijven.typ(tweede, { toon: o.zin.replace(/[{}]/g, ''), vraag: 'Typ nu de hele zin.' }, (g2) => af(g1 && g2));
-      });
-    } else if (s.soort === 'tegels') {
-      Schrijven.tegels(vak, o.zin, (g1) => {
-        if (o.typ === false) return af(g1);
-        const tweede = el('div', { style: 'margin-top:18px' });
-        vak.append(tweede);
-        Schrijven.typ(tweede, { toon: o.zin, geheugen: true }, (g2) => af(g1 && g2));
-      });
-    } else if (s.soort === 'formulier') Schrijven.formulier(vak, o, af);
+    if (s.soort === 'typ') Schrijven.typ(vak, Object.assign({}, o, { opgelost: al }), af);
+    else if (s.soort === 'gat' || s.soort === 'tegels') {
+      // twee delen: eerst het gat of de tegels, dan de hele zin typen (o.typ === false: alleen het eerste deel)
+      const tweede = (g1, nu) => {
+        if (o.typ === false) { if (nu) af(g1); return; }
+        const d = el('div', { style: 'margin-top:18px' });
+        vak.append(d);
+        Schrijven.typ(d, s.soort === 'gat' ? { toon: o.zin.replace(/[{}]/g, ''), vraag: 'Typ nu de hele zin.', opgelost: al } : { toon: o.zin, geheugen: true, opgelost: al }, (g2) => af(g1 && g2));
+        if (nu) Schrijven.inBeeld(d); // het nieuwe deel in beeld, onder de vaste balk met Verder
+      };
+      const eerste = al || deel.g1 != null; // het eerste deel is al af
+      const na1 = (g1) => { if (telt() && o.typ !== false) zetDeel(nr, { g1 }); tweede(g1, true); };
+      if (s.soort === 'gat') Schrijven.gat(vak, o, na1, eerste);
+      else Schrijven.tegels(vak, o.zin, na1, null, eerste);
+      if (eerste) tweede(al || deel.g1, false);
+    } else if (s.soort === 'formulier') Schrijven.formulier(vak, o, (goed, waarden) => { if (telt()) zetDeel(nr, { waarden }); af(goed); }, null, al ? deel.waarden : null);
+    if (al) rij.append(opnieuwKnop());
     pagina.append(rij);
   }
 
@@ -112,33 +129,49 @@
       el('p', { class: 'zacht', en: 'Each point in the task has the same colour as its sentence in the answer.' }, 'Elk punt van de opdracht heeft dezelfde kleur als de zin in het antwoord.'),
       Schrijven.taakKaart(t, { kleur: true }), Schrijven.modelKaart(t, true), knopVerder(false));
   }
-  function toonBouw(s) {
+  // Bouw: de zinnen van het voorbeeld één voor één met tegels. Een gebouwde zin blijft staan, de volgende komt eronder.
+  function toonBouw(s, fris) {
     kopje(s);
-    const t = s.o.taak;
+    const t = s.o.taak, n = t.punten.length;
     pagina.append(el('h2', { en: 'build the sentences of the model answer' }, 'Bouw'), Schrijven.taakKaart(t, { kleur: true }));
+    // al gebouwd: deel.bouw, of alles als de opdracht al af is (ook in een oude stand zonder deel). Opnieuw (fris): leeg, Verder blijft aan.
+    const al = fris ? 0 : stand.uitslag[s.nr] != null ? n : Math.min(n, deelVan(s.nr).bouw || 0);
     const vak = el('div');
-    const rij = knopVerder(true);
+    const rij = knopVerder(!fris && al < n);
     pagina.append(vak, rij);
-    let k = 0;
-    const volgende = () => {
-      vak.textContent = '';
-      if (k >= t.punten.length) { vak.append(el('p', { class: 'uitslag goed', en: 'All sentences are done.' }, '✔ Alle zinnen zijn klaar.')); rij.firstChild.disabled = false; return; }
-      vak.append(el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `Zin ${k + 1}`)));
-      const d = el('div'); vak.append(d);
-      Schrijven.tegels(d, t.punten[k].model, () => { k++; setTimeout(volgende, 700); });
+    const zin = (k, gedaan) => {
+      const d = el('div', { class: 'bouwzin' }, el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `Zin ${k + 1}`)));
+      vak.append(d);
+      Schrijven.tegels(d, t.punten[k].model, () => { if (!fris) zetDeel(s.nr, { bouw: Math.max(k + 1, deelVan(s.nr).bouw || 0) }); setTimeout(() => volgende(k + 1, true), 700); }, null, gedaan);
+      return d;
     };
-    volgende();
+    const volgende = (k, nu) => {
+      if (!vak.isConnected) return; // de leerling ging al verder
+      if (k >= n) {
+        const klaar = el('p', { class: 'uitslag goed', en: 'All sentences are done.' }, '✔ Alle zinnen zijn klaar.');
+        vak.append(klaar);
+        rij.firstChild.disabled = false;
+        if (!nu && !fris) rij.append(opnieuwKnop());
+        if (nu) Schrijven.inBeeld(klaar);
+        return;
+      }
+      const d = zin(k, false);
+      if (nu) Schrijven.inBeeld(d);
+    };
+    for (let k = 0; k < al; k++) zin(k, true);
+    volgende(al, false);
   }
   function toonSchrijf(s) {
     kopje(s);
     const t = s.o.taak;
     const { rij, af } = metVerder(s.nr);
-    const model = el('div', { hidden: true }, el('p', { class: 'zacht', en: 'A model answer. Yours may be different.' }, 'Een voorbeeld. Uw antwoord mag anders zijn.'), Schrijven.modelKaart(t, true));
+    const al = uitslagen()[s.nr] != null; // al af: het voorbeeld en de controle van uw tekst staan er meteen
+    const model = el('div', { hidden: !al }, el('p', { class: 'zacht', en: 'A model answer. Yours may be different.' }, 'Een voorbeeld. Uw antwoord mag anders zijn.'), Schrijven.modelKaart(t, true));
     pagina.append(el('h2', { en: 'now write your own answer' }, 'Schrijf'), Schrijven.taakKaart(t, { kleur: true }));
     const vak = el('div');
     pagina.append(vak);
-    Schrijven.schrijfvak(vak, t, { kader: s.o.kader, bewaard: stand.tekst[s.nr], opInvoer: (v) => { stand.tekst[s.nr] = v; bewaar(); } }, (goed) => { if (goed) { af(true); model.hidden = false; } }); // verbeteren mag: de oefening telt als goed als de controle goed is zonder het voorbeeld
-    pagina.append(el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'show the model answer (this exercise then counts as not right)', onclick: () => { model.hidden = false; af(false); } }, 'Toon het voorbeeld')), model, rij);
+    Schrijven.schrijfvak(vak, t, { kader: s.o.kader, bewaard: stand.tekst[s.nr], nagekeken: al, opInvoer: (v) => { stand.tekst[s.nr] = v; bewaar(); } }, (goed) => { if (goed) { af(true); model.hidden = false; } }); // verbeteren mag: de oefening telt als goed als de controle goed is zonder het voorbeeld
+    pagina.append(al ? '' : el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'show the model answer (this exercise then counts as not right)', onclick: (e) => { model.hidden = false; e.currentTarget.parentNode.remove(); af(false); } }, 'Toon het voorbeeld')), model, rij);
   }
   function toonPapier(s) {
     kopje(s);
@@ -186,7 +219,7 @@
     const rest = fout();
     const oefen = () => { // een nieuwe ronde met wat nog fout is; een schrijfopdracht begint leeg
       App.tel('les.fouten', ok ? 'gehaald' : 'niet');
-      stand.ronde = { nrs: rest, uitslag: {}, stap: 0, max: 0 };
+      stand.ronde = { nrs: rest, uitslag: {}, deel: {}, stap: 0, max: 0 };
       rest.forEach((nr) => { if (les.oefeningen[nr].soort === 'opdracht') delete stand.tekst[nr]; });
       bewaar(); toon();
     };
@@ -202,7 +235,7 @@
         el('a', { class: 'knop licht', href: 'index.html', onclick: weg }, 'Overzicht'))));
   }
 
-  function toon() {
+  function toon(fris) {
     App.sluitPop();
     pagina.textContent = '';
     const lijst = actief(), p = plek();
@@ -216,12 +249,12 @@
     const s = lijst[p.stap];
     if (s.soort === 'begin') toonBegin();
     else if (s.soort === 'voorbeeld') toonVoorbeeld(s);
-    else if (s.soort === 'bouw') toonBouw(s);
+    else if (s.soort === 'bouw') toonBouw(s, fris === true);
     else if (s.soort === 'schrijf') toonSchrijf(s);
     else if (s.soort === 'papier') toonPapier(s);
     else if (s.soort === 'set') toonSet(s);
     else if (s.soort === 'klaar') toonKlaar();
-    else toonOefening(s);
+    else toonOefening(s, fris === true);
     window.scrollTo(0, 0);
   }
   // een les met alleen een set (S23, S24): geen eindscherm, de toets schrijft de uitslag

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=da3b945d">
-<script src="shared/thema.js?v=da3b945d"></script>
+<link rel="stylesheet" href="shared/app.css?v=7f0ff4ff">
+<script src="shared/thema.js?v=7f0ff4ff"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -93,7 +93,7 @@
   <h2 data-en="your progress" id="voortgang">Uw voortgang</h2>
   <p class="zacht klein uitleg" data-en="Progress is saved in this browser, on this computer, for this address only. Another browser or another address (for example 127.0.0.1 instead of localhost) starts empty.">De voortgang staat in deze browser, op deze computer, alleen voor dit adres. Een andere browser of een ander adres (bijvoorbeeld 127.0.0.1 en niet localhost) begint leeg.</p>
   <div class="kaart">
-    <table class="ladder" id="stand"></table>
+    <table class="ladder voortgang" id="stand"></table>
     <div class="knoppen">
       <button class="knop licht" id="bewaar" data-en="save progress to a file">Bewaar in een bestand</button>
       <label class="knop licht" data-en="load progress from a file">Lees uit een bestand<input type="file" id="lees" accept="application/json" hidden></label>
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=da3b945d"></script>
-<script src="shared/srs.js?v=da3b945d"></script>
-<script src="shared/audio.js?v=da3b945d"></script>
-<script src="shared/app.js?v=da3b945d"></script>
+<script src="shared/woorden.js?v=7f0ff4ff"></script>
+<script src="shared/srs.js?v=7f0ff4ff"></script>
+<script src="shared/audio.js?v=7f0ff4ff"></script>
+<script src="shared/app.js?v=7f0ff4ff"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -225,7 +225,7 @@
         el('td', { style: 'text-align:right' }, opnieuw(x, naam, naam))));
     }
     const s = SRS.tel(), bekend = App.tredeStand().reduce((n, x) => n + x.bekend, 0);
-    t.append(el('tr', {}, el('th', { en: 'word cards' }, 'Herhalen'), el('td', {}, `${s.totaal} kaarten`, el('br'), el('span', { class: 'zacht klein' }, `${bekend} woorden gekend`)),
+    t.append(el('tr', {}, el('th', { en: 'word cards' }, 'Herhalen'), el('td', {}, `${s.totaal} ${s.totaal === 1 ? 'kaart' : 'kaarten'}`, el('br'), el('span', { class: 'zacht klein' }, `${bekend} ${bekend === 1 ? 'woord' : 'woorden'} gekend`)),
       el('td', { style: 'text-align:right' }, opnieuw('herhalen', 'Herhalen', 'the word cards'))));
   }
   stand();

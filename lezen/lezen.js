@@ -54,8 +54,8 @@ window.Lezen = (() => {
     return vak;
   }
 
-  // de zin met het antwoord laten oplichten
-  function markeer(doel, bewijs) {
+  // de zin met het antwoord laten oplichten. stil: niet naar de zin scrollen (de les toont dan de uitslag met inBeeld)
+  function markeer(doel, bewijs, stil) {
     doel.querySelectorAll('.zin.hl').forEach((z) => z.classList.remove('hl'));
     if (!bewijs) return;
     let raak = [...doel.querySelectorAll('.zin')].filter((z) => z.dataset.ruw.includes(bewijs));
@@ -64,7 +64,39 @@ window.Lezen = (() => {
       if (p) raak = [...p.querySelectorAll('.zin')];
     }
     raak.forEach((z) => z.classList.add('hl'));
-    if (raak[0]) raak[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (raak[0] && !stil) raak[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // Na een antwoord: de uitslag en de knop Verder in beeld (op een telefoon stonden ze onder het scherm).
+  // Telt de kop bovenaan en een vaste knoppenbalk onderaan mee, net als toonUitslag in schrijven/schrijven.js.
+  // ook (mag weg): iets erboven dat er liefst ook op staat (de gele zin), als het samen op het scherm past; anders wint e.
+  // Staat er een toetsenbord open (een getal getypt), dan eerst wachten tot het weg is.
+  function inBeeld(e, ook) {
+    const vv = window.visualViewport;
+    let gedaan = false;
+    const doe = () => {
+      if (gedaan) return;
+      gedaan = true;
+      if (vv) vv.removeEventListener('resize', doe);
+      if (!e || !e.isConnected) return;
+      let boven = 0, onder = 0;
+      for (const x of document.querySelectorAll('body > *, body > header > *, #pagina > .knoppen')) {
+        const pos = getComputedStyle(x).position;
+        if ((pos !== 'fixed' && pos !== 'sticky') || x.contains(e)) continue;
+        const b = x.getBoundingClientRect();
+        if (!b.height || b.height > innerHeight / 3) continue;
+        if (b.top <= 4) boven = Math.max(boven, b.bottom); else if (b.bottom >= innerHeight - 4) onder = Math.max(onder, innerHeight - b.top);
+      }
+      const rand = 12, top = boven + rand, bodem = innerHeight - onder - rand;
+      const r = e.getBoundingClientRect();
+      let a = r.top;
+      if (ook && ook.isConnected) { const t = ook.getBoundingClientRect().top; if (r.bottom - t <= bodem - top) a = Math.min(a, t); }
+      let dy = r.bottom > bodem ? r.bottom - bodem : 0; // omlaag tot de onderkant (de knop) in beeld is
+      if (a - dy < top) dy = a - top; // maar de bovenkant (Niet goed, of de gele zin) blijft onder de kop
+      if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: 'smooth' });
+    };
+    const toetsenbord = vv && matchMedia('(pointer: coarse)').matches && vv.height < innerHeight - 120;
+    if (toetsenbord) { vv.addEventListener('resize', doe); setTimeout(doe, 600); } else setTimeout(doe, 30);
   }
 
   // ---------- vraag ----------
@@ -106,42 +138,65 @@ window.Lezen = (() => {
   }
 
 
-  // ---------- trainers: een ronde van n vragen ----------
-  // opties: { id, titel, na, items, n, teken(doel, item, klaar(goed)) }
-  function ronde(o) {
+  // ---------- trainers: een ronde van n vragen (ook de trainers van Luisteren, via Luister.ronde) ----------
+  // opties: { id, titel, na, items, n, uitleg, uitlegEn, groen, kort(item), teken(doel, item, klaar(goed, uitleg, kort)) }
+  //   groen: het goede antwoord wordt groen (knoppen); dan zegt "Niet goed" dat er ook bij
+  //   klaar(goed, uitleg, kort): uitleg = waarom (onder de uitslag), kort = [vraag, goed antwoord] voor de lijst met fouten aan het eind
+  //   kort(item) (mag weg): hetzelfde, als teken het niet aan klaar meegeeft
+  // eigen (mag weg): { P, bewaar, naLes, stop } van een ander examen (Luisteren bewaart in zijn eigen voortgang en stopt het geluid)
+  function ronde(o, eigen) {
     const { el } = App;
+    const x = Object.assign({ P, bewaar, naLes, stop: () => {} }, eigen);
     App.kop(o.titel, '../index.html');
     const doel = document.getElementById('pagina');
-    if (!naLes(o.na)) { doel.append(el('p', { class: 'kaart' }, `Deze trainer gaat open na les ${o.na}.`)); return; }
-    let rij, goed, nr;
-    const begin = () => { rij = App.schud(o.items).slice(0, o.n); goed = 0; nr = 0; volgende(); };
+    if (!x.naLes(o.na)) { doel.append(el('p', { class: 'kaart', en: 'This trainer opens after that lesson.' }, `Deze trainer gaat open na les ${o.na}.`)); return; }
+    let rij, goed, nr, fouten;
+    const begin = () => { rij = App.schud(o.items).slice(0, o.n); goed = 0; nr = 0; fouten = []; volgende(); };
     function volgende() {
+      x.stop();
       doel.textContent = '';
       if (nr >= rij.length) {
-        const oud = P.trainers[o.id] || { beste: 0, keer: 0 };
-        P.trainers[o.id] = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
+        const oud = x.P.trainers[o.id] || { beste: 0, keer: 0 };
+        x.P.trainers[o.id] = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
         App.tel('trainer.klaar');
-        bewaar();
+        x.bewaar();
+        // de fouten van deze ronde met het goede antwoord: zo ziet u wat u nog moet leren
+        const lijst = fouten.length ? el('div', { class: 'foutlijst gehaald', style: 'text-align:start' },
+          el('p', { class: 'klein', en: 'These were wrong. The right answer is green.' }, 'Deze waren fout. Het goede antwoord is groen.'),
+          fouten.map(([v, a]) => el('p', { style: 'margin:12px 0 0' }, el('span', {}, v), el('br'), el('b', { style: 'color:var(--goed)' }, '✔ ', a)))) : null;
         doel.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`),
-          el('p', { class: 'zacht' }, `Beste score: ${P.trainers[o.id].beste} / ${rij.length}`),
+          el('p', { class: 'zacht', en: 'best score' }, `Beste score: ${x.P.trainers[o.id].beste} / ${rij.length}`),
+          lijst,
           el('div', { class: 'knoppen', style: 'justify-content:center' },
-            el('button', { class: 'knop', en: 'again', onclick: begin }, 'Nog een keer'), el('a', { class: 'knop licht', href: '../index.html' }, 'Naar de lessen'))));
+            el('button', { class: 'knop', en: 'again', onclick: begin }, 'Nog een keer'), el('a', { class: 'knop licht', href: '../index.html', en: 'to the lessons' }, 'Naar de lessen'))));
+        window.scrollTo(0, 0);
         return;
       }
       doel.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`));
       const vak = el('div');
       doel.append(vak);
-      o.teken(vak, rij[nr], (ok, uitleg) => {
-        if (ok) goed++;
+      let af = false;
+      const item = rij[nr];
+      o.teken(vak, item, (ok, uitleg, kort) => {
+        if (af) return;
+        af = true;
+        const mis = ok ? null : kort || (o.kort && o.kort(item));
+        if (ok) goed++; else if (mis) fouten.push(mis);
         nr++;
         const knop = el('button', { class: 'knop', en: 'next', onclick: volgende }, 'Verder');
-        vak.append(el('p', { class: 'uitslag ' + (ok ? 'goed' : 'fout'), en: ok ? 'right' : 'not right' }, ok ? '✔ Goed!' : '✘ Niet goed.'), uitleg || '', el('div', { class: 'knoppen' }, knop));
+        const uitslag = ok ? el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!')
+          : o.groen ? el('p', { class: 'uitslag fout', en: 'Not right. The right answer is green.' }, '✘ Niet goed. Het goede antwoord is groen.')
+            : el('p', { class: 'uitslag fout', en: 'not right' }, '✘ Niet goed.');
+        const blok = el('div', {}, uitslag, uitleg || '', el('div', { class: 'knoppen' }, knop));
+        vak.append(blok);
+        inBeeld(blok);
         if (ok) App.goed(knop);
       });
+      window.scrollTo(0, 0);
     }
     doel.append(el('div', { class: 'kaart' }, el('p', { en: o.uitlegEn }, o.uitleg),
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: begin }, 'Start'))));
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'start', onclick: begin }, 'Start'))));
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, tekst, markeer, vraag, ronde, LETTERS };
+  return { P, bewaar, gehaald, isOpen, naLes, json, tekst, markeer, inBeeld, vraag, ronde, LETTERS };
 })();

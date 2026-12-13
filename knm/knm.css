@@ -33,3 +33,17 @@
 .knm-stam .v { font-weight: 650; }
 .knm-antwoorden { display: flex; flex-direction: column; justify-content: center; }
 .knm-antwoorden .vraag { margin: 0; }
+/* het einde van Weetjes herhalen en van een trainer: wat fout was, met het goede antwoord */
+.gemist { text-align: start; margin-top: 14px; }
+.gemist-item { background: var(--vlak2); border-radius: 14px; padding: 10px 14px; margin: 8px 0; overflow-wrap: anywhere; }
+.gemist-item p { margin: 4px 0; }
+.gemist-item .goed-antwoord { color: var(--goed); font-weight: 600; }
+.midden .gemist-item .vertaal-rij { justify-content: flex-start; } .midden .gemist-item [data-hulp] { text-align: start; }
+/* de uitslag van stap b en d: hoeveel u al wist, en de knop naar Weetjes herhalen */
+.komt-terug { margin-top: 12px; }
+.komt-terug .knop { margin-top: 4px; }
+/* bronnen.html: elke rij van BRONNEN.md als een blok, het feit en daaronder de bron; lange adressen breken af */
+.bronnen { overflow-wrap: anywhere; }
+.bronnen .bron { padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.bronnen .bron p { margin: 2px 0; }
+.bronnen ul { padding-inline-start: 20px; }

@@ -64,20 +64,38 @@ window.Woordspel = (() => {
   // welke soort vraag: geen punt = A, één punt = B (zonder geluid C), gekend = C
   const soort = (nr, st = App.woordStand()) => { const p = App.punten(nr, st); return p === 0 ? 'A' : p === 1 && !zitting.stil ? 'B' : 'C'; };
 
+  // ---------- plaatjes ----------
+  // Een plaatje is één emoji, een paar ('📅🎉' het weekend), of een eigen tekening ('[[keuken]]', App.el).
+  // stukken: de losse delen, zo gelijk gemaakt dat wat op elkaar lijkt hetzelfde deel is: zonder huidskleur, een beroep als man of
+  // vrouw (👨‍⚕️ 👩‍⚕️) als één, en emoji die bijna hetzelfde zijn (📆 🗓️ 📅, 🍏 🍎). Twee plaatjes met een gelijk deel lijken op elkaar.
+  const LIJKT = { '🍏': '🍎', '🌞': '☀', '🏡': '🏠', '🗓': '📅', '📆': '📅' };
+  const SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter() : null;
+  const TEKENING = /\[\[[a-z-]+\]\]/g;
+  function delen(beeld) { // '📅🎉' -> ['📅', '🎉'];  '[[tafel]]🪑' -> ['[[tafel]]', '🪑']
+    const s = String(beeld || ''), rest = s.replace(TEKENING, '');
+    return [...(s.match(TEKENING) || []), ...(SEG ? [...SEG.segment(rest)].map((x) => x.segment) : Array.from(rest))].filter((x) => x.replace(/[\u200D\uFE0F]/g, '').trim());
+  }
+  const stukken = (beeld) => delen(beeld).map((d) => {
+    const x = d.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, '').replace(/^[\u{1F468}\u{1F469}\u{1F9D1}]\u200D/u, '\u{1F9D1}\u200D');
+    return LIJKT[x] || x;
+  });
+  // hoe groot: een plaatje van twee of meer delen krijgt een klasse, zodat het in zijn vak past (shared/app.css: .paar, .veel)
+  const beeldMaat = (beeld) => { const n = delen(beeld).length; return n >= 3 ? ' veel' : n === 2 ? ' paar' : ''; };
+
   // ---------- de vraag ----------
   // 3 foute antwoorden: van dezelfde trede, eerst hetzelfde thema. Nooit hetzelfde plaatje of dezelfde betekenis als het goede
-  // antwoord (anders zijn er twee goed).
-  // plaatjes die te veel op elkaar lijken om samen als antwoord te staan (🍎 het fruit en 🍏 de appel): als één plaatje tellen
-  const LIJKT = { '🍏': '🍎', '🌞': '☀️', '🏡': '🏠', '🗓️': '📅', '📆': '📅' };
-  const sleutel = (w) => String(w).replace(/🍏|🌞|🏡|🗓️|📆/gu, (m) => LIJKT[m]);
-  function fouten(nr, waarde) {
-    const r = WL[nr], uit = [], gezien = new Set([sleutel(waarde(nr))]);
+  // antwoord (anders zijn er twee goed), en geen plaatje dat erop lijkt: geen gelijk deel (📆 naast 📅🎉). Bij een vraag met
+  // plaatjes lijken ook de foute niet op elkaar.
+  function fouten(nr, waarde, metBeeld) {
+    const r = WL[nr], uit = [], gezien = new Set([String(waarde(nr))]);
+    const goedBeeld = new Set(stukken(r[4])), opScherm = new Set(goedBeeld);
     const kand = (f) => App.schud(WL.map((_, n) => n).filter((n) => n !== nr && App.opLadder(WL[n]) && f(WL[n])));
     for (const n of [...kand((x) => x[0] === r[0] && x[3] === r[3]), ...kand((x) => x[0] === r[0] && x[3] !== r[3]), ...kand((x) => x[0] !== r[0])]) {
       if (uit.length === 3) break;
-      const w = waarde(n);
-      if (!w || gezien.has(sleutel(w)) || WL[n][2] === r[2] || (r[4] && WL[n][4] && sleutel(WL[n][4]) === sleutel(r[4]))) continue;
-      gezien.add(sleutel(w)); uit.push(n);
+      const w = waarde(n), b = stukken(WL[n][4]);
+      if (!w || gezien.has(String(w)) || WL[n][2] === r[2] || b.some((x) => goedBeeld.has(x)) || (metBeeld && b.some((x) => opScherm.has(x)))) continue;
+      gezien.add(String(w)); uit.push(n);
+      if (metBeeld) b.forEach((x) => opScherm.add(x));
     }
     return uit;
   }
@@ -119,7 +137,7 @@ window.Woordspel = (() => {
     const r = WL[nr];
     return el('div', { class: 'spel-antwoord' },
       el('div', { class: 'kaart-antwoord' },
-        r[4] ? el('div', { class: 'beeld', 'aria-hidden': 'true' }, r[4]) : null,
+        r[4] ? el('div', { class: 'beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null,
         el('div', {}, el('b', {}, r[1], ' ', luister(r[1])), el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }))),
       r[6] ? el('p', { class: 'kaart-zin' }, el('span', {}, r[6]), ' ', luister(r[6], 'luister naar de zin')) : null);
   }
@@ -130,13 +148,15 @@ window.Woordspel = (() => {
   function vraag(nr, o) {
     const r = WL[nr], gat = o.soort === 'D' ? zinGat(r) : null, s = o.soort === 'D' && !gat ? 'C' : o.soort, metBeeld = (s === 'A' || s === 'B') && !!r[4];
     const waarde = s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : (n) => WL[n][2];
-    const opties = App.schud([nr, ...fouten(nr, waarde)]);
+    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld)]);
+    // een lang woord past niet in een halve breedte (praktijkondersteuner): dan staan de antwoorden onder elkaar, zonder afbreken
+    const lang = (s === 'C' || s === 'D') && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));
     zitting.gevraagd.set(nr, zitting.teller++);
     const doos = el('div', { class: 'spel-vraag' });
     let uitkomst = null;
     const melding = el('div', { class: 'spel-melding', 'aria-live': 'polite' });
     const verder = el('button', { type: 'button', class: 'knop', hidden: true, en: 'next', onclick: () => o.klaar(uitkomst) }, 'Verder');
-    const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' : ''), onclick: () => kies(n) },
+    const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' + beeldMaat(WL[n][4]) : ''), onclick: () => kies(n) },
       s === 'C' || s === 'D' ? el('span', {}, waarde(n)) : metBeeld ? WL[n][4] : el('span', { hulp: WL[n][2] })));
     const weetNiet = el('button', { type: 'button', class: 'knop tekst', en: 'I do not know', onclick: () => kies(null) }, 'Ik weet het niet');
     function kies(n) {
@@ -179,10 +199,10 @@ window.Woordspel = (() => {
         el('p', { class: 'zacht', en: 'Which word goes in the gap?' }, 'Welk woord past in het gat?'));
     }
     if (s === 'C') {
-      doos.append(el('div', { class: 'spel-woord' }, r[4] ? el('span', { class: 'spel-beeld', 'aria-hidden': 'true' }, r[4]) : null, el('span', { class: 'spel-betekenis', hulp: r[2] })),
+      doos.append(el('div', { class: 'spel-woord' }, r[4] ? el('span', { class: 'spel-beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null, el('span', { class: 'spel-betekenis', hulp: r[2] })),
         el('p', { class: 'zacht', en: 'Which word is it?' }, 'Welk woord is het?'));
     }
-    doos.append(el('div', { class: 'opties' + (metBeeld ? ' beelden' : '') }, knoppen), weetNiet, melding, el('div', { class: 'knoppen' }, verder));
+    doos.append(el('div', { class: 'opties' + (metBeeld ? ' beelden' : '') + (lang ? ' lang' : '') }, knoppen), weetNiet, melding, el('div', { class: 'knoppen' }, verder));
     return doos;
   }
 
@@ -294,5 +314,5 @@ window.Woordspel = (() => {
     document.querySelectorAll('.les-spel').forEach((v) => v.tekenOpnieuw && v.tekenOpnieuw());
   });
 
-  return { inBeeld, kies, kiesGekend, kiesCheck, soort, spel, vraag, chip, chips, stipjes, stipjesVan, lesSpel, legenda, balk, venster, antwoordKaart, zitting, vormen, zinGat };
+  return { inBeeld, kies, kiesGekend, kiesCheck, soort, spel, vraag, chip, chips, stipjes, stipjesVan, lesSpel, legenda, balk, venster, antwoordKaart, zitting, vormen, zinGat, stukken, beeldMaat };
 })();

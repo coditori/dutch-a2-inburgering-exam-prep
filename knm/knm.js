@@ -5,9 +5,12 @@ window.KNM = (() => {
   const P = Object.assign({ lessen: {}, toets: {}, trainers: {}, open: false }, App.lees('knm', {}));
   const bewaar = () => App.schrijf('knm', P);
   const gehaald = (id) => { const r = P.lessen[id]; return !!r && r.beste / r.totaal >= 0.8; };
+  // beste/totaal: de beste keer. Het totaal kan veranderen (vragen erbij; stap d telt nu alleen de situaties):
+  // dan blijft de beste keer de keer met het hoogste deel goed, met zijn eigen totaal. Zo komt er nooit "20 / 5" te staan.
   const sla = (id, goed, totaal) => {
     const oud = P.lessen[id] || { beste: 0, keer: 0 };
-    P.lessen[id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
+    const nieuw = !oud.totaal || goed / totaal >= oud.beste / oud.totaal;
+    P.lessen[id] = { score: goed, beste: nieuw ? goed : oud.beste, totaal: nieuw ? totaal : oud.totaal, keer: (oud.keer || 0) + 1, datum: new Date().toISOString().slice(0, 10) };
     bewaar();
   };
   // alle stappen op volgorde: thema 1 a, b, c, thema 2 a, ...
@@ -96,7 +99,23 @@ window.KNM = (() => {
     },
     aanDeBeurt() { const k = this.alle(), t = SRS.vandaag(); return Object.keys(k).filter((id) => k[id].due <= t); },
     bekend() { const k = this.alle(); return Object.keys(k).filter((id) => k[id].box >= SRS.BEKEND).length; },
+    // wanneer de volgende weetjes terugkomen: { dag, n }, dag 0 = vandaag (aan de beurt), 1 = morgen ...; n = zoveel op die dag. Geen kaarten: null.
+    volgende() {
+      const k = this.alle(), t = SRS.vandaag();
+      const over = Object.values(k).map((c) => Math.max(0, ((c && c.due) || 0) - t));
+      if (!over.length) return null;
+      const dag = Math.min(...over);
+      return { dag, n: over.filter((d) => d === dag).length };
+    },
+  };
+  const wanneer = (dag) => (dag <= 0 ? 'vandaag' : dag === 1 ? 'morgen' : `over ${dag} dagen`);
+  // De knop naar Weetjes herhalen, er altijd als er weetjes zijn (ook op de eerste dag): "Weetjes herhalen: 4" als er vandaag 4 aan de
+  // beurt zijn, anders wanneer de volgende komen ("Weetjes herhalen: morgen"). href = knm/herhaal.html vanaf deze pagina.
+  const herhaalKnop = (href, klasse) => {
+    const v = Kaarten.volgende();
+    if (!v) return null;
+    return App.el('a', { class: klasse || 'knop licht', href, en: v.dag ? 'review facts: none due today' : 'review facts' }, `Weetjes herhalen: ${v.dag ? wanneer(v.dag) : v.n}`);
   };
 
-  return { STAPPEN, P, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten, OUD_KAARTEN };
+  return { STAPPEN, P, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten, OUD_KAARTEN, wanneer, herhaalKnop };
 })();

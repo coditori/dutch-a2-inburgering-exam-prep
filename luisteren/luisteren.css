@@ -16,7 +16,11 @@
 .transcript .w.nu { background: var(--geel); color: var(--tekst); }
 input.dictee { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
 input.typ { font: inherit; font-size: 1.4rem; width: 9em; max-width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
-.dw { padding: 0 3px; border-radius: 3px; } .dw.goed { background: var(--goed-zacht); } .dw.fout { background: var(--fout-zacht); text-decoration: line-through; }
+/* de uitslag van het dictee (Luister.dicteeRegel): goede woorden groen; bij een fout woord wat u typte doorgestreept, dan het goede woord geel */
+.dictee-uit { line-height: 2; }
+.dw { padding: 0 3px; border-radius: 3px; } .dw.goed { background: var(--goed-zacht); } .dw.fout { padding: 0; }
+.dw.fout s { color: var(--fout); text-decoration-thickness: 2px; }
+.dw.fout b { background: var(--geel); color: var(--tekst); padding: 0 4px; border-radius: 3px; }
 .fragment-beeld { font-size: 3rem; text-align: center; border-radius: var(--rond); }
 .speelt { outline: 3px solid #f08c00; outline-offset: 3px; border-radius: 10px; }
 /* de foto bij een fragment (zoals de video of de foto bij DUO) */

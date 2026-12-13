@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: kaart-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="../knm.css?v=da3b945d">
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="../knm.css?v=7f0ff4ff">
 <style>
 /* alleen de kaart-trainer: de plekken (een ruit), de stippen en namen op de kaart met namen, het paar na een hoofdstad */
 .kaartvak .plek { fill: #7a4b1f; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
@@ -30,13 +30,13 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../../shared/woordspel.js?v=da3b945d"></script>
-<script src="../../lezen/lezen.js?v=da3b945d"></script>
-<script src="../knm.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../../shared/woordspel.js?v=7f0ff4ff"></script>
+<script src="../../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="../knm.js?v=7f0ff4ff"></script>
 <script>
 // Kaart-trainer: klik op de provincie, de stad, de plek of het buurland, of op de hoofdstad van een provincie. Inhoud: kaart.json
 // De vragen komen uit de zinnen in "vraagzinnen" van kaart.json; tools/tts_trainers.py maakt ze op dezelfde manier (de opname hoort bij de tekst).
@@ -112,7 +112,7 @@
     if (nr >= rij.length) {
       const oud = KNM.P.trainers.kaart || { beste: 0, keer: 0 };
       KNM.P.trainers.kaart = { beste: Math.max(oud.beste, goed), totaal: rij.length, keer: oud.keer + 1 }; KNM.bewaar(); App.tel('trainer.klaar');
-      pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`), el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', onclick: start }, 'Nog een keer'), el('button', { class: 'knop licht', onclick: leer }, 'Kaart met namen'), el('a', { class: 'knop licht', href: '../index.html' }, 'Naar de thema\'s'))));
+      pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`), el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', en: 'again', onclick: start }, 'Nog een keer'), el('button', { class: 'knop licht', en: 'map with names', onclick: leer }, 'Kaart met namen'), el('a', { class: 'knop licht', href: '../index.html', en: 'overview' }, 'Overzicht'))));
       return;
     }
     const q = rij[nr];
@@ -151,7 +151,7 @@
     Spraak.stop();
     pagina.textContent = '';
     pagina.append(el('p', { class: 'zacht', en: 'Simple drawing, not a precise map. Learn the 12 provinces with their capitals, the big cities and the neighbours.' }, 'Dit is een eenvoudige tekening, geen precieze kaart. Leer de 12 provincies met hun hoofdsteden, de grote steden en de buurlanden.'),
-      el('div', { class: 'kaartvak namenkaart' }, tekenKaart('provincie', true).svg), el('div', { class: 'knoppen' }, el('button', { class: 'knop', onclick: start }, 'Start de trainer')));
+      el('div', { class: 'kaartvak namenkaart' }, tekenKaart('provincie', true).svg), el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'start', onclick: start }, 'Start de trainer')));
   }
   leer();
 })();

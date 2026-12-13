@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=da3b945d">
-<script src="../../shared/thema.js?v=da3b945d"></script>
-<link rel="stylesheet" href="../knm.css?v=da3b945d">
+<link rel="stylesheet" href="../../shared/app.css?v=7f0ff4ff">
+<script src="../../shared/thema.js?v=7f0ff4ff"></script>
+<link rel="stylesheet" href="../knm.css?v=7f0ff4ff">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,15 +22,16 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=da3b945d"></script>
-<script src="../../shared/srs.js?v=da3b945d"></script>
-<script src="../../shared/audio.js?v=da3b945d"></script>
-<script src="../../shared/app.js?v=da3b945d"></script>
-<script src="../../lezen/lezen.js?v=da3b945d"></script>
-<script src="../knm.js?v=da3b945d"></script>
+<script src="../../shared/woorden.js?v=7f0ff4ff"></script>
+<script src="../../shared/srs.js?v=7f0ff4ff"></script>
+<script src="../../shared/audio.js?v=7f0ff4ff"></script>
+<script src="../../shared/app.js?v=7f0ff4ff"></script>
+<script src="../../lezen/lezen.js?v=7f0ff4ff"></script>
+<script src="../knm.js?v=7f0ff4ff"></script>
 <script>
 // KNM-toets zoals het echte examen: 40 vragen per thema, 45 minuten, drie antwoorden, uitslag aan het einde.
-// toets.html?t=A laadt A.json. Antwoorden en klok blijven bewaard als de pagina opnieuw laadt.
+// toets.html?t=A laadt A.json. Antwoorden en klok blijven bewaard als de pagina opnieuw laadt, per toets (App.toetsStand):
+// wie B begint, houdt een halve A. Na het inleveren blijft de uitslag met de antwoorden staan tot u deze toets opnieuw begint.
 (async () => {
   const { el } = App;
   const MINUTEN = 45;
@@ -42,7 +43,6 @@
   const kop = App.kop(`KNM: ${toets.titel}`, '../index.html');
   App.volumeKnop(kop); // het volume rechtsboven, zoals bij DUO
   Spraak.map('../audio/'); // de opnamen van de vragen staan in knm/audio/
-  // de klok staat achter een knop, zoals bij DUO: klik op de klok om de tijd te zien
   let klok = null;
   const stopKlok = () => { if (klok) klok.stop(); klok = null; };
   const vragen = toets.vragen;
@@ -50,14 +50,14 @@
   const schermen = [];
   vragen.forEach((v, i) => { if (i === 0 || vragen[i - 1].thema !== v.thema) schermen.push({ intro: v.thema }); schermen.push({ nr: i }); });
 
-  let stand = App.lees('knm-toets-bezig', null);
-  if (!stand || stand.id !== id) stand = null;
+  const opslag = App.toetsStand('knm', id);
+  let stand = opslag.lees();
   // de toets is veranderd sinds de leerling hem begon (een andere versie, of bewaard door de site van vóór de versies):
   // de oude antwoorden passen niet meer bij de vragen, dus opnieuw beginnen. Nog niet ingeleverd: met een korte melding.
   // Al ingeleverd: zonder melding, want de uitslag staat al bij de eerdere cijfers (KNM.P.toets).
   let veranderd = false;
-  if (stand && stand.versie !== toets.versie) { veranderd = !stand.klaar; stand = null; App.schrijf('knm-toets-bezig', null); }
-  const bewaar = () => App.schrijf('knm-toets-bezig', stand);
+  if (stand && stand.versie !== toets.versie) { veranderd = !stand.klaar; stand = null; opslag.bewaar(null); } // alleen deze toets eruit
+  const bewaar = () => opslag.bewaar(stand);
 
   function welkom() {
     document.body.classList.remove('geen-woorden');
@@ -96,7 +96,7 @@
       el('button', { class: 'knop', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
       el('span', {}, s.intro ? '' : el('b', {}, `${s.nr + 1} / ${vragen.length} `), App.overzichtKnop(overzicht), s.intro ? null : [' ', App.vlagKnop(stand.vlag, s.nr, bewaar, { map: 'knm', toets: id, v: vragen[s.nr].v, sit: vragen[s.nr].sit || '' })]),
       stand.nu < schermen.length - 1 ? el('button', { class: 'knop', onclick: () => ga(stand.nu + 1) }, 'Volgende') : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
-    if (s.intro) { vak.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:1.15rem' }, `De volgende vragen gaan over het thema '${THEMA[s.intro] || s.intro}'.`), el('p', { class: 'zacht' }, "Klik op 'Volgende'."))); return; }
+    if (s.intro) { vak.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:1.15rem' }, `De volgende vragen gaan over het thema '${THEMA[s.intro] || s.intro}'.`), el('p', { class: 'zacht', en: 'Go on with Volgende (next).' }, "Ga verder met 'Volgende'."))); return; }
     const v = vragen[s.nr];
     // zoals het KNM-examen van DUO: links de foto, de knop om te luisteren en de vraag; rechts de drie antwoorden
     const vraagDoel = el('div');
@@ -125,10 +125,11 @@
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart' },
       el('h2', { style: 'margin-top:0', en: 'overview' }, 'Overzicht'),
-      el('p', {}, open ? `U hebt ${open} ${open === 1 ? 'vraag' : 'vragen'} nog niet beantwoord.` : 'U hebt alle vragen beantwoord.'),
+      el('p', { en: open === 1 ? 'One question has no answer yet.' : open ? 'This many questions have no answer yet.' : 'You have answered all questions.' },
+        open ? `U hebt ${open} ${open === 1 ? 'vraag' : 'vragen'} nog niet beantwoord.` : 'U hebt alle vragen beantwoord.'),
       Object.keys(stand.vlag).length ? el('p', { class: 'zacht klein', en: 'a dot = a question you marked' }, 'Een stip: een vraag die u markeerde.') : null,
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: (stand.antwoorden[i] != null ? 'af' : '') + (stand.vlag[i] ? ' vlag' : ''), onclick: () => ga(schermVan(i)) }, String(i + 1)))),
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', onclick: teken }, 'Terug naar de vraag'),
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'back to the question', onclick: teken }, 'Terug naar de vraag'),
         el('button', { class: 'knop', en: 'hand in: you cannot change answers after this', onclick: inleveren }, 'Inleveren')))));
   }
   function inleveren() {
@@ -143,26 +144,34 @@
     if (stand.gemarkeerd.length) App.MijnVragen.zetVeel('knm', id, stand.gemarkeerd.map((i) => [i, vragen[i].v, vragen[i].sit || '']));
     KNM.bewaar(); bewaar(); uitslag(); App.vier(App.cijferDeel('knm', stand.score, vragen.length));
   }
-  function uitslag(kijk) {
+  function uitslag() {
     document.body.classList.remove('geen-woorden');
-    stopKlok();
+    stopKlok(); Spraak.stop();
+    const n = vragen.length;
+    const staat = (i) => (stand.antwoorden[i] == null ? 'open' : stand.antwoorden[i] === 0 ? 'goed' : 'fout');
+    // een nummer gekozen: het thema, de foto, de vraag met het goede antwoord, en waarom
+    const r = App.uitslagRaster(n, staat, (i, vak, kijkKop) => {
+      const v = vragen[i], doel = el('div');
+      kijkKop.append(App.bewaarVraagKnop('knm', id, i, v.v, v.sit || ''));
+      vak.append(el('p', { class: 'zacht klein kijk-thema' }, THEMA[v.thema] || v.thema), el('div', { class: 'kplaat' }, App.foto(v.foto, v.beeld || '🇳🇱')), doel,
+        v.w ? el('div', { class: 'waarom' }, el('b', {}, 'Waarom? '), App.woorden(v.w)) : null);
+      Lezen.vraag(doel, v, { volgorde: stand.volgorde[i], gekozen: stand.antwoorden[i], toonGoed: true });
+    });
+    const min = Math.floor(stand.sec / 60);
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart' },
-      ...App.cijferBlok(stand.score, vragen.length, null, { map: 'knm', beantwoord: vragen.filter((_, i) => stand.antwoorden[i] != null).length,
-        eerder: (KNM.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('knm', r.score, r.totaal || vragen.length)) }),
+      ...App.cijferBlok(stand.score, n, null, { map: 'knm', eerder: (KNM.P.toets[id] || []).slice(0, -1).map((x) => App.cijferDeel('knm', x.score, x.totaal || n)) }),
       perThema(),
       App.bewaarVragenRij('knm', id, vragen.map((v, i) => [i, v.v, v.sit || '']).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
-      el('p', { class: 'midden zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} ${Math.floor(stand.sec / 60) === 1 ? 'minuut' : 'minuten'}. Klik op een nummer: u ziet de vraag, het goede antwoord en waarom.`),
-      el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: (stand.antwoorden[i] === 0 ? 'goed' : 'fout') + (kijk === i ? ' nu' : ''), onclick: () => uitslag(i) }, String(i + 1)))),
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('knm-toets-bezig', null); welkom(); } }, 'Nog een keer'), el('a', { class: 'knop', href: '../index.html' }, 'Naar de thema\'s')))));
-    if (kijk != null) {
-      const v = vragen[kijk]; const doel = el('div');
-      pagina.append(el('div', { class: 'toetsvak', style: 'padding-bottom:20px' }, el('div', { class: 'kaart' }, el('div', { class: 'kijk-kop' }, el('p', { class: 'zacht klein' }, `Vraag ${kijk + 1}, ${THEMA[v.thema] || v.thema}` + (stand.antwoorden[kijk] == null ? ', niet beantwoord' : '')), App.bewaarVraagKnop('knm', id, kijk, v.v, v.sit || '')), el('div', { class: 'kplaat' }, App.foto(v.foto, v.beeld || '🇳🇱')), doel,
-        el('div', { class: 'waarom' }, el('b', {}, 'Waarom? '), App.woorden(v.w || '')))));
-      Lezen.vraag(doel, v, { volgorde: stand.volgorde[kijk], gekozen: stand.antwoorden[kijk], toonGoed: true });
-    }
+      el('div', { class: 'kop-rij uitslag-kop' }, el('h3', { en: 'your answers' }, 'Uw antwoorden'),
+        el('span', { class: 'feit', title: 'uw tijd', en: 'time you used' }, App.teken('klok'), `${min} min`)),
+      el('p', { class: 'zacht klein', en: 'Tap a number: you see the question, the right answer and why.' }, 'Tik op een nummer: u ziet de vraag, het goede antwoord en waarom.'),
+      r.raster, r.legenda, r.vak,
+      // opnieuw: eerst het begin; de uitslag blijft bewaard tot u op Start tikt
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'again', onclick: welkom }, 'Nog een keer'), el('a', { class: 'knop', href: '../index.html' }, 'Naar de thema\'s')))));
+    window.scrollTo(0, 0);
   }
-  // per thema: hoeveel goed. Het zwakste thema krijgt een knop naar de weetjes van dat thema.
+  // per thema: hoeveel goed. Het zwakste thema (de meeste punten kwijt, App.perSoort) krijgt een knop naar de weetjes van dat thema.
   function perThema() {
     const MAP = { gezondheid: '1-gezondheid', wonen: '2-wonen', werk: '3-werk', onderwijs: '4-onderwijs', instanties: '5-instanties', omgang: '6-omgangsvormen', staat: '7-staatsinrichting', geschiedenis: '8-geschiedenis' };
     const rijen = {};
