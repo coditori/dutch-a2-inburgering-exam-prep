@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.41.11';
+  const VERSIE = '1.41.12';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -52,7 +52,12 @@ window.App = (() => {
   // De lessen hebben alleen Engels; shared/fa.js heeft bij elke Engelse tekst de Perzische. Geen Perzisch gevonden? Dan blijft het Engels staan.
   const hulptaal = () => (ruw('hulptaal', 'en') === 'fa' ? 'fa' : 'en');
   if (hulptaal() === 'fa') document.write('<script src="' + WORTEL + 'shared/fa.js?v=' + VERSIE + '"><\/script>'); // geladen vóór de scripts van de pagina
-  const fa = (en) => (hulptaal() === 'fa' && window.FA && typeof en === 'string' && window.FA[en]) || '';
+  // Nederlands in het Perzisch ("در مطب huisarts", "praktijkondersteuner (پرستار مطب)"): elk stuk Latijnse tekst staat los
+  // (⁦ ... ⁩), zodat de woorden, haakjes en punten eromheen op hun plek blijven in een regel van rechts naar links.
+  // Een punt of haakje direct na het woord hoort bij de Perzische zin en blijft er dus buiten.
+  const LATIJN = /[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9]*(?:['’./-][A-Za-zÀ-ÿ0-9]+)*(?: [A-Za-zÀ-ÿ0-9]+(?:['’./-][A-Za-zÀ-ÿ0-9]+)*)*/g;
+  const losLatijn = (f) => (f ? f.replace(LATIJN, (m) => '⁦' + m + '⁩') : f);
+  const fa = (en) => losLatijn((hulptaal() === 'fa' && window.FA && typeof en === 'string' && window.FA[en]) || '');
   const hulp = (en) => fa(en) || en || '';
   const zetHulp = (e, en) => { if (en) e.dataset.en = en; else delete e.dataset.en; const f = fa(en); if (f) e.dataset.fa = f; else delete e.dataset.fa; };
   const zetTekstHulp = (e) => { const f = fa(e.dataset.hulp); e.textContent = f || e.dataset.hulp; e.dir = f ? 'rtl' : 'ltr'; }; // richting vast: rtl bij Perzisch
@@ -552,6 +557,7 @@ window.App = (() => {
     verder10: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5v4.5h-4.5"/><text x="11.6" y="15.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none">10</text>',
     raster: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     opnieuw: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5v4.5h4.5"/>', // een les opnieuw beginnen (de balk met stappen van Schrijven)
+    tekst: '<path d="M3 7V5h11v2"/><path d="M8.5 5v14"/><path d="M6.5 19h4"/><path d="M14 12v-1.5h7V12"/><path d="M17.5 10.5V19"/><path d="M16 19h3"/>', // de grootte van de tekst (het menu in de kop)
   };
   function teken(naam) { // vaste tekst uit TEKENS, geen invoer van buiten
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -576,6 +582,17 @@ window.App = (() => {
     const s = (window.TEKST_SCHAAL || {})[t] || 1;
     schrijf('tekst', s === 1 ? 'gewoon' : t);
     if (s === 1) document.documentElement.style.removeProperty('--schaal'); else document.documentElement.style.setProperty('--schaal', s);
+  }
+  // Vier knoppen "Aa", van klein naar groot: een tik maakt alle tekst meteen zo groot. Op het blad van de eerste keer (vraagHulp)
+  // en in het menu in de kop, zodat wie slecht ziet het vindt zonder te lezen (de pagina Instellingen heeft dezelfde keuze).
+  const TEKST_KNOP = [['klein', 'Klein', .8], ['gewoon', 'Gewoon', 1], ['groot', 'Groot', 1.25], ['extra', 'Extra groot', 1.5]];
+  function tekstKeuze() {
+    const groep = el('div', { class: 'tekst-keuze', role: 'radiogroup', 'aria-label': 'grootte van de tekst' });
+    const zet = () => groep.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.t === tekst())));
+    groep.append(...TEKST_KNOP.map(([t, naam, maat]) => el('button', { type: 'button', role: 'radio', 'data-t': t, 'aria-label': 'Tekst: ' + naam, title: naam,
+      onclick: stil(() => { zetTekst(t); zet(); }) }, el('span', { 'aria-hidden': 'true', style: `font-size:${maat}em` }, 'Aa'))));
+    zet();
+    return groep;
   }
   // ---------- het menu achter de knop Profiel in de kop: profiel, instellingen en het thema ----------
   // Eén knop in plaats van drie: zo staan er in de kop alleen nog Delen (in een les), deze knop en de hulptaal.
@@ -624,7 +641,9 @@ window.App = (() => {
         telefoon() && document.querySelector('.kop .deel') && !document.body.classList.contains('met-nav')
           ? el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); deel(); } }, regel('Deel deze pagina', 'deel', 'share this page')) : null,
         el('button', { type: 'button', role: 'menuitem', onclick: () => { sluitKopMenu(); const t = isDonker() ? 'licht' : 'donker'; tel('thema.kies', t); zetThema(t); } },
-          isDonker() ? regel('Licht thema', 'zon', 'light theme') : regel('Donker thema', 'maan', 'dark theme')));
+          isDonker() ? regel('Licht thema', 'zon', 'light theme') : regel('Donker thema', 'maan', 'dark theme')),
+        // de grootte van de tekst: het menu blijft open, zodat u ziet hoe groot het wordt en nog een keer kunt kiezen
+        el('div', { class: 'menu-tekst', onclick: (e) => e.stopPropagation() }, teken('tekst'), el('span', { en: 'text size' }, 'Tekst'), tekstKeuze()));
       toonMenu(kopMenu, k, sluitKopMenu);
     } }, teken('mens'));
     document.addEventListener('click', sluitKopMenu);
@@ -664,7 +683,7 @@ window.App = (() => {
     b.toggle('en', hulpAan()); b.toggle('fa', hulptaal() === 'fa');
     document.querySelectorAll('[data-en]').forEach((e) => zetHulp(e, e.dataset.en));
     document.querySelectorAll('[data-hulp]').forEach(zetTekstHulp);
-    if (taalKnopEl) taalKnopEl.textContent = hulptaal() === 'fa' ? 'FA' : 'EN';
+    zetTaalKnop();
     document.dispatchEvent(new CustomEvent('hulptaal'));
   }
   // k = 'uit' | 'en' | 'fa'. Perzisch laadt eerst shared/fa.js (als dat nog niet gebeurd is).
@@ -693,10 +712,22 @@ window.App = (() => {
         el('button', { type: 'button', class: 'knop', lang: 'en', onclick: () => klaar('en') }, 'English'),
         el('button', { type: 'button', class: 'knop', lang: 'fa', onclick: () => klaar('fa') }, 'فارسی'),
         el('button', { type: 'button', class: 'knop licht', onclick: () => klaar('uit') }, 'Geen hulp')),
-      el('p', { class: 'klein zacht' }, 'Later veranderen: de knop EN bovenaan.', el('br'), el('span', { lang: 'en' }, 'Change it later: the EN button at the top.')));
+      // grotere letters: vier keer "Aa", meteen te zien, zonder te lezen. Het blad blijft staan tot u een taal kiest.
+      tekstKeuze(),
+      el('p', { class: 'klein zacht hulpvraag-later' }, el('span', {}, 'Later veranderen: de knop EN bovenaan.'), el('span', { lang: 'en' }, 'Change it later: the EN button at the top.'),
+        el('span', { lang: 'fa', dir: 'rtl' }, 'بعداً با دکمه EN در بالا عوضش کنید.')));
     document.body.append(kaart);
   }
   const sluitTaalMenu = () => { if (taalMenu) { weg(taalMenu); taalMenu = null; } };
+  // de knop in de kop: EN of FA. Hulp uit (Geen hulp): dezelfde letters, grijs en doorgestreept (shared/app.css, .taal.uit)
+  function zetTaalKnop() {
+    if (!taalKnopEl) return;
+    const aan = hulpAan();
+    taalKnopEl.textContent = hulptaal() === 'fa' ? 'FA' : 'EN';
+    taalKnopEl.classList.toggle('uit', !aan);
+    taalKnopEl.setAttribute('aria-label', 'taal van de hulp: ' + (!aan ? 'uit' : hulptaal() === 'fa' ? 'Perzisch' : 'Engels') + '. Kies uit, Engels of Perzisch.');
+    taalKnopEl.title = aan ? 'taal van de hulp' : 'hulp staat uit';
+  }
   function taalKnop() {
     taalKnopEl = el('button', { class: 'rond taal', title: 'taal van de hulp', 'aria-label': 'taal van de hulp: uit, Engels of Perzisch', 'aria-haspopup': 'menu', onclick: (e) => {
       e.stopPropagation();
@@ -714,9 +745,13 @@ window.App = (() => {
   // ---------- melding "Goed antwoord!" ----------
   // actie (mag weg) = { naam, en, doe } of { naam, en, href }: een knop in de melding, zoals "Ongedaan maken". De melding blijft dan langer staan.
   //   boven: true = op een telefoon bovenaan (een woord bewaren: de melding ligt dan niet over Verder of over het blad van het woord)
+  // Waar: zonder knop staat de melding op een telefoon bovenaan, over de kop (shared/app.css): niet over de knop Verder of de speler
+  // onderaan, en niet over de vraag. Is er een venster open (het woordspel), dan in dat venster: anders ligt het venster eroverheen.
   let toastEl = null, toastTik = 0;
   function toast(tekst, en, actie, ms) {
-    if (!toastEl) { toastEl = el('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(toastEl); }
+    if (!toastEl) toastEl = el('div', { id: 'toast', role: 'status', 'aria-live': 'polite' });
+    const plek = document.querySelector('dialog[open]') || document.body;
+    if (toastEl.parentNode !== plek) plek.append(toastEl);
     const weg = () => toastEl.classList.remove('aan');
     toastEl.textContent = '';
     const t = el('span', {}, tekst);
@@ -950,7 +985,7 @@ window.App = (() => {
   // de naam van de vlag (title en aria-label), met de hulp erachter als de hulp aan staat: de knop heeft alleen een teken
   const zetMeldNaam = () => {
     if (!meldKnopEl) return;
-    const n = MELD_KNOP.nl + (hulpAan() ? ` (${hulp(MELD_KNOP.en)})` : '');
+    const n = MELD_KNOP.nl + (hulpAan() ? ` (\u2068${hulp(MELD_KNOP.en)}\u2069)` : ''); // \u2068 \u2069: het Perzisch los van de haakjes
     meldKnopEl.title = n; meldKnopEl.setAttribute('aria-label', n);
   };
   document.addEventListener('hulptaal', zetMeldNaam);
@@ -1497,7 +1532,10 @@ window.App = (() => {
     for (const d of delen || []) { const m = medaille(d); if (m) tel[m]++; }
     const n = metDagen ? Dagen.reeks() : 0, LETTER = ['M', 'D', 'W', 'D', 'V', 'Z', 'Z'];
     return el('div', { class: 'moed' },
-      metDagen ? el('div', { class: 'moed-week', dir: 'ltr', role: 'img', 'aria-label': `deze week oefende u op ${Dagen.week().filter((x) => x.aan).length} dagen` },
+      // een klein kopje boven de rondjes: M D W D V Z Z zijn de dagen van deze week, een vinkje = een dag waarop u oefende.
+      // De hulp (EN / FA) zegt het helemaal; zonder hulp is "Deze week" genoeg.
+      metDagen ? el('span', { class: 'moed-kop', 'aria-hidden': 'true', en: 'this week, Monday to Sunday: a tick on each day you practise' }, 'Deze week') : null,
+      metDagen ? el('div', { class: 'moed-week', dir: 'ltr', role: 'img', 'aria-label': `deze week, maandag tot en met zondag: u oefende op ${Dagen.week().filter((x) => x.aan).length} dagen` },
         Dagen.week().map((x, i) => el('span', { class: 'moed-dag' + (x.aan ? ' aan' : '') + (x.vandaag ? ' vandaag' : '') + (x.straks ? ' straks' : '') }, el('i', {}, x.aan ? '✓' : ''), LETTER[i])),
         n ? el('b', { class: 'moed-reeks', en: 'days in a row' }, `🔥 ${n} ${n === 1 ? 'dag' : 'dagen op rij'}`) : null) : null,
       tel.goud + tel.zilver + tel.brons ? el('div', { class: 'moed-medailles', dir: 'ltr', 'aria-label': `uw medailles: ${tel.goud} goud, ${tel.zilver} zilver, ${tel.brons} brons` },
@@ -2224,5 +2262,5 @@ window.App = (() => {
   }
 
   return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

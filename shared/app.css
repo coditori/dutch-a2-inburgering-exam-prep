@@ -116,10 +116,12 @@ body.en .knop[data-en] { flex-direction: column; gap: 0; line-height: 1.25; padd
 body.en .knop[data-en]::after { content: "(" attr(data-en) ")"; font-size: .8em; overflow-wrap: normal; word-break: normal; max-width: 100%; }
 [data-en]::after { overflow-wrap: normal; }
 /* hulptaal Perzisch (instellingen of de knop EN / FA): net als het Engels tussen haakjes achter het Nederlands.
-   De tekens \2068 en \2069 houden het Perzisch bij elkaar, zodat de haakjes goed blijven staan in een regel van links naar rechts.
-   Zonder Perzische tekst (geen data-fa) blijft het Engels staan. */
-body.en.fa [data-fa]::after { content: " (\2068" attr(data-fa) "\2069)"; font-size: .95em; } /* het Perzische schrift is kleiner */
-body.en.fa .knop[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
+   Het Perzisch met zijn haakjes is een eigen blokje van rechts naar links (inline-block, direction: rtl). Zo staan de haakjes goed,
+   ook als het Perzisch zelf haakjes heeft (اینبورخرینگ) en ook als het over twee regels gaat: dan begint het rechts en gaat het
+   als één geheel naar de volgende regel, in plaats van half achter het Nederlands. Zonder Perzische tekst (geen data-fa) blijft het Engels staan. */
+body.en.fa [data-fa]::after { content: "(" attr(data-fa) ")"; display: inline-block; max-width: 100%; direction: rtl; unicode-bidi: isolate; margin-left: .3em; text-indent: 0; font-size: .95em; } /* het Perzische schrift is kleiner */
+body.en.fa .knop[data-fa]::after { content: "(" attr(data-fa) ")"; }
+body.en.fa :is(.knop, .rond, .klok, .keuze span)[data-fa]::after { margin-left: 0; } /* een knop met de hulp eronder, in het midden */
 [data-hulp][dir=rtl] { text-align: right; } .wkaart [data-hulp], .weetje [data-hulp], .midden [data-hulp] { text-align: center; }
 bdi[data-hulp] { text-align: inherit; }
 
@@ -925,9 +927,10 @@ a.mw-bron { color: var(--accent); }
   .knoppen > .knop { flex: 1 1 max-content; }
   /* blauw vak: het rondje staat rechtsboven, de tekst en de knoppen gebruiken de hele breedte */
   .held-rij { display: block; position: relative; }
-  .held-rij > .ring { position: absolute; top: -4px; right: -4px; width: 72px; height: 72px; }
+  /* het rondje groeit mee met de grootte van de tekst (--schaal): anders past "klaar" met de hulp eronder er niet in */
+  .held-rij > .ring { position: absolute; top: -4px; right: -4px; width: calc(72px * var(--schaal, 1)); height: calc(72px * var(--schaal, 1)); }
   .held-rij > .ring b { font-size: 1.05rem; } .held-rij > .ring span { font-size: .58rem; }
-  .held-rij:has(> .ring) h2, .held-rij:has(> .ring) .oogje + h2 + p { padding-right: 76px; }
+  .held-rij:has(> .ring) h2, .held-rij:has(> .ring) .oogje + h2 + p { padding-right: calc(76px * var(--schaal, 1)); }
   #vandaag .knoppen { gap: 8px; }
   #vandaag .knoppen > .knop { flex: 1 1 100%; }
   #vandaag .knoppen > .knop.licht { flex: 1 1 0; min-width: 0; padding-inline: 10px; font-size: .9rem; line-height: 1.25; }
@@ -1296,7 +1299,9 @@ body:has(.voet) #toast { bottom: calc(var(--voet, 76px) + 12px); }
 @media (max-width: 600px) {
   /* "Weet u het zeker?": een blad van onder, twee even brede knoppen */
   dialog.vraagvenster { margin: auto 0 0; width: 100%; max-width: 100%; max-height: 85vh; border-radius: 24px 24px 0 0;
-    padding: 22px max(20px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); animation: blad-op .26s cubic-bezier(.2, .8, .2, 1) both; }
+    padding: 22px max(20px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); animation: blad-op .26s cubic-bezier(.2, .8, .2, 1) backwards; }
+  /* backwards, niet both: na het opschuiven heeft het blad geen transform meer. Anders was het blad de plek van de melding
+     "Goed antwoord!" (#toast staat in het open venster, App.toast) en viel die buiten beeld. */
   dialog.vraagvenster h3 { font-size: 1.2rem; font-weight: 600; }
   dialog.vraagvenster .knoppen { flex-wrap: nowrap; margin-top: 20px; }
   dialog.vraagvenster .knoppen .knop { flex: 1 1 0; min-height: 50px; }
@@ -1451,3 +1456,71 @@ dialog.meldvenster .knoppen .knop { min-height: 48px; }
 .les-spel:empty { display: none; }
 .les-spel-af .icoon { color: var(--goed); width: 22px; height: 22px; }
 .les-ladder { display: block; margin-top: 4px; color: var(--accent); }
+
+/* ---------- voor wie slecht ziet of nog geen Nederlands leest (persona's, december 2026) ---------- */
+/* de grootte van de tekst als vier keer "Aa", van klein naar groot (App.tekstKeuze): op het blad van de eerste keer en in het menu */
+.tekst-keuze { display: flex; gap: 6px; }
+.tekst-keuze > button { flex: 1 1 0; min-width: 44px; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 6px; border: 1px solid var(--lijn); border-radius: 14px; background: var(--vlak); color: var(--tekst); font: inherit; font-weight: 700; line-height: 1; cursor: pointer; transition: background .15s, border-color .15s; }
+.tekst-keuze > button[aria-checked="true"] { background: var(--accent-zacht); color: var(--op-accent-zacht); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover) { .tekst-keuze > button:hover { border-color: var(--omtrek); } }
+.hulpvraag .tekst-keuze { margin: 0 0 10px; }
+.hulpvraag-later { display: flex; flex-direction: column; }
+.hulpvraag-later span[dir=rtl] { align-self: flex-start; }
+/* in het menu van de kop: "Tekst" en de vier knoppen op één regel. Een tik laat het menu open. */
+.menu-tekst { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 8px 4px 2px 14px; border-top: 1px solid var(--lijn); }
+.taalmenu.blad .menu-tekst { padding-left: 16px; }
+.menu-tekst > span { flex: 1 1 auto; min-width: 0; }
+.menu-tekst .tekst-keuze { flex: none; }
+.taalmenu .tekst-keuze > button, .taalmenu.blad .tekst-keuze > button { flex: none; min-width: 48px; min-height: 48px; padding: 0 6px; border-radius: 12px; text-align: center; font-size: 1rem; }
+.taalmenu .tekst-keuze > button[aria-checked="true"] { background: var(--accent-zacht); }
+
+/* de knop EN / FA in de kop als de hulp uit staat (Geen hulp): grijs en doorgestreept, zodat niemand denkt dat het Engels aan staat */
+.kop .rond.taal.uit { color: var(--zacht); }
+.kop .rond.taal.uit::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: currentColor; transform: rotate(-32deg); pointer-events: none; }
+
+/* goed of fout niet alleen in kleur: een vinkje of een kruisje rechtsboven op het gekozen en op het goede antwoord.
+   Voor alle antwoorden met de klasse optie: lessen, trainers, het woordspel, plaatjes en tekst. \FE0E: als teken, niet als emoji. */
+.optie { position: relative; }
+.optie.goed::before, .optie.fout::before { content: "\2714\FE0E"; position: absolute; top: -7px; right: -7px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border: 2px solid var(--vlak); border-radius: 50%; background: var(--goed); color: var(--vlak); font-size: .8rem; font-weight: 800; font-style: normal; line-height: 1; letter-spacing: 0; pointer-events: none; }
+.optie.fout::before { content: "\2718\FE0E"; background: var(--fout); }
+
+/* "Goed antwoord!" op een telefoon: bovenaan, over de kop. Onderaan lag hij over de knop Verder (die daar vast staat) en over de
+   speler van Luisteren. Een melding met een knop (Ongedaan maken, Bekijk) heeft eigen regels (#toast.met-knop, .boven). */
+@media (max-width: 600px) {
+  #toast:not(.met-knop), body.met-nav #toast:not(.met-knop), body:has(.voet) #toast:not(.met-knop) { top: calc(8px + env(safe-area-inset-top)); bottom: auto; padding: 7px 20px; line-height: 1.35; }
+  #toast:not(.met-knop):not(.aan) { transform: translate(-50%, -12px); } /* komt van boven; aan: #toast.aan */
+}
+
+/* De drie getallen op de startpagina. Grote tekst op een smalle telefoon: drie vakjes naast elkaar passen dan niet meer
+   ("oefenexamens" stak uit zijn vak). Dan staan ze onder elkaar, elk op één regel: het getal en de tekst, groot genoeg om te lezen.
+   De grens is in rem: hoe groter de tekst (--schaal), hoe eerder de vakjes onder elkaar gaan. */
+.cijfers { container: cijfers / inline-size; }
+@container cijfers (max-width: 19.5rem) {
+  .cijfers > * { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 10px 16px; }
+  .cijfers > * b { flex: none; }
+  .cijfers > * span { flex: 1 1 8em; font-size: .9rem; }
+}
+/* een woordkaart (stap 1 van een les): een lang woord (de servicekosten) blijft met grote tekst binnen de kaart; de letters worden
+   dan iets kleiner, naar de breedte van de kaart (cqi). Een kort woord houdt zijn grootte. */
+.wkaart { container-type: inline-size; }
+@media (max-width: 560px) { .wkaart .nl { font-size: min(1rem, 11.5cqi); } }
+@media (max-width: 380px) {
+  .wkaart { padding-inline: 8px; }
+  .wkaart .nl { font-size: min(.94rem, 11.5cqi); }
+}
+
+/* de week op de startpagina: een klein kopje "Deze week" boven de rondjes (de hulp zegt wat de letters en het vinkje zijn) */
+.moed-kop { flex-basis: 100%; margin-bottom: -6px; font-size: .78rem; font-weight: 600; opacity: .85; }
+/* het rondje "klaar": de hulp (ready for the exam) onder het woord, klein, binnen de ring */
+.ring span { max-width: calc(100% - 18px); text-align: center; line-height: 1.15; }
+body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { display: block; margin: 1px 0 0; font-size: .95em; }
+.mw-voorbeeld { padding: 2px 8px; }
+/* "Ook vandaag" op de startpagina: op een telefoon ook 44 px hoog, zoals elke knop */
+@media (max-width: 600px) { .ook-les { min-height: 44px; align-items: center; } }
+/* De hoofdknoppen van een les (Verder, Controleer, Probeer opnieuw: een rij .knoppen in #pagina, ook de vaste balk onderaan),
+   van het woordspel en van het blad van de eerste keer: op een telefoon 48 px hoog, ook met de hulp uit. Kleine knoppen
+   (Vorige, Volgende, .klein) en tekstknoppen blijven 44 px. */
+@media (max-width: 600px) {
+  #pagina .knoppen > .knop:not(.klein):not(.tekst), .spel-vraag > .knoppen > .knop, .spel-eind .knoppen > .knop:not(.klein),
+  dialog.spelvenster .knoppen > .knop, .hulpvraag .knoppen > .knop { min-height: 48px; }
+}

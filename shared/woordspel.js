@@ -227,10 +227,13 @@ window.Woordspel = (() => {
 
   // ---------- de punten laten zien ----------
   const NIVEAU_EN = { nieuw: 'new', bezig: 'learning', gekend: 'known', sterk: 'strong' };
-  // twee stipjes: leeg, één vol, twee vol; een ster erbij bij sterk
+  // twee stipjes: leeg, één vol, twee vol; een ster erbij bij sterk. Wat ze betekenen staat in het label (schermlezer) en in de
+  // titel (muis), in de taal van de hulp als die aan staat: geen tekst erbij op het scherm.
+  const STIP_UITLEG = ['Twee keer goed = gekend.', 'Two right answers = known.'];
   function stipjes(nr, st = App.woordStand()) {
     const p = App.punten(nr, st), n = App.niveau(nr, st);
-    return el('span', { class: 'stipjes', role: 'img', 'aria-label': `${p} van 2 punten` + (n === 'sterk' ? ', sterk' : '') },
+    const nl = `${p} van 2 keer goed` + (n === 'sterk' ? ', sterk' : '') + '. ' + STIP_UITLEG[0];
+    return el('span', { class: 'stipjes', role: 'img', 'aria-label': nl, title: App.hulpAan() ? `${nl} (\u2068${App.hulp(STIP_UITLEG[1])}\u2069)` : nl },
       el('i', { class: p >= 1 ? 'vol' : '' }), el('i', { class: p >= 2 ? 'vol' : '' }), n === 'sterk' ? teken('ster') : null);
   }
   // een woord als chip: kleur naar het niveau, de punten erachter. Een klik op het woord: de pop-up (plaatje, geluid, vertaling).
@@ -263,20 +266,22 @@ window.Woordspel = (() => {
     const doel = el('div');
     const sluit = () => { d.close(); d.remove(); document.dispatchEvent(new CustomEvent('woordspel')); };
     const kop = () => el('div', { class: 'spel-kop' }, el('b', { en }, titel), el('button', { type: 'button', class: 'knop tekst klein', en: 'stop', onclick: sluit }, 'Stop'));
+    // Eén ronde: de woorden die nog niet gekend zijn (hoogstens 5); kent u ze allemaal, dan gekende woorden om te oefenen.
+    // De streepjes boven de vraag, "Nog 3 woorden te gaan" en de knop "Nog 3 woorden" tellen zo allemaal dezelfde woorden.
+    const rondeRij = (st = App.woordStand()) => { const rij = kies(nrs, st); return rij.length ? { rij } : { rij: kiesGekend(nrs, st), soort: 'C' }; };
     function ronde() {
-      const st = App.woordStand(), rij = kies(nrs, st);
-      const gekend = rij.length ? null : kiesGekend(nrs, st);
-      if (!rij.length && !gekend.length) return klaar([]);
-      spel(doel, { rij: rij.length ? rij : gekend, soort: rij.length ? undefined : 'C', kop, eind: klaar });
+      const r = rondeRij();
+      if (!r.rij.length) return klaar([]);
+      spel(doel, { rij: r.rij, soort: r.soort, kop, eind: klaar });
     }
     function klaar(uitslag) {
-      const st = App.woordStand(), open = nrs.filter((nr) => App.punten(nr, st) < 2).length;
+      const st = App.woordStand(), open = nrs.filter((nr) => App.punten(nr, st) < 2).length, n = open ? rondeRij(st).rij.length : 0;
       doel.textContent = '';
       doel.append(kop(),
         uitslag.length ? chips(uitslag.map((u) => u.nr), st) : '',
         el('p', { class: 'midden', en: open ? 'words to go' : 'You know all these words.' }, open ? `Nog ${open} ${open === 1 ? 'woord' : 'woorden'} te gaan.` : 'U kent al deze woorden.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
-          open ? el('button', { type: 'button', class: 'knop', en: '5 more words', onclick: ronde }, 'Nog 5 woorden') : null,
+          n ? el('button', { type: 'button', class: 'knop', en: 'more words', onclick: ronde }, `Nog ${n} ${n === 1 ? 'woord' : 'woorden'}`) : null,
           el('button', { type: 'button', class: open ? 'knop rand' : 'knop', en: 'done', onclick: sluit }, 'Klaar')));
     }
     d.append(doel);
