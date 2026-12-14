@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.43.0';
+  const VERSIE = '1.43.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -929,7 +929,7 @@ window.App = (() => {
     };
     document.addEventListener('account-gegevens', () => {
       const t = tVan(toetsStanden(map)[id]);
-      if (t > mijnT) location.reload();
+      if (t > mijnT) herlaad();
       else if (mijn && t < mijnT) zelf.bewaar(mijn);
     });
     return zelf;
@@ -1094,11 +1094,24 @@ window.App = (() => {
     for (const k of Object.keys(gezien)) {
       const v = bezigRuw(k), id = k === 'knm-bezig' ? q.get('t') && `${q.get('t')}-${q.get('stap') || 'a'}` // KNM: thema.html?t=<thema>&stap=<a-d>
         : q.get(k.endsWith('-toets-bezig') ? 't' : 'les');
-      if (id && tVan(v) > gezien[k] && (isWeg(v) ? v.wie : v.les || v.id) === id) { location.reload(); return; }
+      if (id && tVan(v) > gezien[k] && (isWeg(v) ? v.wie : v.les || v.id) === id) { herlaad(); return; }
     }
     const hier = location.href.split(/[?#]/)[0], pad = hier.startsWith(WORTEL) ? hier.slice(WORTEL.length).replace(/index\.html$/, '') : null;
-    if (pad && NAV.some(([p]) => p === pad)) location.reload(); // pad is leeg op de startpagina: die doet het zelf
+    if (pad && NAV.some(([p]) => p === pad)) herlaad(); // pad is leeg op de startpagina: die doet het zelf
   });
+  // Opnieuw laden omdat het account nieuwere voortgang bracht: hoogstens één keer per 30 seconden. Brengt elke keer gelijk maken
+  // weer iets nieuws (in 1.43.0 kwamen opgeruimde KNM-kaarten steeds terug), dan laadt de pagina toch niet zonder einde opnieuw.
+  function herlaad() {
+    try {
+      const vorige = Number(sessionStorage.getItem('dutch-exam:herladen')) || 0;
+      if (Math.abs(Date.now() - vorige) < 30000) return;
+      sessionStorage.setItem('dutch-exam:herladen', String(Date.now()));
+    } catch (e) { return; }
+    location.reload();
+  }
+  // Per sleutel een opruimer (tekst naar tekst) voor wat het account samenvoegt (shared/account.js): wat een pagina opruimt, komt zo
+  // niet terug van het account. knm/knm.js zet er een voor 'knm-kaarten'.
+  const opruimen = {};
   // Een les die u half maakte (hier of op een ander apparaat): { les (uit lessons/index.json), stap, n, t } of null.
   // Half = voorbij de eerste stap en nog zonder uitslag. stap telt vanaf 1, zoals de balk; n = het aantal stappen (0 = onbekend).
   function halfLes(map, lessen) {
@@ -2516,6 +2529,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig };
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

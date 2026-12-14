@@ -64,18 +64,37 @@ window.KNM = (() => {
     return vast ? `${t}:${vast}` : null;
   };
   const DAGEN = [1, 2, 4, 8, 16];
+  // De ids van alle weetjes van nu (een Set), zodra ruim() een volle index zag. Daarna gooit netjes() ook kaarten weg van weetjes
+  // die er niet meer zijn.
+  let bestaand = null;
+  // oude ids naar de nieuwe, en weg met kaarten die niet (meer) bestaan. null = er verandert niets (dan ook niets schrijven).
+  const netjes = (k) => {
+    const weg = (id) => !!bestaand && !bestaand.has(id);
+    if (!Object.keys(k).some((id) => nieuweId(id) || weg(id))) return null;
+    const uit = {};
+    for (const [id, c] of Object.entries(k)) {
+      const nieuw = nieuweId(id) || id;
+      if (weg(nieuw)) continue;
+      uit[nieuw] = uit[nieuw] ? beste(uit[nieuw], c) : c;
+    }
+    return uit;
+  };
+  // Het account voegt de kaarten van twee apparaten samen (shared/account.js): daar kwamen opgeruimde kaarten steeds terug, en de
+  // pagina laadde dan opnieuw en ruimde ze weer op, zonder einde (1.43.0). Daarom ruimt het samenvoegen hier ook op.
+  if (window.App && App.opruimen) App.opruimen['knm-kaarten'] = (tekst) => {
+    let k = null;
+    try { k = JSON.parse(tekst); } catch (e) { return tekst; }
+    const uit = k && typeof k === 'object' && !Array.isArray(k) ? netjes(k) : null;
+    return uit ? JSON.stringify(uit) : tekst;
+  };
   const Kaarten = {
     // alle kaarten. Een oude kaart-id gaat hier naar de nieuwe, bij elke keer lezen (geen vlag "al gedaan"): een account kan oude
     // ids terugbrengen terwijl de pagina open is. Geschreven wordt alleen als er iets verhuisde, dus twee keer verandert niets.
     alle() {
       const ruwe = App.lees('knm-kaarten', {});
       const k = ruwe && typeof ruwe === 'object' && !Array.isArray(ruwe) ? ruwe : {};
-      if (!Object.keys(k).some((id) => nieuweId(id))) return k;
-      const uit = {};
-      for (const [id, c] of Object.entries(k)) {
-        const nieuw = nieuweId(id) || id;
-        uit[nieuw] = uit[nieuw] ? beste(uit[nieuw], c) : c;
-      }
+      const uit = netjes(k);
+      if (!uit) return k;
       App.schrijf('knm-kaarten', uit);
       return uit;
     },
@@ -83,12 +102,9 @@ window.KNM = (() => {
     // Alleen als elk thema een lijst kaarten heeft: een index die niet laadde, of een oude zonder kaarten, gooit niets weg.
     ruim(themas) {
       if (!Array.isArray(themas) || !themas.length || !themas.every((t) => t && Array.isArray(t.kaarten) && t.kaarten.length)) return 0;
-      const bekend = new Set(themas.flatMap((t) => t.kaarten.map((id) => `${t.id}:${id}`)));
-      const k = this.alle(), weg = Object.keys(k).filter((id) => !bekend.has(id));
-      if (!weg.length) return 0;
-      weg.forEach((id) => delete k[id]);
-      App.schrijf('knm-kaarten', k);
-      return weg.length;
+      bestaand = new Set(themas.flatMap((t) => t.kaarten.map((id) => `${t.id}:${id}`)));
+      const ruwe = App.lees('knm-kaarten', {}), voor = ruwe && typeof ruwe === 'object' ? Object.keys(ruwe).length : 0;
+      return Math.max(0, voor - Object.keys(this.alle()).length);
     },
     voegToe(id) { const k = this.alle(); if (!k[id]) { k[id] = { box: 0, due: SRS.vandaag() + 1 }; App.schrijf('knm-kaarten', k); } },
     antwoord(id, goed) {

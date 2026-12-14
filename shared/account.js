@@ -161,7 +161,12 @@ window.Account = (() => {
       const daar = lees('account-wis') ? {} : ((await wolk.haal(g.uid)) || {});
       const hier = alles(); // pas na het ophalen: een antwoord dat u gaf terwijl we wachtten, gaat zo niet verloren
       const samen = {};
-      for (const k of SLEUTELS) { const v = voegSamen(k, hier[k], daar[k]); if (v != null) samen[k] = v; }
+      for (const k of SLEUTELS) {
+        let v = voegSamen(k, hier[k], daar[k]);
+        const ruim = (window.App.opruimen || {})[k]; // ruimt deze pagina de sleutel op (KNM: de weetjeskaarten)? Dan ook wat samenkwam
+        if (v != null && ruim) { try { v = ruim(v); } catch (e) { /* laat het samengevoegde staan */ } }
+        if (v != null) samen[k] = v;
+      }
       // De naam op de kaart. Typte de leerling zelf een naam (profiel.html zet dan zelf: true), dan blijft die altijd.
       // Anders is het de voornaam van dit account. "van" onthoudt van welk account de naam kwam; een naam zonder "zelf" en van een
       // ander account (of van vroeger, of van het demo-account) wordt dus vervangen.
