@@ -1562,6 +1562,7 @@ window.FA = {
 "ready": "آماده",
 "ready / finished": "آماده، تمام‌شده",
 "ready for the exam": "آماده برای آزمون",
+"ready for the exam: from your lessons and practice exams": "آماده برای آزمون: از درس‌ها و آزمون‌های تمرینی شما",
 "ready for the exam?": "برای آزمون آماده‌اید؟",
 "ready reasons": "دلیل‌های آماده",
 "Ready when: 19 of 25 or better on two tests here and on two DUO practice exams. From trede 3 on, also listen to real people every day: the DUO practice exams, netinnederland.nl, NOS Jeugdjournaal.": "وقتی آماده‌اید که: در دو آزمون اینجا و در دو آزمون تمرینی DUO، 19 از 25 یا بهتر بگیرید. از trede 3 به بعد، هر روز به صحبت آدم‌های واقعی هم گوش کنید: آزمون‌های تمرینی DUO، netinnederland.nl، NOS Jeugdjournaal.",
