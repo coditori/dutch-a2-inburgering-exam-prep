@@ -68,9 +68,21 @@
     "kop": "Een briefje voor een collega",
     "situatie": "U werkt in een supermarkt. Straks komt uw collega Yusuf. Hij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Yusuf.",
     "plaatjes": [
-     "🧹",
-     "🍞",
-     "🔑"
+     {
+      "beeld": "🧹",
+      "nl": "de keuken schoonmaken",
+      "en": "clean the kitchen"
+     },
+     {
+      "beeld": "🍞",
+      "nl": "het nieuwe brood op de tafel bij de kassa leggen",
+      "en": "put the new bread on the table at the till"
+     },
+     {
+      "beeld": "🔑",
+      "nl": "de deur dichtdoen en de sleutel aan de baas geven",
+      "en": "close the door and give the key to the boss"
+     }
     ],
     "punten": [
      {
@@ -108,9 +120,21 @@
     "kop": "Een briefje voor de buurvrouw",
     "situatie": "U gaat een week op vakantie. Uw buurvrouw Eva helpt u. Zij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Eva.",
     "plaatjes": [
-     "📬",
-     "💧🌳",
-     "🗑️"
+     {
+      "beeld": "📬",
+      "nl": "de brieven uit de brievenbus halen",
+      "en": "take the letters out of the letterbox"
+     },
+     {
+      "beeld": "💧🌳",
+      "nl": "de tuin water geven",
+      "en": "water the garden"
+     },
+     {
+      "beeld": "🗑️",
+      "nl": "op woensdag de container buiten zetten",
+      "en": "put the bin outside on Wednesday"
+     }
     ],
     "punten": [
      {

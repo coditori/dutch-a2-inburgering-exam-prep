@@ -139,8 +139,10 @@
     const vak = el('div');
     const rij = knopVerder(!fris && al < n);
     pagina.append(vak, rij);
+    // een briefje met een plaatje per zin: "🧹 Zin 1", in de kleur van dat plaatje
+    const beeld = (k) => (t.plaatjes && t.plaatjes.length === n ? Schrijven.beeldVan(t.plaatjes[k]) + ' ' : '');
     const zin = (k, gedaan) => {
-      const d = el('div', { class: 'bouwzin' }, el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `Zin ${k + 1}`)));
+      const d = el('div', { class: 'bouwzin' }, el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `${beeld(k)}Zin ${k + 1}`)));
       vak.append(d);
       Schrijven.tegels(d, t.punten[k].model, () => { if (!fris) zetDeel(s.nr, { bouw: Math.max(k + 1, deelVan(s.nr).bouw || 0) }); setTimeout(() => volgende(k + 1, true), 700); }, null, gedaan);
       return d;

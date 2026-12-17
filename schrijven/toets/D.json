@@ -141,8 +141,14 @@
     }
    ],
    "plaatjes": [
-    "🎒",
-    "📱"
+    {
+     "beeld": "🎒",
+     "en": "your bag"
+    },
+    {
+     "beeld": "📱",
+     "en": "your phone: it is in the bag"
+    }
    ]
   },
   {

@@ -155,8 +155,16 @@
    ],
    "situatie": "Er is een probleem in uw badkamer. Kijk naar de plaatjes. U meldt het probleem bij de woningcorporatie. Schrijf bij de vragen een hele zin.",
    "plaatjes": [
-    "🚿",
-    "💧"
+    {
+     "beeld": "🚿",
+     "nl": "de douche",
+     "en": "the shower"
+    },
+    {
+     "beeld": "💧",
+     "nl": "de douche lekt",
+     "en": "the shower leaks"
+    }
    ]
   },
   {

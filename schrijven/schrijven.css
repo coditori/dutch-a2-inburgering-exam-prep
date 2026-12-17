@@ -16,6 +16,23 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .plaatjes { font-size: 2.6rem; display: flex; flex-wrap: wrap; gap: 18px; margin: 8px 0; }
 .k1 { background: #ffe9a8; } .k2 { background: #c9ecd3; } .k3 { background: #cfe0fb; } .k4 { background: #f6d2e6; }
 .k1, .k2, .k3, .k4 { color: #1d2330; border-radius: 4px; padding: 1px 5px; }
+/* een plaatje met uitleg (Schrijven.plaatjes): een knop met een vraagteken. Een tik zet eronder wat het plaatje betekent. */
+.plaatjes .plaatje-knop { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px;
+  padding: 8px 12px; font: inherit; line-height: 1; color: var(--tekst); background: var(--vlak); border: 1px solid var(--omtrek); border-radius: 14px;
+  box-shadow: var(--schaduw1); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.plaatjes .plaatje-knop.k1 { background: #ffe9a8; } .plaatjes .plaatje-knop.k2 { background: #c9ecd3; }
+.plaatjes .plaatje-knop.k3 { background: #cfe0fb; } .plaatjes .plaatje-knop.k4 { background: #f6d2e6; }
+.plaatjes .plaatje-knop[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.plaatje-knop .icoon { position: absolute; top: -9px; inset-inline-end: -9px; width: 24px; height: 24px; padding: 2px; border-radius: 50%;
+  background: var(--accent); color: var(--op-accent); stroke-width: 2.4; }
+.plaatje-uitleg:empty { display: none; }
+.plaatje-regel { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--vlak2); }
+.plaatje-regel[hidden] { display: none; }
+.plaatje-regel .beeld { flex: none; font-size: 1.8rem; line-height: 1.2; }
+.plaatje-tekst { min-width: 0; }
+.plaatje-tekst p { margin: 0; }
+.plaatje-tekst p[lang] { font-weight: 600; }
+.plaatje-tekst .vertaal-rij { margin: 4px 0 0; }
 .brief { white-space: pre-line; font-family: "Segoe Print", "Comic Sans MS", cursive; background: #fffdf2; color: #1d2330; border: 1px solid var(--lijn); border-radius: var(--rond); padding: 16px 18px; margin: 10px 0; line-height: 1.9; }
 .controle { list-style: none; padding: 0; margin: 10px 0; }
 .controle li { padding: 3px 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
@@ -31,7 +48,8 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
   body { background: #fff; color: #000; font-size: 13pt; }
   main { max-width: none; padding: 0; }
   .taak { border: 0; page-break-after: always; padding: 0; }
-  .schrijfvak, .controle, .modelvak { display: none !important; }
+  .schrijfvak, .controle, .modelvak, .plaatje-uitleg, .plaatje-knop .icoon { display: none !important; }
+  .plaatjes .plaatje-knop { border: 0; box-shadow: none; background: none; }
   .w { color: #000 !important; border: 0 !important; font-weight: inherit !important; }
 }
 @media (max-width: 380px) { .woordtegel { padding: 8px 12px; } .taak { padding: 14px; } .plaatjes { font-size: 2.2rem; gap: 12px; } .brief { padding: 12px; } .voorbeeld { font-size: 1.1rem; padding: 12px; } }

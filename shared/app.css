@@ -279,8 +279,9 @@ button.stappen-rij.smal { width: calc(100% + 4px); padding: 0; border: 0; backgr
 @media (hover: hover) { .stappen-nav .knop:hover:not(:disabled) { background: var(--accent-zacht); color: var(--op-accent-zacht); box-shadow: none; filter: none; } }
 /* het teken "Begin opnieuw" (alleen in Schrijven): 44 px, met de hulp eronder als EN / FA aan staat */
 .stappen-nav .rond.opnieuw { width: calc(44px * var(--schaal, 1)); height: calc(44px * var(--schaal, 1)); background: transparent; color: var(--accent); }
-body.en .stappen-nav .rond.opnieuw[data-en] { width: auto; min-width: calc(44px * var(--schaal, 1)); height: auto; min-height: calc(44px * var(--schaal, 1)); flex-direction: column; padding: 2px 6px; border-radius: 14px; line-height: 1.15; }
-body.en .stappen-nav .rond.opnieuw[data-en]::after { content: "(" attr(data-en) ")"; font-size: .75rem; white-space: nowrap; }
+/* past de rij niet (de grootste tekst met de hulp aan), dan mag de hulp onder het teken over twee regels: anders werd de pagina breder dan een telefoon */
+body.en .stappen-nav .rond.opnieuw[data-en] { width: auto; min-width: calc(44px * var(--schaal, 1)); height: auto; min-height: calc(44px * var(--schaal, 1)); flex: 0 1 auto; flex-direction: column; padding: 2px 6px; border-radius: 14px; line-height: 1.15; }
+body.en .stappen-nav .rond.opnieuw[data-en]::after { content: "(" attr(data-en) ")"; font-size: .75rem; text-align: center; }
 body.en.fa .stappen-nav .rond.opnieuw[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
 @media (hover: hover) { .stappen-nav .rond.opnieuw:hover { background: var(--accent-zacht); color: var(--op-accent-zacht); } }
 /* vragen bij één tekst of fragment: 1 2 3, klik om terug te kijken. App.vraagKnoppen() */
@@ -918,6 +919,7 @@ a.mw-bron { color: var(--accent); }
 .vertaal-rij { display: flex; align-items: center; gap: 10px; margin: 6px 0; text-align: start; }
 .vertaal-rij .rond { flex: none; }
 .vertaal-rij .vertaling { font-style: italic; color: var(--zacht); }
+.vertaal-rij .vertaling[dir=rtl] { font-style: normal; } /* schuin Perzisch is slecht te lezen */
 .midden .vertaal-rij { justify-content: center; }
 .onthoud-zin > p { margin: 0 0 4px; }
 .onthoud-zin + .onthoud-zin { border-top: 1px solid var(--lijn); margin-top: 12px; padding-top: 12px; }

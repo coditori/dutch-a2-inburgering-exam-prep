@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=f68ee87e">
-<script src="../../shared/thema.js?v=f68ee87e"></script>
-<link rel="stylesheet" href="../schrijven.css?v=f68ee87e">
+<link rel="stylesheet" href="../../shared/app.css?v=fe0f5be4">
+<script src="../../shared/thema.js?v=fe0f5be4"></script>
+<link rel="stylesheet" href="../schrijven.css?v=fe0f5be4">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=f68ee87e"></script>
-<script src="../../shared/srs.js?v=f68ee87e"></script>
-<script src="../../shared/audio.js?v=f68ee87e"></script>
-<script src="../../shared/app.js?v=f68ee87e"></script>
-<script src="../schrijven.js?v=f68ee87e"></script>
+<script src="../../shared/woorden.js?v=fe0f5be4"></script>
+<script src="../../shared/srs.js?v=fe0f5be4"></script>
+<script src="../../shared/audio.js?v=fe0f5be4"></script>
+<script src="../../shared/app.js?v=fe0f5be4"></script>
+<script src="../schrijven.js?v=fe0f5be4"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -71,7 +71,7 @@
   // ---------- het papier ----------
   function blad(t, nr) {
     const vak = el('div', { class: 'taak blad' }, el('p', { class: 'zacht klein' }, `Opdracht ${nr + 1}`), el('h3', {}, t.kop), el('p', {}, t.situatie));
-    if (t.plaatjes) vak.append(el('div', { class: 'plaatjes' }, t.plaatjes.map((p) => el('span', {}, p))));
+    if (t.plaatjes) vak.append(...Schrijven.plaatjes(t.plaatjes));
     if (t.soort === 'formulier') {
       vak.append(el('p', {}, el('b', {}, 'Vul het formulier in. Sommige gegevens moet u zelf bedenken.')),
         el('div', { class: 'formulier-papier' }, t.velden.map((v) => el('div', { class: 'f-rij' + (v.soort === 'open' ? ' open' : '') }, el('span', { class: 'f-label' }, v.label),

@@ -106,8 +106,14 @@
     }
    ],
    "plaatjes": [
-    "🗑️",
-    "🚲💥"
+    {
+     "beeld": "🗑️",
+     "en": "a lot of rubbish next to the bin"
+    },
+    {
+     "beeld": "🚲💥",
+     "en": "a broken bike at the bus stop"
+    }
    ]
   },
   {

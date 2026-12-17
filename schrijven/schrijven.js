@@ -234,7 +234,7 @@ window.Schrijven = (() => {
       toonUitslag(uit.firstChild);
     } }, 'Controleer');
     const taak = el('div', { class: 'taak' }, el('h3', {}, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null,
-      f.plaatjes ? el('div', { class: 'plaatjes' }, f.plaatjes.map((p) => el('span', {}, p))) : null, rijen.map((r) => r.rij));
+      f.plaatjes ? plaatjes(f.plaatjes) : null, rijen.map((r) => r.rij));
     const zetKnop = () => { knop.disabled = !vol(); };
     taak.addEventListener('input', zetKnop);
     taak.addEventListener('change', zetKnop);
@@ -245,12 +245,39 @@ window.Schrijven = (() => {
   // ---------- een schrijftaak (e-mail, tekst, briefje) ----------
   // t = { soort, kop, situatie, opdracht, punten: [{ p, model, val: [regex] }], aanhef, afsluiting, begin, plaatjes }
   const kleur = (i) => 'k' + ((i % 4) + 1);
+
+  // ---------- de plaatjes bij een opdracht ----------
+  // Een plaatje is een emoji, en wat het betekent ziet een leerling niet altijd (🔑: een sleutel, maar wat moet Yusuf doen?).
+  // Een plaatje met uitleg { beeld, nl, en } is daarom een knop met een vraagteken. Een tik zet eronder wat het betekent, nog een tik haalt het weg.
+  //   nl: wat er moet gebeuren, in woorden uit de woordenlijst. Elk woord is klikbaar (het kaartje met geluid), de vertaling (en) staat eronder.
+  //   Zonder nl (het oefenexamen): alleen de vertaling. Bij DUO is het plaatje een duidelijke tekening, maar er staan geen woorden bij.
+  // metKleur: elk plaatje de kleur van zijn zin in het voorbeeld (de Bouw-zinnen hebben dezelfde kleur). Alleen als elk punt een plaatje heeft.
+  // Een plaatje als los teken ("🧹") blijft een plaatje zonder knop.
+  const beeldVan = (p) => (typeof p === 'string' ? p : p.beeld);
+  function plaatjes(lijst, metKleur) {
+    const uitleg = el('div', { class: 'plaatje-uitleg' });
+    const rij = el('div', { class: 'plaatjes' }, lijst.map((p, i) => {
+      if (typeof p === 'string' || !p.en) return el('span', {}, beeldVan(p));
+      const k = metKleur ? ' ' + kleur(i) : '';
+      const regel = el('div', { class: 'plaatje-regel', hidden: true }, el('span', { class: 'beeld' + k, 'aria-hidden': 'true' }, p.beeld),
+        el('div', { class: 'plaatje-tekst' }, p.nl ? [el('p', { lang: 'nl' }, App.woorden(p.nl)), App.vertaling(p.en)] : el('p', { class: 'vertaling', hulp: p.en })));
+      uitleg.append(regel);
+      const knop = el('button', { type: 'button', class: 'plaatje-knop' + k, 'aria-expanded': 'false', title: 'wat betekent dit plaatje?', 'aria-label': 'wat betekent dit plaatje?', onclick: () => {
+        regel.hidden = !regel.hidden;
+        knop.setAttribute('aria-expanded', String(!regel.hidden));
+        if (!regel.hidden) { App.tel('plaatje.open', p.nl ? 'les' : 'toets'); toonUitslag(regel, true); } // onder het scherm? Dan schuift hij in beeld
+      } }, el('span', { class: 'beeld', 'aria-hidden': 'true' }, p.beeld), App.teken('vraag'));
+      return knop;
+    }));
+    return [rij, uitleg];
+  }
+
   function taakKaart(t, opties) {
     const o = opties || {};
     return el('div', { class: 'taak' },
       el('h3', {}, App.woorden(t.kop)),
       el('p', {}, App.woorden(t.situatie)),
-      t.plaatjes ? el('div', { class: 'plaatjes' }, t.plaatjes.map((p) => el('span', {}, p))) : null,
+      t.plaatjes ? plaatjes(t.plaatjes, o.kleur && t.plaatjes.length === t.punten.length) : null,
       t.punten[0].p ? el('ul', {}, t.punten.map((p, i) => el('li', {}, o.kleur ? el('span', { class: kleur(i) }, App.woorden(p.p)) : App.woorden(p.p)))) : null,
       el('p', {}, el('b', {}, App.woorden(t.opdracht || 'Schrijf in hele zinnen.'))));
   }
@@ -652,5 +679,5 @@ window.Schrijven = (() => {
     return d;
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, typ, tegels, gat, formulier, taakKaart, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
+  return { P, bewaar, gehaald, isOpen, naLes, json, typ, tegels, gat, formulier, taakKaart, plaatjes, beeldVan, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
 })();

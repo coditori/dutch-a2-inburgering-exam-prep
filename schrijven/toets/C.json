@@ -149,9 +149,18 @@
    "kop": "Briefje voor een collega",
    "situatie": "U werkt in een restaurant. Straks komt uw collega Omar. Hij moet een paar dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Omar. Vertel wat hij moet doen.",
    "plaatjes": [
-    "🍽️",
-    "🧹",
-    "🗑️"
+    {
+     "beeld": "🍽️",
+     "en": "get the tables ready"
+    },
+    {
+     "beeld": "🧹",
+     "en": "clean the kitchen"
+    },
+    {
+     "beeld": "🗑️",
+     "en": "take the rubbish to the bin"
+    }
    ],
    "punten": [
     {
