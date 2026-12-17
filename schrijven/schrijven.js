@@ -254,9 +254,15 @@ window.Schrijven = (() => {
   // metKleur: elk plaatje de kleur van zijn zin in het voorbeeld (de Bouw-zinnen hebben dezelfde kleur). Alleen als elk punt een plaatje heeft.
   // Een plaatje als los teken ("🧹") blijft een plaatje zonder knop.
   const beeldVan = (p) => (typeof p === 'string' ? p : p.beeld);
+  // woord: het woord van het plaatje, altijd onder het plaatje ("de sleutel" onder 🔑; bij 💧🌳 twee woorden). Daarmee maakt de leerling de zin.
+  // Klikbaar (het kaartje met geluid); met de hulp aan staat de vertaling eronder. Het oefenexamen heeft geen woord: bij DUO staat er ook geen.
+  const plaatjeWoord = (w) => el('div', { class: 'plaatje-woord' }, [].concat(w).map((x) => {
+    const nr = App.lemmaNr(x);
+    return el('span', { lang: 'nl', en: nr >= 0 ? App.W.lijst[nr][2] : '' }, App.woorden(x));
+  }));
   function plaatjes(lijst, metKleur) {
     const uitleg = el('div', { class: 'plaatje-uitleg' });
-    const rij = el('div', { class: 'plaatjes' }, lijst.map((p, i) => {
+    const rij = el('div', { class: 'plaatjes' + (lijst.some((p) => p && p.woord) ? ' met-woord' : '') }, lijst.map((p, i) => {
       if (typeof p === 'string' || !p.en) return el('span', {}, beeldVan(p));
       const k = metKleur ? ' ' + kleur(i) : '';
       const regel = el('div', { class: 'plaatje-regel', hidden: true }, el('span', { class: 'beeld' + k, 'aria-hidden': 'true' }, p.beeld),
@@ -267,7 +273,7 @@ window.Schrijven = (() => {
         knop.setAttribute('aria-expanded', String(!regel.hidden));
         if (!regel.hidden) { App.tel('plaatje.open', p.nl ? 'les' : 'toets'); toonUitslag(regel, true); } // onder het scherm? Dan schuift hij in beeld
       } }, el('span', { class: 'beeld', 'aria-hidden': 'true' }, p.beeld), App.teken('vraag'));
-      return knop;
+      return p.woord ? el('div', { class: 'plaatje-vak' }, knop, plaatjeWoord(p.woord)) : knop;
     }));
     return [rij, uitleg];
   }

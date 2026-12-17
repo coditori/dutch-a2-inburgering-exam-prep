@@ -70,16 +70,19 @@
     "plaatjes": [
      {
       "beeld": "🧹",
+      "woord": "schoonmaken",
       "nl": "de keuken schoonmaken",
       "en": "clean the kitchen"
      },
      {
       "beeld": "🍞",
+      "woord": "het brood",
       "nl": "het nieuwe brood op de tafel bij de kassa leggen",
       "en": "put the new bread on the table at the till"
      },
      {
       "beeld": "🔑",
+      "woord": "de sleutel",
       "nl": "de deur dichtdoen en de sleutel aan de baas geven",
       "en": "close the door and give the key to the boss"
      }
@@ -122,16 +125,22 @@
     "plaatjes": [
      {
       "beeld": "📬",
+      "woord": "de brief",
       "nl": "de brieven uit de brievenbus halen",
       "en": "take the letters out of the letterbox"
      },
      {
       "beeld": "💧🌳",
+      "woord": [
+       "het water",
+       "de tuin"
+      ],
       "nl": "de tuin water geven",
       "en": "water the garden"
      },
      {
       "beeld": "🗑️",
+      "woord": "de container",
       "nl": "op woensdag de container buiten zetten",
       "en": "put the bin outside on Wednesday"
      }

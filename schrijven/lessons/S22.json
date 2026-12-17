@@ -157,11 +157,13 @@
    "plaatjes": [
     {
      "beeld": "🚿",
+     "woord": "de douche",
      "nl": "de douche",
      "en": "the shower"
     },
     {
      "beeld": "💧",
+     "woord": "lekken",
      "nl": "de douche lekt",
      "en": "the shower leaks"
     }
