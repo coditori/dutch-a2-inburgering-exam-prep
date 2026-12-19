@@ -177,13 +177,17 @@
   }
   function toonPapier(s) {
     kopje(s);
-    const t = s.o.taak;
+    const t = s.o.taak, tekst = stand.tekst[s.nr];
+    const VRAAG = 'Corrigeer deze tekst op A2-niveau. Leg elke fout kort uit in simpel Nederlands.';
+    // voor de chatbot: de vraag, de opdracht (met wat er bij elk punt of plaatje moet gebeuren) en de eigen tekst, in één keer
+    const voorAI = () => [VRAAG, '', `Opdracht: ${t.kop}. ${t.situatie}`, ...t.punten.map((p, i) => p.p || ((t.plaatjes || [])[i] || {}).nl).filter(Boolean).map((r) => '- ' + r), '', 'Mijn tekst:', tekst].join('\n');
     pagina.append(...[el('h2', { en: 'the exam is on paper: write it by hand' }, 'Papier'),
       el('p', { en: 'Take pen and paper. Write your answer again by hand. Then tick the list.' }, 'Pak een pen en papier. Schrijf uw antwoord nog een keer met de hand. Kijk daarna naar de lijst.'),
-      Schrijven.taakKaart(t), stand.tekst[s.nr] ? el('div', { class: 'brief' }, stand.tekst[s.nr]) : null, Schrijven.vinklijst(),
+      Schrijven.taakKaart(t), tekst ? el('div', { class: 'brief' }, App.kopieerKnop(() => tekst, 'eigen'), tekst) : null, Schrijven.vinklijst(),
       el('details', { class: 'kaart' }, el('summary', { en: 'optional: real feedback from an AI chatbot' }, 'Wilt u echte feedback?'),
         el('p', { class: 'klein', en: 'Copy this line and your text into Claude or ChatGPT.' }, 'Kopieer deze regel en uw tekst naar Claude of ChatGPT:'),
-        el('p', { class: 'klein' }, el('code', {}, 'Corrigeer deze tekst op A2-niveau. Leg elke fout kort uit in simpel Nederlands.'))),
+        el('p', { class: 'klein' }, el('code', {}, VRAAG)),
+        tekst ? App.kopieerKnop(voorAI, 'ai', 'Kopieer alles', 'the line, the task and your text') : null),
       knopVerder(false)].filter(Boolean)); // append(null) zou het woord "null" tonen
   }
   function toonSet(s) {

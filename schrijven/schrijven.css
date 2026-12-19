@@ -40,6 +40,8 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
 .plaatje-tekst p[lang] { font-weight: 600; }
 .plaatje-tekst .vertaal-rij { margin: 4px 0 0; }
 .brief { white-space: pre-line; font-family: "Segoe Print", "Comic Sans MS", cursive; background: #fffdf2; color: #1d2330; border: 1px solid var(--lijn); border-radius: var(--rond); padding: 16px 18px; margin: 10px 0; line-height: 1.9; }
+/* Kopieer: rechtsboven in een brief, de tekst loopt eromheen */
+.brief .kopieer { float: inline-end; margin: -6px -8px 4px 10px; background: #efe9d2; color: #1d2330; }
 .controle { list-style: none; padding: 0; margin: 10px 0; }
 .controle li { padding: 3px 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
 .controle .tip { display: block; padding-left: 1.4em; font-size: .875rem; color: var(--tekst); }

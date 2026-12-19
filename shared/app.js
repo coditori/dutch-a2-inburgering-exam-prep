@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.45.0';
+  const VERSIE = '1.46.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -543,6 +543,7 @@ window.App = (() => {
     luid: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
     vertaal: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     bewaar: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+    kopie: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', // een lange tekst kopieren
     zoek: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
     kruis: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     // het oefenexamen: de klok en de vlag (een vraag markeren om later terug te komen)
@@ -663,15 +664,37 @@ window.App = (() => {
     const url = typeof eigenUrl === 'string' ? eigenUrl : deelLink();
     if (typeof eigenUrl !== 'string') tel('pagina.deel');
     if (navigator.share) return navigator.share(Object.assign({ title: document.title, url }, tekst ? { text: tekst } : {})).catch(() => { /* de gebruiker sloot het venster */ });
-    const klaar = () => toast('✔ Link gekopieerd', 'link copied');
-    const metVeld = () => { // oude browser of geen toestemming voor het klembord
-      const v = el('input', { value: url, readonly: true, style: 'position:fixed;opacity:0' });
-      document.body.append(v); v.select();
-      try { document.execCommand('copy'); klaar(); } catch (e) { window.prompt('Kopieer deze link:', url); }
+    return kopieer(url).then((ok) => { if (ok) toast('✔ Link gekopieerd', 'link copied'); else window.prompt('Kopieer deze link:', url); });
+  }
+  // Zet een tekst op het klembord. Geeft een belofte met true (gelukt) of false.
+  function kopieer(tekst) {
+    const metVeld = () => { // oude browser, geen https of geen toestemming voor het klembord
+      const was = document.activeElement;
+      const v = el('textarea', { readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
+      v.value = tekst; document.body.append(v);
+      let ok = false;
+      try { v.focus({ preventScroll: true }); v.setSelectionRange(0, tekst.length); ok = document.execCommand('copy'); } catch (e) { /* niet gelukt */ }
       v.remove();
+      if (was && was.focus) was.focus({ preventScroll: true });
+      return ok;
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(klaar, metVeld);
-    return metVeld();
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(tekst).then(() => true, metVeld);
+    return Promise.resolve(metVeld());
+  }
+  // De knop Kopieer bij een lange tekst (een eigen tekst, een voorbeeld), bijvoorbeeld om een AI om hulp te vragen. Het teken wordt even een vinkje.
+  // geef() = de tekst van nu. soort (voor het tellen, nooit de tekst zelf): eigen, voorbeeld of ai. naam, en: met tekst op de knop; zonder: alleen het teken.
+  function kopieerKnop(geef, soort, naam, en) {
+    let tik = 0;
+    const k = el('button', { type: 'button', class: naam ? 'knop licht kopieer' : 'rond kopieer niet-print', title: 'kopieer', 'aria-label': naam ? null : 'kopieer de tekst', en: naam ? en : null, onclick: stil(() => {
+      kopieer(geef()).then((ok) => {
+        if (!ok) { toast('Kopiëren lukt niet in deze browser', 'copying does not work in this browser'); return; }
+        tel('tekst.kopie', soort);
+        toast('✔ Tekst gekopieerd', 'text copied');
+        k.firstChild.replaceWith(teken('vink'));
+        clearTimeout(tik); tik = setTimeout(() => k.firstChild.replaceWith(teken('kopie')), 2000);
+      });
+    }) }, teken('kopie'), naam || null);
+    return k;
   }
 
   // ---------- de hulp kiezen: uit, Engels of Perzisch. Knop EN / FA in de kop, en de pagina Instellingen. ----------
@@ -1839,7 +1862,7 @@ window.App = (() => {
     'spraak.fout': ['not-allowed', 'service-not-allowed', 'no-speech', 'network', 'audio-capture', 'language-not-supported', 'anders'],
     'mic.fout': ['geen', 'nee', 'bezet', 'anders'],
     'trainer.klaar': [], 'herhaal.klaar': [], 'formulier.eigen': [], 'uit.duo': [],
-    'plaatje.open': ['les', 'toets'],
+    'plaatje.open': ['les', 'toets'], 'tekst.kopie': ['eigen', 'voorbeeld', 'ai'],
     'woorden.zoek': [], 'woorden.filter': ['alle', 'de', 'het', 'notitie', 'az', 'vertaling'], 'woorden.meer': [], 'woorden.notitie': [], 'woorden.oefen': [],
     'vragen.oefen': ['alle', 'een', ...EXAMENS], 'vragen.weg': [],
     'profiel.deel': ['link', 'account'], 'profiel.naam': [],
@@ -2530,6 +2553,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig };
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

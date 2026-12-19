@@ -291,7 +291,7 @@ window.Schrijven = (() => {
     return [t.aanhef, t.aanhef ? '' : null, t.begin || null, ...t.punten.map((p) => p.model), t.extra || null, t.afsluiting ? '' : null, t.afsluiting, t.afsluiting ? '[uw naam]' : null].filter((x) => x != null).join('\n');
   }
   function modelKaart(t, metKleur) {
-    const vak = el('div', { class: 'brief modelvak' });
+    const vak = el('div', { class: 'brief modelvak' }, App.kopieerKnop(() => modelTekst(t), 'voorbeeld'));
     if (t.aanhef) vak.append(t.aanhef + '\n\n');
     if (t.begin) vak.append(t.begin + '\n');
     t.punten.forEach((p, i) => { vak.append(metKleur ? el('span', { class: kleur(i) }, p.model) : p.model, '\n'); });
@@ -621,13 +621,19 @@ window.Schrijven = (() => {
 
   // Een tekstvak dat meegroeit met de tekst: zo hoog als de tekst, nooit lager dan de min-height uit de css (.schrijfvak).
   // Zo blijft de hele e-mail te zien en schuift het vak niet zelf. Geeft groei() terug: roep die aan na een verandering van buiten.
+  // De hoogte komt van een onzichtbare kopie. Nooit het vak zelf even klein maken om te meten (height: auto): de pagina wordt dan korter en
+  // springt omhoog, en schuift zichtbaar terug (html { scroll-behavior: smooth }). Dat gebeurde bij elke letter en elke tik in een lange tekst,
+  // en tekst kiezen om te kopieren ging bijna niet (tot 1.45.0).
   function groeiVak(vak) {
     const groei = () => {
       if (!vak.getClientRects().length) return; // nog niet te zien (verborgen, of in een dichte <details>): dan bij focus
-      const y = window.scrollY; // 'auto' maakt het vak even klein: de pagina mag daardoor niet verspringen
-      vak.style.height = 'auto';
-      vak.style.height = (vak.scrollHeight + vak.offsetHeight - vak.clientHeight) + 'px';
-      if (window.scrollY !== y) window.scrollTo(0, y);
+      const meet = el('textarea', { class: vak.className, 'aria-hidden': 'true', tabindex: '-1', rows: '1',
+        style: `position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;width:${vak.getBoundingClientRect().width}px;height:0;min-height:0` });
+      meet.value = vak.value;
+      vak.after(meet);
+      const hoog = (meet.scrollHeight + vak.offsetHeight - vak.clientHeight) + 'px';
+      meet.remove();
+      if (vak.style.height !== hoog) vak.style.height = hoog;
     };
     vak.addEventListener('input', groei);
     vak.addEventListener('focus', groei);
@@ -671,8 +677,11 @@ window.Schrijven = (() => {
       if (klaar) klaar(goed, eerste, vak.value);
     } }, 'Controleer');
     const groei = groeiVak(vak);
-    vak.addEventListener('input', () => { knop.disabled = !eigen(); if (o.opInvoer) o.opInvoer(vak.value); });
-    doel.append(vak, el('div', { class: 'knoppen' }, knop), lijst, na);
+    const kopie = App.kopieerKnop(() => vak.value, 'eigen', 'Kopieer', 'copy the text');
+    const zetKopie = () => { kopie.hidden = !eigen(); }; // pas als er eigen tekst staat
+    zetKopie();
+    vak.addEventListener('input', () => { knop.disabled = !eigen(); zetKopie(); if (o.opInvoer) o.opInvoer(vak.value); });
+    doel.append(vak, el('div', { class: 'knoppen' }, knop, kopie), lijst, na);
     groei();
     if (o.nagekeken && eigen()) toon();
     return vak;
