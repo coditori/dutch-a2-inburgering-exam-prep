@@ -73,12 +73,12 @@
     if (les.uitleg) pagina.append(el('div', { class: 'kaart' }, el('h3', { en: 'the rule' }, 'De regel'), les.uitleg.map((u) => el('p', { en: u.en || '' }, App.woorden(u.nl, nieuw)))));
     if ((les.woorden || []).length) {
       pagina.append(el('h2', { en: 'new words' }, 'Nieuwe woorden'),
-        el('p', { class: 'zacht', en: 'Click a card for a sentence.' }, 'Klik op een kaart: u ziet een zin.'),
+        el('p', { class: 'zacht', en: 'Click a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),
         el('div', { class: 'wkaarten' }, les.woorden.map((w) => {
           SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
           const zin = el('div', { class: 'zin', hidden: true }, App.woorden(w.zin || '', nieuw));
           const en = el('div', { class: 'en', hidden: true, hulp: w.en });
-          const kaart = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '✏️'), el('div', { class: 'nl' }, w.nl, Woordspel.stipjesVan(w.nl)), zin, en,
+          const kaart = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '✏️'), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), zin, en,
             el('div', { class: 'knoppen', style: 'justify-content:center' },
               el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Spraak.zeg(w.nl); } }, App.teken('luid')),
               el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));
@@ -127,14 +127,14 @@
     kopje(s);
     const t = s.o.taak;
     pagina.append(el('h2', { en: 'example: task and model answer' }, 'Voorbeeld'),
-      el('p', { class: 'zacht', en: 'Each point in the task has the same colour as its sentence in the answer.' }, 'Elk punt van de opdracht heeft dezelfde kleur als de zin in het antwoord.'),
+      el('p', { class: 'zacht', en: 'Look at the colours: each colour is one sentence.' }, 'Kijk naar de kleuren: elke kleur is één zin.'),
       Schrijven.taakKaart(t, { kleur: true }), Schrijven.modelKaart(t, true), knopVerder(false));
   }
   // Bouw: de zinnen van het voorbeeld één voor één met tegels. Een gebouwde zin blijft staan, de volgende komt eronder.
   function toonBouw(s, fris) {
     kopje(s);
     const t = s.o.taak, n = t.punten.length;
-    pagina.append(el('h2', { en: 'build the sentences of the model answer' }, 'Bouw'), Schrijven.taakKaart(t, { kleur: true }));
+    pagina.append(el('h2', { en: 'make the sentences' }, 'Maak de zinnen'), Schrijven.taakKaart(t, { kleur: true }));
     // al gebouwd: deel.bouw, of alles als de opdracht al af is (ook in een oude stand zonder deel). Opnieuw (fris): leeg, Verder blijft aan.
     const al = fris ? 0 : stand.uitslag[s.nr] != null ? n : Math.min(n, deelVan(s.nr).bouw || 0);
     const vak = el('div');
@@ -197,7 +197,7 @@
       el('h3', {}, App.woorden(s.o.uitleg)),
       el('p', { en: 'Four tasks, 40 minutes, with pen and paper. Like the real exam.' }, 'Vier opdrachten, 40 minuten, met pen en papier. Net als het echte examen.'),
       r ? el('p', { class: 'uitslag goed' }, `✔ Gedaan op ${r.datum}: ${r.score} van ${r.totaal} punten van de lijst.`) : null,
-      el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: `toets/toets.html?t=${s.o.goed}&les=${les.id}` }, `Naar ${s.o.goed === 'A' ? 'set A' : 'set ' + s.o.goed}`), el('a', { class: 'knop licht', href: 'index.html' }, 'Overzicht'))));
+      el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: `toets/toets.html?t=${s.o.goed}&les=${les.id}` }, `Naar ${s.o.goed === 'A' ? 'set A' : 'set ' + s.o.goed}`), el('a', { class: 'knop licht', href: 'index.html' }, 'Alle lessen'))));
   }
 
   function toonKlaar() {
@@ -210,7 +210,7 @@
       return pagina.append(App.alGehaald(oud, [
       volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
-      el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
+      el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
@@ -232,18 +232,19 @@
     };
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'zacht klein', en: 'Typing and tiles count when right the first time. A writing task counts when the check is all green without looking at the model.' }, 'Typen en tegels tellen als ze de eerste keer goed zijn. Een schrijfopdracht telt als de controle goed is zonder het voorbeeld.'),
+      el('p', { class: 'zacht', en: 'An answer counts when it is right the first time.' }, 'Een antwoord telt als het de eerste keer goed is.'),
+      les.oefeningen.some((o) => o.soort === 'opdracht') ? el('p', { class: 'zacht', en: 'Your own text counts when you do not look at the example.' }, 'Uw eigen tekst telt als u niet naar het voorbeeld kijkt.') : null,
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
       ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
         : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
-          rest.length ? el('p', { class: 'uitslag', en: 'Just a few more right answers: practise the wrong ones.' }, `Nog ${Math.ceil(totaal * 4 / 5) - goed} goed erbij: oefen de foute.`)
+          rest.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('schrijven', index.length, ok),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
-        rest.length ? el('button', { class: 'knop oefen-fout' + (ok ? ' licht' : ''), en: 'practise the wrong ones', onclick: oefen }, 'Oefen de foute') : null,
+        rest.length ? el('button', { class: 'knop oefen-fout' + (ok ? ' licht' : ''), en: 'practise the wrong ones', onclick: oefen }, 'Oefen uw fouten') : null,
         el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht'))));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen'))));
   }
 
   function toon(fris) {

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=36df3f39">
-<script src="../shared/thema.js?v=36df3f39"></script>
-<link rel="stylesheet" href="knm.css?v=36df3f39">
+<link rel="stylesheet" href="../shared/app.css?v=988a9ee7">
+<script src="../shared/thema.js?v=988a9ee7"></script>
+<link rel="stylesheet" href="knm.css?v=988a9ee7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=36df3f39"></script>
-<script src="../shared/srs.js?v=36df3f39"></script>
-<script src="../shared/audio.js?v=36df3f39"></script>
-<script src="../shared/app.js?v=36df3f39"></script>
-<script src="../shared/woordspel.js?v=36df3f39"></script>
-<script src="../lezen/lezen.js?v=36df3f39"></script>
-<script src="knm.js?v=36df3f39"></script>
+<script src="../shared/woorden.js?v=988a9ee7"></script>
+<script src="../shared/srs.js?v=988a9ee7"></script>
+<script src="../shared/audio.js?v=988a9ee7"></script>
+<script src="../shared/app.js?v=988a9ee7"></script>
+<script src="../shared/woordspel.js?v=988a9ee7"></script>
+<script src="../lezen/lezen.js?v=988a9ee7"></script>
+<script src="knm.js?v=988a9ee7"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -102,7 +102,7 @@
       return pagina.append(App.alGehaald(KNM.P.lessen[les], [
         volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next lesson' }, 'Volgende les') : null,
         el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => location.reload() }, 'Doe de les opnieuw'),
-        el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht')]));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons' }, 'Alle lessen')]));
     }
     KNM.sla(les, goed, totaal);
     const ok = goed / totaal >= 0.8;
@@ -120,7 +120,7 @@
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         ok && volgende ? el('a', { class: 'knop', href: `thema.html?t=${volgende.slice(0, -2)}&stap=${volgende.slice(-1)}`, en: 'next lesson' }, 'Volgende les') : null,
         el('button', { class: ok && volgende ? 'knop licht' : 'knop', en: 'again', onclick: opnieuw || (() => location.reload()) }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', en: 'overview' }, 'Overzicht'))));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons' }, 'Alle lessen'))));
   }
 
   // ---------- a: woorden ----------
@@ -134,7 +134,7 @@
       SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
       const z = el('div', { class: 'zin', hidden: true }, App.woorden(zin(w), nieuw));
       const en = el('div', { class: 'en', hidden: true, hulp: w.en });
-      const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, w.nl, Woordspel.stipjesVan(w.nl)), z, en,
+      const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), z, en,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Spraak.zeg(z.hidden ? w.nl : zin(w)); } }, App.teken('luid')),
           el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));

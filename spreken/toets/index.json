@@ -1,17 +1,17 @@
 [
  {
   "id": "A",
-  "titel": "Toets A",
+  "titel": "Oefenexamen A",
   "vragen": 16
  },
  {
   "id": "B",
-  "titel": "Toets B",
+  "titel": "Oefenexamen B",
   "vragen": 16
  },
  {
   "id": "C",
-  "titel": "Toets C",
+  "titel": "Oefenexamen C",
   "vragen": 16
  }
 ]

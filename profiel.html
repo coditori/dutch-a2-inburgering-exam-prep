@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profiel | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=36df3f39">
-<script src="shared/thema.js?v=36df3f39"></script>
+<link rel="stylesheet" href="shared/app.css?v=988a9ee7">
+<script src="shared/thema.js?v=988a9ee7"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=36df3f39"></script>
-<script src="shared/srs.js?v=36df3f39"></script>
-<script src="shared/audio.js?v=36df3f39"></script>
-<script src="shared/app.js?v=36df3f39"></script>
+<script src="shared/woorden.js?v=988a9ee7"></script>
+<script src="shared/srs.js?v=988a9ee7"></script>
+<script src="shared/audio.js?v=988a9ee7"></script>
+<script src="shared/app.js?v=988a9ee7"></script>
 <script>
 // Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
 // Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
@@ -58,8 +58,8 @@
       // op uw eigen kaart: een klik op de naam of het rondje zet de cursor in het naamveld
       el('div', { class: 'pkaart-kop' + (vanMij ? ' kan' : ''), onclick: vanMij ? (e) => { if (!e.target.closest('.ring')) { const v = document.getElementById('naam'); if (v) { v.focus(); v.select(); } } } : null },
         el('span', { class: 'avatar', 'aria-hidden': 'true' }, (p.naam || '?').slice(0, 1)),
-        el('div', {}, el('h2', {}, p.naam || (vanMij ? 'Uw naam' : 'Een vriend')), el('p', { en: 'is practising for the civic integration exam A2' }, 'oefent voor het inburgeringsexamen A2')),
-        el('div', { class: 'ring', style: `--p:${procent}`, role: 'img', 'aria-label': `${procent} procent klaar voor het examen` }, el('b', {}, `${procent}%`), el('span', { en: 'ready' }, 'klaar'))),
+        el('div', {}, el('h2', {}, p.naam || (vanMij ? 'Uw kaart' : 'Een vriend')), el('p', { en: 'is practising for the civic integration exam A2' }, 'leert voor het examen A2')),
+        el('div', { class: 'ring', style: `--p:${procent}`, role: 'img', 'aria-label': `${procent} procent klaar voor het examen` }, el('b', {}, `${procent}%`), el('span', { en: 'done' }, 'gedaan'))),
       el('div', { class: 'pkaart-moed' }, App.aanmoediging(procent, p.examens.flatMap((x) => x.cijfers.map((c) => c[1] / 100)), vanMij)),
       p.examens.map((x, i) => {
         const map = App.EXAMENS[i], m = App.medaille(besteVan(x)); // m = de beste medaille van dit examen: die staat op het teken
@@ -75,7 +75,7 @@
           teken('pijl'));
       }),
       el('div', { class: 'pkaart-voet' },
-        el('a', { href: 'index.html#woorden', en: 'words known: see the words' }, `${p.woorden} van ${p.woordenTotaal} woorden gekend`),
+        el('a', { href: 'index.html#woorden', en: 'words known: see the words' }, `${vanMij ? 'U kent' : 'Kent'} ${p.woorden} van ${p.woordenTotaal} woorden`),
         el('span', {}, new Date(p.dag * 86400000).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))));
   }
 
@@ -193,7 +193,7 @@
     vulAccount();
     pagina.append(...[
       accVak,
-      el('div', { class: 'pnaam' }, invoer, el('button', { type: 'button', class: 'knop', en: 'share with friends', onclick: deel }, teken('deel'), 'Deel met vrienden')),
+      el('div', { class: 'pnaam' }, invoer, el('button', { type: 'button', class: 'knop licht', en: 'share with friends', onclick: deel }, teken('deel'), 'Stuur naar vrienden')),
       vak,
       g
         ? el('p', { class: 'zacht klein uitleg', 'data-knop': 'Wie ziet mijn kaart?', 'data-knop-en': 'who sees my card?', en: 'Friends see this card only when you send them the link. The link always shows your newest card.' },

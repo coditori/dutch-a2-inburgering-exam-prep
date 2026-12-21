@@ -249,7 +249,7 @@ window.Woordspel = (() => {
     el('span', { class: 'wchip gekend' }, 'gekend ', el('span', { class: 'stipjes' }, el('i', { class: 'vol' }), el('i', { class: 'vol' }))), ' ',
     el('span', { class: 'wchip sterk' }, 'sterk ', el('span', { class: 'stipjes' }, el('i', { class: 'vol' }), el('i', { class: 'vol' }), teken('ster'))),
     el('span', { en: 'Two right answers in a row = known. Still right 4 days later = strong. Click a word: picture, sound and translation.' },
-      ' Twee keer goed = gekend. Na 4 dagen nog goed = sterk. Klik op een woord: plaatje, geluid en vertaling.'));
+      ' Twee keer goed = gekend. Na 4 dagen nog goed = sterk. Tik op een woord: plaatje, geluid en vertaling.'));
 
   // een balk met twee kleuren: gekend (vol) en half (één punt). Van procent "van" naar "naar" (de balk loopt mee).
   function balk(x, van) {
@@ -306,7 +306,7 @@ window.Woordspel = (() => {
       vak.textContent = '';
       if (!nrs.length) return;
       vak.append(
-        el('span', { class: 'klein zacht', en: 'words of this lesson you know (two right answers = known)' }, `${gekend} van ${nrs.length} woorden gekend`),
+        el('span', { class: 'klein zacht', en: 'words of this lesson you know (two right answers = known)' }, `U kent ${gekend} van ${nrs.length} woorden.`),
         gekend < nrs.length ? el('button', { type: 'button', class: 'knop licht klein', en: 'practise these words: 5 at a time', onclick: () => venster(nrs, titel || 'De woorden van deze les', 'the words of this lesson') }, 'Oefen deze woorden')
           : el('span', { class: 'les-spel-af', 'aria-label': 'alles gekend' }, teken('vink')));
     };

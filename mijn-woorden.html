@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=36df3f39">
-<script src="shared/thema.js?v=36df3f39"></script>
+<link rel="stylesheet" href="shared/app.css?v=988a9ee7">
+<script src="shared/thema.js?v=988a9ee7"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=36df3f39"></script>
-<script src="shared/srs.js?v=36df3f39"></script>
-<script src="shared/audio.js?v=36df3f39"></script>
-<script src="shared/app.js?v=36df3f39"></script>
-<script src="shared/woordspel.js?v=36df3f39"></script>
+<script src="shared/woorden.js?v=988a9ee7"></script>
+<script src="shared/srs.js?v=988a9ee7"></script>
+<script src="shared/audio.js?v=988a9ee7"></script>
+<script src="shared/app.js?v=988a9ee7"></script>
+<script src="shared/woordspel.js?v=988a9ee7"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -72,7 +72,7 @@
     if (!naam) return null;
     if (pad === 'les' && q.get('les')) titel = (t) => t[q.get('les')];
     else if (x === 'knm' && pad === 'thema' && q.get('t')) titel = (t) => t[q.get('t')] && `${t[q.get('t')]}: ${KNM_STAP[q.get('stap')] || KNM_STAP.a}`;
-    else if (/^toets\//.test(pad)) { naam += q.get('t') ? `: Toets ${q.get('t')}` : ''; link = false; }
+    else if (/^toets\//.test(pad)) { naam += q.get('t') ? `: Oefenexamen ${q.get('t')}` : ''; link = false; }
     const tekst = el('span', {}, naam);
     if (titel) titelsVan(x).then((t) => { const n = titel(t); if (n) tekst.textContent = n; });
     return el(link ? 'a' : 'span', { class: 'mw-bron', href: link ? b : null }, teken(x || (pad === 'index' ? 'huis' : 'vlag')), tekst);
@@ -217,10 +217,10 @@
     accountDoel.textContent = '';
     if (!s.geladen) return;
     if (s.gebruiker) accountDoel.append(teken('mens'), el('span', { en: 'your words and notes are kept with your Google account' },
-      s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan in deze browser.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : 'Uw woorden en notities staan bij uw Google-account.'));
+      s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan alleen op dit apparaat.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : 'Uw woorden en notities staan bij uw Google-account.'));
     else if (s.beschikbaar) accountDoel.append(teken('mens'), el('span', { en: 'your words are in this browser only. Log in with Google to keep them and see them on your phone too' }, 'Uw woorden staan alleen in deze browser.'),
       el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => window.Account.login() }, 'Log in met Google'));
-    else accountDoel.append(teken('info'), el('span', { en: 'your words are kept in this browser' }, 'Uw woorden staan in deze browser.'));
+    else accountDoel.append(teken('info'), el('span', { en: 'your words are kept on this device only' }, 'Uw woorden staan alleen op dit apparaat.'));
   });
 
   pagina.append(kop, balk, lijstDoel, accountDoel);

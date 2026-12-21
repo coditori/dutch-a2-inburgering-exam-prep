@@ -1,24 +1,24 @@
 /* Alleen voor schrijven: tegels, schrijfvak, formulier, papier. */
-.tegelrij { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; min-height: 48px; }
-.tegelrij.antwoord { border-bottom: 2px solid var(--lijn); padding-bottom: 8px; }
-.woordtegel { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--omtrek); background: var(--vlak); color: var(--tekst); cursor: pointer; transition: background .15s; }
+.tegelrij { display: flex; flex-wrap: wrap; gap: var(--s-8); margin: var(--s-12) 0; min-height: 48px; }
+.tegelrij.antwoord { border-bottom: 2px solid var(--lijn); padding-bottom: var(--s-8); }
+.woordtegel { font: inherit; min-height: 44px; padding: var(--s-8) var(--s-16); border-radius: var(--r-12); border: 1px solid var(--omtrek); background: var(--vlak); color: var(--tekst); cursor: pointer; transition: background .15s; }
 @media (hover: hover) { .woordtegel:hover { background: var(--vlak2); } }
 .woordtegel.weg { visibility: hidden; }
 /* minstens 8 regels; Schrijven.schrijfvak maakt het vak zo hoog als de tekst, dus het schuift niet zelf */
-.schrijfvak { width: 100%; min-height: calc(8 * 1.9em + 26px); font: inherit; line-height: 1.9; padding: 12px 14px; border: 1px solid var(--omtrek); border-radius: var(--rond); background: var(--vlak); color: var(--tekst); resize: none; overflow-y: hidden; }
-input.regel { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--omtrek); border-radius: 12px; background: var(--vlak); color: var(--tekst); }
+.schrijfvak { width: 100%; min-height: calc(8 * 1.9em + 26px); font: inherit; line-height: 1.9; padding: var(--s-12) var(--s-16); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); resize: none; overflow-y: hidden; }
+input.regel { font: inherit; width: 100%; padding: var(--s-8) var(--s-12); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); }
 input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--goed); } input.regel.fout { border-color: var(--fout); box-shadow: inset 0 0 0 1px var(--fout); }
-.voorbeeld { font-size: 1.25rem; font-weight: 600; padding: 14px; background: var(--vlak); border: 1px dashed var(--lijn); border-radius: var(--rond); margin: 10px 0; }
+.voorbeeld { font-size: var(--t-22); font-weight: var(--w-600); padding: var(--s-16); background: var(--vlak); border: 1px dashed var(--lijn); border-radius: var(--r-12); margin: var(--s-12) 0; }
 .voorbeeld.dicht { color: transparent; text-shadow: 0 0 12px var(--zacht); user-select: none; }
-.taak { background: var(--vlak); border-radius: 20px; padding: 20px; margin: 12px 0; box-shadow: var(--schaduw1); }
+.taak { background: var(--vlak); border-radius: var(--r-12); padding: var(--s-16); margin: var(--s-12) 0; box-shadow: var(--schaduw1); }
 .taak h3 { margin-bottom: .3em; }
 .taak ul { margin: .4em 0; padding-left: 1.2em; }
-.plaatjes { font-size: 2.6rem; display: flex; flex-wrap: wrap; gap: 18px; margin: 8px 0; }
+.plaatjes { font-size: var(--t-45); display: flex; flex-wrap: wrap; gap: var(--s-16); margin: var(--s-8) 0; }
 .k1 { background: #ffe9a8; } .k2 { background: #c9ecd3; } .k3 { background: #cfe0fb; } .k4 { background: #f6d2e6; }
-.k1, .k2, .k3, .k4 { color: #1d2330; border-radius: 4px; padding: 1px 5px; }
+.k1, .k2, .k3, .k4 { color: #1d2330; border-radius: var(--r-4); padding: 1px var(--s-4); }
 /* een plaatje met uitleg (Schrijven.plaatjes): een knop met een vraagteken. Een tik zet eronder wat het plaatje betekent. */
 .plaatjes .plaatje-knop { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px;
-  padding: 8px 12px; font: inherit; line-height: 1; color: var(--tekst); background: var(--vlak); border: 1px solid var(--omtrek); border-radius: 14px;
+  padding: var(--s-8) var(--s-12); font: inherit; line-height: 1; color: var(--tekst); background: var(--vlak); border: 1px solid var(--omtrek); border-radius: var(--r-12);
   box-shadow: var(--schaduw1); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .plaatjes .plaatje-knop.k1 { background: #ffe9a8; } .plaatjes .plaatje-knop.k2 { background: #c9ecd3; }
 .plaatjes .plaatje-knop.k3 { background: #cfe0fb; } .plaatjes .plaatje-knop.k4 { background: #f6d2e6; }
@@ -26,30 +26,30 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .plaatje-knop .icoon { position: absolute; top: -9px; inset-inline-end: -9px; width: 24px; height: 24px; padding: 2px; border-radius: 50%;
   background: var(--accent); color: var(--op-accent); stroke-width: 2.4; }
 /* het woord onder een plaatje ("de sleutel"), met de hulp aan de vertaling op een eigen regel */
-.plaatjes.met-woord { align-items: flex-start; gap: 12px 16px; }
-.plaatje-vak { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 9rem; }
-.plaatje-woord { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1rem; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
-.plaatje-woord span[lang] { font-weight: 600; }
-body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::after { display: block; margin-left: 0; font-weight: 400; }
+.plaatjes.met-woord { align-items: flex-start; gap: var(--s-12) var(--s-16); }
+.plaatje-vak { display: flex; flex-direction: column; align-items: center; gap: var(--s-8); max-width: 9rem; }
+.plaatje-woord { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--t-16); line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+.plaatje-woord span[lang] { font-weight: var(--w-600); }
+body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::after { display: block; margin-left: 0; font-weight: var(--w-400); }
 .plaatje-uitleg:empty { display: none; }
-.plaatje-regel { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--vlak2); }
+.plaatje-regel { display: flex; align-items: flex-start; gap: var(--s-12); margin: var(--s-8) 0; padding: var(--s-12) var(--s-12); border-radius: var(--r-12); background: var(--vlak2); }
 .plaatje-regel[hidden] { display: none; }
-.plaatje-regel .beeld { flex: none; font-size: 1.8rem; line-height: 1.2; }
+.plaatje-regel .beeld { flex: none; font-size: var(--t-28); line-height: 1.2; }
 .plaatje-tekst { min-width: 0; }
 .plaatje-tekst p { margin: 0; }
-.plaatje-tekst p[lang] { font-weight: 600; }
-.plaatje-tekst .vertaal-rij { margin: 4px 0 0; }
-.brief { white-space: pre-line; font-family: "Segoe Print", "Comic Sans MS", cursive; background: #fffdf2; color: #1d2330; border: 1px solid var(--lijn); border-radius: var(--rond); padding: 16px 18px; margin: 10px 0; line-height: 1.9; }
+.plaatje-tekst p[lang] { font-weight: var(--w-600); }
+.plaatje-tekst .vertaal-rij { margin: var(--s-4) 0 0; }
+.brief { white-space: pre-line; font-family: inherit; background: #fffdf2; color: #1d2330; border: 1px solid var(--lijn); border-radius: var(--r-12); padding: var(--s-16) var(--s-16); margin: var(--s-12) 0; line-height: 1.9; }
 /* Kopieer: rechtsboven in een brief, de tekst loopt eromheen */
-.brief .kopieer { float: inline-end; margin: -6px -8px 4px 10px; background: #efe9d2; color: #1d2330; }
-.controle { list-style: none; padding: 0; margin: 10px 0; }
-.controle li { padding: 3px 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
-.controle .tip { display: block; padding-left: 1.4em; font-size: .875rem; color: var(--tekst); }
+.brief .kopieer { float: inline-end; margin: calc(-1 * var(--s-8)) calc(-1 * var(--s-8)) var(--s-4) var(--s-12); background: #efe9d2; color: #1d2330; }
+.controle { list-style: none; padding: 0; margin: var(--s-12) 0; }
+.controle li { padding: var(--s-4) 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
+.controle .tip { display: block; padding-left: 1.4em; font-size: var(--t-14); color: var(--tekst); }
 /* een gele tip over de grammatica (Schrijven.controleer, uit.tips): na de groene en rode regels, telt niet mee */
-.controle li.let { background: var(--geel); color: var(--tekst); border-radius: 10px; padding: 6px 10px; margin-top: 6px; }
-.veld { display: grid; grid-template-columns: 220px 1fr; gap: 6px 12px; align-items: center; margin: 8px 0; }
-.veld .hint { grid-column: 2; font-size: .85rem; color: var(--fout); }
-.vinklijst label { display: block; padding: 4px 0; }
+.controle li.let { background: var(--geel); color: var(--tekst); border-radius: var(--r-8); padding: var(--s-8) var(--s-12); margin-top: var(--s-8); }
+.veld { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-8) var(--s-12); align-items: center; margin: var(--s-8) 0; }
+.veld .hint { grid-column: 2; font-size: var(--t-14); color: var(--fout); }
+.vinklijst label { display: block; padding: var(--s-4) 0; }
 @media (max-width: 640px) { .veld { grid-template-columns: 1fr; } .veld .hint { grid-column: 1; } }
 @media print {
   .kop, .knoppen, .stappen, .niet-print, .voet, #wpop { display: none !important; }
@@ -60,29 +60,29 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
   .plaatjes .plaatje-knop { border: 0; box-shadow: none; background: none; }
   .w { color: #000 !important; border: 0 !important; font-weight: inherit !important; }
 }
-@media (max-width: 380px) { .woordtegel { padding: 8px 12px; } .taak { padding: 14px; } .plaatjes { font-size: 2.2rem; gap: 12px; } .brief { padding: 12px; } .voorbeeld { font-size: 1.1rem; padding: 12px; } }
+@media (max-width: 380px) { .woordtegel { padding: var(--s-8) var(--s-12); } .taak { padding: var(--s-16); } .plaatjes { font-size: var(--t-36); gap: var(--s-12); } .brief { padding: var(--s-12); } .voorbeeld { font-size: var(--t-18); padding: var(--s-12); } }
 /* het papier van het examen, zoals bij DUO: geen lijnen. Een e-mail in een venster met Van, Aan en Onderwerp; een tekst in een leeg vak. */
-.mailvenster { max-width: 640px; border: 1px solid #8aa4d6; border-radius: 6px; overflow: hidden; margin: 10px 0; background: #fff; color: #1d2330; }
-.mail-balk { background: #2f5aa8; color: #fff; font-weight: 600; padding: 6px 12px; }
-.mail-rij { display: flex; gap: 10px; padding: 5px 12px; border-bottom: 1px solid #d7dfee; }
+.mailvenster { max-width: 640px; border: 1px solid #8aa4d6; border-radius: var(--r-8); overflow: hidden; margin: var(--s-12) 0; background: #fff; color: #1d2330; }
+.mail-balk { background: #2f5aa8; color: #fff; font-weight: var(--w-600); padding: var(--s-8) var(--s-12); }
+.mail-rij { display: flex; gap: var(--s-12); padding: var(--s-4) var(--s-12); border-bottom: 1px solid #d7dfee; }
 .mail-rij span { width: 112px; flex: none; color: #4a5468; }
-.mail-tekst { padding: 10px 14px; }
-.mail-tekst p { margin: 4px 0; }
+.mail-tekst { padding: var(--s-12) var(--s-16); }
+.mail-tekst p { margin: var(--s-4) 0; }
 .leeg-vak { min-height: 9em; }
-.schrijfpapier { max-width: 640px; border: 1.5px solid #4a5468; border-radius: 4px; padding: 10px 14px; margin: 10px 0; background: #fff; color: #1d2330; }
+.schrijfpapier { max-width: 640px; border: 1.5px solid #4a5468; border-radius: var(--r-4); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; background: #fff; color: #1d2330; }
 .schrijfpapier .leeg-vak.hoog { min-height: 13em; }
 .formulier-papier { max-width: 640px; border: 1.5px solid #4a5468; background: #fff; color: #1d2330; }
 .f-rij { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; border-bottom: 1px solid #b9c0cc; }
 .f-rij:last-child { border-bottom: 0; }
-.f-label { padding: 8px 10px; border-right: 1px solid #b9c0cc; background: #f1f3f7; }
+.f-label { padding: var(--s-8) var(--s-12); border-right: 1px solid #b9c0cc; background: #f1f3f7; }
 .f-vak { min-height: 2.4em; }
 .f-rij.open { grid-template-columns: 1fr; } .f-rij.open .f-label { border-right: 0; border-bottom: 1px solid #b9c0cc; } .f-rij.open .f-vak { min-height: 4.8em; }
-.f-keuze { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; }
-.voorblad .naamregel { margin-top: 24px; }
-.beoordeling { margin-top: 14px; border-top: 1px solid var(--lijn); padding-top: 6px; }
-.beoordeling h4 { margin: 12px 0 4px; }
-.pnt-rij { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; text-align: start; }
-.pnt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--lijn); border-radius: 12px; background: var(--vlak); color: var(--tekst); font: inherit; text-align: start; cursor: pointer; }
+.f-keuze { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-8) var(--s-12); }
+.voorblad .naamregel { margin-top: var(--s-24); }
+.beoordeling { margin-top: var(--s-16); border-top: 1px solid var(--lijn); padding-top: var(--s-8); }
+.beoordeling h4 { margin: var(--s-12) 0 var(--s-4); }
+.pnt-rij { display: flex; flex-direction: column; gap: var(--s-8); margin: var(--s-8) 0 var(--s-12); text-align: start; }
+.pnt { display: flex; align-items: center; gap: var(--s-12); min-height: 44px; padding: var(--s-8) var(--s-16); border: 1px solid var(--lijn); border-radius: var(--r-12); background: var(--vlak); color: var(--tekst); font: inherit; text-align: start; cursor: pointer; }
 .pnt b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--vlak2); font-variant-numeric: tabular-nums; }
 .pnt.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .pnt.aan b { background: var(--accent); color: var(--op-accent); }

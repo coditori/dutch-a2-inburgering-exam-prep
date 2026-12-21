@@ -42,7 +42,7 @@
       const zin = el('div', { class: 'zin', hidden: true }, App.woorden(w.zin || '', nieuw));
       const en = el('div', { class: 'en', hidden: true, hulp: w.en });
       const kaart = el('div', { class: 'wkaart' },
-        el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, w.nl, Woordspel.stipjesVan(w.nl)), zin, en,
+        el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), zin, en,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Luister.speel([{ s: 'A', v: 1, t: zin.hidden ? w.nl : w.zin }]); } }, App.teken('luid')),
           el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));
@@ -72,7 +72,7 @@
       : plaatjes ? el('p', { class: 'speel-uitleg', en: 'Listen first. Then tap the right picture.' }, 'Luister eerst. Tik dan op het goede plaatje.')
         : el('p', { class: 'speel-uitleg', en: 'Listen first. Then choose the right answer.' }, 'Luister eerst. Kies dan het goede antwoord.'));
     pagina.append(...[
-      el('h2', { en: 'listen, then choose' }, `Luister en kies (${ii + 1} / ${items.length})`),
+      el('h2', { en: v0.typ ? 'listen, then type' : 'listen, then choose' }, `Luister en ${v0.typ ? 'typ' : 'kies'} (${ii + 1} / ${items.length})`),
       les.trede >= 3 ? el('p', { class: 'zacht klein', en: 'Read the question first. Then listen.' }, 'Lees eerst de vraag. Luister daarna.') : null,
       it.context ? el('p', { class: 'context' }, App.woorden(it.context, nieuw)) : null,
       speler, nav, vraagDoel, onder, kijk].filter(Boolean));
@@ -116,7 +116,7 @@
         invoer.addEventListener('input', zetKnop);
         invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') klaar(); });
         vraagDoel.textContent = '';
-        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type the number you hear (digits).' }, v.v || 'Typ het getal dat u hoort (in cijfers).'), invoer, ' ', knop));
+        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type digits (1, 2, 3). Which number do you hear?' }, v.v || 'Typ cijfers (1, 2, 3). Welk getal hoort u?'), invoer, ' ', knop));
         if (al != null) { invoer.value = al === 0 ? v.typ : ''; invoer.disabled = true; na(al === 0); } else invoer.focus();
         return;
       }
@@ -195,7 +195,7 @@
       return pagina.append(App.alGehaald(oud, [
       volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
-      el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
+      el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
@@ -219,7 +219,7 @@
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
       gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
         : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
-          fout.length ? el('p', { class: 'uitslag', en: 'Just a few more right answers: fix the wrong ones.' }, `Nog ${Math.ceil(totaal * 4 / 5) - goed} goed erbij: verbeter de foute.`)
+          fout.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('luisteren', index.length, gehaald),
       App.foutKnoppen(fout, gehaald),
@@ -227,7 +227,7 @@
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         gehaald && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
         el('button', { class: 'knop licht', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht'))));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen'))));
   }
 
   function toon() {

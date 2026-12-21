@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.47.0';
+  const VERSIE = '1.48.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -325,6 +325,12 @@ window.App = (() => {
   function delen(woord) {
     const plek = (W.delen || {})[kaal(woord)];
     return plek ? [0, ...plek].map((p, i) => woord.slice(p, plek[i])) : null;
+  }
+  // Een woord voor een smalle kaart: breekt het af, dan tussen de delen (huur-woning), niet op een lettergreep (huurwo-ning).
+  // Een zacht streepje is alleen te zien aan het eind van een regel. Een deel dat zelf niet op een kaart past: de browser breekt af.
+  function afbreek(tekst) {
+    const uit = String(tekst).replace(TOKEN, (w) => { const d = delen(w); return d && d.every((x) => x.length <= 13) ? d.join('\u00AD') : w; });
+    return uit === String(tekst) ? uit : el('span', { class: 'per-deel' }, uit);
   }
   // De regel "zieken + huis" voor elk samengesteld woord in een tekst ("de huisarts / de tandarts" geeft er twee). Niets te splitsen: null.
   function delenRegel(tekst) {
@@ -1217,8 +1223,11 @@ window.App = (() => {
     pagina.textContent = '';
     pagina.append(el('div', { class: 'kaart midden' },
       el('p', { en: toets ? 'This practice exam does not exist.' : 'This lesson does not exist.' }, toets ? 'Dit oefenexamen bestaat niet.' : 'Deze les bestaat niet.'),
-      el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: overzicht, en: 'to the overview' }, 'Naar het overzicht'))));
+      el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: overzicht, en: 'all lessons' }, 'Alle lessen'))));
   }
+
+  // het eindscherm van een les die nog niet gehaald is: hoeveel er nog bij moet, in een hele zin
+  const nogNodig = (n) => el('p', { class: 'uitslag', en: 'You need more right answers to pass. Practise your mistakes.' }, `U hebt nog ${n} ${n === 1 ? 'goed antwoord' : 'goede antwoorden'} nodig.`);
 
   // kop met terug-pijl, de knop Delen, Meld een probleem, het menu en de taal van de hulp
   function kop(titel, terug) {
@@ -1511,7 +1520,7 @@ window.App = (() => {
   function confetti(aantal) {
     try { if (navigator.vibrate) navigator.vibrate(70); } catch (e) { /* geen trilling */ }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const KLEUR = ['#f2b21b', '#3b4fe0', '#16a34a', '#e2476b', '#7c3aed', '#fb923c'];
+    const KLEUR = ['#ff9b3d', '#1d4a94', '#ffd166', '#17376e', '#abc7ff', '#ffe9a6'];
     const vak = el('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: aantal }, (_, i) => el('i', {
       style: `left:${Math.random() * 100}%;background:${KLEUR[i % KLEUR.length]};animation-delay:${(Math.random() * 0.5).toFixed(2)}s;animation-duration:${(1.5 + Math.random()).toFixed(2)}s;--draai:${Math.round(Math.random() * 720 - 360)}deg;--opzij:${Math.round(Math.random() * 120 - 60)}px` })));
     document.body.append(vak);
@@ -2553,6 +2562,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig };
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

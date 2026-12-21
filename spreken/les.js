@@ -44,7 +44,7 @@
           SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
           const zin = el('div', { class: 'zin', hidden: true }, App.woorden(w.zin || '', nieuw));
           const en = el('div', { class: 'en', hidden: true, hulp: w.en });
-          const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, w.nl, Woordspel.stipjesVan(w.nl)), zin, en,
+          const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), zin, en,
             el('div', { class: 'knoppen', style: 'justify-content:center' },
               el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Spraak.zeg(zin.hidden ? w.nl : w.zin); } }, App.teken('luid')),
               el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));
@@ -132,7 +132,7 @@
       App.tel('herhaal.klaar'); // Spreken herhalen: de zinnen die terugkwamen
       pagina.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${totaal}`),
         el('p', { en: 'Wrong ones come back tomorrow.' }, 'Wat fout ging, komt morgen terug.'),
-        el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: 'index.html' }, 'Overzicht'))));
+        el('div', { class: 'knoppen', style: 'justify-content:center' }, el('a', { class: 'knop', href: 'index.html' }, 'Alle lessen'))));
       return;
     }
     const oud = Spreken.P.lessen[les.id] || { beste: 0, keer: 0 };
@@ -142,7 +142,7 @@
       return pagina.append(App.alGehaald(oud, [
       volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
-      el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht')]));
+      el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
@@ -164,7 +164,7 @@
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         ok && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: weg }, `Volgende les: ${volgende.id}`) : null,
         el('button', { class: ok ? 'knop licht' : 'knop', en: 'again', onclick: () => { weg(); location.reload(); } }, 'Nog een keer'),
-        el('a', { class: 'knop licht', href: 'index.html', en: 'overview', onclick: weg }, 'Overzicht'))));
+        el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen'))));
   }
 
   function toon() {
@@ -174,7 +174,7 @@
     stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Spreken.P.lessen[les.id], items.length + 2)); // een les die u al haalde is helemaal open
     stand.ver = Math.max(stand.ver || 0, stand.stap);
     balk();
-    if (!items.length) { pagina.append(el('p', { class: 'kaart' }, 'Er zijn vandaag geen vragen die terugkomen.'), el('a', { class: 'knop', href: 'index.html' }, 'Overzicht')); return; }
+    if (!items.length) { pagina.append(el('p', { class: 'kaart' }, 'Er zijn vandaag geen vragen die terugkomen.'), el('a', { class: 'knop', href: 'index.html' }, 'Alle lessen')); return; }
     if (stand.stap === 0) toonUitleg();
     else if (stand.stap <= items.length) toonItem(stand.stap - 1);
     else toonKlaar();

@@ -44,7 +44,7 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
   const zetKleur = () => {
     const t = document.documentElement.dataset.theme;
     const donker = t === 'dark' || (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    kleur.content = donker ? '#0e1014' : '#f5f6fa';
+    kleur.content = donker ? '#101318' : '#e9edf4';
   };
   zetKleur();
   document.addEventListener('thema', zetKleur);

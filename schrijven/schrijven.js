@@ -168,11 +168,11 @@ window.Schrijven = (() => {
         opgelost();
         klaar(pogingen === 1);
       } else {
-        uit.append(el('p', { class: 'uitslag fout', en: 'Not right yet. Click a word in your sentence to take it away.' }, '✘ Nog niet goed. Klik op een woord in uw zin: dan gaat het weg.'));
+        uit.append(el('p', { class: 'uitslag fout', en: 'Not right yet. Click a word in your sentence to take it away.' }, '✘ Nog niet goed. Tik op een woord in uw zin: dan gaat het weg.'));
         if (pogingen >= 3) uit.append(el('p', { class: 'zacht' }, 'De goede zin: ', el('b', {}, woorden.join(' '))));
       }
     }
-    doel.append(al ? '' : el('p', { class: 'zacht', en: 'Put the words in the right order. Click the words.' }, uitleg || 'Zet de woorden in de goede volgorde. Klik op de woorden.'), boven, onder, el('div', { class: 'knoppen' }, knop), uit);
+    doel.append(al ? '' : el('p', { class: 'zacht', en: 'Make a good sentence. Tap the words.' }, uitleg || 'Maak een goede zin. Tik op de woorden.'), boven, onder, el('div', { class: 'knoppen' }, knop), uit);
     if (al) { woorden.forEach((_, i) => gekozen.push(i)); teken(); opgelost(); }
   }
 

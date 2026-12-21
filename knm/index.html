@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema's en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=36df3f39">
-<script src="../shared/thema.js?v=36df3f39"></script>
-<link rel="stylesheet" href="knm.css?v=36df3f39">
+<link rel="stylesheet" href="../shared/app.css?v=988a9ee7">
+<script src="../shared/thema.js?v=988a9ee7"></script>
+<link rel="stylesheet" href="knm.css?v=988a9ee7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -32,12 +32,12 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word. Ready when: 32 of 40 or better on all four tests and on both DUO practice exams.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord. Klaar voor het examen: 32 van de 40 of meer op de vier toetsen hier én op de twee oefenexamens van DUO.</p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="bronnen.html">Bronnen van de feiten</a></p>
 </main>
-<script src="../shared/woorden.js?v=36df3f39"></script>
-<script src="../shared/srs.js?v=36df3f39"></script>
-<script src="../shared/audio.js?v=36df3f39"></script>
-<script src="../shared/app.js?v=36df3f39"></script>
-<script src="../lezen/lezen.js?v=36df3f39"></script>
-<script src="knm.js?v=36df3f39"></script>
+<script src="../shared/woorden.js?v=988a9ee7"></script>
+<script src="../shared/srs.js?v=988a9ee7"></script>
+<script src="../shared/audio.js?v=988a9ee7"></script>
+<script src="../shared/app.js?v=988a9ee7"></script>
+<script src="../lezen/lezen.js?v=988a9ee7"></script>
+<script src="knm.js?v=988a9ee7"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -69,7 +69,7 @@
       KNM.herhaalKnop('herhaal.html')));
 
   // de lessen per thema (vier stappen); een trainer staat na de stap waar hij bij hoort, De vraag lezen bij het eerste thema
-  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Trainer', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.pagina || t.id + '.html'}`, score: r ? `${r.beste}/${r.totaal}` : null }; };
+  const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Extra oefening', titel: `${t.titel}: ${t.uitleg}`, href: `trainers/${t.pagina || t.id + '.html'}`, score: r ? `${r.beste}/${r.totaal}` : null }; };
   document.getElementById('themas').append(App.lesPlan(themas.map((t, i) => ({ nr: i + 1, naam: t.titel, en: t.titel_en,
     items: [...KNM.STAPPEN.flatMap(([s, label, en]) => { const id = `${t.id}-${s}`, r = P.lessen[id];
       return [{ titel: label, en, href: `thema.html?t=${t.id}&stap=${s}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: KNM.gehaald(id), nu: id === eerste },

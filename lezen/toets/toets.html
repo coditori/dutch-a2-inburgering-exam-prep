@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=36df3f39">
-<script src="../../shared/thema.js?v=36df3f39"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=988a9ee7">
+<script src="../../shared/thema.js?v=988a9ee7"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=36df3f39"></script>
-<script src="../../shared/srs.js?v=36df3f39"></script>
-<script src="../../shared/audio.js?v=36df3f39"></script>
-<script src="../../shared/app.js?v=36df3f39"></script>
-<script src="../lezen.js?v=36df3f39"></script>
+<script src="../../shared/woorden.js?v=988a9ee7"></script>
+<script src="../../shared/srs.js?v=988a9ee7"></script>
+<script src="../../shared/audio.js?v=988a9ee7"></script>
+<script src="../../shared/app.js?v=988a9ee7"></script>
+<script src="../lezen.js?v=988a9ee7"></script>
 <script>
 // Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
 // De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
@@ -38,7 +38,7 @@
   const pagina = document.getElementById('pagina');
   let toets;
   try { toets = await Lezen.json(`${id}.json`); } catch (e) { App.bestaatNiet(pagina, true, '../index.html'); return; }
-  const kop = App.kop(`Lezen: ${toets.titel}`, '../index.html');
+  const kop = App.kop(`Lezen: examen ${id}`, '../index.html');
   let klok = null;
   const stopKlok = () => { if (klok) klok.stop(); klok = null; };
   const vragen = toets.teksten.flatMap((t, ti) => t.vragen.map((v) => ({ ti, v })));
