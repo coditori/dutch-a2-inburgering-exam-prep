@@ -8,7 +8,8 @@
   try { [les, index] = await Promise.all([Schrijven.json(`lessons/${id}.json`), Schrijven.json('lessons/index.json')]); }
   catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
   document.title = `Schrijven: ${les.id} ${les.titel}`;
-  App.kop(`${les.id}: ${les.titel}`, 'index.html');
+  Schrijven.klikbaar(App.kop(`${les.id}: ${les.titel}`, 'index.html').querySelector('h1'));
+  Schrijven.klikbaar(pagina); // ook de uitleg, het voorbeeld en de uitslag: elk woord opent het kaartje
   const nieuw = new Set((les.woorden || []).map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
 
   // stappen maken
@@ -183,7 +184,7 @@
     const voorAI = () => [VRAAG, '', `Opdracht: ${t.kop}. ${t.situatie}`, ...t.punten.map((p, i) => p.p || ((t.plaatjes || [])[i] || {}).nl).filter(Boolean).map((r) => '- ' + r), '', 'Mijn tekst:', tekst].join('\n');
     pagina.append(...[el('h2', { en: 'the exam is on paper: write it by hand' }, 'Papier'),
       el('p', { en: 'Take pen and paper. Write your answer again by hand. Then tick the list.' }, 'Pak een pen en papier. Schrijf uw antwoord nog een keer met de hand. Kijk daarna naar de lijst.'),
-      Schrijven.taakKaart(t), tekst ? el('div', { class: 'brief' }, App.kopieerKnop(() => tekst, 'eigen'), tekst) : null, Schrijven.vinklijst(),
+      Schrijven.taakKaart(t), tekst ? el('div', { class: 'brief' }, App.kopieerKnop(() => tekst, 'eigen'), Schrijven.regels(tekst)) : null, Schrijven.vinklijst(),
       el('details', { class: 'kaart' }, el('summary', { en: 'optional: real feedback from an AI chatbot' }, 'Wilt u echte feedback?'),
         el('p', { class: 'klein', en: 'Copy this line and your text into Claude or ChatGPT.' }, 'Kopieer deze regel en uw tekst naar Claude of ChatGPT:'),
         el('p', { class: 'klein' }, el('code', {}, VRAAG)),
