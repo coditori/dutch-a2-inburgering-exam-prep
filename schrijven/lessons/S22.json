@@ -41,10 +41,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn vakantie",
+    "kop_en": "My holiday",
     "situatie": "U schrijft voor de krant van de buurt over uw vakantie.",
+    "situatie_en": "You write about your holiday for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Naar welk land gaat u graag op vakantie?",
+      "p_en": "Which country do you like to go to on holiday?",
       "model": "Ik ga graag op vakantie naar Turkije.",
       "val": [
        "\\bnaar\\b|\\bland\\b|\\bin (?!de |het |een |mijn )\\w+"
@@ -52,6 +55,7 @@
      },
      {
       "p": "Met wie gaat u op vakantie?",
+      "p_en": "Who do you go on holiday with?",
       "model": "Ik ga met mijn vrouw en mijn twee dochters.",
       "val": [
        "\\bmet\\b|alleen|samen"
@@ -59,44 +63,54 @@
      },
      {
       "p": "Wat doet u in de vakantie?",
+      "p_en": "What do you do on holiday?",
       "model": "Wij zwemmen elke dag en wij bezoeken mijn familie.",
       "zelf": true
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn vakantie:"
    }
   },
   {
    "soort": "formulier",
    "kop": "Formulier voor zwemles",
+   "kop_en": "Form for swimming lessons",
    "velden": [
     {
      "label": "Voornaam en achternaam",
+     "label_en": "first name and surname",
      "soort": "naam"
     },
     {
      "label": "Adres",
+     "label_en": "address",
      "soort": "adres"
     },
     {
      "label": "Postcode",
+     "label_en": "postcode",
      "soort": "postcode"
     },
     {
      "label": "Woonplaats",
+     "label_en": "town or city",
      "soort": "woonplaats"
     },
     {
      "label": "Telefoonnummer",
+     "label_en": "telephone number",
      "soort": "telefoon"
     },
     {
      "label": "E-mail",
+     "label_en": "e-mail",
      "soort": "email"
     },
     {
      "label": "Ik wil zwemles op:",
+     "label_en": "I want swimming lessons on:",
      "soort": "keuze",
      "opties": [
       "dinsdagavond 19.00 - 20.00 uur",
@@ -106,36 +120,44 @@
     },
     {
      "label": "Kunt u al een beetje zwemmen?",
+     "label_en": "Can you swim a little already?",
      "soort": "open"
     },
     {
      "label": "Waarom wilt u zwemles?",
+     "label_en": "Why do you want swimming lessons?",
      "soort": "open",
      "val": [
       "want|omdat|wil|graag|kan|leren"
      ]
     }
    ],
-   "situatie": "U wilt zwemles nemen. Vul het formulier in. Schrijf bij de vragen een hele zin."
+   "situatie": "U wilt zwemles nemen. Vul het formulier in. Schrijf bij de vragen een hele zin.",
+   "situatie_en": "You want to take swimming lessons. Fill in the form. Write a whole sentence at the questions."
   },
   {
    "soort": "formulier",
    "kop": "Formulier van de woningcorporatie",
+   "kop_en": "Form from the housing association",
    "velden": [
     {
      "label": "Voornaam en achternaam",
+     "label_en": "first name and surname",
      "soort": "naam"
     },
     {
      "label": "Adres",
+     "label_en": "address",
      "soort": "adres"
     },
     {
      "label": "Telefoonnummer",
+     "label_en": "telephone number",
      "soort": "telefoon"
     },
     {
      "label": "Wat is het probleem?",
+     "label_en": "What is the problem?",
      "soort": "open",
      "val": [
       "douche|kraan|water|lek|kapot|werkt niet"
@@ -143,6 +165,7 @@
     },
     {
      "label": "Wanneer bent u thuis?",
+     "label_en": "When are you at home?",
      "soort": "open",
      "val": [
       "dag|ochtend|middag|avond|uur|morgen|altijd"
@@ -150,10 +173,12 @@
     },
     {
      "label": "Datum van vandaag",
+     "label_en": "today's date",
      "soort": "datum"
     }
    ],
    "situatie": "Er is een probleem in uw badkamer. Kijk naar de plaatjes. U meldt het probleem bij de woningcorporatie. Schrijf bij de vragen een hele zin.",
+   "situatie_en": "There is a problem in your bathroom. Look at the pictures. You report the problem to the housing association. Write a whole sentence at the questions.",
    "plaatjes": [
     {
      "beeld": "🚿",
@@ -174,10 +199,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn eten",
+    "kop_en": "My food",
     "situatie": "U schrijft voor de krant van de buurt over het eten bij u thuis.",
+    "situatie_en": "You write about the food at your home for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Wat eet u het liefst?",
+      "p_en": "What do you like to eat most?",
       "model": "Ik eet het liefst rijst met kip en groente.",
       "val": [
        "^(?!.*\\bdit\\b)(?=.*(?:\\beet\\b|\\beten\\b|liefst|lekker|favoriet|lievelings))"
@@ -185,6 +213,7 @@
      },
      {
       "p": "Wie kookt er bij u thuis?",
+      "p_en": "Who cooks at your home?",
       "model": "Mijn man kookt meestal bij ons thuis.",
       "val": [
        "\\bkook|koken|\\bmaakt\\b"
@@ -192,6 +221,7 @@
      },
      {
       "p": "Wanneer eet u dit?",
+      "p_en": "When do you eat this?",
       "model": "Wij eten dit vaak op zondag.",
       "val": [
        "elke|vaak|soms|altijd|\\bavond|middag|ochtend|weekend|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|feest|verjaardag|\\bdagen\\b|week|\\bkeer\\b"
@@ -199,6 +229,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn eten:"
    },
    "stappen": [

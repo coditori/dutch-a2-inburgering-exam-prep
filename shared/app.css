@@ -1630,3 +1630,14 @@ body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { disp
 }
 /* Controleer komt op een smal scherm onder het vak: niet ertegenaan */
 .vraag > input.typ { margin-bottom: var(--s-8); }
+/* Een woord onder de drie tekens van een woordkaart: een teken alleen zegt een leerling niets. Altijd 12 px, ook met grote letters (anders raken ze elkaar). */
+.wkaart .knoppen { margin-bottom: var(--s-16); gap: var(--s-8); }
+.wkaart .rond { position: relative; }
+.wkaart .rond::after { position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: calc(var(--t-12) / var(--schaal, 1)); font-weight: var(--w-600); line-height: 1.3; white-space: nowrap; color: var(--zacht); }
+.wkaart .rond[title="luister"]::after { content: "luister"; }
+.wkaart .rond[title="vertaling"]::after { content: "vertaal"; }
+.wkaart .rond.bewaarknop::after { content: "bewaar"; }
+.wkaart .rond.bewaarknop.aan::after { content: "bewaard"; }
+@media print { .wkaart .rond::after { content: none; } }
+/* de twee rondjes van een woord pas als er een vol is: twee lege rondjes zeggen een leerling niets */
+.wkaart .nl .stipjes:not(:has(.vol)) { display: none; }

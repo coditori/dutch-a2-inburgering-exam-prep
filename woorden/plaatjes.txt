@@ -1,0 +1,9 @@
+# Een plaatje bij een woord dat in geen les een kaart heeft (tools/bouw.py). Formaat:  woord | plaatje
+de kleur | 🎨
+de hand | 🖐️
+tikken | 👆
+typen | ⌨️
+het scherm | 🖥️
+de tekening | 🖍️
+de kaart | 🗺️
+de lijst | 🗒️

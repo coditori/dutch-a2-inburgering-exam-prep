@@ -227,7 +227,7 @@ window.Schrijven = (() => {
         lees = () => vak.value.trim();
         zet = (w) => { vak.value = w; };
       }
-      return { v, hint, lees, zet, vak, rij: el('div', { class: 'veld' }, el('label', {}, App.woorden(v.label)), vak, hint) };
+      return { v, hint, lees, zet, vak, rij: el('div', { class: 'veld' }, el('label', { en: v.label_en }, App.woorden(v.label)), vak, hint) };
     });
     const uit = el('div');
     const vol = () => rijen.every((r) => r.lees());
@@ -258,7 +258,7 @@ window.Schrijven = (() => {
       else uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`));
       toonUitslag(uit.firstChild);
     } }, 'Controleer');
-    const taak = el('div', { class: 'taak' }, el('h3', {}, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null,
+    const taak = el('div', { class: 'taak' }, el('h3', { en: f.kop_en }, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null, App.vertaling(f.situatie_en),
       f.plaatjes ? plaatjes(f.plaatjes) : null, rijen.map((r) => r.rij));
     const zetKnop = () => { knop.disabled = !vol(); };
     taak.addEventListener('input', zetKnop);
@@ -303,14 +303,30 @@ window.Schrijven = (() => {
     return [rij, uitleg];
   }
 
+  const laatsteZin = (s) => ((String(s).match(/.*?[.!?؟]+(?=\s|$)/g) || [s]).pop()).trim(); // "9.00 uur" is geen einde
+  // De opdracht met de vertaling eronder (kop_en, situatie_en, opdracht_en, p_en): met de hulp aan staat ze er, anders na een tik op de knop.
+  // opties.kleur: elk punt in de kleur van zijn zin in het voorbeeld.
+  // opties.gezien: de leerling las deze opdracht al in een stap ervoor. Dan staat de oefening bovenaan en niet weer de hele tekst:
+  //   'kort' (Schrijf, Papier) de punten of de plaatjes blijven staan, met de laatste zin van het verhaal: aan wie u schrijft.
+  //     De rest zit achter "Lees de opdracht nog een keer"
+  //   'dicht' (Maak de zinnen) alles zit erachter
   function taakKaart(t, opties) {
     const o = opties || {};
-    return el('div', { class: 'taak' },
-      el('h3', {}, App.woorden(t.kop)),
-      el('p', {}, App.woorden(t.situatie)),
-      t.plaatjes ? plaatjes(t.plaatjes, o.kleur && t.plaatjes.length === t.punten.length) : null,
-      t.punten[0].p ? el('ul', {}, t.punten.map((p, i) => el('li', {}, o.kleur ? el('span', { class: kleur(i) }, App.woorden(p.p)) : App.woorden(p.p)))) : null,
-      el('p', {}, el('b', {}, App.woorden(t.opdracht || 'Schrijf in hele zinnen.'))));
+    const verhaal = [el('p', {}, App.woorden(t.situatie)), App.vertaling(t.situatie_en)];
+    const doen = [t.plaatjes ? plaatjes(t.plaatjes, o.kleur && t.plaatjes.length === t.punten.length) : null,
+      t.punten[0].p ? el('ul', {}, t.punten.map((p, i) => el('li', { en: p.p_en }, o.kleur ? el('span', { class: kleur(i) }, App.woorden(p.p)) : App.woorden(p.p)))) : null,
+      el('p', { en: t.opdracht_en }, el('b', {}, App.woorden(t.opdracht || 'Schrijf in hele zinnen.')))].flat();
+    const kop = el('h3', { en: t.kop_en }, App.woorden(t.kop));
+    const nogEens = (...inhoud) => el('details', { class: 'nog-eens' }, el('summary', { en: 'read the task again' }, 'Lees de opdracht nog een keer'), ...inhoud);
+    if (o.gezien === 'dicht') return el('div', { class: 'taak smal' }, nogEens(kop, ...verhaal, ...doen));
+    // "U schrijft hem een e-mail." zegt niet wie: dan blijft het hele verhaal staan
+    const slot = laatsteZin(t.situatie);
+    if (o.gezien === 'kort' && slot !== t.situatie && !/\b(?:hem|haar)\b/.test(slot)) {
+      const wie = el('p', { en: t.situatie_en }, App.woorden(slot));
+      ['en', 'fa'].forEach((x) => { if (wie.dataset[x]) wie.dataset[x] = laatsteZin(wie.dataset[x]); });
+      return el('div', { class: 'taak' }, kop, wie, ...doen, nogEens(...verhaal));
+    }
+    return el('div', { class: 'taak' }, kop, ...verhaal, ...doen);
   }
   function modelTekst(t) {
     return [t.aanhef, t.aanhef ? '' : null, t.begin || null, ...t.punten.map((p) => p.model), t.extra || null, t.afsluiting ? '' : null, t.afsluiting, t.afsluiting ? '[uw naam]' : null].filter((x) => x != null).join('\n');
@@ -673,7 +689,7 @@ window.Schrijven = (() => {
   function schrijfvak(doel, t, opties, klaar) {
     const o = opties || {};
     let eerste = null;
-    const vak = el('textarea', { class: 'schrijfvak', spellcheck: 'false', autocapitalize: 'sentences' });
+    const vak = el('textarea', { class: 'schrijfvak', spellcheck: 'false', autocapitalize: 'sentences', placeholder: 'Typ hier uw tekst', 'aria-label': 'uw tekst' });
     const kader = o.kader && t.aanhef ? [t.aanhef, t.afsluiting].filter(Boolean).map(strak) : [];
     if (kader.length) vak.value = `${t.aanhef}\n\n\n\n${t.afsluiting}\n`;
     if (o.bewaard) vak.value = o.bewaard;
@@ -720,5 +736,5 @@ window.Schrijven = (() => {
     return d;
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, klikbaar, regels, typ, tegels, gat, formulier, taakKaart, plaatjes, beeldVan, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
+  return { P, bewaar, gehaald, isOpen, naLes, json, klikbaar, regels, typ, tegels, gat, formulier, taakKaart, plaatjes, plaatjeWoord, beeldVan, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
 })();

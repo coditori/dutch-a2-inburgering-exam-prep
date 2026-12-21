@@ -419,6 +419,28 @@
 3 | het risico | risk | gezondheid | risico's
 3 | het lid | member | algemeen | leden
 
+# ---------- WOORDEN UIT DE UITLEG OP DE PAGINA'S (boven een oefening, op een knop): ook die zijn klikbaar ----------
+1 | hem | him | persoon
+2 | de hand | hand | gezondheid | handen
+2 | de kleur | colour | algemeen | kleuren
+2 | de kaart | card / map | algemeen | kaarten
+2 | de lijst | list | algemeen | lijsten
+2 | het scherm | screen | vrije tijd | schermen
+2 | de tekening | drawing | vrije tijd | tekeningen
+2 | echt | real / really | eigenschap | echte
+2 | eerlijk | honest / fair | eigenschap | eerlijke
+2 | zoals | like / such as | verbinden
+2 | de rest | the rest | algemeen
+2 | het cijfer | digit / mark (grade) | onderwijs | cijfers
+4 | de oefening | exercise | onderwijs | oefeningen
+4 | het gat | gap / hole | algemeen | gaten
+4 | de spelling | spelling | schrijven
+4 | de grammatica | grammar | schrijven
+4 | de samenhang | coherence (how the sentences fit together) | schrijven
+4 | de beoordelaar | examiner (the person who gives the points) | onderwijs | beoordelaars
+4 | ervan | of it / about it | algemeen
+3 | kopiëren | to copy | werkwoord (extra) | kopieer kopieert kopieerde kopieerden gekopieerd
+
 # ---------- UIT DE LESSEN (automatisch toegevoegd door tools/bouw.py) ----------
 1 | de baby | baby | familie | baby's
 1 | de euro | euro | winkelen | euro's

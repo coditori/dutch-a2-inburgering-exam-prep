@@ -42,10 +42,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn buurt",
+    "kop_en": "My neighbourhood",
     "situatie": "U schrijft voor de krant van de buurt over uw buurt.",
+    "situatie_en": "You write about your neighbourhood for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Waar woont u?",
+      "p_en": "Where do you live?",
       "model": "Ik woon in een rustige buurt in Utrecht.",
       "val": [
        "\\bwo(?:on|ont|nen)\\b|mijn (?:huis|adres|straat|flat)"
@@ -53,6 +56,7 @@
      },
      {
       "p": "Wat vindt u leuk in uw buurt?",
+      "p_en": "What do you like about your neighbourhood?",
       "model": "Ik vind het park leuk, want mijn kinderen spelen daar.",
       "val": [
        "^(?!.*\\b(?:niet|geen)\\b).*(?:leuk|mooi|fijn|goed|gezellig|rustig|prettig|graag|aardig|\\blief|schoon|groen|dichtbij)"
@@ -60,6 +64,7 @@
      },
      {
       "p": "Wat vindt u niet leuk in uw buurt?",
+      "p_en": "What do you not like about your neighbourhood?",
       "model": "Ik vind het verkeer niet leuk, want de auto's rijden te snel.",
       "val": [
        "\\bniet\\b|\\bgeen\\b|\\bte (?!\\w+en\\b)\\w+|jammer|vervelend|lawaai|vies|gevaarlijk|saai"
@@ -67,6 +72,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn buurt:"
    }
   },
@@ -75,10 +81,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn werk",
+    "kop_en": "My work",
     "situatie": "U schrijft voor de krant van de buurt over uw werk.",
+    "situatie_en": "You write about your work for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Wat voor werk doet u?",
+      "p_en": "What kind of work do you do?",
       "model": "Ik werk in de keuken van een restaurant.",
       "val": [
        "^(?!.*\\b(?:vind|elke|dagen|weekend|week|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|uur)\\b).*(?:werk|baan|beroep|\\bik ben\\b)"
@@ -86,6 +95,7 @@
      },
      {
       "p": "Op welke dagen werkt u?",
+      "p_en": "On which days do you work?",
       "model": "Ik werk van dinsdag tot en met zaterdag.",
       "val": [
        "dag\\b|dagen|weekend|week|\\buur\\b|elke|altijd|fulltime|parttime|\\d"
@@ -93,6 +103,7 @@
      },
      {
       "p": "Wat vindt u van uw werk?",
+      "p_en": "What do you think of your work?",
       "model": "Ik vind mijn werk leuk, omdat ik graag kook.",
       "val": [
        "vind|leuk|moeilijk|saai|mooi|graag|zwaar|fijn|druk|gezellig|interessant|prettig|blij|tevreden|aardig|\\bgoed\\b"
@@ -100,6 +111,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn werk:"
    },
    "stappen": [
@@ -112,10 +124,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn huis",
+    "kop_en": "My home",
     "situatie": "U schrijft voor de krant van de buurt over uw huis.",
+    "situatie_en": "You write about your home for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "In wat voor huis woont u?",
+      "p_en": "What kind of home do you live in?",
       "model": "Ik woon in een woning op de tweede verdieping.",
       "val": [
        "\\bwo(?:on|ont|nen)\\b|woning|flat|appartement|rijtjeshuis|vrijstaand|verdieping|etage|huis is|(?:groot|grote|klein|kleine|oud|oude|nieuw|nieuwe|mooi|mooie) (?:huis|woning)"
@@ -123,6 +138,7 @@
      },
      {
       "p": "Hoeveel kamers heeft uw huis?",
+      "p_en": "How many rooms does your home have?",
       "model": "Mijn huis heeft drie kamers en een keuken.",
       "val": [
        "\\b(?:een|twee|drie|vier|vijf|zes|zeven|acht|\\d+) (?:slaap)?kamers?\\b|kamers"
@@ -130,6 +146,7 @@
      },
      {
       "p": "Welke kamer vindt u het mooist?",
+      "p_en": "Which room do you like most?",
       "model": "Ik vind de woonkamer het mooist, omdat er veel zon is.",
       "val": [
        "mooist|leukst|liefst|fijnst|favoriet|\\bvind\\b|lievelings"
@@ -137,6 +154,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn huis:"
    },
    "stappen": [

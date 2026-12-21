@@ -66,7 +66,9 @@
    "taak": {
     "soort": "briefje",
     "kop": "Een briefje voor een collega",
+    "kop_en": "A note for a colleague",
     "situatie": "U werkt in een supermarkt. Straks komt uw collega Yusuf. Hij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Yusuf.",
+    "situatie_en": "You work in a supermarket. Your colleague Yusuf is coming later. He has to do three things. Look at the pictures. Write a note for Yusuf.",
     "plaatjes": [
      {
       "beeld": "🧹",
@@ -111,6 +113,7 @@
      }
     ],
     "opdracht": "Schrijf het briefje. Schrijf drie zinnen.",
+    "opdracht_en": "Write the note. Write three sentences.",
     "aanhef": "Hallo Yusuf,",
     "extra": "Alvast bedankt!",
     "afsluiting": "Groetjes,"
@@ -121,7 +124,9 @@
    "taak": {
     "soort": "briefje",
     "kop": "Een briefje voor de buurvrouw",
+    "kop_en": "A note for the neighbour",
     "situatie": "U gaat een week op vakantie. Uw buurvrouw Eva helpt u. Zij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Eva.",
+    "situatie_en": "You are going on holiday for a week. Your neighbour Eva is helping you. She has to do three things. Look at the pictures. Write a note for Eva.",
     "plaatjes": [
      {
       "beeld": "📬",
@@ -169,6 +174,7 @@
      }
     ],
     "opdracht": "Schrijf het briefje. Schrijf drie zinnen.",
+    "opdracht_en": "Write the note. Write three sentences.",
     "aanhef": "Hallo Eva,",
     "afsluiting": "Groetjes,"
    },
@@ -182,10 +188,13 @@
    "taak": {
     "soort": "email",
     "kop": "Samen zwemmen",
+    "kop_en": "Swimming together",
     "situatie": "U wilt zaterdag gaan zwemmen met uw vriend Daan. U schrijft hem een e-mail.",
+    "situatie_en": "You want to go swimming with your friend Daan on Saturday. You write him an e-mail.",
     "punten": [
      {
       "p": "Vraag of Daan mee wil gaan.",
+      "p_en": "Ask if Daan wants to come along.",
       "model": "Ga je zaterdag mee zwemmen?",
       "val": [
        "\\bmee\\b|meegaan|zin om|zin in|samen|\\b(?:wil|ga|gaan|kom|kun|kan) (?:je|jij|we|wij)\\b|zwemmen"
@@ -193,6 +202,7 @@
      },
      {
       "p": "Schrijf hoe laat u wilt gaan.",
+      "p_en": "Write what time you want to go.",
       "model": "Ik wil om tien uur gaan.",
       "val": [
        "\\buur\\b|half|kwart|\\d|ochtend|middag|avond|vroeg|\\blaat\\b"
@@ -200,6 +210,7 @@
      },
      {
       "p": "Schrijf waar u elkaar ziet.",
+      "p_en": "Write where you will meet.",
       "model": "Wij zien elkaar bij de ingang van het zwembad.",
       "val": [
        "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|ingang|station|zwembad|kassa|ophalen|haal .*\\bop\\b|zien elkaar|zie je|ontmoeten"
@@ -207,6 +218,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Hoi Daan,",
     "afsluiting": "Groetjes,"
    },

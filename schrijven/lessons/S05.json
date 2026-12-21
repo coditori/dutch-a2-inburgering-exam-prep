@@ -88,29 +88,36 @@
   {
    "soort": "formulier",
    "kop": "Uw naam en uw adres",
+   "kop_en": "Your name and your address",
    "velden": [
     {
      "label": "Voornaam",
+     "label_en": "first name",
      "soort": "voornaam"
     },
     {
      "label": "Achternaam",
+     "label_en": "surname",
      "soort": "achternaam"
     },
     {
      "label": "Adres",
+     "label_en": "address",
      "soort": "adres"
     },
     {
      "label": "Postcode",
+     "label_en": "postcode",
      "soort": "postcode"
     },
     {
      "label": "Woonplaats",
+     "label_en": "town or city",
      "soort": "woonplaats"
     }
    ],
-   "situatie": "Schrijf hier uw naam en uw adres."
+   "situatie": "Schrijf hier uw naam en uw adres.",
+   "situatie_en": "Write your name and your address here."
   }
  ]
 }

@@ -100,25 +100,31 @@
   {
    "soort": "formulier",
    "kop": "Uw gegevens",
+   "kop_en": "Your details",
    "velden": [
     {
      "label": "Geboortedatum",
+     "label_en": "date of birth",
      "soort": "geboortedatum"
     },
     {
      "label": "Telefoonnummer",
+     "label_en": "telephone number",
      "soort": "telefoon"
     },
     {
      "label": "E-mail",
+     "label_en": "e-mail",
      "soort": "email"
     },
     {
      "label": "Datum van vandaag",
+     "label_en": "today's date",
      "soort": "datum"
     }
    ],
-   "situatie": "Schrijf hier uw geboortedatum, uw telefoonnummer en uw e-mail."
+   "situatie": "Schrijf hier uw geboortedatum, uw telefoonnummer en uw e-mail.",
+   "situatie_en": "Write your date of birth, your telephone number and your e-mail here."
   }
  ]
 }

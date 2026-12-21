@@ -70,10 +70,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn verjaardag",
+    "kop_en": "My birthday",
     "situatie": "U schrijft voor de krant van de buurt over uw verjaardag.",
+    "situatie_en": "You write about your birthday for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Wanneer is uw verjaardag?",
+      "p_en": "When is your birthday?",
       "model": "Mijn verjaardag is op 14 maart.",
       "val": [
        "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|zomer|winter|lente|herfst|\\d"
@@ -81,6 +84,7 @@
      },
      {
       "p": "Wie komen er op uw verjaardag?",
+      "p_en": "Who comes to your birthday?",
       "model": "Mijn familie en mijn vrienden komen bij mij thuis.",
       "val": [
        "familie|vriend|buren|buurman|buurvrouw|kinderen|\\bkind|collega|ouders|moeder|vader|broer|\\bzus|\\bman\\b|vrouw|\\bopa\\b|\\boma\\b|\\boom\\b|tante|neef|nicht|gasten|mensen|iedereen|niemand|\\bkom"
@@ -88,11 +92,13 @@
      },
      {
       "p": "Wat doet u op uw verjaardag?",
+      "p_en": "What do you do on your birthday?",
       "model": "Wij eten samen en wij luisteren naar muziek.",
       "zelf": true
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn verjaardag:"
    }
   },
@@ -101,15 +107,19 @@
    "taak": {
     "soort": "tekst",
     "kop": "Mijn vrije dag",
+    "kop_en": "My day off",
     "situatie": "U schrijft voor de krant van de buurt over uw vrije dag.",
+    "situatie_en": "You write about your day off for the neighbourhood newspaper.",
     "punten": [
      {
       "p": "Wat doet u graag op uw vrije dag?",
+      "p_en": "What do you like to do on your day off?",
       "model": "Op mijn vrije dag wandel ik graag.",
       "zelf": true
      },
      {
       "p": "Met wie doet u dat?",
+      "p_en": "Who do you do that with?",
       "model": "Ik wandel met mijn man en onze hond.",
       "val": [
        "\\bmet\\b|alleen|samen|\\bmee\\b"
@@ -117,6 +127,7 @@
      },
      {
       "p": "Waar doet u dat?",
+      "p_en": "Where do you do that?",
       "model": "Wij wandelen in het park bij ons huis.",
       "val": [
        "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|\\bbos\\b|stad|centrum|\\bzee\\b|markt|winkel"
@@ -124,6 +135,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over mijn vrije dag:"
    },
    "stappen": [
@@ -136,10 +148,13 @@
    "taak": {
     "soort": "tekst",
     "kop": "Een feest in mijn land",
+    "kop_en": "A celebration in my country",
     "situatie": "U schrijft voor de krant van de buurt over een feest dat u elk jaar viert.",
+    "situatie_en": "You write for the neighbourhood newspaper about a celebration you have every year.",
     "punten": [
      {
       "p": "Welk feest viert u?",
+      "p_en": "Which celebration do you have?",
       "model": "Ik vier elk jaar het feest van het nieuwe jaar.",
       "val": [
        "\\w+feest|feest van|\\bheet\\b|\\bvier(?:en|t)?\\s+(?:(?:graag|altijd|ook|elk jaar|ieder jaar|samen)\\s+)*(?!het\\b|dat\\b|dit\\b|met\\b|in\\b|op\\b|de\\b)\\w+|kerst|pasen|nowruz|newroz|bayram|\\beid\\b|diwali|nieuwjaar|nieuwe jaar|oud en nieuw|sinterklaas|carnaval|koningsdag"
@@ -147,6 +162,7 @@
      },
      {
       "p": "Wanneer is het feest?",
+      "p_en": "When is the celebration?",
       "model": "Het feest is in maart.",
       "val": [
        "(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|\\d|zomer|winter|lente|herfst|\\bna de\\b|\\bvoor de\\b|\\bbegin\\b|\\beind\\b|maand"
@@ -154,6 +170,7 @@
      },
      {
       "p": "Wat eet u op het feest?",
+      "p_en": "What do you eat at the celebration?",
       "model": "Wij eten rijst met vis en veel fruit.",
       "val": [
        "\\beet\\b|\\beten\\b|gegeten|\\bkook|koken|maaltijd|rijst|vlees|\\bvis\\b|\\bkip\\b|taart|koek|snoep|soep|brood|fruit|groente|lekker|drink"
@@ -161,6 +178,7 @@
      }
     ],
     "opdracht": "Schrijf drie zinnen of meer. Schrijf in hele zinnen.",
+    "opdracht_en": "Write three sentences or more. Write in whole sentences.",
     "begin": "Dit is mijn tekst over het feest:"
    },
    "stappen": [

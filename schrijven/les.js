@@ -123,18 +123,19 @@
     pagina.append(rij);
   }
 
+  const gezien = (o) => !o.stappen || o.stappen.includes('voorbeeld'); // de hele opdracht stond al bij het voorbeeld
   function toonVoorbeeld(s) {
     kopje(s);
     const t = s.o.taak;
     pagina.append(el('h2', { en: 'example: task and model answer' }, 'Voorbeeld'),
       el('p', { class: 'zacht', en: 'Look at the colours: each colour is one sentence.' }, 'Kijk naar de kleuren: elke kleur is één zin.'),
-      Schrijven.taakKaart(t, { kleur: true }), Schrijven.modelKaart(t, true), knopVerder(false));
+      Schrijven.taakKaart(t, { kleur: true }), el('h3', { class: 'deelkop', en: 'a good answer' }, 'Een goed antwoord'), Schrijven.modelKaart(t, true), knopVerder(false));
   }
   // Bouw: de zinnen van het voorbeeld één voor één met tegels. Een gebouwde zin blijft staan, de volgende komt eronder.
   function toonBouw(s, fris) {
     kopje(s);
     const t = s.o.taak, n = t.punten.length;
-    pagina.append(el('h2', { en: 'make the sentences' }, 'Maak de zinnen'), Schrijven.taakKaart(t, { kleur: true }));
+    pagina.append(el('h2', { en: 'make the sentences' }, 'Maak de zinnen'), Schrijven.taakKaart(t, { kleur: true, gezien: gezien(s.o) && 'dicht' }));
     // al gebouwd: deel.bouw, of alles als de opdracht al af is (ook in een oude stand zonder deel). Opnieuw (fris): leeg, Verder blijft aan.
     const al = fris ? 0 : stand.uitslag[s.nr] != null ? n : Math.min(n, deelVan(s.nr).bouw || 0);
     const vak = el('div');
@@ -142,8 +143,9 @@
     pagina.append(vak, rij);
     // een briefje met een plaatje per zin: "🧹 Zin 1", in de kleur van dat plaatje
     const beeld = (k) => (t.plaatjes && t.plaatjes.length === n ? Schrijven.beeldVan(t.plaatjes[k]) + ' ' : '');
+    const woord = (k) => (t.plaatjes && t.plaatjes.length === n && t.plaatjes[k].woord ? Schrijven.plaatjeWoord(t.plaatjes[k].woord) : null); // de opdracht is dicht: het woord van het plaatje staat bij de zin
     const zin = (k, gedaan) => {
-      const d = el('div', { class: 'bouwzin' }, el('p', {}, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `${beeld(k)}Zin ${k + 1}`)));
+      const d = el('div', { class: 'bouwzin' }, el('p', { en: t.punten[k].p_en }, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `${beeld(k)}Zin ${k + 1}`)), woord(k));
       vak.append(d);
       Schrijven.tegels(d, t.punten[k].model, () => { if (!fris) zetDeel(s.nr, { bouw: Math.max(k + 1, deelVan(s.nr).bouw || 0) }); setTimeout(() => volgende(k + 1, true), 700); }, null, gedaan);
       return d;
@@ -170,11 +172,12 @@
     const { rij, af } = metVerder(s.nr);
     const al = uitslagen()[s.nr] != null; // al af: het voorbeeld en de controle van uw tekst staan er meteen
     const model = el('div', { hidden: !al }, el('p', { class: 'zacht', en: 'A model answer. Yours may be different.' }, 'Een voorbeeld. Uw antwoord mag anders zijn.'), Schrijven.modelKaart(t, true));
-    pagina.append(el('h2', { en: 'now write your own answer' }, 'Schrijf'), Schrijven.taakKaart(t, { kleur: true }));
+    pagina.append(el('h2', { en: 'now write your own answer' }, 'Schrijf'), Schrijven.taakKaart(t, { kleur: true, gezien: gezien(s.o) && 'kort' }));
     const vak = el('div');
     pagina.append(vak);
     Schrijven.schrijfvak(vak, t, { kader: s.o.kader, bewaard: stand.tekst[s.nr], nagekeken: al, opInvoer: (v) => { stand.tekst[s.nr] = v; bewaar(); } }, (goed) => { if (goed) { af(true); model.hidden = false; } }); // verbeteren mag: de oefening telt als goed als de controle goed is zonder het voorbeeld
-    pagina.append(al ? '' : el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'show the model answer (this exercise then counts as not right)', onclick: (e) => { model.hidden = false; e.currentTarget.parentNode.remove(); af(false); } }, 'Toon het voorbeeld')), model, rij);
+    pagina.append(al ? '' : el('div', { class: 'toon-voorbeeld' }, el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'show the model answer', onclick: (e) => { model.hidden = false; e.currentTarget.closest('.toon-voorbeeld').remove(); af(false); } }, 'Toon het voorbeeld')),
+      el('p', { class: 'zacht klein', en: 'If you look at the example, this exercise does not count.' }, 'Kijkt u naar het voorbeeld? Dan telt deze oefening niet.')), model, rij);
   }
   function toonPapier(s) {
     kopje(s);
@@ -184,7 +187,7 @@
     const voorAI = () => [VRAAG, '', `Opdracht: ${t.kop}. ${t.situatie}`, ...t.punten.map((p, i) => p.p || ((t.plaatjes || [])[i] || {}).nl).filter(Boolean).map((r) => '- ' + r), '', 'Mijn tekst:', tekst].join('\n');
     pagina.append(...[el('h2', { en: 'the exam is on paper: write it by hand' }, 'Papier'),
       el('p', { en: 'Take pen and paper. Write your answer again by hand. Then tick the list.' }, 'Pak een pen en papier. Schrijf uw antwoord nog een keer met de hand. Kijk daarna naar de lijst.'),
-      Schrijven.taakKaart(t), tekst ? el('div', { class: 'brief' }, App.kopieerKnop(() => tekst, 'eigen'), Schrijven.regels(tekst)) : null, Schrijven.vinklijst(),
+      Schrijven.taakKaart(t, { gezien: 'kort' }), tekst ? el('div', { class: 'brief' }, App.kopieerKnop(() => tekst, 'eigen'), Schrijven.regels(tekst)) : null, Schrijven.vinklijst(),
       el('details', { class: 'kaart' }, el('summary', { en: 'optional: real feedback from an AI chatbot' }, 'Wilt u echte feedback?'),
         el('p', { class: 'klein', en: 'Copy this line and your text into Claude or ChatGPT.' }, 'Kopieer deze regel en uw tekst naar Claude of ChatGPT:'),
         el('p', { class: 'klein' }, el('code', {}, VRAAG)),

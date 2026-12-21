@@ -96,29 +96,36 @@
   {
    "soort": "formulier",
    "kop": "Formulier: cursus Nederlands",
+   "kop_en": "Form: Dutch course",
    "velden": [
     {
      "label": "Voornaam en achternaam",
+     "label_en": "first name and surname",
      "soort": "naam"
     },
     {
      "label": "Adres",
+     "label_en": "address",
      "soort": "adres"
     },
     {
      "label": "Postcode",
+     "label_en": "postcode",
      "soort": "postcode"
     },
     {
      "label": "Woonplaats",
+     "label_en": "town or city",
      "soort": "woonplaats"
     },
     {
      "label": "Telefoonnummer",
+     "label_en": "telephone number",
      "soort": "telefoon"
     },
     {
      "label": "Ik kies deze groep:",
+     "label_en": "I choose this group:",
      "soort": "keuze",
      "opties": [
       "maandag om 9.00 uur",
@@ -127,30 +134,37 @@
      ]
     }
    ],
-   "situatie": "U wilt een cursus Nederlands doen. Vul het formulier in."
+   "situatie": "U wilt een cursus Nederlands doen. Vul het formulier in.",
+   "situatie_en": "You want to do a Dutch course. Fill in the form."
   },
   {
    "soort": "formulier",
    "kop": "Formulier van de school",
+   "kop_en": "Form from the school",
    "velden": [
     {
      "label": "Voornaam",
+     "label_en": "first name",
      "soort": "voornaam"
     },
     {
      "label": "Achternaam",
+     "label_en": "surname",
      "soort": "achternaam"
     },
     {
      "label": "Geboortedatum",
+     "label_en": "date of birth",
      "soort": "geboortedatum"
     },
     {
      "label": "E-mail",
+     "label_en": "e-mail",
      "soort": "email"
     },
     {
      "label": "Ik kom naar school met:",
+     "label_en": "I come to school by:",
      "soort": "keuze",
      "opties": [
       "de bus",
@@ -160,45 +174,56 @@
     },
     {
      "label": "Datum van vandaag",
+     "label_en": "today's date",
      "soort": "datum"
     }
    ],
-   "situatie": "U krijgt een formulier van de school. Vul het formulier in."
+   "situatie": "U krijgt een formulier van de school. Vul het formulier in.",
+   "situatie_en": "You get a form from the school. Fill in the form."
   },
   {
    "soort": "formulier",
    "kop": "Formulier van de dokter",
+   "kop_en": "Form from the doctor",
    "velden": [
     {
      "label": "Achternaam",
+     "label_en": "surname",
      "soort": "achternaam"
     },
     {
      "label": "Voornaam",
+     "label_en": "first name",
      "soort": "voornaam"
     },
     {
      "label": "Geboortedatum",
+     "label_en": "date of birth",
      "soort": "geboortedatum"
     },
     {
      "label": "Adres",
+     "label_en": "address",
      "soort": "adres"
     },
     {
      "label": "Postcode",
+     "label_en": "postcode",
      "soort": "postcode"
     },
     {
      "label": "Woonplaats",
+     "label_en": "town or city",
      "soort": "woonplaats"
     },
     {
      "label": "Telefoonnummer",
+     "label_en": "telephone number",
      "soort": "telefoon"
     }
    ],
-   "situatie": "U bent nieuw bij de dokter. Vul het formulier in."
+   "situatie": "U bent nieuw bij de dokter. Vul het formulier in.",
+   "situatie_en": "You are new at the doctor's. Fill in the form."
   }
  ]
 }

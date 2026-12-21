@@ -12,6 +12,23 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .voorbeeld.dicht { color: transparent; text-shadow: 0 0 12px var(--zacht); user-select: none; }
 .taak { background: var(--vlak); border-radius: var(--r-12); padding: var(--s-16); margin: var(--s-12) 0; box-shadow: var(--schaduw1); }
 .taak h3 { margin-bottom: .3em; }
+/* de opdracht nog een keer lezen: dicht, zodat de oefening op het eerste scherm staat */
+.nog-eens > summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: var(--w-600); cursor: pointer; }
+.nog-eens > summary::before { content: ""; flex: none; width: 8px; height: 8px; margin-inline: var(--s-4) var(--s-12); border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+.nog-eens[open] > summary::before { transform: rotate(45deg); }
+.nog-eens > summary::-webkit-details-marker { display: none; }
+.nog-eens[open] > summary { margin-bottom: var(--s-8); }
+/* Zin 1 met het woord van het plaatje ernaast */
+.bouwzin > p:first-child { margin-bottom: var(--s-4); }
+.bouwzin > .plaatje-woord { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-4) var(--s-16); margin-bottom: var(--s-8); text-align: start; }
+.schrijfvak::placeholder { color: var(--zacht); opacity: 1; }
+.toon-voorbeeld > p { margin-top: var(--s-8); }
+/* de vertaalknop met een woord eronder */
+.taak .vertaal-rij { margin-bottom: var(--s-24); }
+.taak .vertaal-rij .rond { position: relative; }
+.taak .vertaal-rij .rond::after { content: "vertaal"; position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: calc(var(--t-12) / var(--schaal, 1)); font-weight: var(--w-600); line-height: 1.3; color: var(--zacht); }
+.taak.smal { padding-block: var(--s-4); }
+.deelkop { margin: var(--s-16) 0 0; }
 .taak ul { margin: .4em 0; padding-left: 1.2em; }
 .plaatjes { font-size: var(--t-45); display: flex; flex-wrap: wrap; gap: var(--s-16); margin: var(--s-8) 0; }
 .k1 { background: #ffe9a8; } .k2 { background: #c9ecd3; } .k3 { background: #cfe0fb; } .k4 { background: #f6d2e6; }
@@ -56,7 +73,7 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
   body { background: #fff; color: #000; font-size: 13pt; }
   main { max-width: none; padding: 0; }
   .taak { border: 0; page-break-after: always; padding: 0; }
-  .schrijfvak, .controle, .modelvak, .plaatje-uitleg, .plaatje-knop .icoon { display: none !important; }
+  .schrijfvak, .controle, .modelvak, .vertaal-rij, .nog-eens > summary, .plaatje-uitleg, .plaatje-knop .icoon { display: none !important; }
   .plaatjes .plaatje-knop { border: 0; box-shadow: none; background: none; }
   .w { color: #000 !important; border: 0 !important; font-weight: inherit !important; }
 }

@@ -88,10 +88,13 @@
    "taak": {
     "soort": "email",
     "kop": "Afspraak bij de huisarts",
+    "kop_en": "Appointment with the doctor",
     "situatie": "U hebt morgen een afspraak bij de huisarts. U kunt niet komen. U schrijft een e-mail aan de assistente, mevrouw Visser.",
+    "situatie_en": "You have an appointment with the doctor tomorrow. You cannot come. You write an e-mail to the assistant, Mrs Visser.",
     "punten": [
      {
       "p": "Schrijf dat u morgen niet kunt komen.",
+      "p_en": "Write that you cannot come tomorrow.",
       "model": "Ik kan morgen niet naar mijn afspraak komen.",
       "val": [
        "niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
@@ -99,11 +102,13 @@
      },
      {
       "p": "Schrijf waarom u niet kunt komen. Bedenk zelf waarom.",
+      "p_en": "Write why you cannot come. Think of a reason yourself.",
       "model": "Ik moet de hele dag werken.",
       "zelf": true
      },
      {
       "p": "Stel een nieuwe dag en tijd voor.",
+      "p_en": "Propose a new day and time.",
       "model": "Kan ik op donderdag om tien uur komen?",
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
@@ -111,6 +116,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Beste mevrouw Visser,",
     "extra": "Alvast bedankt.",
     "afsluiting": "Met vriendelijke groet,"
@@ -122,10 +128,13 @@
    "taak": {
     "soort": "email",
     "kop": "De les van morgen",
+    "kop_en": "Tomorrow's lesson",
     "situatie": "U doet een cursus Nederlands. Morgen kunt u niet naar de les komen. U schrijft een e-mail aan uw docent, meneer De Boer.",
+    "situatie_en": "You are doing a Dutch course. Tomorrow you cannot come to the lesson. You write an e-mail to your teacher, Mr De Boer.",
     "punten": [
      {
       "p": "Schrijf dat u morgen niet naar de les komt.",
+      "p_en": "Write that you are not coming to the lesson tomorrow.",
       "model": "Ik kan morgen niet naar de les komen.",
       "val": [
        "niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer|\\bles\\b.*\\bniet\\b|afwezig"
@@ -133,11 +142,13 @@
      },
      {
       "p": "Schrijf waarom u niet komt. Bedenk zelf waarom.",
+      "p_en": "Write why you are not coming. Think of a reason yourself.",
       "model": "Mijn zoon is ziek en ik moet thuis blijven.",
       "zelf": true
      },
      {
       "p": "Vraag wat het huiswerk is.",
+      "p_en": "Ask what the homework is.",
       "model": "Kunt u mij het huiswerk sturen?",
       "val": [
        "huiswerk|opdracht|oefening|bladzijde|pagina|wat moet ik|wat moeten we|wat doen jullie|wat gaan jullie|wat leren"
@@ -145,6 +156,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Beste meneer De Boer,",
     "afsluiting": "Met vriendelijke groet,"
    },
@@ -158,10 +170,13 @@
    "taak": {
     "soort": "email",
     "kop": "Afspraak in het gemeentehuis",
+    "kop_en": "Appointment at the town hall",
     "situatie": "U hebt maandag om 9.00 uur een afspraak in het gemeentehuis. U moet dan werken. U schrijft een e-mail aan mevrouw Jansen van de gemeente.",
+    "situatie_en": "You have an appointment at the town hall on Monday at 9.00. You have to work then. You write an e-mail to Mrs Jansen of the municipality.",
     "punten": [
      {
       "p": "Schrijf dat u de afspraak wilt verzetten.",
+      "p_en": "Write that you want to move the appointment.",
       "model": "Ik wil mijn afspraak van maandag graag verzetten.",
       "val": [
        "verzet|verander|verplaats|wijzig|andere (?:dag|datum|tijd|afspraak)|nieuwe (?:afspraak|datum|dag)|niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
@@ -169,11 +184,13 @@
      },
      {
       "p": "Schrijf waarom u dat wilt.",
+      "p_en": "Write why you want that.",
       "model": "Ik moet op maandag werken.",
       "zelf": true
      },
      {
       "p": "Stel een nieuwe datum voor.",
+      "p_en": "Propose a new date.",
       "model": "Kan ik op woensdag om 14.00 uur komen?",
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond|morgen))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
@@ -181,6 +198,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Beste mevrouw Jansen,",
     "afsluiting": "Met vriendelijke groet,"
    },

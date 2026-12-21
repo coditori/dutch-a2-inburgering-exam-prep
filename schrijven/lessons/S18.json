@@ -67,10 +67,13 @@
    "taak": {
     "soort": "email",
     "kop": "Een dienst ruilen",
+    "kop_en": "Swapping a shift",
     "situatie": "U moet zaterdag werken, maar u wilt naar het feest van uw broer. U schrijft een e-mail aan uw collega Lena.",
+    "situatie_en": "You have to work on Saturday, but you want to go to your brother's party. You write an e-mail to your colleague Lena.",
     "punten": [
      {
       "p": "Vraag of Lena met u wil ruilen.",
+      "p_en": "Ask if Lena wants to swap with you.",
       "model": "Wil jij zaterdag met mij ruilen?",
       "val": [
        "ruil|voor mij|\\b(?:kun|kan|wil) (?:jij|je)\\b"
@@ -78,11 +81,13 @@
      },
      {
       "p": "Schrijf waarom u wilt ruilen. Bedenk het zelf.",
+      "p_en": "Write why you want to swap. Think of it yourself.",
       "model": "Mijn broer geeft zaterdag een feest.",
       "zelf": true
      },
      {
       "p": "Schrijf op welke dag u wel kunt werken.",
+      "p_en": "Write on which day you can work.",
       "model": "Ik kan wel op zondag werken.",
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|volgende week|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}))(?=.*(?:\\bwel\\b|\\bik (?:kan|kun)\\b|\\b(?:kan|kun) ik\\b|\\bik werk\\b|\\bwerk ik\\b|\\bvrij\\b|\\btijd\\b))"
@@ -90,6 +95,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Hallo Lena,",
     "extra": "Alvast bedankt!",
     "afsluiting": "Groetjes,"
@@ -101,10 +107,13 @@
    "taak": {
     "soort": "email",
     "kop": "De auto van de buurman",
+    "kop_en": "The neighbour's car",
     "situatie": "U gaat zaterdag verhuizen. Uw buurman Tom heeft een grote auto. U wilt de auto lenen. U schrijft Tom een e-mail.",
+    "situatie_en": "You are moving house on Saturday. Your neighbour Tom has a big car. You want to borrow the car. You write Tom an e-mail.",
     "punten": [
      {
       "p": "Schrijf wat u wilt lenen.",
+      "p_en": "Write what you want to borrow.",
       "model": "Mag ik zaterdag jouw auto lenen?",
       "val": [
        "leen|lenen|gebruik|nodig|\\bmag ik\\b|\\b(?:kan|kun) ik\\b"
@@ -112,11 +121,13 @@
      },
      {
       "p": "Schrijf waarom u de auto wilt lenen.",
+      "p_en": "Write why you want to borrow the car.",
       "model": "Ik ga verhuizen en ik heb een grote bank en een kast.",
       "zelf": true
      },
      {
       "p": "Schrijf wanneer Tom de auto terugkrijgt. Bedenk zelf wanneer.",
+      "p_en": "Write when Tom gets the car back. Think of a time yourself.",
       "model": "Je krijgt de auto zaterdagavond terug.",
       "val": [
        "terug|\\bweer\\b|krijg|breng (?:ik )?(?:hem|de auto|je auto|jouw auto)"
@@ -124,6 +135,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Hallo Tom,",
     "afsluiting": "Groetjes,"
    },
@@ -137,10 +149,13 @@
    "taak": {
     "soort": "email",
     "kop": "Een feest voor uw verjaardag",
+    "kop_en": "A party for your birthday",
     "situatie": "U geeft een feest voor uw verjaardag. U schrijft een e-mail aan uw vriendin Noor.",
+    "situatie_en": "You are giving a party for your birthday. You write an e-mail to your friend Noor.",
     "punten": [
      {
       "p": "Schrijf wanneer het feest is.",
+      "p_en": "Write when the party is.",
       "model": "Ik geef op zaterdag 8 juni een feest voor mijn verjaardag.",
       "val": [
        "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\buur\\b|\\bhalf\\b|\\bkwart\\b|\\d{1,2}[.:]\\d{2}|\\bom \\d|avond|middag|ochtend"
@@ -148,6 +163,7 @@
      },
      {
       "p": "Schrijf waar het feest is.",
+      "p_en": "Write where the party is.",
       "model": "Het feest is bij mij thuis.",
       "val": [
        "thuis|buiten|\\bbij\\b|\\b(?:in|op|naar)\\b(?! (?:de |het |een )?(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|avond|middag|ochtend|morgen|nacht|weekend|zomer|winter|lente|herfst|vakantie|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b| \\d| (?:mijn|een|de|m'n) vrije)|adres|straat|zaal|restaurant|\\bpark\\b|tuin|strand|huis|zaal"
@@ -155,6 +171,7 @@
      },
      {
       "p": "Vraag of Noor iets wil meenemen.",
+      "p_en": "Ask if Noor wants to bring something.",
       "model": "Wil jij iets te drinken meenemen?",
       "val": [
        "\\bmee\\b|meenemen|meebrengen|\\bneem|breng"
@@ -162,6 +179,7 @@
      }
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
+    "opdracht_en": "Write the e-mail. Write in whole sentences.",
     "aanhef": "Hoi Noor,",
     "afsluiting": "Groetjes,"
    },
