@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.49.0';
+  const VERSIE = '1.50.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -317,6 +317,33 @@ window.App = (() => {
       spans.forEach((s) => { if (s.isConnected) zet(s, betekenisBij(s)); });
     });
     return f;
+  }
+
+  // ---------- elk woord op elke pagina is klikbaar ----------
+  // Een tik op een woord opent het kaartje (geluid, vertaling, Bewaar). Niet alleen in de les, ook in de uitleg erboven, de voorbeelden en
+  // de uitslag. klikbaar(vak) maakt alle woorden in het vak klikbaar en kijkt daarna mee: tekst die er later bij komt, doet vanzelf mee.
+  // App.kop() doet dit voor de hele pagina. Niet:
+  //   wat zelf al iets doet bij een tik (knop, link, vakje, woordkaart, de naam op het profiel), een vertaling, de vraag voor de chatbot (code)
+  //   waar het kaartje het antwoord zou geven: het woordspel (.spel-...)
+  //   een oefenexamen dat bezig is (body.geen-woorden, het papier .blad, Spreken): op het examen is er ook geen woordenboek
+  const NIET_KLIKBAAR = 'button, a, label, input, textarea, select, summary, svg, code, dialog, .w, .wkaart, .blad, .pkaart-kop, .mw-woord, .spel, [class^="spel-"], [class*=" spel-"], [data-hulp]';
+  function klikbaar(vak) {
+    const doe = (n) => {
+      const e = n.nodeType === 3 ? n.parentElement : n;
+      if (!e || !e.closest || document.body.classList.contains('geen-woorden') || e.closest(NIET_KLIKBAAR)) return;
+      if (n.nodeType !== 3) { [...n.childNodes].forEach(doe); return; }
+      const f = woorden(n.data);
+      if (!f.querySelector('.w')) return;
+      // in een vak met flex of grid wordt elk los woord een eigen blokje: "Zij gaat met de fiets" viel uit elkaar en maakte de pagina te breed
+      n.replaceWith(/flex|grid/.test(getComputedStyle(e).display) ? el('span', {}, f) : f);
+    };
+    doe(vak);
+    const kijker = new MutationObserver((lijst) => {
+      lijst.forEach((m) => m.addedNodes.forEach((n) => { if (vak.contains(n)) doe(n); }));
+      kijker.takeRecords(); // de eigen veranderingen niet nog een keer
+    });
+    kijker.observe(vak, { childList: true, subtree: true });
+    return vak;
   }
 
   // ---------- samengestelde woorden: ziekenhuis = zieken + huis ----------
@@ -1263,6 +1290,9 @@ window.App = (() => {
     });
     document.head.append(el('script', { src: WORTEL + 'shared/account.js?v=' + VERSIE }));
     vraagHulp();
+    const vak = document.getElementById('pagina') || document.querySelector('main');
+    if (vak && window.MutationObserver && !/spreken\/toets\//.test(location.pathname)) klikbaar(vak);
+    if (/\/(?:les|thema)\.html$/.test(location.pathname)) klikbaar(h.querySelector('h1')); // de titel van een les
     return h;
   }
 

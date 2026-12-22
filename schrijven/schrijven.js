@@ -25,28 +25,6 @@ window.Schrijven = (() => {
     return los(a) === los(b) ? 'bijna' : 'fout';
   }
 
-  // ---------- elk woord op de pagina is klikbaar ----------
-  // Een tik op een woord opent het kaartje (geluid, vertaling, Bewaar). Niet alleen in de opdracht, ook in de uitleg erboven, de voorbeelden
-  // en de uitslag. klikbaar(vak) maakt alle woorden in het vak klikbaar en kijkt daarna mee: tekst die er later bij komt, doet vanzelf mee.
-  // Niet: wat zelf al iets doet bij een tik (knop, link, vakje, woordkaart), een vertaling, de vraag voor de chatbot (code),
-  // en het papier van het oefenexamen (.blad): op het examen is er ook geen woordenboek.
-  const NIET_KLIKBAAR = 'button, a, label, input, textarea, select, summary, svg, code, .w, .wkaart, .blad, [data-hulp]';
-  function klikbaar(vak) {
-    const doe = (n) => {
-      const e = n.nodeType === 3 ? n.parentElement : n;
-      if (!e || !e.closest || e.closest(NIET_KLIKBAAR)) return;
-      if (n.nodeType !== 3) { [...n.childNodes].forEach(doe); return; }
-      const f = App.woorden(n.data);
-      if (f.querySelector('.w')) n.replaceWith(f);
-    };
-    doe(vak);
-    const kijker = new MutationObserver((lijst) => {
-      lijst.forEach((m) => m.addedNodes.forEach((n) => { if (vak.contains(n)) doe(n); }));
-      kijker.takeRecords(); // de eigen veranderingen niet nog een keer
-    });
-    kijker.observe(vak, { childList: true, subtree: true });
-    return vak;
-  }
   // Een brief of een lijst in regels: elke regel is een eigen zin (.zin). Zo hoort "Hallo Eva," niet bij de zin eronder als de leerling een woord bewaart.
   const regels = (tekst, klas) => tekst.split('\n').flatMap((r, i) => [i ? '\n' : null, r ? el('span', { class: 'zin' + (klas ? ' ' + klas : '') }, r) : null]);
 
@@ -736,5 +714,5 @@ window.Schrijven = (() => {
     return d;
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, klikbaar, regels, typ, tegels, gat, formulier, taakKaart, plaatjes, plaatjeWoord, beeldVan, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
+  return { P, bewaar, gehaald, isOpen, naLes, json, regels, typ, tegels, gat, formulier, taakKaart, plaatjes, plaatjeWoord, beeldVan, modelKaart, modelTekst, controleer, schrijfvak, groeiVak, vinklijst, kleur, VELD, los, inBeeld: (e) => toonUitslag(e, true) };
 })();

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: formulier | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=28a121b8">
-<script src="../shared/thema.js?v=28a121b8"></script>
-<link rel="stylesheet" href="schrijven.css?v=28a121b8">
+<link rel="stylesheet" href="../shared/app.css?v=ec0ebd7e">
+<script src="../shared/thema.js?v=ec0ebd7e"></script>
+<link rel="stylesheet" href="schrijven.css?v=ec0ebd7e">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,17 +22,17 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=28a121b8"></script>
-<script src="../shared/srs.js?v=28a121b8"></script>
-<script src="../shared/audio.js?v=28a121b8"></script>
-<script src="../shared/app.js?v=28a121b8"></script>
-<script src="schrijven.js?v=28a121b8"></script>
+<script src="../shared/woorden.js?v=ec0ebd7e"></script>
+<script src="../shared/srs.js?v=ec0ebd7e"></script>
+<script src="../shared/audio.js?v=ec0ebd7e"></script>
+<script src="../shared/app.js?v=ec0ebd7e"></script>
+<script src="schrijven.js?v=ec0ebd7e"></script>
 <script>
 // Formulier-trainer met uw eigen gegevens. De gegevens blijven alleen in deze browser (localStorage). Formulieren: trainers/formulier.json
 (async () => {
   const { el } = App;
   App.kop('Formulier', 'index.html');
-  const pagina = Schrijven.klikbaar(document.getElementById('pagina'));
+  const pagina = document.getElementById('pagina');
   const data = await Schrijven.json('trainers/formulier.json');
   const EIGEN = [['voornaam', 'Voornaam'], ['achternaam', 'Achternaam'], ['adres', 'Adres (straat en huisnummer)'], ['postcode', 'Postcode'], ['woonplaats', 'Woonplaats'], ['telefoon', 'Telefoonnummer'], ['email', 'E-mail'], ['geboortedatum', 'Geboortedatum']];
   let eigen = App.lees('schrijven-gegevens', null);

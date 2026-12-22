@@ -8,8 +8,7 @@
   try { [les, index] = await Promise.all([Schrijven.json(`lessons/${id}.json`), Schrijven.json('lessons/index.json')]); }
   catch (e) { App.tel('les.laadfout'); App.bestaatNiet(pagina, false, 'index.html'); return; }
   document.title = `Schrijven: ${les.id} ${les.titel}`;
-  Schrijven.klikbaar(App.kop(`${les.id}: ${les.titel}`, 'index.html').querySelector('h1'));
-  Schrijven.klikbaar(pagina); // ook de uitleg, het voorbeeld en de uitslag: elk woord opent het kaartje
+  App.kop(`${les.id}: ${les.titel}`, 'index.html'); // maakt ook elk woord op de pagina klikbaar
   const nieuw = new Set((les.woorden || []).map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
 
   // stappen maken
