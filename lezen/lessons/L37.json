@@ -8,14 +8,14 @@
   {
    "nl": "het advies",
    "en": "advice",
-   "beeld": "🧑‍⚕️💬",
+   "beeld": "",
    "zin": "De huisarts geeft mij advies.",
    "thema": "algemeen"
   },
   {
    "nl": "de manier",
    "en": "way / manner",
-   "beeld": "👣",
+   "beeld": "",
    "zin": "Fietsen is een goede manier om te bewegen.",
    "thema": "algemeen",
    "vormen": [
@@ -25,28 +25,28 @@
   {
    "nl": "opnieuw",
    "en": "again",
-   "beeld": "🔄",
+   "beeld": "",
    "zin": "Ik doe de toets opnieuw.",
    "thema": "tijd"
   },
   {
    "nl": "precies",
    "en": "exactly",
-   "beeld": "🎯",
+   "beeld": "",
    "zin": "De les begint precies om negen uur.",
    "thema": "hoeveel"
   },
   {
    "nl": "handig",
    "en": "handy / useful",
-   "beeld": "🧰",
+   "beeld": "",
    "zin": "Een fiets is handig in de stad.",
    "thema": "mening"
   },
   {
    "nl": "de tip",
    "en": "tip",
-   "beeld": "💡",
+   "beeld": "",
    "zin": "Ik geef u een goede tip.",
    "thema": "algemeen",
    "vormen": [
@@ -56,7 +56,7 @@
   {
    "nl": "kort",
    "en": "short / briefly",
-   "beeld": "📏",
+   "beeld": "",
    "zin": "De pauze is kort.",
    "thema": "eigenschap",
    "vormen": [
@@ -66,7 +66,7 @@
   {
    "nl": "de planning",
    "en": "schedule / plan",
-   "beeld": "🗓️",
+   "beeld": "",
    "zin": "Ik maak een planning voor de week.",
    "thema": "werk"
   }

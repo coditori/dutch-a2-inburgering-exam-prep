@@ -8,21 +8,21 @@
   {
    "nl": "de bijeenkomst",
    "en": "meeting / gathering",
-   "beeld": "👥",
+   "beeld": "",
    "zin": "De bijeenkomst is in het buurthuis.",
    "thema": "algemeen"
   },
   {
    "nl": "het onderwerp",
    "en": "subject / topic",
-   "beeld": "📌",
+   "beeld": "",
    "zin": "Het onderwerp van de brief is afval.",
    "thema": "lezen"
   },
   {
    "nl": "de mening",
    "en": "opinion",
-   "beeld": "💭",
+   "beeld": "",
    "zin": "Wat is uw mening over het plan?",
    "thema": "mening"
   },
@@ -36,14 +36,14 @@
   {
    "nl": "gezellig",
    "en": "cosy / fun (with others)",
-   "beeld": "😊",
+   "beeld": "",
    "zin": "Het feest was heel gezellig.",
    "thema": "mening"
   },
   {
    "nl": "namens",
    "en": "on behalf of",
-   "beeld": "✒️",
+   "beeld": "",
    "zin": "Ik schrijf namens alle buren.",
    "thema": "schrijven"
   },
@@ -57,7 +57,7 @@
   {
    "nl": "natuurlijk",
    "en": "of course",
-   "beeld": "👍",
+   "beeld": "",
    "zin": "Natuurlijk mag u komen.",
    "thema": "mening"
   }

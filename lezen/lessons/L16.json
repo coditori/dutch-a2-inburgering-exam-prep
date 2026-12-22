@@ -8,21 +8,21 @@
   {
    "nl": "het lawaai",
    "en": "noise",
-   "beeld": "🔊",
+   "beeld": "🔊🙉",
    "zin": "De buren maken veel lawaai.",
    "thema": "wonen"
   },
   {
    "nl": "het pakje",
    "en": "parcel",
-   "beeld": "📦",
+   "beeld": "📦🚚",
    "zin": "Er is een pakje voor u.",
    "thema": "algemeen"
   },
   {
    "nl": "de trap",
    "en": "stairs",
-   "beeld": "🪜",
+   "beeld": "[[trap]]",
    "zin": "Ik neem de trap.",
    "thema": "wonen"
   },
@@ -36,14 +36,14 @@
   {
    "nl": "het afval",
    "en": "waste / rubbish",
-   "beeld": "🗑️",
+   "beeld": "[[afval]]",
    "zin": "Het afval gaat in de container.",
    "thema": "wonen"
   },
   {
    "nl": "de container",
    "en": "(waste) container",
-   "beeld": "♻️",
+   "beeld": "[[container]]",
    "zin": "De container staat buiten.",
    "thema": "wonen"
   },

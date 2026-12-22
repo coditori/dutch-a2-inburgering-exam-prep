@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=5b32b86b">
-<script src="../shared/thema.js?v=5b32b86b"></script>
+<link rel="stylesheet" href="../shared/app.css?v=9fcf2e24">
+<script src="../shared/thema.js?v=9fcf2e24"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=5b32b86b"></script>
-<script src="../shared/srs.js?v=5b32b86b"></script>
-<script src="../shared/audio.js?v=5b32b86b"></script>
-<script src="../shared/app.js?v=5b32b86b"></script>
-<script src="../shared/woordspel.js?v=5b32b86b"></script>
+<script src="../shared/woorden.js?v=9fcf2e24"></script>
+<script src="../shared/srs.js?v=9fcf2e24"></script>
+<script src="../shared/audio.js?v=9fcf2e24"></script>
+<script src="../shared/app.js?v=9fcf2e24"></script>
+<script src="../shared/woordspel.js?v=9fcf2e24"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -142,6 +142,7 @@
         r[4] ? el('div', { class: 'beeld', 'aria-hidden': 'true' }, r[4]) : null,
         el('div', {},
           el('b', {}, k.nl, ' ', el('button', { class: 'rond', title: 'luister', 'aria-label': 'luister', onclick: () => Spraak.zeg(k.nl) }, App.teken('luid'))),
+          r[7] ? el('div', { class: 'klein', lang: 'nl' }, r[7]) : null,
           el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }),
           r[5] ? el('div', { class: 'klein zacht' }, r[5]) : null)),
       zinStaatEr ? null : zinRegel(r),

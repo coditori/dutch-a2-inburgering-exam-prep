@@ -18,35 +18,35 @@
   {
    "nl": "het woord",
    "en": "word",
-   "beeld": "🔤",
+   "beeld": "",
    "zin": "Dit is een moeilijk woord.",
    "thema": "schrijven"
   },
   {
    "nl": "de zin",
    "en": "sentence",
-   "beeld": "📝",
+   "beeld": "",
    "zin": "Ik schrijf een zin.",
    "thema": "schrijven"
   },
   {
    "nl": "de letter",
    "en": "letter (a, b, c)",
-   "beeld": "🔠",
+   "beeld": "🔤",
    "zin": "Het woord bus heeft drie letters.",
    "thema": "schrijven"
   },
   {
    "nl": "de hoofdletter",
    "en": "capital letter",
-   "beeld": "🅰️",
+   "beeld": "🔡➡️🔠",
    "zin": "Mijn naam heeft een hoofdletter.",
    "thema": "schrijven"
   },
   {
    "nl": "de punt",
    "en": "full stop",
-   "beeld": "⚫",
+   "beeld": "",
    "zin": "Na de zin komt een punt.",
    "thema": "schrijven"
   }

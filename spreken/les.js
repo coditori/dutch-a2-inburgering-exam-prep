@@ -43,8 +43,8 @@
         el('div', { class: 'wkaarten' }, les.woorden.map((w) => {
           SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
           const zin = el('div', { class: 'zin', hidden: true }, App.woorden(w.zin || '', nieuw));
-          const en = el('div', { class: 'en', hidden: true, hulp: w.en });
-          const k = el('div', { class: 'wkaart' }, el('div', { class: 'beeld' }, w.beeld || '💬'), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), zin, en,
+          const en = App.kaartBetekenis(w);
+          const k = el('div', { class: 'wkaart' }, App.kaartBeeld(w), el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)), zin, en,
             el('div', { class: 'knoppen', style: 'justify-content:center' },
               el('button', { class: 'rond', title: 'luister', onclick: (e) => { e.stopPropagation(); Spraak.zeg(zin.hidden ? w.nl : w.zin); } }, App.teken('luid')),
               el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: (e) => { e.stopPropagation(); en.hidden = !en.hidden; } }, App.teken('vertaal')), App.bewaarKnop(w.nl)));

@@ -32,21 +32,21 @@
   {
    "nl": "de krant",
    "en": "newspaper",
-   "beeld": "🗞️",
+   "beeld": "📰",
    "zin": "Ik schrijf een tekst voor de krant van de buurt.",
    "thema": "vrije tijd"
   },
   {
    "nl": "de tekst",
    "en": "text",
-   "beeld": "📃",
+   "beeld": "📄🔤",
    "zin": "Ik schrijf een korte tekst.",
    "thema": "lezen"
   },
   {
    "nl": "kort",
    "en": "short",
-   "beeld": "📏",
+   "beeld": "",
    "zin": "De tekst is kort: drie zinnen.",
    "thema": "eigenschap",
    "vormen": [

@@ -22,14 +22,14 @@
   {
    "nl": "de les",
    "en": "lesson",
-   "beeld": "🧑‍🏫",
+   "beeld": "🧑‍🏫📖",
    "zin": "De les is om negen uur.",
    "thema": "onderwijs"
   },
   {
    "nl": "de dokter",
    "en": "doctor",
-   "beeld": "🩺",
+   "beeld": "🧑‍⚕️🩺",
    "zin": "De dokter is er vandaag niet.",
    "thema": "gezondheid"
   },
@@ -57,7 +57,7 @@
   {
    "nl": "thuis",
    "en": "at home",
-   "beeld": "🏡",
+   "beeld": "🏠❤️",
    "zin": "Ik ben vandaag thuis.",
    "thema": "plaats"
   }

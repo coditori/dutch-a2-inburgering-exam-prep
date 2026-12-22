@@ -8,7 +8,7 @@
   {
    "nl": "gewoon",
    "en": "just / normal(ly)",
-   "beeld": "🙂",
+   "beeld": "",
    "zin": "Praat gewoon met de buren.",
    "thema": "algemeen",
    "vormen": [
@@ -18,7 +18,7 @@
   {
    "nl": "hetzelfde",
    "en": "the same",
-   "beeld": "🟰",
+   "beeld": "🍎🟰🍎",
    "zin": "Wij doen elke dag hetzelfde werk.",
    "thema": "algemeen",
    "vormen": [
@@ -28,7 +28,7 @@
   {
    "nl": "steeds",
    "en": "more and more / all the time",
-   "beeld": "📈",
+   "beeld": "",
    "zin": "Het wordt steeds drukker.",
    "thema": "tijd"
   },
@@ -45,7 +45,7 @@
   {
    "nl": "het moment",
    "en": "moment",
-   "beeld": "🕰️",
+   "beeld": "",
    "zin": "Kom op een ander moment terug.",
    "thema": "tijd",
    "vormen": [
@@ -55,21 +55,21 @@
   {
    "nl": "sommige",
    "en": "some",
-   "beeld": "🔸",
+   "beeld": "",
    "zin": "Sommige mensen werken in de nacht.",
    "thema": "hoeveel"
   },
   {
    "nl": "toch",
    "en": "still / anyway",
-   "beeld": "↩️",
+   "beeld": "",
    "zin": "Het regent, maar ik ga toch fietsen.",
    "thema": "verbinden"
   },
   {
    "nl": "de last",
    "en": "trouble / nuisance",
-   "beeld": "😣",
+   "beeld": "",
    "zin": "Ik heb last van het lawaai.",
    "thema": "wonen"
   }

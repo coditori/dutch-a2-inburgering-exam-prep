@@ -119,7 +119,7 @@
   {
    "nl": "de kolonie",
    "en": "colony",
-   "beeld": "🌍⛵",
+   "beeld": "👑➡️🌍",
    "zin": "Suriname was vroeger een {kolonie} van Nederland.",
    "thema": "geschiedenis",
    "vormen": [
@@ -130,14 +130,14 @@
   {
    "nl": "de slavernij",
    "en": "slavery",
-   "beeld": "⛓️",
+   "beeld": "",
    "zin": "In 1863 stopte Nederland met de {slavernij}.",
    "thema": "geschiedenis"
   },
   {
    "nl": "de eeuw",
    "en": "century",
-   "beeld": "💯",
+   "beeld": "💯📅",
    "zin": "De tijd van 1600 tot 1700 heet de zeventiende {eeuw}.",
    "thema": "geschiedenis",
    "vormen": [
@@ -157,7 +157,7 @@
   {
    "nl": "de polder",
    "en": "polder (land reclaimed from water)",
-   "beeld": "🌾",
+   "beeld": "",
    "zin": "Een {polder} is nieuw land dat vroeger water was.",
    "thema": "geschiedenis",
    "vormen": [
@@ -174,7 +174,7 @@
   {
    "nl": "de vlag",
    "en": "flag",
-   "beeld": "🇳🇱",
+   "beeld": "🚩🇳🇱",
    "zin": "Op Koningsdag hangt de {vlag} buiten.",
    "thema": "geschiedenis",
    "vormen": [
@@ -184,7 +184,7 @@
   {
    "nl": "het koninkrijk",
    "en": "kingdom",
-   "beeld": "👑🗺️",
+   "beeld": "",
    "zin": "Aruba hoort bij het {koninkrijk} Nederland.",
    "thema": "geschiedenis"
   },
@@ -235,7 +235,7 @@
   {
    "nl": "de bezetting",
    "en": "occupation (by an enemy army)",
-   "beeld": "🪖🇳🇱",
+   "beeld": "🪖➡️🇳🇱",
    "zin": "Tijdens de {bezetting} was Duitsland de baas in Nederland.",
    "thema": "geschiedenis",
    "meer": true
@@ -243,7 +243,7 @@
   {
    "nl": "de duin",
    "en": "dune",
-   "beeld": "🏖️",
+   "beeld": "",
    "zin": "De {duinen} aan de zee houden het water tegen.",
    "thema": "geschiedenis",
    "vormen": [
@@ -254,7 +254,7 @@
   {
    "nl": "de molen",
    "en": "windmill / mill",
-   "beeld": "🌬️",
+   "beeld": "[[molen]]",
    "zin": "Vroeger haalden {molens} het water uit de polder.",
    "thema": "geschiedenis",
    "vormen": [
@@ -265,7 +265,7 @@
   {
    "nl": "de plantage",
    "en": "plantation",
-   "beeld": "🌱☕",
+   "beeld": "",
    "zin": "Op een {plantage} groeit koffie.",
    "thema": "geschiedenis",
    "vormen": [
@@ -276,7 +276,7 @@
   {
    "nl": "de driehoekshandel",
    "en": "triangular trade (Europe, Africa, America)",
-   "beeld": "🔺⛵",
+   "beeld": "🔺🚢🌍",
    "zin": "De {driehoekshandel} ging van Nederland naar Afrika, naar Suriname en terug.",
    "thema": "geschiedenis",
    "meer": true
@@ -295,7 +295,7 @@
   {
    "nl": "onderduiken",
    "en": "to go into hiding",
-   "beeld": "🤫🏠",
+   "beeld": "🫣🏠",
    "zin": "In de oorlog moesten veel Joden {onderduiken}.",
    "thema": "geschiedenis",
    "vormen": [
@@ -306,7 +306,7 @@
   {
    "nl": "de geallieerden",
    "en": "the Allies (Second World War)",
-   "beeld": "🤝🪖",
+   "beeld": "",
    "zin": "De {geallieerden} zorgden in 1945 voor de bevrijding.",
    "thema": "geschiedenis",
    "meer": true
@@ -314,7 +314,7 @@
   {
    "nl": "het antisemitisme",
    "en": "antisemitism (hatred of Jews)",
-   "beeld": "🚫✡️",
+   "beeld": "",
    "zin": "Discriminatie van Joden heet {antisemitisme}.",
    "thema": "geschiedenis",
    "meer": true
@@ -322,7 +322,7 @@
   {
    "nl": "de gezinshereniging",
    "en": "family reunification",
-   "beeld": "👨‍👩‍👧",
+   "beeld": "👨✈️👩‍👧",
    "zin": "Na de {gezinshereniging} woont het hele gezin weer samen.",
    "thema": "geschiedenis",
    "meer": true
@@ -330,7 +330,7 @@
   {
    "nl": "uitchecken",
    "en": "to check out (with your card)",
-   "beeld": "💳👋",
+   "beeld": "🚌💳👋",
    "zin": "Als u uitstapt, moet u {uitchecken}.",
    "thema": "geschiedenis",
    "vormen": [
@@ -341,7 +341,7 @@
   {
    "nl": "het saldo",
    "en": "balance (money on your card)",
-   "beeld": "💶💳",
+   "beeld": "🏦🔢",
    "zin": "Kijk voor de reis hoeveel {saldo} er op uw OV-chipkaart staat.",
    "thema": "geschiedenis",
    "meer": true

@@ -52,7 +52,7 @@
   {
    "nl": "de waarde",
    "en": "value",
-   "beeld": "💎",
+   "beeld": "",
    "zin": "Vrijheid is in Nederland een belangrijke {waarde}.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -62,7 +62,7 @@
   {
    "nl": "de norm",
    "en": "norm (rule of behaviour)",
-   "beeld": "📏",
+   "beeld": "",
    "zin": "Op tijd komen is in Nederland een {norm}.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -72,28 +72,28 @@
   {
    "nl": "de vrijheid",
    "en": "freedom",
-   "beeld": "🕊️",
+   "beeld": "🗽",
    "zin": "Iedereen heeft de {vrijheid} om zijn mening te geven.",
    "thema": "omgangsvormen"
   },
   {
    "nl": "gefeliciteerd",
    "en": "congratulations",
-   "beeld": "🎉",
+   "beeld": "💐🥳",
    "zin": "Uw vriend heeft zijn verjaardag. U zegt: '{Gefeliciteerd}!'",
    "thema": "omgangsvormen"
   },
   {
    "nl": "gecondoleerd",
    "en": "my condolences",
-   "beeld": "🖤",
+   "beeld": "⚰️💐",
    "zin": "De moeder van uw collega is overleden. U zegt: '{Gecondoleerd}.'",
    "thema": "omgangsvormen"
   },
   {
    "nl": "trakteren",
    "en": "to treat (others to something)",
-   "beeld": "🍰",
+   "beeld": "🧁👥",
    "zin": "Op uw verjaardag {trakteert} u uw collega's op iets lekkers.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -113,7 +113,7 @@
   {
    "nl": "de beschuit",
    "en": "rusk (Dutch crisp bread)",
-   "beeld": "🍘",
+   "beeld": "",
    "zin": "Als er een baby is, krijgt het bezoek {beschuit} met muisjes.",
    "thema": "omgangsvormen"
   },
@@ -127,7 +127,7 @@
   {
    "nl": "het geweld",
    "en": "violence",
-   "beeld": "🚫👊",
+   "beeld": "👊",
    "zin": "{Geweld} is verboden, ook thuis.",
    "thema": "omgangsvormen"
   },
@@ -141,7 +141,7 @@
   {
    "nl": "direct",
    "en": "direct / straightforward",
-   "beeld": "➡️",
+   "beeld": "",
    "zin": "Nederlanders zijn {direct}: zij zeggen wat zij denken.",
    "thema": "omgangsvormen"
   },
@@ -158,7 +158,7 @@
   {
    "nl": "de herdenking",
    "en": "remembrance, commemoration",
-   "beeld": "🕯️",
+   "beeld": "🕯️💐",
    "zin": "Op 4 mei is er een {herdenking} voor de doden van de oorlog.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -175,7 +175,7 @@
   {
    "nl": "de traditie",
    "en": "tradition",
-   "beeld": "🎄",
+   "beeld": "",
    "zin": "Sinterklaas is een oude Nederlandse {traditie}.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -186,7 +186,7 @@
   {
    "nl": "de bruiloft",
    "en": "wedding party",
-   "beeld": "🥂",
+   "beeld": "👰🤵",
    "zin": "Na het trouwen is er een feest: de {bruiloft}.",
    "thema": "omgangsvormen",
    "meer": true
@@ -194,7 +194,7 @@
   {
    "nl": "de ambtenaar",
    "en": "civil servant",
-   "beeld": "🧑‍💼🏛️",
+   "beeld": "",
    "zin": "Een {ambtenaar} werkt voor de gemeente of de overheid.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -205,7 +205,7 @@
   {
    "nl": "het samenlevingscontract",
    "en": "cohabitation agreement",
-   "beeld": "🏠📝",
+   "beeld": "💑📝🏠",
    "zin": "In een {samenlevingscontract} staan afspraken over het huis en het geld.",
    "thema": "omgangsvormen",
    "meer": true
@@ -213,7 +213,7 @@
   {
    "nl": "het geregistreerd partnerschap",
    "en": "registered partnership",
-   "beeld": "💞📜",
+   "beeld": "",
    "zin": "Een {geregistreerd partnerschap} regelt u bij de gemeente.",
    "thema": "omgangsvormen",
    "meer": true
@@ -221,7 +221,7 @@
   {
    "nl": "het slachtoffer",
    "en": "victim",
-   "beeld": "🤕",
+   "beeld": "",
    "zin": "Het {slachtoffer} van geweld krijgt hulp.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -232,7 +232,7 @@
   {
    "nl": "het wapen",
    "en": "weapon",
-   "beeld": "🔫🚫",
+   "beeld": "🗡️",
    "zin": "Een {wapen} dragen is verboden.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -243,7 +243,7 @@
   {
    "nl": "eergerelateerd",
    "en": "honour-related",
-   "beeld": "🚫👪",
+   "beeld": "",
    "zin": "Geweld om de eer van de familie heet {eergerelateerd} geweld.",
    "thema": "omgangsvormen",
    "meer": true
@@ -251,7 +251,7 @@
   {
    "nl": "de oliebol",
    "en": "Dutch doughnut ball (New Year's Eve)",
-   "beeld": "🍩",
+   "beeld": "",
    "zin": "Op 31 december eten wij een {oliebol}.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -270,7 +270,7 @@
   {
    "nl": "de vrijmarkt",
    "en": "street market on King's Day",
-   "beeld": "🧡🛍️",
+   "beeld": "👑🛍️🧡",
    "zin": "Op Koningsdag verkoopt Sara oude boeken op de {vrijmarkt}.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -281,7 +281,7 @@
   {
    "nl": "halfstok",
    "en": "at half-mast",
-   "beeld": "🏳️⬇️",
+   "beeld": "🇳🇱⬇️🖤",
    "zin": "Op 4 mei hangt de vlag {halfstok}.",
    "thema": "omgangsvormen",
    "meer": true
@@ -289,7 +289,7 @@
   {
    "nl": "officieel",
    "en": "official",
-   "beeld": "📜",
+   "beeld": "",
    "zin": "Kerst is een {officiële} feestdag.",
    "thema": "omgangsvormen",
    "vormen": [
@@ -311,7 +311,7 @@
   {
    "nl": "het vrijwilligerswerk",
    "en": "volunteer work",
-   "beeld": "🙋🤝",
+   "beeld": "",
    "zin": "Met {vrijwilligerswerk} helpt u anderen en leert u mensen kennen.",
    "thema": "omgangsvormen",
    "meer": true

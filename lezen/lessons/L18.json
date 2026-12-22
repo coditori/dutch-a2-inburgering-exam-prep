@@ -8,7 +8,7 @@
   {
    "nl": "de collega",
    "en": "colleague",
-   "beeld": "🧑‍💼",
+   "beeld": "🧑‍💼👩‍💼",
    "zin": "Mijn collega helpt mij.",
    "thema": "werk",
    "vormen": [
@@ -18,49 +18,49 @@
   {
    "nl": "de baas",
    "en": "boss",
-   "beeld": "👔",
+   "beeld": "",
    "zin": "De baas is vandaag niet op het werk.",
    "thema": "werk"
   },
   {
    "nl": "de dienst",
    "en": "shift",
-   "beeld": "🕐",
+   "beeld": "",
    "zin": "Ik heb morgen de ochtenddienst.",
    "thema": "werk"
   },
   {
    "nl": "ruilen",
    "en": "to swap",
-   "beeld": "🔄",
+   "beeld": "📕🔄⚽",
    "zin": "Wil je een dag met mij ruilen?",
    "thema": "werk"
   },
   {
    "nl": "het rooster",
    "en": "schedule / rota",
-   "beeld": "📋",
+   "beeld": "",
    "zin": "Op het rooster staat wanneer ik werk.",
    "thema": "werk"
   },
   {
    "nl": "het kantoor",
    "en": "office",
-   "beeld": "🏢",
+   "beeld": "🧑‍💻🏢",
    "zin": "Zij werkt op een kantoor.",
    "thema": "werk"
   },
   {
    "nl": "het team",
    "en": "team",
-   "beeld": "🤝",
+   "beeld": "",
    "zin": "Ons team is klein.",
    "thema": "werk"
   },
   {
    "nl": "de vergadering",
    "en": "meeting",
-   "beeld": "🗣️",
+   "beeld": "💼👥💬",
    "zin": "De vergadering begint om negen uur.",
    "thema": "werk"
   }

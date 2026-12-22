@@ -381,6 +381,8 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
   .stappen-nav .knop { flex: none; }
   .wkaarten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
   .wkaart { padding: var(--s-12) var(--s-8); min-height: 140px; overflow-wrap: anywhere; }
+  .wkaart .beeld.veel { font-size: min(var(--t-36), 24cqi); line-height: 1.6; }
+  .wkaart > .wk-uitleg { font-size: var(--t-14); } .wkaart:has(> .wk-uitleg) > .nl { font-size: min(var(--t-22), 12.5cqi) !important; }
   .wkaart .beeld { font-size: min(var(--t-45), 36cqi); } /* cqi: twee plaatjes staan ook met grote letters naast elkaar */
   .tegels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
   .ladder td, .ladder th { padding: var(--s-12) var(--s-12); }
@@ -802,6 +804,13 @@ main .rond .icoon, #wpop .rond .icoon { width: calc(20px * var(--schaal, 1)); he
 .wpop-woord b { font-size: var(--t-22); }
 .wpop-vorm { margin: var(--s-8) 0 0; color: var(--zacht); } /* zakken = meervoud */
 .wpop-vorm b { color: var(--tekst); }
+/* wat het woord betekent, in makkelijk Nederlands (woorden/uitleg.txt) */
+.wpop-uitleg { margin: 0; line-height: 1.5; }
+.wk-uitleg { font-size: var(--t-16); line-height: 1.4; font-style: normal; } .wkaart > .wk-uitleg { margin-top: var(--s-4); } .wk-uitleg { -webkit-hyphens: manual; hyphens: manual; }
+.wkaart:has(> .wk-uitleg) > .nl { order: -1; margin-top: var(--s-8); font-size: var(--t-22); line-height: 1.2727; } /* geen plaatje: eerst het woord, groot, dan wat het betekent */
+.wkaart .en .wk-uitleg { margin-bottom: var(--s-4); color: var(--tekst); } body.en .wkaart .en .wk-uitleg { display: none; } /* met hulp staat de vertaling er al: niet nog meer tekst */
+.mw-uitleg { display: block; font-size: var(--t-14); line-height: 1.45; }
+.spel-woord .spel-betekenis.nl { font-style: normal; font-weight: var(--w-600); line-height: 1.35; }
 #wpop .en { padding: var(--s-8) var(--s-12); border-radius: var(--r-12); background: var(--vlak2); color: var(--tekst); font-style: normal; }
 .wpop-knoppen { display: flex; align-items: center; gap: var(--s-8); }
 .wpop-knoppen .bewaarknop { margin-inline-start: auto; }

@@ -8,49 +8,49 @@
   {
    "nl": "de krant",
    "en": "newspaper",
-   "beeld": "🗞️",
+   "beeld": "📰",
    "zin": "Ik lees elke ochtend de krant.",
    "thema": "vrije tijd"
   },
   {
    "nl": "weg",
    "en": "away / gone",
-   "beeld": "💨",
+   "beeld": "",
    "zin": "Mijn fiets is weg!",
    "thema": "plaats"
   },
   {
    "nl": "tweedehands",
    "en": "second-hand",
-   "beeld": "♻️",
+   "beeld": "♻️👕",
    "zin": "Ik koop een tweedehands fiets.",
    "thema": "winkelen"
   },
   {
    "nl": "de eigenaar",
    "en": "owner",
-   "beeld": "🧑‍💼🔑",
+   "beeld": "🧑🔑",
    "zin": "De eigenaar van de winkel heet Bas.",
    "thema": "algemeen"
   },
   {
    "nl": "gelukkig",
    "en": "luckily / happy",
-   "beeld": "🍀",
+   "beeld": "",
    "zin": "Gelukkig is de trein op tijd.",
    "thema": "mening"
   },
   {
    "nl": "de verrassing",
    "en": "surprise",
-   "beeld": "🎁",
+   "beeld": "🎁😮",
    "zin": "Het cadeau is een verrassing.",
    "thema": "vrije tijd"
   },
   {
    "nl": "vol",
    "en": "full",
-   "beeld": "🔋",
+   "beeld": "",
    "zin": "De bus is vol.",
    "thema": "eigenschap",
    "vormen": [
@@ -60,7 +60,7 @@
   {
    "nl": "net",
    "en": "just (now)",
-   "beeld": "🆕",
+   "beeld": "",
    "zin": "Ik ben net thuis.",
    "thema": "tijd"
   }

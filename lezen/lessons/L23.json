@@ -8,7 +8,7 @@
   {
    "nl": "de kilo",
    "en": "kilo",
-   "beeld": "⚖️",
+   "beeld": "⚖️🥔",
    "zin": "Ik koop een kilo appels.",
    "thema": "winkelen",
    "vormen": [
@@ -18,7 +18,7 @@
   {
    "nl": "het pak",
    "en": "carton / pack",
-   "beeld": "🧃",
+   "beeld": "📦🥛",
    "zin": "Een pak melk, alstublieft.",
    "thema": "winkelen",
    "vormen": [
@@ -28,7 +28,7 @@
   {
    "nl": "de fles",
    "en": "bottle",
-   "beeld": "🍾",
+   "beeld": "[[fles]]",
    "zin": "Ik koop een fles water.",
    "thema": "winkelen"
   },
@@ -49,21 +49,21 @@
   {
    "nl": "het stuk",
    "en": "piece",
-   "beeld": "🍰",
+   "beeld": "🎂➡️🍰",
    "zin": "Mag ik een stuk kaas?",
    "thema": "winkelen"
   },
   {
    "nl": "geldig",
    "en": "valid",
-   "beeld": "📆",
+   "beeld": "",
    "zin": "Het kaartje is één dag geldig.",
    "thema": "lezen"
   },
   {
    "nl": "de folder",
    "en": "leaflet",
-   "beeld": "📄",
+   "beeld": "ℹ️📄",
    "zin": "De aanbiedingen staan in de folder.",
    "thema": "lezen"
   }

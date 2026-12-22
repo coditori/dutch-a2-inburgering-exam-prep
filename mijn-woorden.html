@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=5b32b86b">
-<script src="shared/thema.js?v=5b32b86b"></script>
+<link rel="stylesheet" href="shared/app.css?v=9fcf2e24">
+<script src="shared/thema.js?v=9fcf2e24"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=5b32b86b"></script>
-<script src="shared/srs.js?v=5b32b86b"></script>
-<script src="shared/audio.js?v=5b32b86b"></script>
-<script src="shared/app.js?v=5b32b86b"></script>
-<script src="shared/woordspel.js?v=5b32b86b"></script>
+<script src="shared/woorden.js?v=9fcf2e24"></script>
+<script src="shared/srs.js?v=9fcf2e24"></script>
+<script src="shared/audio.js?v=9fcf2e24"></script>
+<script src="shared/app.js?v=9fcf2e24"></script>
+<script src="shared/woordspel.js?v=9fcf2e24"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -110,7 +110,7 @@
     return el('li', { class: 'mw-rij' },
       el('span', { class: 'beeld' + (r && r.beeld ? Woordspel.beeldMaat(r.beeld) : ' leeg'), 'aria-hidden': 'true' }, (r && r.beeld) || lw || x.nl.slice(0, 1)),
       // onder het woord alleen een vorm (heeft geslapen), geen thema: "mening" onder "leuk" leest als een vertaling
-      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl), nr >= 0 ? Woordspel.stipjes(nr, woordSt) : null), App.delenRegel(x.nl), r && r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null),
+      el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(x.nl), nr >= 0 ? Woordspel.stipjes(nr, woordSt) : null), App.delenRegel(x.nl), r && r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null, App.uitlegVan(x.nl) ? el('span', { class: 'mw-uitleg', lang: 'nl' }, App.uitlegVan(x.nl)) : null),
       el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(x.nl), 'luister naar ' + x.nl), vertaling ? App.vertaalKnop(vertaling) : null, pen, App.bewaarKnop(x.nl)),
       el('div', { class: 'mw-meer' },
         vertaling,
@@ -146,7 +146,7 @@
         const [lw] = App.lidwoord(r[1]);
         return el('li', { class: 'mw-rij' },
           el('span', { class: 'beeld' + (r[4] ? Woordspel.beeldMaat(r[4]) : ' leeg'), 'aria-hidden': 'true' }, r[4] || lw || r[1].slice(0, 1)),
-          el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), el('span', { class: 'klein zacht', hulp: r[2] })),
+          el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), r[7] ? el('span', { class: 'mw-uitleg', lang: 'nl' }, r[7]) : null, el('span', { class: 'klein zacht', hulp: r[2] })),
           el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(r[1]), 'luister naar ' + r[1]), App.bewaarKnop(r[1], true)));
       }))];
   }

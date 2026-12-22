@@ -41,9 +41,9 @@
     const kaarten = les.woorden.map((w) => {
       SRS.voegToe('w:' + w.nl, { soort: 'w', nl: w.nl, en: w.en, beeld: w.beeld || '' });
       const zin = el('div', { class: 'zin', hidden: true }, App.woorden(w.zin, nieuw));
-      const en = el('div', { class: 'en', hidden: true, hulp: w.en });
+      const en = App.kaartBetekenis(w);
       const kaart = el('div', { class: 'wkaart' },
-        el('div', { class: 'beeld' }, w.beeld || '💬'),
+        App.kaartBeeld(w),
         el('div', { class: 'nl' }, App.afbreek(w.nl), Woordspel.stipjesVan(w.nl)),
         zin, en,
         el('div', { class: 'knoppen', style: 'justify-content:center' },

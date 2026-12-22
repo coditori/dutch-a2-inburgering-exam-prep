@@ -8,28 +8,28 @@
   {
    "nl": "het onderzoek",
    "en": "examination / test",
-   "beeld": "🔬",
+   "beeld": "🩺🔍",
    "zin": "Het onderzoek duurt een half uur.",
    "thema": "gezondheid"
   },
   {
    "nl": "de uitslag",
    "en": "result (of a test)",
-   "beeld": "📄✅",
+   "beeld": "🧪📄",
    "zin": "De uitslag van het onderzoek is goed.",
    "thema": "gezondheid"
   },
   {
    "nl": "de afdeling",
    "en": "department / ward",
-   "beeld": "🏥",
+   "beeld": "",
    "zin": "Mijn moeder ligt op afdeling 24.",
    "thema": "gezondheid"
   },
   {
    "nl": "de verdieping",
    "en": "floor / storey",
-   "beeld": "🏢🔢",
+   "beeld": "🛗🔢",
    "zin": "Ik woon op de tweede verdieping.",
    "thema": "wonen"
   },
@@ -43,7 +43,7 @@
   {
    "nl": "de receptie",
    "en": "reception",
-   "beeld": "🛎️",
+   "beeld": "🏨🛎️",
    "zin": "U meldt zich bij de receptie.",
    "thema": "algemeen"
   },
@@ -57,7 +57,7 @@
   {
    "nl": "verplicht",
    "en": "mandatory",
-   "beeld": "❗",
+   "beeld": "",
    "zin": "Een afspraak is verplicht.",
    "thema": "lezen"
   }

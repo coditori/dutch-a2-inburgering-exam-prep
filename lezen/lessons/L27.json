@@ -22,7 +22,7 @@
   {
    "nl": "het plastic",
    "en": "plastic",
-   "beeld": "🧴",
+   "beeld": "🧴🥤♻️",
    "zin": "Plastic gaat in een andere zak.",
    "thema": "wonen"
   },
@@ -36,7 +36,7 @@
   {
    "nl": "het verkeer",
    "en": "traffic",
-   "beeld": "🚦",
+   "beeld": "🚗🚲🚦",
    "zin": "Er is veel verkeer in de stad.",
    "thema": "vervoer"
   },
@@ -50,14 +50,14 @@
   {
    "nl": "veilig",
    "en": "safe",
-   "beeld": "🦺",
+   "beeld": "",
    "zin": "De straat is veilig voor kinderen.",
    "thema": "algemeen"
   },
   {
    "nl": "tijdelijk",
    "en": "temporary / temporarily",
-   "beeld": "⏲️",
+   "beeld": "",
    "zin": "De winkel is tijdelijk gesloten.",
    "thema": "tijd"
   }

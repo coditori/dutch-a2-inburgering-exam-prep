@@ -134,6 +134,8 @@ window.Woordspel = (() => {
     else if (r.bottom > laag) dy = geheel ? r.top - boven - rand : Math.min(r.bottom - laag, r.top - boven - rand);
     if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: 'smooth' });
   }
+  // de uitleg als vraag of antwoord: alleen de eerste betekenis
+  const kortUitleg = (n) => String(WL[n][7] || '').split(/\.?\s+Ook:\s+/)[0];
   const luister = (t, label) => el('button', { type: 'button', class: 'rond', title: 'luister', 'aria-label': label || 'luister', onclick: () => zeg(t) }, teken('luid'));
 
   // het goede antwoord: plaatje, woord met geluid, betekenis, en de voorbeeldzin met geluid
@@ -142,7 +144,7 @@ window.Woordspel = (() => {
     return el('div', { class: 'spel-antwoord' },
       el('div', { class: 'kaart-antwoord' },
         r[4] ? el('div', { class: 'beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null,
-        el('div', {}, el('b', {}, r[1], ' ', luister(r[1])), el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }))),
+        el('div', {}, el('b', {}, r[1], ' ', luister(r[1])), r[7] ? el('div', { class: 'klein', lang: 'nl' }, r[7]) : null, el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }))),
       r[6] ? el('p', { class: 'kaart-zin' }, el('span', {}, r[6]), ' ', luister(r[6], 'luister naar de zin')) : null);
   }
 
@@ -154,12 +156,14 @@ window.Woordspel = (() => {
       metBeeld = (s === 'A' || s === 'B') && (zegtIets(r[4]) || (hulpUit && rijtje(nr) && !!r[4]));
     // geen goed plaatje en geen hulptaal: een Engels antwoord helpt niet. Luisteren gaat dan om het woord zelf: welk woord hoort u?
     // Nooit een regel met een heel rijtje (maandag, dinsdag, ...) als antwoord.
+    // Zonder hulp en zonder plaatje: kies de uitleg in makkelijk Nederlands (woorden/uitleg.txt), niet een Engels woord.
+    const metUitleg = hulpUit && !metBeeld && (s === 'A' || s === 'C') && !!kortUitleg(nr);
     const hoorWoord = s === 'B' && !metBeeld && hulpUit;
     const kort = (n) => (rijtje(n) ? WL[n][1].replace(/\s*\.\.\.\s*/g, ', ').split(/\s+\/\s+|,\s+/).slice(0, 2).join(', ') : WL[n][1]); // van een heel rijtje alleen het begin: dertig, veertig
-    const waarde = hoorWoord ? kort : s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : (n) => WL[n][2];
-    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : null)]);
+    const waarde = hoorWoord ? kort : s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : metUitleg ? kortUitleg : (n) => WL[n][2];
+    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : metUitleg ? (n) => !!kortUitleg(n) : null)]);
     // een lang woord past niet in een halve breedte (praktijkondersteuner): dan staan de antwoorden onder elkaar, zonder afbreken
-    const lang = (s === 'C' || s === 'D' || hoorWoord) && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));
+    const lang = (metUitleg && s === 'A') || (s === 'C' || s === 'D' || hoorWoord) && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));
     zitting.gevraagd.set(nr, zitting.teller++);
     const doos = el('div', { class: 'spel-vraag' });
     let uitkomst = null;
@@ -168,7 +172,7 @@ window.Woordspel = (() => {
     // de betekenis zonder wat er tussen haakjes staat: daar staat soms het Nederlandse woord ("pas om drie uur"), en dat verraadt het antwoord
     const betekenis = (n) => { const e = el('span', { hulp: WL[n][2] }), kaal = e.textContent.replace(/\s*\([^)]*\)/g, '').trim(); if (kaal) e.textContent = kaal; return e; };
     const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' + beeldMaat(WL[n][4]) : ''), onclick: () => kies(n) },
-      s === 'C' || s === 'D' || hoorWoord ? el('span', {}, waarde(n)) : metBeeld ? WL[n][4] : betekenis(n)));
+      s === 'C' || s === 'D' || hoorWoord ? el('span', {}, waarde(n)) : metBeeld ? WL[n][4] : metUitleg ? el('span', { lang: 'nl' }, kortUitleg(n)) : betekenis(n)));
     const weetNiet = el('button', { type: 'button', class: 'knop licht weet-niet', en: 'I do not know', onclick: () => kies(null) }, 'Ik weet het niet');
     function kies(n) {
       if (uitkomst) return;
@@ -210,7 +214,7 @@ window.Woordspel = (() => {
         el('p', { class: 'zacht', en: 'Which word goes in the gap?' }, 'Welk woord past in het gat?'));
     }
     if (s === 'C') {
-      doos.append(el('div', { class: 'spel-woord' }, r[4] ? el('span', { class: 'spel-beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null, el('span', { class: 'spel-betekenis', hulp: r[2] })),
+      doos.append(el('div', { class: 'spel-woord' }, r[4] ? el('span', { class: 'spel-beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null, metUitleg ? el('span', { class: 'spel-betekenis nl', lang: 'nl' }, kortUitleg(nr)) : el('span', { class: 'spel-betekenis', hulp: r[2] })),
         el('p', { class: 'zacht', en: 'Which word is it?' }, 'Welk woord is het?'));
     }
     doos.append(el('div', { class: 'opties' + (metBeeld ? ' beelden' : '') + (lang ? ' lang' : '') }, knoppen), weetNiet, melding, el('div', { class: 'knoppen' }, verder));

@@ -8,14 +8,14 @@
   {
    "nl": "het abonnement",
    "en": "subscription / membership",
-   "beeld": "🎟️",
+   "beeld": "",
    "zin": "Ik heb een abonnement voor de bus.",
    "thema": "algemeen"
   },
   {
    "nl": "opzeggen",
    "en": "to cancel (a contract)",
-   "beeld": "✂️",
+   "beeld": "",
    "zin": "Ik zeg mijn abonnement op.",
    "thema": "algemeen",
    "vormen": [
@@ -30,7 +30,7 @@
   {
    "nl": "geschikt",
    "en": "suitable",
-   "beeld": "👌",
+   "beeld": "",
    "zin": "Deze cursus is geschikt voor iedereen.",
    "thema": "mening"
   },
@@ -44,14 +44,14 @@
   {
    "nl": "de handdoek",
    "en": "towel",
-   "beeld": "🧖",
+   "beeld": "",
    "zin": "Neem een handdoek mee naar het zwembad.",
    "thema": "wonen"
   },
   {
    "nl": "de soort",
    "en": "kind / type",
-   "beeld": "🗂️",
+   "beeld": "",
    "zin": "Er zijn twee soorten kaartjes.",
    "thema": "algemeen",
    "vormen": [
@@ -61,14 +61,14 @@
   {
    "nl": "genoeg",
    "en": "enough",
-   "beeld": "🆗",
+   "beeld": "",
    "zin": "Ik heb genoeg geld.",
    "thema": "hoeveel"
   },
   {
    "nl": "zo",
    "en": "so / as",
-   "beeld": "↔️",
+   "beeld": "",
    "zin": "Kom zo snel als u kunt.",
    "thema": "hoeveel"
   }

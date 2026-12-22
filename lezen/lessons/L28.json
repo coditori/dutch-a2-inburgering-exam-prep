@@ -8,35 +8,35 @@
   {
    "nl": "de leidinggevende",
    "en": "manager / supervisor",
-   "beeld": "👔",
+   "beeld": "",
    "zin": "Mijn leidinggevende maakt het rooster.",
    "thema": "werk"
   },
   {
    "nl": "de medewerker",
    "en": "employee / staff member",
-   "beeld": "🧑‍🔧",
+   "beeld": "",
    "zin": "De winkel heeft twintig medewerkers.",
    "thema": "werk"
   },
   {
    "nl": "beter",
    "en": "better / recovered",
-   "beeld": "💪",
+   "beeld": "🤒➡️🙂",
    "zin": "Ik was ziek, maar nu ben ik weer beter.",
    "thema": "gezondheid"
   },
   {
    "nl": "meteen",
    "en": "immediately",
-   "beeld": "⚡",
+   "beeld": "",
    "zin": "Bel meteen de dokter.",
    "thema": "tijd"
   },
   {
    "nl": "de taak",
    "en": "task",
-   "beeld": "✅",
+   "beeld": "",
    "zin": "Schoonmaken is mijn taak.",
    "thema": "werk",
    "vormen": [
@@ -46,7 +46,7 @@
   {
    "nl": "plannen",
    "en": "to plan",
-   "beeld": "🗓️",
+   "beeld": "",
    "zin": "Wij plannen een vergadering.",
    "thema": "werk",
    "vormen": [
@@ -69,7 +69,7 @@
   {
    "nl": "allemaal",
    "en": "all (of us / you / them)",
-   "beeld": "🙌",
+   "beeld": "",
    "zin": "Hallo allemaal!",
    "thema": "hoeveel"
   }

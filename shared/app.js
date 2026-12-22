@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.52.1';
+  const VERSIE = '1.53.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -85,6 +85,29 @@ window.App = (() => {
     });
     return f;
   }
+
+  // De uitleg van een woord in makkelijk Nederlands (woorden/uitleg.txt). Staan er twee woorden op een regel (de opa / de oma),
+  // dan staan er ook twee uitleggen, met ; ertussen: elk woord krijgt zijn eigen deel.
+  let uitleggen = null;
+  function uitlegVan(nl) {
+    if (!uitleggen) {
+      uitleggen = new Map();
+      W.lijst.forEach((r) => {
+        if (!r[7]) return;
+        const w = r[1].split(/\s+\/\s+|,\s+/), u = r[7].split(/;\s+/);
+        w.forEach((x, i) => { const k = kaal(x); if (!uitleggen.has(k)) uitleggen.set(k, u.length === w.length ? u[i] : r[7]); });
+        uitleggen.set(kaal(r[1]), r[7]);
+      });
+      Object.entries(W.uitlegDeel || {}).forEach(([k, u]) => uitleggen.set(kaal(k), u));
+    }
+    return uitleggen.get(kaal(nl)) || '';
+  }
+  // bij een woord in een zin: dinsdag uit de regel met alle dagen heeft een eigen uitleg
+  const uitlegBij = (woord, r) => { const k = kaal(woord), d = W.uitlegDeel || {}; return /,\s/.test(r.nl) ? d[k] || d['de ' + k] || d['het ' + k] || r.uitleg : r.uitleg; };
+  // op een woordkaart van een les: het plaatje, of de uitleg als er geen plaatje past (een abstract woord)
+  const kaartBeeld = (w) => (w.beeld ? el('div', { class: 'beeld' + (window.Woordspel ? window.Woordspel.beeldMaat(w.beeld) : ''), 'aria-hidden': 'true' }, w.beeld) : el('div', { class: 'wk-uitleg', lang: 'nl' }, uitlegVan(w.nl)));
+  // achter de knop Vertaling van een woordkaart: de uitleg (als die er nog niet staat) en de vertaling
+  const kaartBetekenis = (w) => { const u = w.beeld ? uitlegVan(w.nl) : ''; return el('div', { class: 'en', hidden: true }, u ? el('div', { class: 'wk-uitleg', lang: 'nl' }, u) : null, el('span', { hulp: w.en })); };
 
   // woord -> alle regels uit de woordenlijst waar het bij kan horen (zonder te kijken naar de zin)
   const vormVan = (s) => kaal(s).replace(/^'+|'+$/g, '');
@@ -416,7 +439,7 @@ window.App = (() => {
       tel: () => { const a = alle(); return Object.keys(a).filter((nl) => !a[nl].weg).length; },
     };
   })();
-  const zoekNr = (i) => ({ nr: i, trede: W.lijst[i][0], nl: W.lijst[i][1], en: W.lijst[i][2], thema: W.lijst[i][3], beeld: W.lijst[i][4], extra: W.lijst[i][5], zin: W.lijst[i][6] });
+  const zoekNr = (i) => ({ nr: i, trede: W.lijst[i][0], nl: W.lijst[i][1], en: W.lijst[i][2], thema: W.lijst[i][3], beeld: W.lijst[i][4], extra: W.lijst[i][5], zin: W.lijst[i][6], uitleg: W.lijst[i][7] || '' });
   // "het huis" -> ['het', 'huis'];  "lopen" -> ['', 'lopen'];  "de koffie / de thee" -> ['de', 'koffie / de thee']
   const lidwoord = (nl) => { const m = /^(de|het)\s+(.+)$/i.exec(nl); return m ? [m[1].toLowerCase(), m[2]] : ['', nl]; };
   // het woord met het lidwoord in een eigen kleur: zo blijft de of het hangen
@@ -512,6 +535,7 @@ window.App = (() => {
           // onder het woord alleen een vorm (heeft geslapen), geen thema: "mening" onder "leuk" leest als een vertaling
           el('div', { class: 'wpop-woord' }, el('b', {}, metLidwoord(r.nl)), r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null)),
         vormRegel(doel.textContent, nr),
+        r.uitleg ? el('p', { class: 'wpop-uitleg', lang: 'nl' }, uitlegBij(doel.textContent, r)) : null, // wat het betekent, in makkelijk Nederlands (woorden/uitleg.txt)
         en,
         el('div', { class: 'wpop-knoppen' }, luisterKnop(() => window.Spraak.zeg(r.nl), 'luister naar ' + r.nl), vertaalKnop(en), bewaarKnop(r.nl, true, bron)));
     };
@@ -2588,6 +2612,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig };
   }
 
-  return { NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

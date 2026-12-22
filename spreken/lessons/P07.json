@@ -10,21 +10,21 @@
   {
    "nl": "interessant",
    "en": "interesting",
-   "beeld": "🤓",
+   "beeld": "",
    "zin": "Het boek is interessant.",
    "thema": "mening"
   },
   {
    "nl": "het nieuws",
    "en": "news",
-   "beeld": "📰",
+   "beeld": "📺🗞️",
    "zin": "Ik kijk naar het nieuws.",
    "thema": "vrije tijd"
   },
   {
    "nl": "spelen",
    "en": "to play",
-   "beeld": "🎲",
+   "beeld": "🪀🧒",
    "zin": "De kinderen spelen in de tuin.",
    "thema": "vrije tijd"
   }

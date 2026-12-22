@@ -8,7 +8,7 @@
   {
    "nl": "de naam",
    "en": "name",
-   "beeld": "🪪",
+   "beeld": "📛",
    "zin": "Mijn naam is Sara.",
    "thema": "gegevens"
   },
@@ -22,7 +22,7 @@
   {
    "nl": "de straat",
    "en": "street",
-   "beeld": "🛣️",
+   "beeld": "🏘️🛣️",
    "zin": "De straat is rustig.",
    "thema": "gegevens"
   },
@@ -39,7 +39,7 @@
   {
    "nl": "het land",
    "en": "country",
-   "beeld": "🌍",
+   "beeld": "🇫🇷🇪🇸",
    "zin": "Nederland is een klein land.",
    "thema": "gegevens"
   },
@@ -53,14 +53,14 @@
   {
    "nl": "meneer",
    "en": "Mr / sir",
-   "beeld": "🤵",
+   "beeld": "👋👨‍💼",
    "zin": "Goedemorgen, meneer Bakker.",
    "thema": "persoon"
   },
   {
    "nl": "mevrouw",
    "en": "Mrs / madam",
-   "beeld": "👩‍💼",
+   "beeld": "👋👩‍💼",
    "zin": "Dag mevrouw Jansen.",
    "thema": "persoon"
   }

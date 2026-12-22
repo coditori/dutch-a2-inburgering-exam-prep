@@ -8,14 +8,14 @@
   {
    "nl": "de functie",
    "en": "job / position",
-   "beeld": "🧑‍💼",
+   "beeld": "",
    "zin": "Ik zoek een functie in een winkel.",
    "thema": "werk"
   },
   {
    "nl": "de eis",
    "en": "requirement",
-   "beeld": "📋",
+   "beeld": "",
    "zin": "Ervaring is een eis voor deze baan.",
    "thema": "werk",
    "vormen": [
@@ -25,7 +25,7 @@
   {
    "nl": "het cv",
    "en": "CV / résumé",
-   "beeld": "📄",
+   "beeld": "🙂📄",
    "zin": "In mijn cv staat waar ik gewerkt heb.",
    "thema": "werk",
    "vormen": [
@@ -35,28 +35,28 @@
   {
    "nl": "flexibel",
    "en": "flexible",
-   "beeld": "🤸",
+   "beeld": "",
    "zin": "Ik ben flexibel: ik kan elke dag werken.",
    "thema": "werk"
   },
   {
    "nl": "de kans",
    "en": "chance",
-   "beeld": "🎲",
+   "beeld": "",
    "zin": "Er is een kans op een nieuw contract.",
    "thema": "algemeen"
   },
   {
    "nl": "direct",
    "en": "directly / right away",
-   "beeld": "⚡",
+   "beeld": "",
    "zin": "U kunt direct beginnen.",
    "thema": "tijd"
   },
   {
    "nl": "de persoon",
    "en": "person",
-   "beeld": "🧍",
+   "beeld": "🧑",
    "zin": "Het team heeft vijf personen.",
    "thema": "persoon",
    "vormen": [
@@ -66,7 +66,7 @@
   {
    "nl": "de motivatie",
    "en": "motivation",
-   "beeld": "🔥",
+   "beeld": "",
    "zin": "In de brief schrijft u uw motivatie.",
    "thema": "werk"
   }

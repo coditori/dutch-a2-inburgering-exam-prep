@@ -52,49 +52,49 @@
   {
    "nl": "de leerplicht",
    "en": "compulsory education",
-   "beeld": "🎒❗",
+   "beeld": "🏫❗🧒",
    "zin": "Door de {leerplicht} moeten alle kinderen naar school.",
    "thema": "onderwijs"
   },
   {
    "nl": "het onderwijs",
    "en": "education",
-   "beeld": "📚",
+   "beeld": "",
    "zin": "Goed {onderwijs} is belangrijk voor elk kind.",
    "thema": "onderwijs"
   },
   {
    "nl": "het kinderdagverblijf",
    "en": "day-care centre (nursery)",
-   "beeld": "🧸",
+   "beeld": "🏫🧸",
    "zin": "Een baby kan naar het {kinderdagverblijf} als de ouders werken.",
    "thema": "onderwijs"
   },
   {
    "nl": "de peuteropvang",
    "en": "playgroup for toddlers",
-   "beeld": "🧸🎨",
+   "beeld": "🧒🧸🎨",
    "zin": "Kleine kinderen spelen een paar ochtenden per week op de {peuteropvang}.",
    "thema": "onderwijs"
   },
   {
    "nl": "de buitenschoolse opvang",
    "en": "after-school care",
-   "beeld": "🏫🕓",
+   "beeld": "🏫➡️🧸",
    "zin": "Na school gaan de kinderen naar de {buitenschoolse opvang}.",
    "thema": "onderwijs"
   },
   {
    "nl": "voortgezet",
    "en": "secondary (education)",
-   "beeld": "🏫➡️",
+   "beeld": "",
    "zin": "Na de basisschool gaat een kind naar het {voortgezet} onderwijs.",
    "thema": "onderwijs"
   },
   {
    "nl": "de universiteit",
    "en": "university",
-   "beeld": "🎓",
+   "beeld": "🎓🏛️",
    "zin": "Na het vwo kan een leerling naar de {universiteit}.",
    "thema": "onderwijs"
   },
@@ -115,14 +115,14 @@
   {
    "nl": "de opvoeding",
    "en": "upbringing",
-   "beeld": "👪",
+   "beeld": "",
    "zin": "De ouders zorgen voor de {opvoeding} van hun kind.",
    "thema": "onderwijs"
   },
   {
    "nl": "openbaar",
    "en": "public (open to all)",
-   "beeld": "🚪",
+   "beeld": "",
    "zin": "Een {openbare} school is voor alle kinderen.",
    "thema": "onderwijs",
    "vormen": [
@@ -132,7 +132,7 @@
   {
    "nl": "bijzonder",
    "en": "special / denominational",
-   "beeld": "✨",
+   "beeld": "",
    "zin": "Een {bijzondere} school hoort vaak bij een geloof.",
    "thema": "onderwijs",
    "vormen": [
@@ -142,28 +142,28 @@
   {
    "nl": "de leerplichtambtenaar",
    "en": "school attendance officer",
-   "beeld": "👮🎒",
+   "beeld": "",
    "zin": "Gaat een kind vaak niet naar school? Dan komt de {leerplichtambtenaar}.",
    "thema": "onderwijs"
   },
   {
    "nl": "verantwoordelijk",
    "en": "responsible",
-   "beeld": "🫵",
+   "beeld": "",
    "zin": "Ouders zijn {verantwoordelijk} voor de opvoeding van hun kinderen tot 18 jaar.",
    "thema": "onderwijs"
   },
   {
    "nl": "de oppas",
    "en": "babysitter",
-   "beeld": "🧑‍🍼",
+   "beeld": "🧑🧒🌙",
    "zin": "De {oppas} past op de kinderen als de ouders niet thuis zijn.",
    "thema": "onderwijs"
   },
   {
    "nl": "het advies",
    "en": "advice",
-   "beeld": "🧑‍🏫💬",
+   "beeld": "",
    "zin": "In groep 8 krijgt een kind een {advies} voor de volgende school.",
    "thema": "onderwijs",
    "meer": true
@@ -171,7 +171,7 @@
   {
    "nl": "speciaal",
    "en": "special",
-   "beeld": "⭐",
+   "beeld": "",
    "zin": "Het {speciaal} onderwijs is voor kinderen die veel extra hulp nodig hebben.",
    "thema": "onderwijs",
    "vormen": [
@@ -193,7 +193,7 @@
   {
    "nl": "de lening",
    "en": "loan",
-   "beeld": "🏦💶",
+   "beeld": "🏦💶↩️",
    "zin": "Een {lening} moet u later terugbetalen.",
    "thema": "onderwijs",
    "vormen": [
@@ -204,7 +204,7 @@
   {
    "nl": "de beurs",
    "en": "grant (for students)",
-   "beeld": "🎓💶",
+   "beeld": "",
    "zin": "Een student krijgt een {beurs} van DUO.",
    "thema": "onderwijs",
    "vormen": [
@@ -226,7 +226,7 @@
   {
    "nl": "het gezag",
    "en": "(parental) authority",
-   "beeld": "👪⚖️",
+   "beeld": "",
    "zin": "Ouders hebben het {gezag} over hun kind tot 18 jaar.",
    "thema": "onderwijs",
    "meer": true
@@ -234,7 +234,7 @@
   {
    "nl": "de seksualiteit",
    "en": "sexuality",
-   "beeld": "📖❤️",
+   "beeld": "",
    "zin": "Op school krijgen kinderen les over {seksualiteit}.",
    "thema": "onderwijs",
    "meer": true
@@ -250,7 +250,7 @@
   {
    "nl": "de kwalificatieplicht",
    "en": "duty to learn until a basic diploma (from 16 to 18)",
-   "beeld": "📜🎒",
+   "beeld": "",
    "zin": "Door de {kwalificatieplicht} leert een jongen van 17 zonder diploma nog door.",
    "thema": "onderwijs",
    "meer": true
@@ -258,7 +258,7 @@
   {
    "nl": "de diversiteit",
    "en": "diversity",
-   "beeld": "🌈",
+   "beeld": "🧑🏾👱🧓🏻",
    "zin": "Op school leren kinderen over seksuele {diversiteit}.",
    "thema": "onderwijs",
    "meer": true
@@ -266,7 +266,7 @@
   {
    "nl": "de stage",
    "en": "work placement (internship)",
-   "beeld": "🧑‍🔧📋",
+   "beeld": "",
    "zin": "Tijdens de opleiding werkt de student drie maanden op een {stage}.",
    "thema": "onderwijs",
    "vormen": [
@@ -277,7 +277,7 @@
   {
    "nl": "de studiedag",
    "en": "study day (no school for the children)",
-   "beeld": "🧑‍🏫📚",
+   "beeld": "🏫🚫🧒",
    "zin": "Op een {studiedag} is de school dicht voor de kinderen.",
    "thema": "onderwijs",
    "vormen": [
@@ -288,7 +288,7 @@
   {
    "nl": "het kindgebonden budget",
    "en": "child budget (extra money for parents, from Dienst Toeslagen)",
-   "beeld": "👨‍👩‍👧💶",
+   "beeld": "",
    "zin": "Ouders met kinderen tot 18 jaar kunnen het {kindgebonden budget} aanvragen.",
    "thema": "onderwijs",
    "meer": true
@@ -296,7 +296,7 @@
   {
    "nl": "het collegegeld",
    "en": "tuition fees (hbo and university)",
-   "beeld": "🎓💶",
+   "beeld": "",
    "zin": "Een student aan de universiteit betaalt elk jaar {collegegeld}.",
    "thema": "onderwijs",
    "meer": true

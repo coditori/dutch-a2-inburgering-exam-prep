@@ -8,14 +8,14 @@
   {
    "nl": "het kwartier",
    "en": "quarter of an hour",
-   "beeld": "⏱️",
+   "beeld": "1️⃣5️⃣⏱️",
    "zin": "Ik wacht al een kwartier.",
    "thema": "tijd"
   },
   {
    "nl": "overstappen",
    "en": "to change (bus / train)",
-   "beeld": "🔁",
+   "beeld": "🚌➡️🚆",
    "zin": "In Utrecht moet u overstappen.",
    "thema": "vervoer",
    "vormen": [
@@ -30,28 +30,28 @@
   {
    "nl": "de richting",
    "en": "direction",
-   "beeld": "🧭",
+   "beeld": "",
    "zin": "Dit is de trein in de richting van Amsterdam.",
    "thema": "vervoer"
   },
   {
    "nl": "de reiziger",
    "en": "traveller / passenger",
-   "beeld": "🧳",
+   "beeld": "🧍🧳",
    "zin": "De reizigers wachten op het perron.",
    "thema": "vervoer"
   },
   {
    "nl": "ongeveer",
    "en": "about / approximately",
-   "beeld": "〰️",
+   "beeld": "",
    "zin": "Het is ongeveer tien minuten lopen.",
    "thema": "hoeveel"
   },
   {
    "nl": "bijna",
    "en": "almost",
-   "beeld": "🤏",
+   "beeld": "",
    "zin": "Het is bijna drie uur.",
    "thema": "hoeveel"
   },
@@ -65,7 +65,7 @@
   {
    "nl": "de chauffeur",
    "en": "driver",
-   "beeld": "🧑‍✈️🚌",
+   "beeld": "👨‍✈️🚌",
    "zin": "De chauffeur van de bus helpt u.",
    "thema": "vervoer"
   }

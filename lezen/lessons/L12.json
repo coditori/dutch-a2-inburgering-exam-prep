@@ -8,14 +8,14 @@
   {
    "nl": "het bericht",
    "en": "message",
-   "beeld": "✉️",
+   "beeld": "📱💬",
    "zin": "Ik stuur een bericht.",
    "thema": "lezen"
   },
   {
    "nl": "mij",
    "en": "me",
-   "beeld": "👈",
+   "beeld": "",
    "zin": "Wil je mij bellen?",
    "thema": "persoon",
    "vormen": [
@@ -25,14 +25,14 @@
   {
    "nl": "eerst",
    "en": "first",
-   "beeld": "1️⃣",
+   "beeld": "👉1️⃣",
    "zin": "Eerst eet ik brood.",
    "thema": "tijd"
   },
   {
    "nl": "daarna",
    "en": "after that",
-   "beeld": "2️⃣",
+   "beeld": "1️⃣➡️2️⃣",
    "zin": "Daarna ga ik naar het werk.",
    "thema": "tijd"
   },
@@ -46,21 +46,21 @@
   {
    "nl": "even",
    "en": "for a moment",
-   "beeld": "⏱️",
+   "beeld": "",
    "zin": "Wacht even!",
    "thema": "tijd"
   },
   {
    "nl": "misschien",
    "en": "maybe",
-   "beeld": "🤔",
+   "beeld": "",
    "zin": "Misschien kom ik morgen.",
    "thema": "mening"
   },
   {
    "nl": "groetjes",
    "en": "greetings (informal)",
-   "beeld": "👋",
+   "beeld": "",
    "zin": "Tot morgen! Groetjes, Tom",
    "thema": "schrijven"
   }

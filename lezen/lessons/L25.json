@@ -19,14 +19,14 @@
   {
    "nl": "elkaar",
    "en": "each other",
-   "beeld": "🤝",
+   "beeld": "",
    "zin": "Wij helpen elkaar.",
    "thema": "persoon"
   },
   {
    "nl": "bespreken",
    "en": "to discuss",
-   "beeld": "💬",
+   "beeld": "",
    "zin": "De juf bespreekt het rapport met de ouders.",
    "thema": "algemeen",
    "vormen": [
@@ -39,7 +39,7 @@
   {
    "nl": "het gesprek",
    "en": "conversation / talk",
-   "beeld": "🗨️",
+   "beeld": "🗣️💬",
    "zin": "Het gesprek duurt tien minuten.",
    "thema": "algemeen"
   },
@@ -53,21 +53,21 @@
   {
    "nl": "uiterlijk",
    "en": "at the latest",
-   "beeld": "⏰",
+   "beeld": "",
    "zin": "U moet uiterlijk vrijdag bellen.",
    "thema": "lezen"
   },
   {
    "nl": "tijdens",
    "en": "during",
-   "beeld": "⏳",
+   "beeld": "",
    "zin": "Tijdens de les mag u niet bellen.",
    "thema": "tijd"
   },
   {
    "nl": "met vriendelijke groet",
    "en": "kind regards",
-   "beeld": "✍️",
+   "beeld": "",
    "zin": "Met vriendelijke groet, Juf Emma",
    "thema": "schrijven"
   }

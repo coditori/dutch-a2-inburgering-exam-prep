@@ -50,7 +50,7 @@
   {
    "nl": "de instantie",
    "en": "agency / official body",
-   "beeld": "🏛️",
+   "beeld": "",
    "zin": "Het UWV is een {instantie} van de overheid.",
    "thema": "instanties",
    "vormen": [
@@ -60,7 +60,7 @@
   {
    "nl": "de vergunning",
    "en": "permit",
-   "beeld": "📜✅",
+   "beeld": "🏛️📄✅",
    "zin": "Voor het bouwen van een groot huis hebt u een {vergunning} nodig.",
    "thema": "instanties"
   },
@@ -81,7 +81,7 @@
   {
    "nl": "het bezwaar",
    "en": "objection",
-   "beeld": "✋",
+   "beeld": "",
    "zin": "Bent u het niet eens met een brief van de gemeente? Dan kunt u {bezwaar} maken.",
    "thema": "instanties"
   },
@@ -98,7 +98,7 @@
   {
    "nl": "de advocaat",
    "en": "lawyer",
-   "beeld": "👩‍⚖️",
+   "beeld": "",
    "zin": "Een {advocaat} helpt u bij de rechter.",
    "thema": "instanties",
    "vormen": [
@@ -108,14 +108,14 @@
   {
    "nl": "het uittreksel",
    "en": "extract (official copy of your registration)",
-   "beeld": "📃",
+   "beeld": "",
    "zin": "Een {uittreksel} is een papier van de gemeente met uw naam en adres.",
    "thema": "instanties"
   },
   {
    "nl": "de naturalisatie",
    "en": "naturalisation",
-   "beeld": "🇳🇱🪪",
+   "beeld": "",
    "zin": "Na {naturalisatie} bent u Nederlander.",
    "thema": "instanties"
   },
@@ -136,7 +136,7 @@
   {
    "nl": "de ombudsman",
    "en": "ombudsman (handles complaints about the government)",
-   "beeld": "🧑‍⚖️📮",
+   "beeld": "",
    "zin": "Krijgt u geen antwoord op uw klacht? Ga dan naar de {ombudsman}.",
    "thema": "instanties"
   },
@@ -150,7 +150,7 @@
   {
    "nl": "de discriminatie",
    "en": "discrimination",
-   "beeld": "🚫⚖️",
+   "beeld": "",
    "zin": "{Discriminatie} is in Nederland verboden.",
    "thema": "instanties"
   },
@@ -177,7 +177,7 @@
   {
    "nl": "de identiteitskaart",
    "en": "identity card",
-   "beeld": "🪪",
+   "beeld": "",
    "zin": "Met een {identiteitskaart} kunt u reizen in Europa.",
    "thema": "instanties",
    "meer": true
@@ -185,7 +185,7 @@
   {
    "nl": "anoniem",
    "en": "anonymous",
-   "beeld": "🕶️",
+   "beeld": "",
    "zin": "U kunt {anoniem} bellen: u zegt uw naam niet.",
    "thema": "instanties",
    "meer": true
@@ -193,7 +193,7 @@
   {
    "nl": "de nationaliteit",
    "en": "nationality",
-   "beeld": "🌍🪪",
+   "beeld": "",
    "zin": "Zij heeft de Nederlandse {nationaliteit}.",
    "thema": "instanties",
    "meer": true
@@ -201,7 +201,7 @@
   {
    "nl": "de schuld",
    "en": "debt",
-   "beeld": "📉💶",
+   "beeld": "🧾😟💶",
    "zin": "Hij heeft een grote {schuld} bij de bank.",
    "thema": "instanties",
    "vormen": [
@@ -212,7 +212,7 @@
   {
    "nl": "de voedselbank",
    "en": "food bank",
-   "beeld": "🥫",
+   "beeld": "🥫🤲",
    "zin": "De {voedselbank} geeft gratis eten.",
    "thema": "instanties",
    "meer": true
@@ -220,7 +220,7 @@
   {
    "nl": "blokkeren",
    "en": "to block",
-   "beeld": "🔒",
+   "beeld": "💳🔒",
    "zin": "Laat uw bankpas meteen {blokkeren}.",
    "thema": "instanties",
    "vormen": [
@@ -234,7 +234,7 @@
   {
    "nl": "de misdaad",
    "en": "crime",
-   "beeld": "🦹",
+   "beeld": "🥷💰",
    "zin": "Stelen is een {misdaad}.",
    "thema": "instanties",
    "meer": true
@@ -242,7 +242,7 @@
   {
    "nl": "de ceremonie",
    "en": "ceremony",
-   "beeld": "🎉🇳🇱",
+   "beeld": "🇳🇱📜🤝",
    "zin": "Na de {ceremonie} bij de gemeente bent u Nederlander.",
    "thema": "instanties",
    "meer": true
@@ -250,7 +250,7 @@
   {
    "nl": "erkennen",
    "en": "to acknowledge (a child as your own)",
-   "beeld": "👨‍👶✍️",
+   "beeld": "",
    "zin": "De vader kan het kind al voor de geboorte {erkennen}.",
    "thema": "instanties",
    "vormen": [
@@ -273,7 +273,7 @@
   {
    "nl": "geboren",
    "en": "born",
-   "beeld": "👶",
+   "beeld": "",
    "zin": "Het kind is in Utrecht {geboren}.",
    "thema": "instanties",
    "meer": true
@@ -281,7 +281,7 @@
   {
    "nl": "de machtiging",
    "en": "direct debit authorisation",
-   "beeld": "🔁💶",
+   "beeld": "",
    "zin": "Met een {machtiging} betaalt u de huur elke maand automatisch.",
    "thema": "instanties",
    "meer": true
@@ -289,7 +289,7 @@
   {
    "nl": "het wijkteam",
    "en": "neighbourhood support team",
-   "beeld": "🤝🏘️",
+   "beeld": "",
    "zin": "Het {wijkteam} helpt mensen in de buurt met hun problemen.",
    "thema": "instanties",
    "vormen": [
@@ -300,7 +300,7 @@
   {
    "nl": "maatschappelijk",
    "en": "social (het maatschappelijk werk: social work)",
-   "beeld": "🤝💬",
+   "beeld": "",
    "zin": "Het {maatschappelijk} werk helpt bij problemen thuis.",
    "thema": "instanties",
    "meer": true

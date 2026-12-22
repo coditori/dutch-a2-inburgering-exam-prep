@@ -26,28 +26,28 @@
   {
    "nl": "invullen",
    "en": "to fill in",
-   "beeld": "✍️",
+   "beeld": "📋✍️",
    "zin": "Ik vul het formulier in.",
    "thema": "instanties"
   },
   {
    "nl": "de gegevens",
    "en": "data / details",
-   "beeld": "🪪",
+   "beeld": "",
    "zin": "Ik schrijf mijn gegevens op het formulier.",
    "thema": "gegevens"
   },
   {
    "nl": "de handtekening",
    "en": "signature",
-   "beeld": "🖊️",
+   "beeld": "✒️📄",
    "zin": "Schrijf hier uw handtekening.",
    "thema": "gegevens"
   },
   {
    "nl": "kiezen",
    "en": "to choose",
-   "beeld": "☑️",
+   "beeld": "🤔👉",
    "zin": "Ik kies de groep op dinsdag.",
    "thema": "algemeen"
   },
@@ -61,14 +61,14 @@
   {
    "nl": "Nederlands",
    "en": "Dutch",
-   "beeld": "🇳🇱",
+   "beeld": "🇳🇱🗣️",
    "zin": "Ik leer Nederlands.",
    "thema": "onderwijs"
   },
   {
    "nl": "de mensen",
    "en": "people",
-   "beeld": "🧑‍🤝‍🧑",
+   "beeld": "👨👩🧒",
    "zin": "Er zijn veel mensen in de winkel.",
    "thema": "familie"
   }

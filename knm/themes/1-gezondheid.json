@@ -34,14 +34,14 @@
   {
    "nl": "de basisverzekering",
    "en": "basic health insurance",
-   "beeld": "🛡️",
+   "beeld": "",
    "zin": "Iedereen in Nederland moet een {basisverzekering} hebben.",
    "thema": "gezondheid"
   },
   {
    "nl": "de premie",
    "en": "premium (monthly insurance payment)",
-   "beeld": "💶",
+   "beeld": "",
    "zin": "U betaalt elke maand {premie} voor uw zorgverzekering.",
    "thema": "gezondheid"
   },
@@ -55,14 +55,14 @@
   {
    "nl": "de spoedeisende hulp",
    "en": "emergency room (A&E)",
-   "beeld": "🚑",
+   "beeld": "🏥🚨",
    "zin": "De {spoedeisende hulp} van het ziekenhuis helpt mensen die meteen hulp nodig hebben.",
    "thema": "gezondheid"
   },
   {
    "nl": "de specialist",
    "en": "(medical) specialist",
-   "beeld": "👨‍⚕️",
+   "beeld": "",
    "zin": "In het ziekenhuis werkt de {specialist}.",
    "thema": "gezondheid",
    "vormen": [
@@ -72,70 +72,70 @@
   {
    "nl": "de verwijsbrief",
    "en": "referral letter",
-   "beeld": "📨",
+   "beeld": "✉️🩺",
    "zin": "Met een {verwijsbrief} van de huisarts kunt u naar het ziekenhuis.",
    "thema": "gezondheid"
   },
   {
    "nl": "het consultatiebureau",
    "en": "child health clinic (0-4 years)",
-   "beeld": "👶⚖️",
+   "beeld": "👶📏🩺",
    "zin": "Het {consultatiebureau} controleert de gezondheid van baby's en kleine kinderen.",
    "thema": "gezondheid"
   },
   {
    "nl": "de verloskundige",
    "en": "midwife",
-   "beeld": "🤰",
+   "beeld": "🤰👩‍⚕️",
    "zin": "De {verloskundige} helpt een vrouw die een baby krijgt.",
    "thema": "gezondheid"
   },
   {
    "nl": "de tolk",
    "en": "interpreter",
-   "beeld": "🗣️🔁",
+   "beeld": "🧔🗣️👩‍⚕️",
    "zin": "Spreekt u geen Nederlands? Een {tolk} kan helpen bij het gesprek.",
    "thema": "gezondheid"
   },
   {
    "nl": "het beroepsgeheim",
    "en": "professional secrecy",
-   "beeld": "🤐",
+   "beeld": "👩‍⚕️🤐",
    "zin": "De huisarts heeft een {beroepsgeheim}: hij vertelt niets over u aan andere mensen.",
    "thema": "gezondheid"
   },
   {
    "nl": "de eigen bijdrage",
    "en": "own contribution (part you pay yourself)",
-   "beeld": "🪙",
+   "beeld": "",
    "zin": "Voor een paar medicijnen betaalt u zelf een deel: de {eigen bijdrage}.",
    "thema": "gezondheid"
   },
   {
    "nl": "de aanvullende verzekering",
    "en": "additional insurance",
-   "beeld": "➕🛡️",
+   "beeld": "",
    "zin": "Een {aanvullende verzekering} is niet verplicht.",
    "thema": "gezondheid"
   },
   {
    "nl": "de praktijkondersteuner",
    "en": "practice nurse (at the GP)",
-   "beeld": "🧑‍⚕️",
+   "beeld": "",
    "zin": "De {praktijkondersteuner} van de huisarts helpt mensen die lang ziek zijn.",
    "thema": "gezondheid"
   },
   {
    "nl": "de zorgverzekeraar",
    "en": "health insurer",
-   "beeld": "🏢🛡️",
+   "beeld": "🏥🛡️",
    "zin": "U betaalt de premie aan uw {zorgverzekeraar}.",
    "thema": "gezondheid"
   },
   {
    "nl": "de kraamzorg",
    "en": "maternity care at home",
-   "beeld": "👩‍🍼",
+   "beeld": "🤱👩‍⚕️",
    "zin": "De {kraamzorg} helpt thuis in de eerste week na de bevalling.",
    "thema": "gezondheid"
   },
@@ -199,7 +199,7 @@
   {
    "nl": "de kraamverzorgende",
    "en": "maternity nurse",
-   "beeld": "👩‍⚕️👶",
+   "beeld": "👩‍⚕️👶🏠",
    "zin": "De {kraamverzorgende} komt na de bevalling bij u thuis.",
    "thema": "gezondheid",
    "meer": true
@@ -207,7 +207,7 @@
   {
    "nl": "de fysiotherapeut",
    "en": "physiotherapist",
-   "beeld": "🦵",
+   "beeld": "🧑‍⚕️🦵",
    "zin": "Met pijn in uw rug kunt u naar de {fysiotherapeut}.",
    "thema": "gezondheid",
    "meer": true
@@ -231,7 +231,7 @@
   {
    "nl": "de mondhygiënist",
    "en": "dental hygienist",
-   "beeld": "🪥",
+   "beeld": "👩‍⚕️🦷🪥",
    "zin": "Bij de tandarts maakt de {mondhygiënist} uw tanden schoon.",
    "thema": "gezondheid",
    "meer": true
@@ -239,7 +239,7 @@
   {
    "nl": "de gynaecoloog",
    "en": "gynaecologist",
-   "beeld": "🩺🤰",
+   "beeld": "🩺👩",
    "zin": "Zijn er problemen als u zwanger bent? Dan helpt de {gynaecoloog} in het ziekenhuis.",
    "thema": "gezondheid",
    "meer": true
@@ -247,7 +247,7 @@
   {
    "nl": "de wijkverpleging",
    "en": "district nursing (nursing care at home)",
-   "beeld": "🏠🩺",
+   "beeld": "👩‍⚕️🚲🏠",
    "zin": "De {wijkverpleging} helpt zieke mensen thuis, ook met wassen.",
    "thema": "gezondheid",
    "meer": true
@@ -269,7 +269,7 @@
   {
    "nl": "de orgaandonatie",
    "en": "organ donation",
-   "beeld": "🫀",
+   "beeld": "🫀➡️🧑",
    "zin": "In het Donorregister kiest u ja of nee voor {orgaandonatie}.",
    "thema": "gezondheid",
    "meer": true

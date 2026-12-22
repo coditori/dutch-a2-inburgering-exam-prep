@@ -8,49 +8,49 @@
   {
    "nl": "het buurthuis",
    "en": "community centre",
-   "beeld": "🏘️",
+   "beeld": "🏘️👥☕",
    "zin": "In het buurthuis is veel te doen.",
    "thema": "algemeen"
   },
   {
    "nl": "de activiteit",
    "en": "activity",
-   "beeld": "🎯",
+   "beeld": "",
    "zin": "Koken is een leuke activiteit.",
    "thema": "vrije tijd"
   },
   {
    "nl": "aanmelden",
    "en": "to register / sign up",
-   "beeld": "✍️",
+   "beeld": "",
    "zin": "U kunt zich aanmelden bij de balie.",
    "thema": "lezen"
   },
   {
    "nl": "de vrijwilliger",
    "en": "volunteer",
-   "beeld": "🙋‍♀️",
+   "beeld": "🤝❤️",
    "zin": "De vrijwilliger krijgt geen geld voor het werk.",
    "thema": "algemeen"
   },
   {
    "nl": "de deelnemer",
    "en": "participant",
-   "beeld": "🧑‍🤝‍🧑",
+   "beeld": "",
    "zin": "Er zijn twaalf deelnemers.",
    "thema": "algemeen"
   },
   {
    "nl": "een paar",
    "en": "a few",
-   "beeld": "✌️",
+   "beeld": "",
    "zin": "Ik blijf een paar dagen.",
    "thema": "hoeveel"
   },
   {
    "nl": "verschillend",
    "en": "different / various",
-   "beeld": "🔀",
+   "beeld": "🔴🔷",
    "zin": "Er zijn verschillende activiteiten.",
    "thema": "algemeen",
    "vormen": [
@@ -60,7 +60,7 @@
   {
    "nl": "de volwassene",
    "en": "adult",
-   "beeld": "🧑",
+   "beeld": "",
    "zin": "Volwassenen betalen vier euro.",
    "thema": "persoon",
    "vormen": [

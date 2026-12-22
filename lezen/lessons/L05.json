@@ -8,14 +8,14 @@
   {
    "nl": "de dag",
    "en": "day",
-   "beeld": "☀️",
+   "beeld": "🌅➡️🌙",
    "zin": "Het is een mooie dag.",
    "thema": "tijd"
   },
   {
    "nl": "de week",
    "en": "week",
-   "beeld": "📅",
+   "beeld": "7️⃣📅",
    "zin": "Ik werk de hele week.",
    "thema": "tijd"
   },
@@ -29,14 +29,14 @@
   {
    "nl": "de middag",
    "en": "afternoon",
-   "beeld": "🕑",
+   "beeld": "☀️🕑",
    "zin": "In de middag werk ik.",
    "thema": "tijd"
   },
   {
    "nl": "de avond",
    "en": "evening",
-   "beeld": "🌃",
+   "beeld": "🌆",
    "zin": "In de avond ben ik moe.",
    "thema": "tijd"
   },
@@ -50,14 +50,14 @@
   {
    "nl": "het weekend",
    "en": "weekend",
-   "beeld": "📅🎉",
+   "beeld": "📅🛋️😎",
    "zin": "In het weekend ben ik vrij.",
    "thema": "tijd"
   },
   {
    "nl": "maandag",
    "en": "Monday",
-   "beeld": "1️⃣",
+   "beeld": "",
    "zin": "Maandag is de eerste dag van de week.",
    "thema": "tijd"
   }

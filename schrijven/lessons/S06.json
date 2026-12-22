@@ -22,14 +22,14 @@
   {
    "nl": "de geboortedatum",
    "en": "date of birth",
-   "beeld": "🎂",
+   "beeld": "🎂📅",
    "zin": "Mijn geboortedatum is 14 maart 1990.",
    "thema": "gegevens"
   },
   {
    "nl": "het telefoonnummer",
    "en": "phone number",
-   "beeld": "📞",
+   "beeld": "📞🔢",
    "zin": "Mijn telefoonnummer is 06 12345678.",
    "thema": "gegevens"
   },
@@ -57,14 +57,14 @@
   {
    "nl": "de maand",
    "en": "month",
-   "beeld": "🗓️",
+   "beeld": "3️⃣0️⃣📅",
    "zin": "Januari is de eerste maand.",
    "thema": "tijd"
   },
   {
    "nl": "januari",
    "en": "January",
-   "beeld": "❄️",
+   "beeld": "🎆📅1️⃣",
    "zin": "In januari is het koud.",
    "thema": "tijd"
   }

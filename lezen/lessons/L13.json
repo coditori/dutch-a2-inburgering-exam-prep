@@ -29,21 +29,21 @@
   {
    "nl": "alleen",
    "en": "only / alone",
-   "beeld": "☝️",
+   "beeld": "🧍",
    "zin": "Ik heb alleen brood.",
    "thema": "lezen"
   },
   {
    "nl": "iedereen",
    "en": "everyone",
-   "beeld": "👥",
+   "beeld": "",
    "zin": "Iedereen mag komen.",
    "thema": "persoon"
   },
   {
    "nl": "ander",
    "en": "other",
-   "beeld": "🔄",
+   "beeld": "",
    "zin": "Ik wil een andere jas.",
    "thema": "algemeen",
    "vormen": [
@@ -54,14 +54,14 @@
   {
    "nl": "wel",
    "en": "(does / is, as contrast to niet)",
-   "beeld": "✅",
+   "beeld": "✅❌",
    "zin": "Tom is niet thuis, maar Eva is wel thuis.",
    "thema": "lezen"
   },
   {
    "nl": "beste",
    "en": "dear (start of a letter)",
-   "beeld": "💌",
+   "beeld": "",
    "zin": "Beste buren,",
    "thema": "schrijven"
   }

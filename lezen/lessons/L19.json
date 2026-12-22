@@ -8,14 +8,14 @@
   {
    "nl": "de openingstijden",
    "en": "opening hours",
-   "beeld": "🕘",
+   "beeld": "🏪🕘",
    "zin": "De openingstijden staan op de deur.",
    "thema": "algemeen"
   },
   {
    "nl": "de bibliotheek",
    "en": "library",
-   "beeld": "📚",
+   "beeld": "📚🏛️",
    "zin": "In de bibliotheek zijn veel boeken.",
    "thema": "algemeen"
   },
@@ -36,7 +36,7 @@
   {
    "nl": "het gemeentehuis",
    "en": "town hall",
-   "beeld": "🏛️",
+   "beeld": "🏛️🪪",
    "zin": "Ik heb een afspraak in het gemeentehuis.",
    "thema": "instanties"
   },
@@ -50,14 +50,14 @@
   {
    "nl": "lenen",
    "en": "to borrow / lend",
-   "beeld": "🤲",
+   "beeld": "",
    "zin": "Ik leen een boek van de bibliotheek.",
    "thema": "algemeen"
   },
   {
    "nl": "online",
    "en": "online",
-   "beeld": "💻",
+   "beeld": "",
    "zin": "U kunt online een afspraak maken.",
    "thema": "algemeen"
   }

@@ -8,7 +8,7 @@
   {
    "nl": "het menu",
    "en": "menu",
-   "beeld": "📜",
+   "beeld": "📋🍽️",
    "zin": "Mag ik het menu zien?",
    "thema": "eten",
    "vormen": [
@@ -39,14 +39,14 @@
   {
    "nl": "het toetje",
    "en": "dessert",
-   "beeld": "🍨",
+   "beeld": "🍽️➡️🍮",
    "zin": "Wij nemen een toetje.",
    "thema": "eten"
   },
   {
    "nl": "het glas",
    "en": "glass",
-   "beeld": "🥃",
+   "beeld": "[[glas]]",
    "zin": "Een glas water, alstublieft.",
    "thema": "eten",
    "vormen": [
@@ -63,7 +63,7 @@
   {
    "nl": "vegetarisch",
    "en": "vegetarian",
-   "beeld": "🥦",
+   "beeld": "🚫🥩",
    "zin": "Ik eet vegetarisch: geen vlees en geen vis.",
    "thema": "eten"
   }

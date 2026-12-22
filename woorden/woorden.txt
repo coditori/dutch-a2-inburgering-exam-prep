@@ -318,7 +318,7 @@
 3 | het formulier | form | instanties
 3 | de brief | letter | instanties
 3 | de rekening | bill / account | instanties
-3 | de bank | bank / sofa | instanties
+3 | de bank | bank (for your money); sofa, bench | instanties
 3 | het paspoort | passport | instanties
 3 | de verblijfsvergunning | residence permit | instanties
 3 | het rijbewijs | driving licence | instanties

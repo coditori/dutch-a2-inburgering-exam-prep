@@ -43,14 +43,14 @@
   {
    "nl": "de grondwet",
    "en": "constitution",
-   "beeld": "📜",
+   "beeld": "📜⚖️",
    "zin": "De {grondwet} is de belangrijkste wet van Nederland.",
    "thema": "staat"
   },
   {
    "nl": "de democratie",
    "en": "democracy",
-   "beeld": "🗳️",
+   "beeld": "👥🗳️🏛️",
    "zin": "Nederland is een {democratie}: de mensen stemmen.",
    "thema": "staat"
   },
@@ -67,21 +67,21 @@
   {
    "nl": "het parlement",
    "en": "parliament",
-   "beeld": "🏛️",
+   "beeld": "",
    "zin": "De Tweede Kamer en de Eerste Kamer zijn samen het {parlement}.",
    "thema": "staat"
   },
   {
    "nl": "de regering",
    "en": "government",
-   "beeld": "👔🏛️",
+   "beeld": "",
    "zin": "De {regering} is de koning met de ministers.",
    "thema": "staat"
   },
   {
    "nl": "de minister",
    "en": "minister",
-   "beeld": "👔",
+   "beeld": "",
    "zin": "Een {minister} is verantwoordelijk voor onderwijs of voor zorg.",
    "thema": "staat",
    "vormen": [
@@ -91,28 +91,28 @@
   {
    "nl": "de minister-president",
    "en": "prime minister",
-   "beeld": "👔⭐",
+   "beeld": "",
    "zin": "De {minister-president} is de baas van de ministers.",
    "thema": "staat"
   },
   {
    "nl": "de burgemeester",
    "en": "mayor",
-   "beeld": "🎖️",
+   "beeld": "",
    "zin": "De {burgemeester} is de baas van de gemeente.",
    "thema": "staat"
   },
   {
    "nl": "de gemeenteraad",
    "en": "municipal council",
-   "beeld": "🏛️🗣️",
+   "beeld": "",
    "zin": "De {gemeenteraad} maakt de plannen voor de gemeente.",
    "thema": "staat"
   },
   {
    "nl": "de provincie",
    "en": "province",
-   "beeld": "🗺️",
+   "beeld": "",
    "zin": "Nederland heeft twaalf {provincies}.",
    "thema": "staat",
    "vormen": [
@@ -122,7 +122,7 @@
   {
    "nl": "de partij",
    "en": "(political) party",
-   "beeld": "🚩",
+   "beeld": "",
    "zin": "U stemt op de {partij} die u het beste vindt.",
    "thema": "staat",
    "vormen": [
@@ -132,14 +132,14 @@
   {
    "nl": "de rechtsstaat",
    "en": "rule of law (a state under the law)",
-   "beeld": "⚖️🏛️",
+   "beeld": "",
    "zin": "In een {rechtsstaat} moet ook de regering de wet volgen.",
    "thema": "staat"
   },
   {
    "nl": "de straf",
    "en": "punishment",
-   "beeld": "⛓️",
+   "beeld": "",
    "zin": "De rechter geeft een {straf} aan iemand die de wet niet volgt.",
    "thema": "staat",
    "vormen": [
@@ -149,7 +149,7 @@
   {
    "nl": "de burger",
    "en": "citizen",
-   "beeld": "🧑",
+   "beeld": "",
    "zin": "Elke {burger} van 18 jaar of ouder mag stemmen.",
    "thema": "staat",
    "vormen": [
@@ -166,7 +166,7 @@
   {
    "nl": "het rijk",
    "en": "the State (national government)",
-   "beeld": "🇳🇱🏛️",
+   "beeld": "",
    "zin": "Het {rijk} is de overheid voor heel Nederland.",
    "thema": "staat",
    "meer": true
@@ -174,7 +174,7 @@
   {
    "nl": "de staatssecretaris",
    "en": "state secretary (junior minister)",
-   "beeld": "👔",
+   "beeld": "",
    "zin": "Een {staatssecretaris} helpt een minister.",
    "thema": "staat",
    "vormen": [
@@ -185,7 +185,7 @@
   {
    "nl": "de officier van justitie",
    "en": "public prosecutor",
-   "beeld": "🧑‍💼⚖️",
+   "beeld": "",
    "zin": "De {officier van justitie} vraagt de rechter om een straf.",
    "thema": "staat",
    "vormen": [
@@ -197,7 +197,7 @@
   {
    "nl": "het hoger beroep",
    "en": "appeal (to a higher court)",
-   "beeld": "⬆️⚖️",
+   "beeld": "",
    "zin": "Bent u het niet eens met de rechter? Dan kunt u in {hoger beroep} gaan.",
    "thema": "staat",
    "meer": true
@@ -205,7 +205,7 @@
   {
    "nl": "strafbaar",
    "en": "punishable (a crime)",
-   "beeld": "🚔",
+   "beeld": "",
    "zin": "Stelen is {strafbaar}.",
    "thema": "staat",
    "meer": true
@@ -213,7 +213,7 @@
   {
    "nl": "de corruptie",
    "en": "corruption",
-   "beeld": "💰🤝",
+   "beeld": "🤫💰🤝",
    "zin": "Geld geven aan de politie om geen boete te krijgen is {corruptie}.",
    "thema": "staat",
    "meer": true
@@ -240,7 +240,7 @@
   {
    "nl": "de abortus",
    "en": "abortion",
-   "beeld": "🤰",
+   "beeld": "",
    "zin": "Een vrouw mag zelf kiezen voor een {abortus}.",
    "thema": "staat",
    "meer": true
@@ -248,7 +248,7 @@
   {
    "nl": "de euthanasie",
    "en": "euthanasia",
-   "beeld": "🏥",
+   "beeld": "",
    "zin": "{Euthanasie} mag alleen als de dokter alle regels volgt.",
    "thema": "staat",
    "meer": true
@@ -267,7 +267,7 @@
   {
    "nl": "de seksuele intimidatie",
    "en": "sexual harassment",
-   "beeld": "🚫🗣️",
+   "beeld": "",
    "zin": "{Seksuele intimidatie} op straat is strafbaar.",
    "thema": "staat",
    "meer": true
@@ -275,7 +275,7 @@
   {
    "nl": "het eergerelateerd geweld",
    "en": "honour-related violence",
-   "beeld": "🚫👊",
+   "beeld": "",
    "zin": "{Eergerelateerd geweld} is in Nederland strafbaar.",
    "thema": "staat",
    "meer": true
@@ -283,7 +283,7 @@
   {
    "nl": "de meisjesbesnijdenis",
    "en": "female genital mutilation (FGM)",
-   "beeld": "🚫",
+   "beeld": "",
    "zin": "{Meisjesbesnijdenis} is verboden, ook in het buitenland.",
    "thema": "staat",
    "meer": true
@@ -291,7 +291,7 @@
   {
    "nl": "de privacy",
    "en": "privacy",
-   "beeld": "🔒",
+   "beeld": "",
    "zin": "De wet beschermt uw {privacy}.",
    "thema": "staat",
    "meer": true

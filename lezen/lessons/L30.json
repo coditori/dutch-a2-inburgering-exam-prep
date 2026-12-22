@@ -8,7 +8,7 @@
   {
    "nl": "inschrijven",
    "en": "to enrol / register",
-   "beeld": "✍️",
+   "beeld": "",
    "zin": "Ik schrijf mij in voor de cursus.",
    "thema": "onderwijs",
    "vormen": [
@@ -23,7 +23,7 @@
   {
    "nl": "het certificaat",
    "en": "certificate",
-   "beeld": "📜",
+   "beeld": "🎓📜",
    "zin": "Na de cursus krijgt u een certificaat.",
    "thema": "onderwijs",
    "vormen": [
@@ -33,7 +33,7 @@
   {
    "nl": "het niveau",
    "en": "level",
-   "beeld": "📶",
+   "beeld": "",
    "zin": "Deze cursus is op niveau A2.",
    "thema": "onderwijs",
    "vormen": [
@@ -43,7 +43,7 @@
   {
    "nl": "het resultaat",
    "en": "result",
-   "beeld": "📊",
+   "beeld": "",
    "zin": "Het resultaat van de toets is goed.",
    "thema": "onderwijs",
    "vormen": [
@@ -63,21 +63,21 @@
   {
    "nl": "de locatie",
    "en": "location",
-   "beeld": "📍",
+   "beeld": "",
    "zin": "De toets is op een andere locatie.",
    "thema": "plaats"
   },
   {
    "nl": "minstens",
    "en": "at least",
-   "beeld": "🔽",
+   "beeld": "",
    "zin": "U moet minstens 18 jaar zijn.",
    "thema": "lezen"
   },
   {
    "nl": "de kopie",
    "en": "copy",
-   "beeld": "📑",
+   "beeld": "📄➡️📄",
    "zin": "Stuur een kopie van uw paspoort.",
    "thema": "instanties",
    "vormen": [

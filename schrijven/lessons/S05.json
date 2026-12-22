@@ -19,7 +19,7 @@
   {
    "nl": "de voornaam",
    "en": "first name",
-   "beeld": "🙂",
+   "beeld": "📛",
    "zin": "Mijn voornaam is Sara.",
    "thema": "gegevens"
   },
@@ -33,21 +33,21 @@
   {
    "nl": "de postcode",
    "en": "postal code",
-   "beeld": "📮",
+   "beeld": "",
    "zin": "Mijn postcode is 3511 AB.",
    "thema": "gegevens"
   },
   {
    "nl": "de woonplaats",
    "en": "town where you live",
-   "beeld": "🏘️",
+   "beeld": "🏙️📍",
    "zin": "Mijn woonplaats is Utrecht.",
    "thema": "gegevens"
   },
   {
    "nl": "het huisnummer",
    "en": "house number",
-   "beeld": "🔢",
+   "beeld": "🏠🔢",
    "zin": "Mijn huisnummer is 12.",
    "thema": "gegevens"
   }

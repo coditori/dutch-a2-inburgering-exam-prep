@@ -1,0 +1,1424 @@
+# UITLEG: wat een woord betekent, in makkelijk Nederlands. Staat op het kaartje van een woord (shared/app.js) en op de woordkaart van een les.
+# Formaat:  woord zoals in woorden.txt of werkwoorden-a2.tsv | uitleg
+# Zelf geschreven. De betekenis is vergeleken met WikiWoordenboek (nl.wiktionary.org) en het Engelse Wiktionary; er is niets overgenomen.
+#   - Eerst de betekenis die mensen het meest gebruiken. Een tweede komt erachter met "Ook:", en alleen als een leerling die tegenkomt.
+#   - Een zin, hoogstens 14 woorden per betekenis, zonder het woord zelf. Bij twee woorden (de opa / de oma): allebei, met ; ertussen.
+#   - Makkelijke woorden: trede 0 tot en met 2 (tools/controleer.py --uitleg toont wat moeilijker is).
+# Na een verandering: python3 tools/bouw.py
+
+# ---------- groeten, klok ----------
+hallo | dit zegt u als u iemand ziet
+goedemorgen | dit zegt u als u iemand ziet, tot 12 uur
+goedemiddag | dit zegt u als u iemand ziet, van 12 tot 6 uur
+goedenavond | dit zegt u als u iemand ziet, na 6 uur
+dag / doei | dit zegt u als u komt of weggaat; dit zegt u als u weggaat
+tot ziens | dit zegt u als u weggaat en iemand later weer ziet
+dank u wel / dank je wel | dit zegt u als iemand iets goeds voor u doet
+alstublieft / alsjeblieft | dit zegt u als u iets geeft of iets vraagt
+sorry | dit zegt u als u iets fout doet
+ja / nee | ja: het klopt; nee: het klopt niet
+het uur | 60 minuten
+de minuut | 60 seconden
+half | een van twee gelijke delen. Ook: 2.30 uur is ... drie
+kwart voor / kwart over | 15 minuten voor het hele uur; 15 minuten na het hele uur
+hoe laat is het? | dit vraagt u als u de tijd wilt weten
+de seconde | een heel korte tijd. Een minuut heeft er 60
+het kwartier | 15 minuten
+de tijd | wat u op een klok ziet. Ook: uren of minuten om iets te doen: ik heb geen ...
+# ---------- kleine woorden ----------
+ik | de persoon die nu praat
+jij / je | de persoon met wie u praat (een vriend of een kind)
+u | de persoon met wie u praat (iemand die u niet goed kent)
+hij | de man of de jongen over wie u praat
+zij / ze | de vrouw over wie u praat. Ook: twee of meer mensen
+het | een ding of iets anders waarover u praat
+wij / we | ik en andere mensen samen
+jullie | twee of meer mensen met wie u praat
+mijn | van mij
+jouw / uw | van jou; van u
+zijn / haar | van hem; van een vrouw
+onze / ons | van mij en andere mensen samen
+hun | van twee of meer andere mensen
+hem | die man of die jongen
+mij | de persoon die nu praat, zoals in: dit is van ...
+uzelf | u, en niet iemand anders
+zich | hij, zij of u zelf: hij wast ...
+de / het | staat voor een woord. U weet al wie of wat het is
+een | staat voor een woord. Het is niet belangrijk wie of wat. Ook: het getal 1
+dit / dat | iets dat hier is: ... huis; iets dat daar is: ... huis
+deze / die | iets dat hier is: ... stoel; iets dat daar is: ... stoel
+niet | dit zegt nee: ik kom ... betekent: ik blijf thuis
+geen | nul, niet een
+en | dit komt er ook bij
+of | u kiest: het een, het ander
+maar | nu komt er iets anders dan u denkt
+want | nu komt de reden: ik blijf thuis, ... ik ben ziek
+omdat | nu komt de reden: ik blijf thuis, ... ik ziek ben
+dus | nu komt wat er daarna gebeurt: ik ben ziek, ... ik blijf thuis
+daarom | om die reden
+als | op het moment dat iets gebeurt. Ook: misschien gebeurt dit: ... het regent
+ook | net als een ander, of erbij: ik ga ... mee
+wie | welke persoon?
+wat | welk ding?
+waar | op welke plaats?
+wanneer | op welke dag of op welk uur?
+waarom | om welke reden?
+hoe | op welke manier?
+welke / welk | vraag: kies een uit een groep
+hoeveel | welk getal?
+hoe vaak | hoeveel keer?
+hoe lang | hoeveel tijd?
+in | niet buiten iets: de melk staat ... de koelkast
+op | boven iets en het raakt het: het boek ligt ... de tafel
+naar | in de richting van
+van | het hoort bij iemand of iets. Ook: het begin: ... 9 tot 5 uur
+met | samen, erbij
+voor | niet achter iets. Ook: eerder dan. Ook: dit cadeau is ... u: u krijgt het
+na | later dan
+bij | heel dicht in de buurt. Ook: ... Ali: in het huis van Ali
+uit | niet meer in iets. Ook: ik kom ... Syrië. Ook: de lamp geeft geen licht
+om | op een uur: ... drie uur. Ook: aan alle kanten: een sjaal ... uw nek
+tot | het einde: van 9 ... 5 uur
+over | dit is het onderwerp: we praten ... werk. Ook: later: ... een week
+tussen | met iets aan de ene kant en iets aan de andere kant
+naast | aan de linkerkant of de rechterkant van iets
+zonder | niet met
+hier / daar | op deze plaats; op die andere plaats
+er | een klein woord voor een plaats of een ding dat u al kent
+nu | op dit moment
+vandaag | deze dag
+morgen | de dag na deze dag
+gisteren | de dag voor deze dag
+altijd | elke keer, elke dag
+vaak | veel keren
+soms | een paar keer, niet elke keer
+nooit | geen enkele keer
+meestal | bijna elke keer
+al | eerder dan u denkt
+nog | het is niet klaar, het gaat door
+straks | over een korte tijd
+vroeg / laat | voor de gewone tijd; na de gewone tijd
+heel / erg | veel meer dan gewoon
+veel / weinig | een groot aantal; een klein aantal
+meer / minder | een groter aantal; een kleiner aantal
+alle / alles | iedereen of elk ding; elk ding
+iets / niets | een ding; geen enkel ding
+iemand / niemand | een persoon; geen enkele persoon
+een beetje | niet veel
+te | meer dan goed is: ... duur
+graag | u vindt het leuk of u wilt het
+liever / het liefst | dit vindt u leuker; dit vindt u het leukst
+weer | nog een keer
+mee | samen met iemand of iets
+terug | naar de plaats waar u eerst was
+lang | veel meters of veel tijd
+achter | niet voor iets: de tuin ligt ... het huis
+nodig | u kunt niet zonder
+tegen | niet voor een plan. Ook: het raakt iets: de fiets staat ... de muur
+pas | niet eerder dan, niet meer dan
+eens | een keer
+aan | op de zijkant van iets: de jas hangt ... de muur. Ook: de lamp geeft licht
+dan | op dat moment, daarna. Ook: mijn broer is groter ... ik
+door | van de ene kant naar de andere kant. Ook: dit is de reden: nat ... de regen
+per | voor elke
+toch | anders dan u denkt: het regent, maar ik ga ... wandelen
+zo | op deze manier. Ook: over een korte tijd: ik kom ...
+even | een korte tijd
+net | een heel korte tijd geleden
+alvast | nu, voordat het echt begint
+zoals | op dezelfde manier als
+volgens | dit zegt of denkt die persoon
+bijvoorbeeld | dit is er een van, er zijn er meer
+behalve | alles, maar dit niet
+alleen | zonder andere mensen. Ook: niet meer dan
+wel / niet | ja, zo is het; nee, zo is het anders
+vóór / uiterlijk | eerder dan; dit is de laatste dag of het laatste uur
+minstens / maximaal | dit of meer; dit of minder
+tijdens | terwijl iets bezig is
+vanaf | dit is het begin
+naartoe | in die richting
+ervan | van dat ding, over dat ding
+namens | u praat of schrijft voor een ander
+elkaar | wij helpen ...: ik help jou en jij helpt mij
+iedereen | alle mensen
+allemaal | iedereen of alles, niemand of niets blijft over
+ander | niet deze
+sommige | een paar uit een groep, niet alle
+zelf | u en niet een ander, zonder hulp
+eigen | van uzelf en niet van een ander
+weg | niet meer hier
+ongeveer | niet precies, een beetje meer of minder
+bijna | nog heel even en het is zover
+precies | helemaal goed, niet meer en niet minder
+genoeg | niet te weinig
+een paar | twee, drie of vier
+misschien | het kan, maar u weet het niet
+natuurlijk | iedereen weet dat het zo is
+gewoon | niet bijzonder, zoals elke dag
+steeds | elke keer weer, zonder te stoppen
+meteen | nu, zonder te wachten
+direct | nu, zonder te wachten
+opnieuw | nog een keer
+samen | met een ander, niet alleen
+eerst | voor al het andere
+daarna | na dat moment
+hardop | zo dat andere mensen u horen
+echt | het is waar, het is geen grap
+extra | meer dan gewoon
+# ---------- hoe is iets ----------
+goed / slecht | zoals het moet; niet zoals het moet
+leuk | u wordt er blij van
+mooi | fijn om te zien of te horen
+lekker | fijn om te eten of te drinken
+saai | niet leuk, er gebeurt niets
+makkelijk / moeilijk | u kunt het snel; u moet veel denken of werken
+belangrijk | u moet dit weten of doen
+groot / klein | veel ruimte nodig; weinig ruimte nodig
+nieuw / oud | pas gemaakt of gekocht; van lang geleden, of iemand van 80 jaar
+jong | nog niet veel jaren
+duur / goedkoop | kost veel geld; kost weinig geld
+warm / koud | zoals de zomer; zoals de winter
+open / dicht | u kunt naar binnen; u kunt niet naar binnen
+druk / rustig | veel mensen of veel te doen; weinig mensen of weinig te doen
+snel / langzaam | in weinig tijd; in veel tijd
+ziek / gezond | uw lichaam is niet goed; uw lichaam is goed
+moe | u wilt slapen of rusten
+blij | u vindt iets fijn en u lacht
+klaar | het is af, u hoeft niets meer te doen
+vrij | u hoeft niet te werken. Ook: niemand zit er
+gratis | het kost geen geld
+schoon | zonder vuil
+eerlijk | u zegt wat waar is. Ook: iedereen krijgt evenveel
+kapot | het werkt niet meer
+mogelijk / onmogelijk | het kan; het kan niet
+verplicht | u moet het doen
+verboden | het mag niet
+verkouden | u hebt een volle neus en u hoest
+werkloos | zonder baan
+vegetarisch | zonder vlees en vis
+geldig | u kunt het nu nog gebruiken
+verschillend | niet hetzelfde
+hetzelfde | er is geen verschil
+veilig | er is geen gevaar
+tijdelijk | voor een korte tijd, niet voor altijd
+beter | meer goed dan eerst. Ook: niet meer ziek
+aanwezig | u bent er
+automatisch | het gaat vanzelf, u hoeft niets te doen
+gezellig | fijn met andere mensen
+geschikt | het past goed bij wat u wilt
+flexibel | u kunt makkelijk iets veranderen
+beschadigd | een deel is kapot
+handig | makkelijk om te gebruiken
+kort | niet lang
+tweedehands | niet nieuw, iemand heeft het al gebruikt
+gelukkig | heel blij. Ook: het gaat goed, en dat is fijn
+vol | er kan niets meer bij
+interessant | u wilt er meer over weten
+aardig | lief en vriendelijk
+fijn | goed en leuk
+hard | niet zacht, zoals een steen. Ook: met veel geluid. Ook: snel: te ... rijden
+online | op internet
+formeel | netjes, voor mensen die u niet goed kent
+informeel | gewoon, voor vrienden en familie
+beste | zo begint u een brief. Ook: niemand is beter
+vast | het blijft zo, het verandert niet
+bruto | uw loon voordat de belasting eraf gaat
+netto | het geld dat u echt krijgt, na de belasting
+gelijk | hetzelfde, geen verschil. Ook: u hebt ...: het klopt wat u zegt
+voortgezet | voor kinderen van 12 jaar en ouder: ... onderwijs
+openbaar | voor iedereen. Ook: ... vervoer: de bus, de tram en de trein
+bijzonder | niet gewoon
+verantwoordelijk | u moet zorgen dat het goed gaat
+zwanger | met een baby in de buik
+hoog | ver boven de grond. Ook: een groot getal
+laag | dicht bij de grond. Ook: een klein getal
+chemisch | van stoffen die gevaarlijk kunnen zijn, zoals in verf en batterijen
+arbeidsongeschikt | u kunt niet werken, want u bent lang ziek
+speciaal | anders dan gewoon, voor een doel
+anoniem | zonder uw naam te zeggen
+passief | u doet zelf niets
+actief | u doet veel
+onafhankelijk | vrij, niemand anders is de baas
+strafbaar | u kunt er een boete of de gevangenis voor krijgen
+variabel | het kan elke maand anders zijn
+rood | de kleur van een tomaat
+wit | de kleur van melk
+blauw | de kleur van de lucht als de zon schijnt
+stil | zonder geluid
+eergerelateerd | het gaat over de goede naam van een familie
+halfstok | de vlag hangt niet bovenaan, want er is iemand dood
+officieel | van de overheid of volgens de regels
+geboren | uit de buik van de moeder gekomen
+maatschappelijk | het gaat over alle mensen in een land samen
+gefeliciteerd | dit zegt u bij een verjaardag of iets moois
+gecondoleerd | dit zegt u als er iemand dood is
+bedankt | dit zegt u als iemand u helpt
+groetjes | zo eindigt u een bericht aan een vriend
+met vriendelijke groet | zo eindigt u een nette brief
+let op | kijk goed, dit is belangrijk
+Nederlands | de taal van dit land. Ook: uit dit land
+# ---------- getallen, tijd ----------
+een, twee, drie ... twintig | de getallen van 1 tot 20
+dertig, veertig, vijftig, honderd, duizend | de getallen 30, 40, 50, 100 en 1000
+eenentwintig | het getal 21. Eerst een, dan twintig
+eerste, tweede, derde | nummer 1, nummer 2 en nummer 3 in een rij
+de dag | 24 uur. Ook: de tijd dat het licht is
+de week | zeven dagen
+de maand | ongeveer 30 dagen. Een jaar heeft er twaalf
+het jaar | twaalf maanden
+het weekend | zaterdag en zondag
+de ochtend / 's ochtends | het begin van de dag, tot 12 uur
+de middag / 's middags | van 12 tot 6 uur
+de avond / 's avonds | van 6 tot 12 uur
+de nacht / 's nachts | de tijd dat mensen slapen
+maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag | de zeven dagen van de week
+januari ... december | de twaalf maanden van het jaar
+januari | de eerste maand van het jaar
+de lente, de zomer, de herfst, de winter | de vier delen van het jaar. Ze beginnen in maart, juni, september en december
+elke / elk | alle, een voor een
+volgende / vorige | die hierna komt; die hiervoor was
+de datum | de dag, de maand en het jaar
+de eeuw | honderd jaar
+het seizoen | een deel van het jaar: lente, zomer, herfst of winter
+het moment | een heel korte tijd
+de keer | hoe vaak iets gebeurt: een ..., twee ...
+het einde | het laatste deel
+het getal | bijvoorbeeld 5, 20 of 100
+het nummer | een getal voor een huis, een telefoon of een kamer
+het cijfer | 0 tot en met 9. Ook: wat u krijgt voor een toets
+# ---------- mensen ----------
+de man | een volwassen jongen. Ook: met hem bent u getrouwd
+de vrouw | een volwassen meisje. Ook: met haar bent u getrouwd
+het kind / de kinderen | iemand die nog niet volwassen is; twee of meer
+de vader / de moeder | de man met een kind; de vrouw met een kind
+de ouders | de vader en de moeder
+de zoon / de dochter | uw kind, een jongen; uw kind, een meisje
+de broer / de zus | een jongen met dezelfde ouders; een meisje met dezelfde ouders
+de opa / de oma | de vader van uw vader of moeder; de moeder van uw vader of moeder
+de vriend / de vriendin | een man die u goed kent en aardig vindt; een vrouw die u goed kent en aardig vindt
+de buurman / de buurvrouw | de man die naast u woont; de vrouw die naast u woont
+de buren | de mensen die naast u wonen
+de familie | uw ouders, kinderen, broers, zussen, ooms en tantes
+het gezin | de ouders en de kinderen in een huis
+de mensen | mannen, vrouwen en kinderen
+de baby | een kind dat nog geen jaar is
+de volwassene | iemand van 18 jaar of ouder
+de persoon | een man, een vrouw of een kind
+meneer | dit zegt u tegen een man die u niet goed kent
+mevrouw | dit zegt u tegen een vrouw die u niet goed kent
+de klant | iemand die iets koopt
+de reiziger | iemand die met de bus, de trein of het vliegtuig gaat
+de bewoner | iemand die in dit huis woont
+de deelnemer | iemand die meedoet
+de groep | mensen die bij elkaar horen
+het team | mensen die samen werken of samen spelen
+het lid | iemand die bij een club hoort
+de burger | iemand die in een land of een stad woont
+de naam | zo heet iemand of iets
+de voornaam / de achternaam | uw eigen naam; de naam van uw familie
+het adres | de straat, het nummer en de stad waar u woont
+de straat | een weg met huizen
+het huisnummer | het getal bij uw deur
+de postcode | vier cijfers en twee letters, bijvoorbeeld 1234 AB
+de woonplaats | de stad of het dorp waar uw huis staat
+de geboortedatum | de dag, de maand en het jaar waarop u geboren bent
+het telefoonnummer | de cijfers die u kiest om iemand te bellen
+het land | bijvoorbeeld Nederland, Turkije of Syrië
+de handtekening | uw naam, zoals alleen u hem schrijft
+de gegevens | uw naam, uw adres en andere informatie over u
+de nationaliteit | van welk land u het paspoort hebt
+# ---------- wonen ----------
+het huis | hier woont u
+de woning | een huis of een appartement
+de kamer | een deel van een huis, met vier muren en een deur
+de keuken | hier kookt u
+de badkamer | hier wast u zich
+de slaapkamer | hier staat uw bed
+de woonkamer | hier zit u met uw gezin, met een bank en een tv
+de tuin | het stuk grond bij een huis, met gras en bloemen
+de deur | hierdoor gaat u naar binnen en naar buiten
+het raam | glas in de muur: u kijkt erdoor naar buiten
+de tafel / de stoel | hieraan eet u; hierop zit u
+het bed | hierin slaapt u
+de huur | het geld dat u elke maand betaalt voor een huis
+de buurt / de wijk | de straten bij uw huis; een deel van een stad
+de sleutel | hiermee maakt u een deur open en dicht
+de koelkast | een kast die eten en drinken koud houdt
+de kast | hierin legt u kleren, borden of boeken
+de wasmachine | een apparaat dat kleren wast
+de trap | hierover loopt u naar boven en naar beneden
+de lift | een kleine kamer die u naar boven en naar beneden brengt
+beneden | laag in een huis, waar de voordeur is. Ook: lager dan iets
+boven | hoger dan iets. Ook: hoger in een huis
+de kraan | hieruit komt water
+de douche | hieronder wast u zich, met water van boven
+de lamp | geeft licht
+de verdieping | een laag van een gebouw: de eerste, de tweede
+het gebouw | een groot huis, een school of een kantoor
+de zak | hierin doet u boodschappen of afval, van papier of plastic
+de doos | hierin zitten spullen, vaak van karton
+de spullen | allerlei dingen
+het afval | wat u weggooit
+de container | een grote bak op wielen voor afval
+het papier | hierop schrijft u
+het plastic | het materiaal van flessen en zakjes
+de verhuurder / de huurder | geeft u een huis en krijgt elke maand geld; woont er en betaalt elke maand geld
+de woningcorporatie | een organisatie die goedkope huizen verhuurt
+de lekkage | er komt water op een plek waar dat niet mag
+de verwarming | maakt het huis warm
+het lawaai / de overlast | veel geluid; iets waar de buren last van hebben
+de last | iets is vervelend voor u: u hebt er ... van
+de reparatie | iets dat kapot is, weer goed maken
+de monteur | iemand die apparaten weer goed maakt
+de energie | gas en stroom voor uw huis
+het gas | hiermee kookt u of maakt u het huis warm
+de meterstand | het getal dat zegt hoeveel stroom of gas u gebruikt
+de storing | iets doet het niet, bijvoorbeeld de stroom of het internet
+de sociale huurwoning | een goedkoop huis voor mensen met weinig geld
+de wachtlijst | een rij met namen: u krijgt later een beurt
+de vrije sector | huizen met een hoge huur, voor iedereen
+de servicekosten | extra geld naast de huur, bijvoorbeeld voor het schoonmaken van de trap
+de opzegtermijn | de tijd tussen het bericht dat u stopt en de laatste dag
+de hypotheek | geld van de bank om een huis te kopen
+de makelaar | iemand die huizen verkoopt en verhuurt
+de notaris | maakt officiële papieren, bijvoorbeeld als u een huis koopt
+de borg | geld dat u eerst betaalt en later terugkrijgt
+de huurverhoging | u moet meer huur betalen dan eerst
+het onderhoud | werk om iets goed te houden, bijvoorbeeld een huis
+het bod | de prijs die u wilt betalen voor een huis
+het riool | grote buizen onder de grond voor vies water
+het statiegeld | geld dat u terugkrijgt voor een lege fles of een leeg blikje
+het gft-afval | resten van groente en fruit, en gras uit de tuin
+het grofvuil | grote dingen die u weggooit, bijvoorbeeld een kast
+de milieustraat | hier brengt u grote dingen, verf en oude apparaten naartoe
+de energieleverancier | het bedrijf dat u stroom en gas verkoopt
+de jaarafrekening | een brief: u moet geld bijbetalen of u krijgt geld terug
+het buurthuis | hier komen mensen uit de wijk samen
+de voedselbank | hier krijgen mensen met weinig geld gratis eten
+# ---------- eten ----------
+het eten | brood, rijst, groente en andere dingen voor uw lichaam
+het brood | eten van meel uit de oven, vaak in plakken
+de kaas | geel eten, gemaakt van melk
+de melk | wit drinken van een koe
+het water | dit drinkt u en hiermee wast u zich
+de koffie / de thee | een warme zwarte drank; warm water met blaadjes
+de groente | bijvoorbeeld wortels, sla en tomaten
+het fruit | bijvoorbeeld appels, bananen en druiven
+het vlees / de vis | eten van een dier; een dier dat in het water leeft
+de rijst | kleine witte korrels die u kookt
+het ei | dit legt een kip
+het ontbijt | het eten in de ochtend
+de lunch | het eten tussen de middag
+het avondeten | het eten rond zes uur
+de soep | warm eten met veel water, u eet het met een lepel
+de kip | een dier dat eieren legt. Ook: het vlees daarvan
+de salade | koud eten met sla en tomaten
+het toetje | iets zoets na het eten
+het glas | hieruit drinkt u water. Ook: het materiaal van een raam
+het kopje | hieruit drinkt u koffie of thee
+het restaurant | hier eet u en betaalt u voor het eten
+het menu | hierop staat wat u kunt eten en wat het kost
+de appel | rond fruit, rood of groen
+de aardappel | groeit onder de grond, Nederlanders eten hem warm in de avond
+de fles | hierin zit water, wijn of melk
+het blikje | hierin zit cola of bier, het is van metaal
+het pak | een doos met eten of drinken: een ... melk
+de kilo | 1000 gram: zo zwaar is iets
+het stuk | een deel van iets: een ... taart
+de taart | groot en zoet, u eet het op een verjaardag
+de beschuit | een rond, hard en droog broodje
+de oliebol | een ronde bol, in hete olie gebakken, voor oud en nieuw
+# ---------- winkelen, geld ----------
+de winkel | hier koopt u dingen
+de supermarkt | een grote winkel met eten en drinken
+de markt | winkels op straat, op een vaste dag
+de boodschappen | het eten en drinken dat u koopt
+het geld | hiermee betaalt u
+de euro | het geld van Nederland
+de prijs | zoveel geld kost het
+de korting | u betaalt minder dan de gewone prijs
+de aanbieding | iets is deze week goedkoper
+de bon | het papier dat u krijgt als u betaalt
+de kassa | hier betaalt u in een winkel
+de pinpas | een kaart van de bank om te betalen
+de pas | een kaart die u laat zien of gebruikt
+de kleding / de kleren | broeken, truien, jassen en jurken
+de schoenen | deze draagt u aan uw voeten
+de jas | deze doet u aan als het koud is
+de maat | hoe groot kleren of schoenen zijn
+de tas | hierin draagt u uw spullen
+de bestelling | wat u vraagt in een restaurant of koopt op internet
+de garantie | gaat het snel kapot, dan betaalt de winkel
+de klantenservice | hier belt u als u een vraag hebt over iets dat u kocht
+het product | iets dat een winkel verkoopt
+de betaling | u geeft geld voor iets
+het bedrag | hoeveel geld het is
+de rekening | een papier: dit moet u betalen. Ook: hier staat uw geld bij de bank
+de bank | hier staat uw geld. Ook: hierop zit u met twee of meer mensen
+het saldo | hoeveel geld er op uw kaart of rekening staat
+de kosten | het geld dat u moet betalen
+de schuld | geld dat u nog moet terugbetalen
+de lening | geld van de bank dat u later terugbetaalt
+de rente | extra geld dat u betaalt als u geld leent
+de termijn | een deel van een bedrag: u betaalt elke maand een deel. Ook: de tijd die u krijgt
+de herinnering | een brief: u hebt nog niet betaald. Ook: iets van vroeger in uw hoofd
+de drogist | een winkel met zeep, tandpasta en simpele medicijnen
+het abonnement | u betaalt elke maand, bijvoorbeeld voor een krant of sportclub
+het beltegoed | geld op uw telefoon om te bellen
+# ---------- vervoer, stad ----------
+de fiets | twee wielen, u trapt zelf
+de auto | vier wielen en een motor, voor vier of vijf mensen
+de bus | een grote auto voor veel mensen
+de trein | rijdt over het spoor van stad naar stad
+de tram | een soort trein in de stad, op straat
+de brommer | twee wielen en een kleine motor, u trapt niet
+het schip | een grote boot
+het station | hier stopt de trein
+de halte | hier stopt de bus of de tram
+het kaartje | dit koopt u om met de trein te gaan of een film te zien
+de vertraging | de trein of de bus komt later
+het perron / het spoor | hier wacht u op de trein; hierover rijdt de trein
+links / rechts | de kant van uw hart; de andere kant
+rechtdoor | niet naar links en niet naar rechts
+ver / dichtbij | een lange weg; een korte weg
+de weg | hierover rijden auto's en fietsen
+de richting | de kant waar u naartoe gaat
+het verkeer | alle auto's, fietsen en mensen op straat
+de chauffeur | rijdt een bus, een taxi of een vrachtwagen
+de werkzaamheden | mensen maken een weg of een gebouw, u kunt er vaak niet langs
+de stad | een plaats met veel huizen en veel mensen
+het dorp | een kleine plaats met weinig mensen
+het centrum | het midden van de stad, met veel winkels
+het park | een groene plek in de stad, met gras en bomen
+het strand | de plek met zand bij de zee
+thuis | in uw eigen huis
+buiten / binnen | niet in een huis; in een huis
+de plaats | waar iets of iemand is. Ook: een stad of een dorp
+de plek | waar iets of iemand is
+de locatie | waar iets is
+de ingang | hier gaat u naar binnen
+de uitgang | hier gaat u naar buiten
+het bordje | hierop staat kort wat mag of moet
+de speeltuin | hier spelen kinderen buiten
+het zwembad | een groot bad waarin u zwemt
+de kleedkamer | hier doet u andere kleren aan, bij sport of in een winkel
+de handdoek | hiermee maakt u zich droog
+de kerk | een gebouw waar christenen bidden
+de haven | hier liggen schepen
+de berg | een heel hoog stuk land, bijvoorbeeld in Zwitserland
+het eiland | een stuk land met water eromheen
+de zee | heel veel zout water
+de duin | een berg van zand bij de zee
+het buurland | een land naast uw land, zoals Duitsland en België
+# ---------- weer ----------
+het weer | zon, regen, wind of sneeuw
+de zon | staat overdag in de lucht en geeft licht en warmte
+de regen | water dat uit de lucht valt
+de wind | lucht die hard langs u gaat
+de sneeuw | wit en koud, valt in de winter uit de lucht
+# ---------- vrije tijd ----------
+de vrije tijd | de uren dat u niet werkt
+de sport | bijvoorbeeld voetbal, zwemmen of hardlopen
+de gym | sporten op school of in een zaal
+het voetbal | een sport: twee keer elf spelers en een bal
+de muziek | wat u hoort als iemand zingt of piano speelt
+de film | een verhaal op een groot scherm
+de video | een kort filmpje op uw telefoon of computer
+het boek | veel bladzijden met tekst om te lezen
+het schilderij | iets moois van verf, aan de muur
+de televisie / de tv | hierop kijkt u naar films en het nieuws
+de radio | hieruit hoort u muziek en nieuws
+de zender | bijvoorbeeld NPO 1 of RTL 4
+het programma | iets op tv of op de radio. Ook: wat er op een dag gebeurt
+het nieuws | wat er vandaag in de wereld gebeurt
+de krant | een papier met het nieuws van vandaag
+de vakantie | de weken dat u niet werkt en vaak weggaat
+het feest | veel mensen samen, met muziek en eten
+de verjaardag | de dag waarop u een jaar ouder wordt
+het cadeau | iets dat u aan iemand geeft, bijvoorbeeld op een verjaardag
+de verrassing | iets leuks dat u niet wist
+de telefoon / de mobiel | hiermee belt u; dezelfde, maar klein en zonder draad
+de computer | een apparaat waarop u typt en internet gebruikt
+het internet | hier vindt u alle websites
+de website | een plek op internet met informatie
+het scherm | het deel van een telefoon of tv waar u naar kijkt
+de activiteit | iets dat u doet, vaak met anderen
+de vereniging | een club, bijvoorbeeld voor voetbal of muziek
+de bibliotheek | hier leent u boeken
+de vrijwilliger | iemand die helpt en er geen geld voor krijgt
+het vrijwilligerswerk | u helpt en krijgt er geen geld voor
+het dier | bijvoorbeeld een hond, een kat of een vogel
+de hond | een dier dat blaft
+de kat | een dier dat miauwt
+# ---------- werk ----------
+het werk | wat u doet voor geld
+de baan | werk bij een bedrijf, u krijgt er loon voor
+de baas / de chef | zegt wat u op het werk moet doen
+de leidinggevende | zegt wat u op het werk moet doen
+de collega | iemand die bij hetzelfde bedrijf werkt
+de medewerker | iemand die bij een bedrijf of winkel werkt
+het bedrijf | hier werken mensen om iets te maken of te verkopen
+het kantoor | hier werken mensen aan een bureau
+de fabriek | een groot gebouw waar machines dingen maken
+de dienst | de uren dat u werkt: de ... begint om 7 uur
+de pauze | een korte tijd rust
+het loon / het salaris | het geld dat u krijgt voor uw werk
+het inkomen | al het geld dat u in een maand krijgt
+het contract | een papier met afspraken en twee handtekeningen
+het arbeidscontract | het papier met de afspraken over uw baan
+de arbeidsovereenkomst | het papier met de afspraken over uw baan
+de sollicitatie | u laat een bedrijf weten dat u er wilt werken
+het sollicitatiegesprek | u praat met een bedrijf waar u wilt werken
+de vacature | een bedrijf zoekt iemand voor een baan
+de ervaring | u hebt iets al vaak gedaan
+de functie | welk werk u doet bij een bedrijf
+de eis | iets dat moet
+het cv | een papier met uw scholen, uw werk en wat u kunt
+de motivatie | waarom u iets graag wilt
+de werkgever / de werknemer | het bedrijf dat u werk geeft; iemand die daar werkt
+het uitzendbureau | helpt u aan werk, vaak voor korte tijd
+de vergadering | mensen van het werk praten samen over plannen
+de bijeenkomst | mensen komen samen om te praten of te luisteren
+het rooster | een lijst: wie werkt wanneer, of welke les is wanneer
+de planning | een lijst: wat gebeurt er wanneer
+de taak | iets dat u moet doen
+de opdracht | iets dat u moet doen of maken
+het beroep | het werk dat u hebt geleerd, bijvoorbeeld kok
+de proeftijd | het begin van een baan. U en de baas kunnen dan meteen stoppen
+de loonstrook | een papier: hoeveel geld u deze maand krijgt
+de jaaropgave | een papier: zoveel loon kreeg u in een heel jaar
+de vakbond | een grote club die mensen met een baan helpt
+de cao | afspraken over loon en vrije dagen voor veel mensen
+het minimumloon | minder mag een baas u niet betalen
+de ondernemingsraad | een groep collega's die met de baas praat
+de bedrijfsarts | de dokter van uw werk
+het pensioen | geld dat u krijgt als u oud bent en niet meer werkt
+het ontslag | u verliest uw baan of u stopt ermee
+de deeltijd | niet de hele week werken
+de staking | mensen stoppen met werken, want ze willen iets van de baas
+de stage | werken om te leren, als deel van uw school
+de vaardigheid | iets dat u goed kunt
+het talent | iets dat u heel goed kunt, zonder veel te leren
+het beoordelingsgesprek | uw baas zegt hoe u uw werk doet
+het netwerk | alle mensen die u kent en die u kunnen helpen
+de bijscholing | een cursus om uw werk beter te doen
+de zzp'er | werkt voor zichzelf, zonder baas
+het ondernemingsplan | hierin schrijft u hoe uw eigen bedrijf gaat werken
+het ervaringscertificaat | een papier dat zegt wat u al kunt
+de vertrouwenspersoon | met hem of haar kunt u over een geheim probleem praten
+het re-integratiebedrijf | helpt u weer aan het werk na een ziekte
+de gastarbeider | kwam rond 1960 naar Nederland om te werken
+de arbeidsmigrant | komt uit een ander land om hier te werken
+# ---------- gezondheid ----------
+de gezondheid | hoe goed het gaat met uw lichaam
+de dokter / de huisarts | helpt zieke mensen; hier gaat u eerst naartoe, dicht bij uw huis
+het ziekenhuis | een groot gebouw voor mensen die heel ziek zijn
+de tandarts | de dokter voor uw tanden
+de tand | wit en hard, in uw mond. Hiermee bijt u
+de apotheek | hier haalt u medicijnen
+het medicijn | dit neemt u om beter te worden
+het recept | een papier van de dokter voor medicijnen. Ook: hoe u iets kookt
+de pijn | het doet zeer in uw lichaam
+de koorts | uw lichaam is te warm, meer dan 38 graden
+het hoofd, de buik, de rug, de keel | hier zitten uw ogen; hier komt uw eten; de achterkant van uw lichaam; hierdoor gaat eten naar beneden
+de hand | met vijf vingers. Hiermee pakt u iets
+de hoofdpijn | uw hoofd doet zeer
+de griep | u bent ziek, met koorts en pijn in uw hele lichaam
+het spreekuur | de uren dat u bij de dokter kunt komen
+de verwijzing | de huisarts stuurt u naar een andere dokter
+de verwijsbrief | een papier van de huisarts voor een andere dokter
+de zorgverzekering | u betaalt elke maand, dan betaalt een bedrijf uw dokter en ziekenhuis
+het eigen risico | elk jaar betaalt u zelf het eerste deel, bijvoorbeeld van kosten in het ziekenhuis
+de assistente | helpt de dokter en maakt afspraken
+de praktijk | hier werkt de huisarts of de tandarts
+de balie | hier vraagt u iets als u binnenkomt
+de receptie | hier vraagt u iets als u binnenkomt
+het onderzoek | de dokter kijkt wat u hebt
+de uitslag | wat de dokter vindt na een test. Ook: hoe een toets ging
+de afdeling | een deel van een ziekenhuis, een winkel of een bedrijf
+de basisverzekering | de zorgverzekering die iedereen moet hebben
+de aanvullende verzekering | een extra verzekering, bijvoorbeeld voor de tandarts
+de premie | het geld dat u elke maand betaalt voor een verzekering
+de huisartsenpost | in de avond, de nacht en het weekend belt u hier voor een dokter
+de spoedeisende hulp | het deel van het ziekenhuis voor heel snelle hulp
+de specialist | een dokter die veel weet van een deel van het lichaam
+het consultatiebureau | hier kijkt een dokter of uw kind van 0 tot 4 goed groeit
+de verloskundige | helpt een vrouw als haar baby komt
+de tolk | zegt in het Nederlands wat u in uw taal zegt
+het beroepsgeheim | de dokter mag niets over u vertellen aan anderen
+de eigen bijdrage | een deel dat u zelf betaalt, bijvoorbeeld voor sommige medicijnen
+de controle | iemand kijkt of alles goed is
+de polikliniek | het deel van een ziekenhuis waar u komt voor een afspraak
+de kraamhulp | helpt thuis in de eerste dagen met de baby
+de kraamzorg | hulp thuis in de eerste dagen na de geboorte
+de kraamverzorgende | helpt thuis in de eerste dagen met de baby
+de mantelzorg | u zorgt lang voor iemand van uw familie of een vriend
+het verzorgingshuis | hier wonen oude mensen die hulp nodig hebben
+de psycholoog | praat met u als u zich niet goed voelt in uw hoofd
+de bevalling | de baby komt uit de buik
+de geboorte | een kind komt op de wereld
+de praktijkondersteuner | werkt bij de huisarts en helpt mensen die lang ziek zijn
+de zorgverzekeraar | het bedrijf dat uw dokter en ziekenhuis betaalt
+de prik | medicijn met een naald in uw arm
+de fysiotherapeut | helpt u weer goed te bewegen
+het herhaalrecept | nog een keer dezelfde medicijnen
+de afhaalautomaat | een kast waar u uw medicijnen haalt met een code
+de mondhygiënist | maakt uw tanden schoon
+de gynaecoloog | dokter voor vrouwen en zwangere vrouwen
+de wijkverpleging | een verpleegkundige komt bij u thuis en helpt u
+de orgaandonatie | na uw dood krijgt een zieke een deel van uw lichaam
+de handicap | een deel van uw lichaam of hoofd werkt niet goed
+de abortus | een dokter stopt de zwangerschap
+de euthanasie | een dokter helpt iemand sterven die heel ziek is en dat zelf wil
+de seksualiteit | alles over seks en verliefd zijn
+de seksuele voorlichting | les over seks en over uw lichaam
+# ---------- school ----------
+de school | hier leren kinderen
+de basisschool | de school voor kinderen van 4 tot 12 jaar
+de les / de cursus | een uur om iets te leren; veel lessen bij elkaar
+de docent / de juf / de meester | geeft les; een vrouw die lesgeeft op de basisschool; een man die lesgeeft op de basisschool
+de leerling / de cursist | een kind dat les krijgt; een volwassene die les krijgt
+het huiswerk | wat u thuis doet voor school
+de opleiding | hier leert u een beroep
+het examen / de toets | veel vragen aan het einde; vragen om te zien wat u weet
+het rapport | een papier met de cijfers van een kind
+de ouderavond | vaders en moeders komen naar school om te praten
+de kinderopvang | hier zijn kinderen als de ouders werken
+het kinderdagverblijf | hier zijn kinderen van 0 tot 4 jaar als de ouders werken
+de peuterspeelzaal | hier spelen en leren kinderen van 2 tot 4 jaar
+de peuteropvang | hier spelen en leren kinderen van 2 tot 4 jaar
+de buitenschoolse opvang | hier zijn kinderen na school als de ouders werken
+de voorschoolse educatie | kleine kinderen leren Nederlands voordat ze naar school gaan
+de gastouder | past thuis op kinderen van anderen
+de oppas | blijft bij uw kinderen als u weg bent
+het diploma | een papier: u bent klaar met uw school
+het certificaat | een papier: u hebt een cursus gedaan
+de universiteit | de hoogste school
+de student | iemand die leert op het mbo, een hogeschool of een universiteit
+het lokaal | de kamer waar u les hebt
+het niveau | hoe goed u iets kunt, bijvoorbeeld A2
+het onderwijs | alles wat met school te maken heeft
+de leerplicht | kinderen van 5 tot 16 jaar moeten naar school
+de kwalificatieplicht | 16 of 17 jaar, zonder havo, vwo of mbo 2: u moet naar school
+de leerplichtambtenaar | kijkt of kinderen echt naar school gaan
+de studiedag | de docenten leren, de kinderen zijn vrij
+de studiefinanciering | geld van DUO voor studenten
+de beurs | geld dat een student krijgt
+het collegegeld | het geld dat u elk jaar betaalt voor hbo of universiteit
+de opvoeding | hoe ouders voor kinderen zorgen en wat zij hun leren
+het gezag | u mag beslissen over uw kind
+de oefening | iets dat u doet om te leren
+de grammatica | de regels van een taal
+de spelling | hoe u een woord goed schrijft
+het dictee | iemand leest, u schrijft wat u hoort
+de taal | hiermee praten mensen, bijvoorbeeld Nederlands of Turks
+het woord | bijvoorbeeld huis, lopen of mooi
+de zin | een rij woorden met een hoofdletter en een punt. Ook: ... hebben in iets: het graag willen
+de letter | a, b, c en verder
+de hoofdletter | een grote letter: A, B, C
+de punt | het teken aan het einde van een zin
+het vraagteken | dit teken: ?
+het werkwoord | een woord voor iets dat u doet, zoals lopen
+de tekst | veel zinnen bij elkaar
+het plaatje | een kleine foto of tekening
+de tekening | iets dat u met een potlood maakt
+de kleur | bijvoorbeeld rood, blauw of groen
+het gat | een open plek waar iets weg is, bijvoorbeeld in uw broek
+de samenhang | de zinnen passen goed bij elkaar
+de beoordelaar | geeft punten voor uw examen
+het thema | waar iets over gaat
+het onderwerp | waar iets over gaat
+het onderdeel | een stuk van iets groters
+het resultaat | wat u hebt als u klaar bent
+de fout | iets dat niet goed is
+de pen | hiermee schrijft u
+de set | dingen die bij elkaar horen
+# ---------- schrijven, praten ----------
+de vraag / het antwoord | iets dat u wilt weten; wat u daarna zegt
+de informatie | wat u moet weten over iets
+de uitnodiging | u vraagt iemand om te komen
+de afspraak | u ziet iemand op een dag en een uur die u samen kiest
+het gesprek | mensen praten met elkaar
+de mening | wat u van iets vindt
+het idee | iets dat u bedenkt
+de reden | waarom iets zo is
+het voorbeeld | een ding dat laat zien wat u bedoelt
+het verschil | wat niet hetzelfde is
+de mogelijkheid | iets dat kan
+de kans | het kan gebeuren
+het probleem | iets dat niet goed gaat
+de klacht | u zegt dat u niet tevreden bent. Ook: bij de dokter: pijn of ziek zijn
+de hulp | iemand doet iets voor u
+het advies | wat iemand zegt dat u het beste kunt doen
+de tip | iets kleins dat u helpt
+de manier | hoe u iets doet
+de soort | dingen die op elkaar lijken
+het ding | iets dat u kunt zien of pakken
+de rest | wat overblijft
+de lijst | woorden of namen onder elkaar
+de kaart | een tekening van een land of een stad. Ook: dit stuurt u bij een verjaardag
+de mededeling | iets dat iedereen moet weten
+het bericht | een korte tekst die u stuurt of krijgt
+de e-mail | een brief via de computer of telefoon
+de brief | een tekst op papier die u met de post stuurt
+het briefje | een klein papier met een korte tekst
+de folder | een dun boekje met informatie
+de advertentie | een kleine tekst in de krant of op internet om iets te verkopen
+de aanhef | de eerste regel van een brief: Beste meneer
+de afsluiting | de laatste regels van een brief: Groetjes, Sara
+de excuses | u zegt sorry
+de voicemail | hier spreekt u iets in als niemand de telefoon opneemt
+het pakje | een doos die met de post komt
+de openingstijden | de uren dat een winkel open is
+de kopie | nog een papier dat precies hetzelfde is
+# ---------- overheid ----------
+de gemeente | de overheid van uw stad of dorp
+het gemeentehuis | hier haalt u een paspoort en meldt u een verhuizing
+de overheid | de mensen die het land, de provincie of de stad besturen
+de instantie | een organisatie van de overheid, zoals DUO of het UWV
+de ambtenaar | iemand die voor de overheid werkt
+het loket | hier helpt iemand u, bijvoorbeeld bij de gemeente
+de belasting | geld dat u aan de overheid betaalt
+de Belastingdienst | hier betaalt u belasting
+de toeslag | geld van de overheid, bijvoorbeeld voor uw huur of uw zorgverzekering
+de uitkering | geld van de overheid als u geen werk hebt of ziek bent
+de bijstand | geld van de gemeente als u geen werk en geen geld hebt
+de kinderbijslag | geld van de overheid voor ouders, vier keer per jaar
+het kindgebonden budget | extra geld voor ouders met weinig inkomen
+de verzekering | u betaalt elke maand, bij schade krijgt u geld
+het risico | er kan iets fout gaan
+de schade | iets is kapot en dat kost geld
+de inboedelverzekering | betaalt als uw spullen thuis kapot of weg zijn
+de aansprakelijkheidsverzekering | betaalt als u iets van een ander kapotmaakt
+de woonhuisverzekering | betaalt als uw eigen huis kapot is
+de opstalverzekering | betaalt als uw eigen huis kapot is
+de WA-verzekering | deze moet u hebben voor uw auto. Betaalt de schade van een ander
+de motorrijtuigenbelasting | belasting voor mensen met een auto
+het formulier | een papier met lege vakken om in te vullen
+het paspoort | een boekje met uw foto, voor reizen naar een ander land
+het identiteitsbewijs | een paspoort of een kaart met uw foto en naam
+de identiteitskaart | een kaart met uw foto en naam, voor in Europa
+de verblijfsvergunning | een kaart: u mag in Nederland wonen
+het rijbewijs | een kaart: u mag autorijden
+het burgerservicenummer | uw eigen nummer bij de overheid
+de identificatieplicht | u moet uw paspoort of kaart kunnen laten zien
+de vergunning | een papier: de gemeente zegt dat het mag
+de toestemming | iemand zegt: het mag
+de machtiging | een bedrijf mag geld van uw rekening halen
+het uittreksel | een papier van de gemeente met uw gegevens
+het bezwaar | u schrijft: ik ben het er niet mee eens
+het hoger beroep | u vraagt een andere rechter om nog een keer te kijken
+de aangifte | u vertelt de politie wat er is gebeurd. Ook: uw papier voor de belasting
+de naturalisatie | u wordt Nederlander
+de inburgering | u leert de taal en hoe Nederland werkt
+de kwijtschelding | u hoeft niet meer te betalen
+de gezinshereniging | uw man, vrouw of kind mag bij u komen wonen
+de vluchteling | moest weg uit een land, want daar is gevaar
+de wijkagent | de politie van uw wijk
+het wijkteam | mensen van de gemeente die u helpen in uw wijk
+de ombudsman | helpt u als de overheid iets fout doet
+de politie | helpt u bij gevaar en pakt dieven
+de brandweer | komt als er brand is
+de boete | geld dat u moet betalen omdat u iets fout deed
+de wet / de regel | wat moet of mag van de overheid; wat moet of mag
+de straf | iets vervelends omdat u iets fout deed
+de misdaad | iets heel ergs dat niet mag, zoals stelen
+de corruptie | iemand krijgt geheim geld om iets te doen dat niet mag
+het slachtoffer | iemand die pijn of schade heeft door een ander
+het wapen | hiermee kunt u iemand pijn doen, bijvoorbeeld een mes
+de advocaat | helpt u bij de rechter
+de officier van justitie | vraagt de rechter om straf voor iemand
+de privacy | anderen hoeven niet alles over u te weten
+het samenlevingscontract | een papier met afspraken als u samen woont
+het geregistreerd partnerschap | bijna hetzelfde als trouwen
+het huwelijk | twee mensen zijn getrouwd
+de bruiloft | het feest als twee mensen trouwen
+de scheiding | twee mensen stoppen met hun huwelijk
+# ---------- Nederland, geschiedenis, omgaan met mensen ----------
+het recht | wat u mag, volgens de wet
+de vrijheid | u mag zelf kiezen wat u doet en zegt
+de waarde | wat u belangrijk vindt. Ook: hoeveel geld iets kost
+de norm | een regel over hoe mensen met elkaar omgaan
+het respect | u bent netjes tegen een ander, ook als die anders denkt
+de discriminatie | iemand slechter behandelen om zijn kleur, land of geloof
+de diversiteit | veel verschillende mensen bij elkaar
+het antisemitisme | haat tegen Joden
+de hoofddoek | een doek om uw hoofd
+het geweld | slaan, schoppen of iemand pijn doen
+de seksuele intimidatie | iemand praat over seks of raakt u aan, en u wilt dat niet
+de eerwraak | iemand doden of pijn doen om de goede naam van de familie. Het is verboden
+het eergerelateerd geweld | geweld om de goede naam van de familie. Het is verboden
+de meisjesbesnijdenis | een deel van het lichaam van een meisje wegsnijden. Het is verboden
+de traditie | iets dat mensen elk jaar op dezelfde manier doen
+de feestdag | een dag waarop veel mensen vrij zijn, zoals Koningsdag
+de vrijmarkt | op Koningsdag verkoopt iedereen spullen op straat
+de herdenking | mensen denken samen aan de doden, zoals op 4 mei
+de ceremonie | een officieel feest, met vaste regels
+de kraamvisite | u gaat kijken naar een nieuwe baby
+het geboortekaartje | een kaart: er is een baby geboren
+het vuurwerk | licht en lawaai in de lucht, met oud en nieuw
+de koning | het hoofd van Nederland, sinds 2013 Willem-Alexander
+het koninkrijk | een land met een koning of koningin
+de grondwet | de belangrijkste wet van Nederland
+de democratie | de mensen kiezen wie het land bestuurt
+de rechtsstaat | iedereen moet zich aan de wet houden, ook de overheid
+de verkiezingen | op die dag stemt u op een partij
+het referendum | alle mensen stemmen over een vraag: ja of nee
+het parlement | de Eerste en de Tweede Kamer
+de regering | de koning en de ministers
+het kabinet | alle ministers en staatssecretarissen
+de coalitie | de partijen die samen regeren
+de oppositie | de partijen die niet meeregeren
+de minister | de baas van een ministerie, bijvoorbeeld van Onderwijs
+de minister-president | de eerste minister van Nederland
+de staatssecretaris | helpt een minister
+de commissaris | de baas van de provincie
+de burgemeester | de baas van de gemeente
+de gemeenteraad | gekozen mensen die beslissen over de gemeente
+de provincie | een deel van Nederland. Er zijn er twaalf
+de partij | een groep mensen met dezelfde ideeën over het land
+de macht | u kunt beslissen over anderen
+het rijk | de overheid van heel Nederland
+het waterschap | zorgt voor dijken en schoon water
+de troonrede | de koning vertelt op Prinsjesdag de plannen van de regering
+het volkslied | het lied van een land, hier het Wilhelmus
+de vlag | een doek met de kleuren van een land, hier rood, wit en blauw
+de dijk | een lange hoge muur van grond die het water tegenhoudt
+de polder | laag land waar eerst water was
+de overstroming | er komt water op het land en in de huizen
+de zeespiegel | hoe hoog het water van de zee staat
+de molen | een hoog gebouw met vier armen die draaien in de wind
+de oorlog | landen vechten met soldaten
+het leger | alle soldaten van een land
+de soldaat | iemand die vecht voor een land
+de bezetting | een vreemd leger is de baas in een land
+het verzet | mensen die tegen de Duitsers vochten, van 1940 tot 1945
+de bevrijding | het einde van de oorlog, op 5 mei 1945
+de geallieerden | de landen die Nederland hielpen in de oorlog
+de kolonie | een land waar een ander land de baas is
+de slavernij | mensen moesten werken zonder loon en waren niet vrij
+de slaaf | iemand die niet vrij was en moest werken zonder loon
+de plantage | een groot stuk land met suiker of koffie, in een kolonie
+de driehoekshandel | schepen gingen met wapens naar Afrika en met slaven naar Amerika
+de verandering | iets wordt anders
+de eigenaar | van hem of haar is het
+# ---------- wat u doet (woorden.txt) ----------
+drinken | water, koffie of thee nemen
+fietsen | op twee wielen rijden en zelf trappen
+invullen | uw naam en andere dingen op een formulier schrijven
+afspreken | samen een dag en een uur kiezen
+nodig hebben | niet zonder iets kunnen
+solliciteren | vragen of u bij een bedrijf mag werken
+ruilen | u geeft iets en krijgt iets anders
+vrij nemen / vrij zijn | vragen om niet te werken; niet hoeven te werken
+repareren | iets dat kapot is, weer goed maken
+lid worden | bij een club gaan horen
+aanmelden / afmelden | zeggen dat u komt; zeggen dat u niet komt
+inleveren | uw werk of een papier geven aan de docent of het loket
+het eens zijn | hetzelfde vinden als een ander
+kopiëren | iets nog een keer maken, precies hetzelfde
+melden | zeggen dat er iets is of dat er iets kapot is
+overstappen | van de ene trein of bus in de andere gaan
+bezorgen | iets thuis brengen
+bespreken | samen over iets praten
+plannen | bedenken wat u wanneer gaat doen
+lekken | er komt water uit iets, en dat hoort niet
+inschrijven | uw naam geven voor een cursus, een school of een gemeente
+overmaken | geld naar een andere rekening sturen
+doorgeven | iets aan een ander vertellen
+opzeggen | zeggen dat u stopt met een contract of abonnement
+omruilen | iets terugbrengen naar de winkel en iets anders krijgen
+houden van | iets heel leuk of iemand heel lief vinden
+inspreken | iets zeggen na de piep van de voicemail
+trakteren | iets lekkers geven omdat u jarig bent
+accepteren | ja zeggen tegen iets
+blokkeren | zorgen dat iets niet meer werkt, bijvoorbeeld uw pinpas
+vermoorden | iemand doodmaken
+declareren | een rekening naar de verzekering sturen en geld terugkrijgen
+inchecken | uw kaart bij de paal houden als u de trein of bus in gaat
+uitchecken | uw kaart bij de paal houden als u uit de trein of bus gaat
+onderduiken | op een geheime plek gaan wonen, omdat er gevaar is
+# ---------- werkwoorden (werkwoorden-a2.tsv) ----------
+aanbieden | vragen of iemand iets wil hebben
+aandoen | kleren of schoenen op uw lichaam doen. Ook: een lamp laten werken
+aankijken | in de ogen van iemand kijken
+aankleden | kleren aandoen
+aankomen | op de plaats zijn waar u naartoe ging. Ook: dikker worden
+aankondigen | vertellen wat er gaat gebeuren
+aannemen | iets pakken dat iemand geeft. Ook: iemand een baan geven
+aanpassen | iets een beetje veranderen, zodat het past
+aansluiten | iets vastmaken zodat het werkt, bijvoorbeeld internet
+aantrekken | kleren of schoenen op uw lichaam doen
+aanvaarden | ja zeggen tegen iets
+aanvragen | vragen om iets officieels, bijvoorbeeld een paspoort
+aanwijzen | met uw vinger laten zien welke
+aanzien | naar iemand kijken. Ook: denken dat iemand een ander is
+aarzelen | nog niet weten wat u wilt doen
+achten | denken dat iets zo is
+achterblijven | niet meegaan met de anderen
+afhangen | het hangt af van het weer: bij zon gaan we, bij regen niet
+afkomen | zorgen dat u iets niet meer hebt
+aflopen | klaar zijn, stoppen
+afnemen | minder worden. Ook: iets van iemand pakken
+afpakken | iets van iemand pakken die dat niet wil
+afsluiten | een deur dichtdoen met een sleutel. Ook: een verzekering of een lening nemen
+afvegen | iets schoonmaken met een doek
+afvragen | iets niet weten en erover denken
+afwachten | niets doen en kijken wat er gebeurt
+antwoorden | iets zeggen na een vraag
+beantwoorden | iets zeggen of schrijven na een vraag
+bedanken | zeggen dat u blij bent met wat iemand deed
+bedenken | een idee krijgen
+bedienen | eten en drinken brengen in een restaurant. Ook: een apparaat laten werken
+bedoelen | willen zeggen
+bedragen | zoveel zijn: de huur is 500 euro
+beginnen | het eerste deel doen
+begrijpen | weten wat iets betekent
+behandelen | een zieke helpen. Ook: over een onderwerp praten
+behouden | iets blijven hebben
+bekendmaken | aan iedereen vertellen
+bekennen | zeggen dat u iets fout hebt gedaan
+bekijken | goed naar iets kijken
+beleven | er zelf bij zijn als er iets gebeurt
+bellen | met iemand praten via de telefoon. Ook: op de knop bij de deur drukken
+beloven | zeggen dat u iets echt gaat doen
+beoordelen | zeggen hoe goed iets is
+bepalen | kiezen hoe het wordt
+beperken | zorgen dat het niet te veel wordt
+bereiken | ergens komen. Ook: iemand aan de telefoon krijgen
+beschermen | zorgen dat er niets ergs gebeurt
+bestaan | er zijn
+besteden | geld of tijd gebruiken
+bestellen | zeggen wat u wilt eten of kopen
+betalen | geld geven voor iets
+betekenen | dit wil een woord zeggen
+betreffen | gaan over
+betrekken | iemand laten meedoen
+bevallen | een baby krijgen. Ook: u vindt het fijn
+bevatten | dit zit in iets: toetjes ... veel suiker
+bevinden | ergens zijn
+bewaren | niet weggooien
+bewegen | niet stil zijn: lopen, dansen of uw arm optillen
+beweren | zeggen dat iets waar is
+bewijzen | laten zien dat iets waar is
+bezitten | hebben, het is van u
+bezoeken | naar iemand of naar een plaats toe gaan
+bidden | praten met God
+bieden | geven. Ook: zeggen hoeveel u wilt betalen
+bijdragen | een deel geven of doen
+binden | vastmaken met een touw
+binnenkomen | een huis of een kamer in gaan
+blijken | later ziet u dat het zo is
+blijven | niet weggaan. Ook: niet veranderen
+bouwen | een huis of iets anders maken, van stenen of hout
+branden | in vuur staan. Ook: een lamp die licht geeft
+breken | in stukken gaan
+brengen | iets of iemand ergens naartoe doen
+buigen | uw hoofd en rug naar beneden doen. Ook: zorgen dat iets niet meer recht is
+constateren | zien dat iets zo is
+controleren | kijken of iets goed is
+dalen | naar beneden gaan, minder worden
+danken | zeggen dat u blij bent met wat iemand deed
+dansen | bewegen op muziek
+deelnemen | meedoen
+delen | een ander ook een stuk geven
+denken | iets in uw hoofd doen, zonder te praten. Ook: iets vinden, maar niet zeker weten
+dienen | gebruikt worden voor iets
+doden | iemand of een dier laten sterven
+doen | met iets bezig zijn: werken, koken, lezen
+doorbrengen | ergens een tijd zijn: de vakantie in Spanje
+doordringen | ergens heel ver in komen
+doorgaan | niet stoppen
+doorlopen | niet stoppen met lopen
+draaien | rondgaan of iets rond laten gaan
+dragen | iets in uw handen hebben en lopen. Ook: kleren aanhebben
+dreigen | zeggen dat u iets ergs gaat doen
+drijven | boven in het water blijven
+dringen | anderen wegduwen om eerst te zijn
+dromen | in uw slaap iets zien of beleven
+drukken | met uw vinger of hand hard tegen iets aan
+duren | zoveel tijd kosten
+durven | niet bang zijn om iets te doen
+dwingen | iemand iets laten doen dat hij niet wil
+eindigen | stoppen, klaar zijn
+eisen | zeggen dat iets moet
+erkennen | zeggen dat iets waar is. Ook: zeggen dat een kind van u is
+eruitzien | zo ziet u iemand of iets: mooi, moe, nieuw
+ervaren | zelf voelen hoe iets is
+eten | brood of ander voedsel in uw mond doen en kauwen
+fluisteren | heel zacht praten
+functioneren | goed werken
+gaan | naar een andere plaats lopen of rijden
+gebeuren | dit is er nu of was er: een ongeluk, een feest
+gebruiken | iets nemen om iets te doen
+gelden | nu de regel zijn: deze prijzen ... tot zondag
+geloven | denken dat iets waar is. Ook: denken dat er een God is
+genieten | iets heel fijn vinden
+geven | zorgen dat een ander het krijgt
+glijden | zonder stappen over iets glads gaan
+glimlachen | blij kijken met uw mond, zonder geluid
+glimmen | licht geven als er licht op valt
+goedkeuren | zeggen dat iets goed is en mag
+goedvinden | zeggen dat iets mag
+gooien | iets door de lucht laten gaan met uw hand
+grijpen | iets heel snel pakken
+groeien | groter worden
+groeten | dag of hallo zeggen
+halen | ergens naartoe gaan en iets meenemen. Ook: een examen goed maken
+handelen | iets doen. Ook: kopen en verkopen
+handhaven | zorgen dat iedereen de regel volgt
+hangen | vastzitten aan de bovenkant, zoals een jas aan een haak
+hebben | het is van u of het is bij u
+heersen | de baas zijn
+helpen | iets doen voor een ander
+herhalen | nog een keer zeggen of doen
+herinneren | nog weten van vroeger. Ook: zeggen dat iemand iets niet moet vergeten
+herkennen | zien wie of wat het is, want u kent het al
+herstellen | beter worden na een ziekte. Ook: weer goed maken
+heten | dit is uw naam
+hoeven | niet ...: het moet niet, het mag wel
+hopen | graag willen dat iets gebeurt
+horen | met uw oren merken
+houden | in uw hand hebben. Ook: niet teruggeven
+huilen | er komt water uit uw ogen, want u hebt verdriet
+huren | betalen om een huis of een auto te gebruiken
+ingaan | beginnen: de regel begint op 1 januari
+inhouden | betekenen. Ook: een deel van het geld niet geven
+innemen | een pil in uw mond doen en doorslikken
+instappen | een bus, een trein of een auto in gaan
+instellen | een apparaat zo zetten dat het goed werkt
+interesseren | u wilt er meer over weten
+invoeren | iets nieuws beginnen, bijvoorbeeld een regel
+inzien | begrijpen hoe het echt is
+kennen | weten wie of wat het is
+kennismaken | iemand voor het eerst zien en uw naam zeggen
+keren | naar de andere kant draaien
+kiezen | zeggen welke u wilt
+kijken | uw ogen gebruiken
+klagen | zeggen dat u iets niet goed vindt
+klimmen | met handen en voeten naar boven gaan
+klinken | zo hoort u het: mooi, hard, raar
+kloppen | met uw hand tegen de deur tikken. Ook: goed zijn, waar zijn
+koken | eten warm maken in een pan
+komen | naar deze plaats toe gaan
+kopen | iets krijgen voor geld
+kosten | zoveel geld moet u betalen
+krijgen | iemand geeft het aan u
+kruipen | op handen en knieën gaan, zoals een baby
+kunnen | weten hoe het moet. Ook: het is mogelijk
+lachen | blij zijn en geluid maken: haha
+laten | zeggen dat het mag. Ook: een ander doet het: uw haar ... knippen
+leggen | iets plat op een plek doen
+leiden | de baas zijn van een groep
+lenen | iets gebruiken en later teruggeven. Ook: iets geven en later terugkrijgen
+leren | zorgen dat u iets weet of kunt
+letten | goed kijken of goed luisteren
+leven | niet dood zijn
+lezen | kijken naar letters en weten wat er staat
+liegen | iets zeggen dat niet waar is
+liggen | plat op een bed of op de grond zijn
+lijden | veel pijn of verdriet hebben
+lijken | bijna hetzelfde zijn als. Ook: u denkt dat het zo is
+logeren | slapen in het huis van een ander
+lopen | met uw voeten gaan
+luiden | zo staat of klinkt het: de vraag, het antwoord
+luisteren | uw oren goed gebruiken
+lukken | het gaat goed, zoals u wilde
+maken | zorgen dat iets er komt: een taart, een tafel
+mededelen | aan iemand zeggen
+meebrengen | iets bij u hebben als u komt
+meedelen | aan iemand zeggen
+meedoen | samen met anderen iets doen
+meegaan | samen met iemand ergens naartoe gaan
+meemaken | er zelf bij zijn als er iets gebeurt
+meenemen | iets bij u houden als u weggaat
+meevallen | beter zijn dan u dacht
+menen | iets echt vinden, geen grap maken
+mengen | twee dingen door elkaar doen
+merken | zien, horen of voelen dat iets zo is
+missen | verdrietig zijn omdat iemand er niet is. Ook: te laat zijn voor de bus
+moeten | het is een regel, u kunt niet kiezen
+mogen | iemand zegt dat het goed is
+nadenken | iets rustig in uw hoofd bekijken
+naderen | dichterbij komen
+neerleggen | iets op een tafel of op de grond doen
+neerzetten | iets op een tafel of op de grond doen, rechtop
+nemen | pakken
+noemen | een naam geven. Ook: een naam of een woord zeggen
+oefenen | iets vaak doen om het beter te kunnen
+omdraaien | naar de andere kant draaien
+omkeren | teruggaan. Ook: de onderkant boven doen
+onderhandelen | samen praten over een prijs of over regels
+onderscheiden | het verschil zien
+onderzoeken | goed kijken hoe het zit
+ontbreken | er niet zijn, terwijl het er wel moet zijn
+ontdekken | iets vinden dat u nog niet kende
+onthouden | niet vergeten
+ontmoeten | iemand zien en met hem praten
+ontstaan | beginnen te zijn
+ontvangen | krijgen
+ontwikkelen | iets nieuws maken. Ook: steeds beter worden
+opbellen | met iemand praten via de telefoon
+opbouwen | stap voor stap maken
+opbrengen | zoveel geld krijgt u ervoor als u het verkoopt
+opendoen | zorgen dat iets niet meer dicht is
+openen | zorgen dat iets niet meer dicht is
+opeten | alles eten, er blijft niets over
+opgaan | naar boven gaan, zoals de zon
+opgeven | stoppen omdat het te moeilijk is. Ook: uw naam geven voor een cursus
+ophalen | ergens naartoe gaan en iemand of iets meenemen
+opheffen | laten stoppen: een club, een regel
+ophouden | stoppen
+opkijken | naar boven kijken
+opkomen | naar boven komen, zoals de zon in de ochtend
+opleveren | dit krijgt u ervoor: geld, werk, plezier
+oplopen | meer worden: de prijs, de kosten
+oplossen | zorgen dat het probleem weg is
+opmerken | zien of horen. Ook: iets zeggen
+opnemen | de telefoon pakken als hij gaat. Ook: geld van uw rekening halen. Ook: geluid of beeld bewaren
+oppassen | bij kinderen blijven als de ouders weg zijn. Ook: goed kijken voor gevaar
+oprichten | een club of een bedrijf beginnen
+opschieten | iets sneller doen, want u hebt weinig tijd
+opstaan | uit bed komen. Ook: van een stoel komen
+opstellen | een tekst maken, bijvoorbeeld een brief
+optillen | iets van de grond nemen
+optreden | zingen of dansen voor mensen. Ook: iets doen tegen een probleem
+optrekken | sneller gaan rijden. Ook: naar boven trekken
+opvallen | iedereen ziet het meteen
+opzetten | op uw hoofd of neus doen: een hoed, een bril. Ook: beginnen
+opzoeken | in een boek of op internet kijken. Ook: naar iemand toe gaan
+organiseren | zorgen dat een feest of iets anders er komt
+overblijven | nog over zijn. Ook: tussen de middag op school eten
+overgaan | weggaan: de pijn. Ook: naar een hogere klas gaan
+overlijden | doodgaan
+oversteken | naar de andere kant van de straat gaan
+overtuigen | zorgen dat iemand hetzelfde denkt als u
+overwegen | nadenken of u iets gaat doen
+pakken | met uw hand nemen
+parkeren | uw auto ergens laten staan
+passen | niet te groot en niet te klein zijn. Ook: kleren proberen
+peinzen | lang en stil nadenken
+plaatsen | ergens zetten
+plaatsvinden | gebeuren, op een dag en een plek
+plegen | iets doen dat niet mag, zoals een misdaad
+praten | woorden zeggen
+proberen | iets doen en kijken of het gaat
+proeven | een klein beetje eten om te weten hoe het is
+protesteren | laten zien dat u ertegen bent
+publiceren | in een krant, een boek of op internet zetten
+raken | tegen iets aan komen
+reageren | iets doen of zeggen omdat er iets gebeurt
+realiseren | opeens weten dat iets zo is. Ook: zorgen dat het er komt
+redden | iemand uit het gevaar halen
+regelen | zorgen dat iets goed komt
+regenen | er valt water uit de lucht
+reiken | tot aan iets komen
+reizen | naar een andere stad of een ander land gaan
+rekenen | werken met getallen
+rennen | heel snel lopen
+reserveren | bellen of mailen, zodat er een tafel of kamer voor u is
+richten | naar een kant wijzen
+rijden | met de auto, de bus of de fiets gaan
+roepen | iets heel hard zeggen
+roken | een sigaret gebruiken
+rusten | even niets doen, want u bent moe
+scheiden | stoppen met een huwelijk. Ook: uit elkaar halen
+schelen | verschil maken: het maakt mij niet uit
+schenken | koffie of thee in een kopje doen. Ook: iets geven
+scheppen | iets pakken met een lepel. Ook: iets nieuws maken
+scheuren | papier of stof kapottrekken
+schieten | een wapen gebruiken, zoals een pistool. Ook: een bal hard naar het doel trappen
+schijnen | licht geven, zoals de zon. Ook: mensen zeggen dat het zo is
+schilderen | verf op een muur of op papier doen
+schoonmaken | vuil weghalen
+schreeuwen | heel hard roepen
+schrijven | letters op papier zetten
+schrikken | opeens even bang zijn
+schudden | snel heen en weer bewegen
+schuiven | iets over de grond duwen
+slagen | een examen goed maken
+slapen | in bed liggen met uw ogen dicht
+slopen | een gebouw kapotmaken en weghalen
+sluiten | dichtdoen
+smaken | zo proeft u het: lekker, zoet, vies
+snappen | weten wat iets betekent
+snijden | in stukken doen met een mes
+spelen | iets leuks doen, zoals kinderen met een bal
+spijten | sorry: ik wilde het niet
+spreken | praten, ook in een taal: Nederlands
+springen | met uw voeten van de grond gaan
+staan | op uw voeten zijn, niet zitten
+stappen | een voet voor de andere zetten. Ook: uitgaan in de avond
+staren | lang naar een plek kijken
+steken | met iets scherps in iets gaan, zoals een naald. Ook: ergens in doen
+stelen | iets pakken dat niet van u is
+stellen | een vraag doen: u vraagt iets
+stemmen | kiezen op een partij
+sterven | doodgaan
+steunen | iemand helpen. Ook: ertegenaan staan
+stijgen | naar boven gaan, meer worden
+stoppen | niet verder gaan
+streven | hard werken voor iets dat u wilt
+strijken | kleren glad maken met een heet apparaat
+studeren | leren op een hogeschool of universiteit
+sturen | met de post of per e-mail laten gaan. Ook: het stuur van een auto draaien
+tanken | benzine in uw auto doen
+tegenvallen | slechter zijn dan u dacht
+tekenen | met een potlood iets maken. Ook: uw naam onder een papier zetten
+telefoneren | met iemand praten via de telefoon
+tellen | 1, 2, 3 zeggen en kijken hoeveel het zijn
+terugkeren | weer naar dezelfde plaats gaan
+terugkomen | weer naar deze plaats komen
+thuiskomen | in uw eigen huis komen
+tikken | zacht en kort met uw vinger tegen iets komen
+toegeven | zeggen: ja, het is waar
+toelaten | zeggen dat het mag. Ook: iemand binnen laten
+toepassen | gebruiken wat u weet
+toevoegen | erbij doen
+tonen | laten zien
+treden | een stap zetten
+treffen | raken. Ook: iemand zien
+trekken | iets naar u toe halen
+trouwen | man en vrouw worden, of man en man, of vrouw en vrouw
+typen | letters maken op een computer of telefoon
+uitbreiden | groter maken
+uitdelen | iedereen iets geven
+uitdrukken | in woorden zeggen
+uitgaan | in de avond naar een café of een feest gaan
+uitgeven | geld gebruiken om iets te kopen
+uitkijken | goed kijken voor gevaar. Ook: blij zijn met iets dat nog komt
+uitkleden | kleren uitdoen
+uitkomen | goed passen: morgen kan ik wel
+uitleggen | vertellen hoe iets is of werkt
+uitmaken | het maakt niet uit: alles is goed. Ook: stoppen met uw vriend
+uitnodigen | vragen of iemand komt
+uitoefenen | een beroep doen
+uitspreken | een woord goed zeggen
+uitstappen | uit een bus, een trein of een auto gaan
+uitsteken | verder naar buiten komen dan de rest
+uittrekken | kleren of schoenen van uw lichaam doen
+uitvoeren | doen wat is afgesproken
+uitzien | verlangen naar iets dat nog komt
+uitzoeken | kiezen wat u wilt. Ook: kijken hoe iets zit
+vallen | opeens op de grond komen
+vangen | iets pakken dat door de lucht gaat of dat wegloopt
+varen | met een boot gaan
+vechten | elkaar slaan
+veranderen | anders worden of anders maken
+verbazen | u had het niet gedacht
+verbergen | iets op een geheime plek doen
+verbieden | zeggen dat iets niet mag
+verbinden | twee dingen aan elkaar maken
+verdelen | in stukken doen en aan iedereen geven
+verdienen | geld krijgen voor uw werk
+verdwijnen | weggaan, u ziet het niet meer
+verenigen | samen een groep worden
+vergelijken | kijken wat het verschil is
+vergeten | niet meer weten, er niet aan denken
+vergissen | iets fout doen of denken, niet expres
+verheugen | blij zijn met iets dat nog komt
+verhogen | hoger maken, meer maken
+verhuizen | in een ander huis gaan wonen
+verhuren | iemand voor geld uw huis of auto laten gebruiken
+verkeren | ergens zijn: in gevaar
+verklaren | zeggen waarom iets zo is. Ook: officieel zeggen
+verkopen | iets geven en er geld voor krijgen
+verkrijgen | zorgen dat u iets hebt
+verlangen | heel graag willen
+verlaten | weggaan van een plaats of een mens
+verlenen | geven, bijvoorbeeld hulp of een vergunning
+verliezen | niet meer hebben. Ook: niet winnen
+vermelden | schrijven of zeggen: uw naam
+vermoeden | denken dat iets zo is, maar het niet zeker weten
+vernemen | horen of lezen
+veroorzaken | hierdoor gebeurt het
+verplegen | zorgen voor zieke mensen
+verplichten | zeggen dat iemand het moet doen
+verrichten | doen
+verschijnen | ergens komen, zodat mensen u zien
+verschillen | niet hetzelfde zijn
+verstaan | horen wat iemand zegt en het begrijpen
+versterken | sterker maken
+vertalen | een tekst in een andere taal zeggen of schrijven
+vertellen | met woorden laten weten wat er is gebeurd
+vertonen | laten zien
+vertrekken | weggaan: de trein, de bus of u
+vertrouwen | denken dat iemand eerlijk is
+vervangen | iets nieuws nemen voor iets dat oud of kapot is
+vervelen | niet weten wat u moet doen, niets is leuk
+vervolgen | verder gaan. Ook: voor de rechter brengen
+vervullen | zorgen dat het er komt: een wens
+verwachten | denken dat iets gaat gebeuren
+verwijderen | weghalen
+verwonderen | u had het niet gedacht
+verzamelen | bij elkaar brengen
+verzekeren | elke maand betalen, zodat u bij schade geld krijgt
+verzetten | een afspraak op een andere dag doen
+verzorgen | een kind, een zieke of een dier geven wat nodig is
+vestigen | ergens gaan wonen of een bedrijf beginnen
+vieren | een feest hebben omdat er iets moois is
+vinden | zien waar het is. Ook: zo denkt u erover: mooi, leuk
+vliegen | door de lucht gaan, zoals een vogel of een vliegtuig
+vluchten | snel weggaan omdat er gevaar is
+voelen | met uw huid of in uw hart merken
+voeren | een dier of een baby eten geven. Ook: een gesprek hebben
+voetballen | met een bal spelen, elf tegen elf
+voldoen | alles hebben wat moet
+volgen | achter iemand aan gaan. Ook: een cursus doen
+voorbereiden | van tevoren alles klaarmaken
+voorkomen | zorgen dat iets niet gebeurt. Ook: gebeuren
+voorstellen | uw naam zeggen als u iemand voor het eerst ziet. Ook: een idee geven
+voorzien | zorgen dat iemand iets krijgt
+vormen | samen iets zijn of maken
+vragen | iets willen weten en dat zeggen
+vrezen | bang zijn dat iets gebeurt
+vullen | vol maken
+waaien | er is wind
+waarschuwen | zeggen dat er gevaar is
+wachten | blijven tot er iets komt of begint
+wagen | iets doen dat gevaarlijk is
+weggaan | niet blijven
+wandelen | voor uw plezier buiten lopen
+wassen | schoonmaken met water en zeep
+weigeren | nee zeggen, iets niet willen doen
+wekken | zorgen dat iemand niet meer slaapt
+wennen | iets nieuws wordt langzaam gewoon
+wensen | iets goeds voor iemand willen
+werken | iets doen voor geld. Ook: het doet het, het is niet kapot
+werpen | gooien
+weten | het in uw hoofd hebben: ik ken het antwoord
+wijzen | met uw vinger laten zien waar
+willen | graag hebben of graag doen
+winnen | de beste zijn in een spel
+wonen | hier is uw huis
+worden | beginnen te zijn: oud, ziek, dokter
+zakken | een examen niet goed maken. Ook: naar beneden gaan
+zeggen | woorden uit uw mond laten komen
+zenden | sturen
+zetten | iets ergens doen, rechtop
+zien | met uw ogen merken
+zijn | ik ben, jij bent, hij is: ik ben ziek, hij is thuis
+zingen | muziek maken met uw stem
+zitten | op een stoel of een bank zijn
+zoeken | kijken waar iets is
+zorgen | doen wat nodig is voor iemand of iets
+zuchten | hard uitademen, omdat u moe of verdrietig bent
+zullen | dit gaat gebeuren. Ook: een idee: ... we gaan?
+zwemmen | in het water vooruitgaan met armen en benen
+zwijgen | niets zeggen
+# ---------- een woord uit een regel met een heel rijtje: zijn eigen uitleg ----------
+maandag | de eerste dag van de week
+dinsdag | de tweede dag van de week
+woensdag | de derde dag van de week, in het midden
+donderdag | de vierde dag van de week
+vrijdag | de vijfde dag van de week, daarna is het weekend
+zaterdag | de eerste dag van het weekend
+zondag | de laatste dag van de week, veel mensen zijn vrij
+de lente | na de winter, er komen bloemen
+de zomer | het warme deel van het jaar: juni, juli, augustus
+de herfst | na de zomer, de blaadjes vallen van de bomen
+de winter | het koude deel van het jaar: december, januari, februari
+het hoofd | het deel boven uw nek, met uw ogen, neus en mond
+de buik | hier zit uw eten, onder uw borst
+de rug | de achterkant van uw lichaam
+de keel | hierdoor gaat uw eten naar beneden

@@ -30,7 +30,7 @@
   {
    "nl": "de sociale huurwoning",
    "en": "social housing (low rent)",
-   "beeld": "🏘️",
+   "beeld": "",
    "zin": "Een {sociale huurwoning} is voor mensen die niet veel verdienen.",
    "thema": "wonen",
    "vormen": [
@@ -48,21 +48,21 @@
   {
    "nl": "de vrije sector",
    "en": "private (non-social) rental market",
-   "beeld": "🏢",
+   "beeld": "",
    "zin": "In de {vrije sector} betaalt u vaak meer huur.",
    "thema": "wonen"
   },
   {
    "nl": "de servicekosten",
    "en": "service charges",
-   "beeld": "🧹",
+   "beeld": "",
    "zin": "De {servicekosten} zijn voor het schoonmaken van de trap en de lift.",
    "thema": "wonen"
   },
   {
    "nl": "de opzegtermijn",
    "en": "notice period",
-   "beeld": "📆",
+   "beeld": "",
    "zin": "De {opzegtermijn} van een huurwoning is meestal één maand.",
    "thema": "wonen"
   },
@@ -76,14 +76,14 @@
   {
    "nl": "de makelaar",
    "en": "estate agent",
-   "beeld": "🤵🏠",
+   "beeld": "🧑‍💼🏠",
    "zin": "Een {makelaar} helpt u bij het kopen of verkopen van een huis.",
    "thema": "wonen"
   },
   {
    "nl": "de notaris",
    "en": "notary",
-   "beeld": "🖋️",
+   "beeld": "",
    "zin": "Bij de {notaris} tekent u de papieren van uw nieuwe huis.",
    "thema": "wonen"
   },
@@ -97,7 +97,7 @@
   {
    "nl": "de aansprakelijkheidsverzekering",
    "en": "liability insurance",
-   "beeld": "🤝🛡️",
+   "beeld": "🪟💥🛡️",
    "zin": "Maakt u iets kapot van een ander? Dan betaalt de {aansprakelijkheidsverzekering}.",
    "thema": "wonen"
   },
@@ -118,7 +118,7 @@
   {
    "nl": "de storing",
    "en": "outage / breakdown",
-   "beeld": "⚠️🔌",
+   "beeld": "🔌❌",
    "zin": "Bij een {storing} is er in de hele straat geen energie.",
    "thema": "wonen",
    "vormen": [
@@ -128,21 +128,21 @@
   {
    "nl": "het statiegeld",
    "en": "deposit (on bottles and cans)",
-   "beeld": "♻️🪙",
+   "beeld": "🧴🪙",
    "zin": "Brengt u een fles terug naar de supermarkt? Dan krijgt u {statiegeld}.",
    "thema": "wonen"
   },
   {
    "nl": "het gft-afval",
    "en": "organic waste (vegetable, fruit, garden)",
-   "beeld": "🥕🍂",
+   "beeld": "🥕🍂🗑️",
    "zin": "Groente, fruit en afval uit de tuin zijn {gft-afval}.",
    "thema": "wonen"
   },
   {
    "nl": "de rente",
    "en": "interest",
-   "beeld": "％",
+   "beeld": "🏦％",
    "zin": "Voor een hypotheek betaalt u elke maand {rente} aan de bank.",
    "thema": "wonen",
    "meer": true
@@ -150,7 +150,7 @@
   {
    "nl": "de kwijtschelding",
    "en": "remission (you do not have to pay)",
-   "beeld": "🚫💶",
+   "beeld": "",
    "zin": "Wie heel weinig verdient, kan {kwijtschelding} van de belasting vragen.",
    "thema": "wonen",
    "meer": true
@@ -166,7 +166,7 @@
   {
    "nl": "variabel",
    "en": "variable (the price can change)",
-   "beeld": "📈",
+   "beeld": "",
    "zin": "Bij een {variabel} contract kan de prijs veranderen.",
    "thema": "wonen",
    "meer": true
@@ -196,7 +196,7 @@
   {
    "nl": "het onderhoud",
    "en": "maintenance",
-   "beeld": "🛠️",
+   "beeld": "",
    "zin": "Het grote {onderhoud} van een huurwoning is voor de verhuurder.",
    "thema": "wonen",
    "meer": true
@@ -204,7 +204,7 @@
   {
    "nl": "het bod",
    "en": "offer (the price you want to pay for a house)",
-   "beeld": "🏡💬",
+   "beeld": "🏡💶🙋",
    "zin": "Zij doen een {bod} op het huis.",
    "thema": "wonen",
    "meer": true
@@ -212,7 +212,7 @@
   {
    "nl": "het riool",
    "en": "sewer",
-   "beeld": "🚰⬇️",
+   "beeld": "",
    "zin": "Het water uit de keuken en de badkamer gaat naar het {riool}.",
    "thema": "wonen",
    "meer": true
@@ -266,7 +266,7 @@
   {
    "nl": "de jaarafrekening",
    "en": "annual bill (pay extra or get money back)",
-   "beeld": "🧾",
+   "beeld": "",
    "zin": "Met de {jaarafrekening} krijgt Sara geld terug.",
    "thema": "wonen",
    "meer": true

@@ -15,14 +15,14 @@
   {
    "nl": "de assistente",
    "en": "(doctor's) assistant",
-   "beeld": "👩‍⚕️",
+   "beeld": "👩‍⚕️📞",
    "zin": "De assistente maakt een afspraak.",
    "thema": "gezondheid"
   },
   {
    "nl": "de praktijk",
    "en": "(doctor's) practice",
-   "beeld": "🏥",
+   "beeld": "🩺🏠",
    "zin": "De praktijk is open tot vijf uur.",
    "thema": "gezondheid"
   },
@@ -36,21 +36,21 @@
   {
    "nl": "het spreekuur",
    "en": "consultation hour",
-   "beeld": "🕘",
+   "beeld": "🩺🕘",
    "zin": "Het spreekuur is in de ochtend.",
    "thema": "gezondheid"
   },
   {
    "nl": "de balie",
    "en": "desk / counter",
-   "beeld": "🛎️",
+   "beeld": "🛎️🧑‍💼",
    "zin": "U vraagt het aan de balie.",
    "thema": "algemeen"
   },
   {
    "nl": "melden",
    "en": "to report",
-   "beeld": "📣",
+   "beeld": "",
    "zin": "U meldt zich bij de balie.",
    "thema": "lezen",
    "vormen": [
@@ -63,7 +63,7 @@
   {
    "nl": "zich",
    "en": "himself / herself / yourself",
-   "beeld": "🙋",
+   "beeld": "",
    "zin": "Hij meldt zich bij de assistente.",
    "thema": "persoon"
   }

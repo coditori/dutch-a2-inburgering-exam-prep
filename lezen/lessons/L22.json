@@ -8,21 +8,21 @@
   {
    "nl": "de advertentie",
    "en": "advertisement",
-   "beeld": "📰",
+   "beeld": "",
    "zin": "Ik lees een advertentie voor een fiets.",
    "thema": "lezen"
   },
   {
    "nl": "de bank",
    "en": "sofa / bank",
-   "beeld": "🛋️🏦",
+   "beeld": "🏦",
    "zin": "Wij zitten op de bank.",
    "thema": "wonen"
   },
   {
    "nl": "de kast",
    "en": "cupboard / wardrobe",
-   "beeld": "🗄️",
+   "beeld": "🗄️👕",
    "zin": "Mijn kleren liggen in de kast.",
    "thema": "wonen"
   },
@@ -36,14 +36,14 @@
   {
    "nl": "ophalen",
    "en": "to pick up / collect",
-   "beeld": "🚚",
+   "beeld": "",
    "zin": "Ik kom de fiets morgen ophalen.",
    "thema": "algemeen"
   },
   {
    "nl": "bezorgen",
    "en": "to deliver",
-   "beeld": "📦🏠",
+   "beeld": "🚚📦🏠",
    "zin": "De winkel bezorgt de bank thuis.",
    "thema": "winkelen",
    "vormen": [
@@ -56,14 +56,14 @@
   {
    "nl": "verkopen",
    "en": "to sell",
-   "beeld": "🏷️💶",
+   "beeld": "👕➡️💶",
    "zin": "Ik verkoop mijn oude auto.",
    "thema": "winkelen"
   },
   {
    "nl": "per",
    "en": "per",
-   "beeld": "➗",
+   "beeld": "",
    "zin": "De huur is 500 euro per maand.",
    "thema": "hoeveel"
   }

@@ -8,28 +8,28 @@
   {
    "nl": "het bedrag",
    "en": "amount (of money)",
-   "beeld": "💶",
+   "beeld": "",
    "zin": "Het bedrag is vijftig euro.",
    "thema": "instanties"
   },
   {
    "nl": "de betaling",
    "en": "payment",
-   "beeld": "💳",
+   "beeld": "💳✅",
    "zin": "Wij hebben uw betaling ontvangen.",
    "thema": "instanties"
   },
   {
    "nl": "de termijn",
    "en": "instalment / term",
-   "beeld": "⏳",
+   "beeld": "",
    "zin": "U kunt betalen in drie termijnen.",
    "thema": "instanties"
   },
   {
    "nl": "overmaken",
    "en": "to transfer (money)",
-   "beeld": "🏦",
+   "beeld": "💶➡️🏦",
    "zin": "Ik maak het geld vandaag over.",
    "thema": "instanties",
    "vormen": [
@@ -43,28 +43,28 @@
   {
    "nl": "automatisch",
    "en": "automatic(ally)",
-   "beeld": "🔁",
+   "beeld": "",
    "zin": "De huur wordt automatisch betaald.",
    "thema": "instanties"
   },
   {
    "nl": "de herinnering",
    "en": "reminder",
-   "beeld": "🔔",
+   "beeld": "",
    "zin": "Ik krijg een herinnering voor de rekening.",
    "thema": "instanties"
   },
   {
    "nl": "het inkomen",
    "en": "income",
-   "beeld": "💰",
+   "beeld": "",
    "zin": "Ik heb een klein inkomen.",
    "thema": "instanties"
   },
   {
    "nl": "doorgeven",
    "en": "to pass on / report",
-   "beeld": "📨",
+   "beeld": "",
    "zin": "Geef uw nieuwe adres door aan de gemeente.",
    "thema": "instanties",
    "vormen": [

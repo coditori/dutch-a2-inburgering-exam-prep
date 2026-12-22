@@ -9,7 +9,7 @@
   {
    "nl": "hard",
    "en": "loud / hard",
-   "beeld": "🔊",
+   "beeld": "",
    "zin": "De muziek is te hard.",
    "thema": "eigenschap",
    "vormen": [
@@ -19,7 +19,7 @@
   {
    "nl": "het programma",
    "en": "programme",
-   "beeld": "🎞️",
+   "beeld": "📺📋",
    "zin": "Dit is een leuk programma.",
    "thema": "vrije tijd",
    "vormen": [
@@ -29,7 +29,7 @@
   {
    "nl": "de plaats",
    "en": "place / town",
-   "beeld": "📍",
+   "beeld": "",
    "zin": "Utrecht is een mooie plaats.",
    "thema": "plaats"
   }

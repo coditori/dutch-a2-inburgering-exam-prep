@@ -22,7 +22,7 @@
   {
    "nl": "de cursist",
    "en": "course participant",
-   "beeld": "🙋",
+   "beeld": "🙋📖",
    "zin": "De cursisten leren Nederlands.",
    "thema": "onderwijs"
   },
@@ -36,14 +36,14 @@
   {
    "nl": "de taal",
    "en": "language",
-   "beeld": "🔤",
+   "beeld": "🗣️🌍",
    "zin": "Nederlands is een moeilijke taal.",
    "thema": "onderwijs"
   },
   {
    "nl": "Nederlands",
    "en": "Dutch",
-   "beeld": "🇳🇱",
+   "beeld": "🇳🇱🗣️",
    "zin": "Ik spreek een beetje Nederlands.",
    "thema": "onderwijs",
    "vormen": [
@@ -53,14 +53,14 @@
   {
    "nl": "door",
    "en": "through / (gaat door = takes place)",
-   "beeld": "⏩",
+   "beeld": "",
    "zin": "De les gaat vandaag niet door.",
    "thema": "voorzetsel"
   },
   {
    "nl": "de toets",
    "en": "test",
-   "beeld": "📝",
+   "beeld": "📝⏱️",
    "zin": "Morgen heb ik een toets.",
    "thema": "onderwijs"
   }

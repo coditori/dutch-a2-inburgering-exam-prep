@@ -8,7 +8,7 @@
   {
    "nl": "de afspraak",
    "en": "appointment",
-   "beeld": "🗓️",
+   "beeld": "📆⏰",
    "zin": "Ik heb een afspraak.",
    "thema": "tijd"
   },
@@ -36,7 +36,7 @@
   {
    "nl": "het centrum",
    "en": "centre",
-   "beeld": "📍",
+   "beeld": "",
    "zin": "De winkels zijn in het centrum.",
    "thema": "plaats"
   },
@@ -57,7 +57,7 @@
   {
    "nl": "aan",
    "en": "to / on / at",
-   "beeld": "👉",
+   "beeld": "",
    "zin": "Ik geef het boek aan Tom.",
    "thema": "voorzetsel"
   }
