@@ -7,7 +7,7 @@
   "Sara",
   "Jan",
   "Tom",
-  "Karim",
+  "Marco",
   "Lisa",
   "Lena",
   "Peter",
@@ -77,7 +77,7 @@
    "regels": [
     {
      "s": "C",
-     "t": "Hallo Tom, ik ben Karim. Ik laat je zien waar alles is."
+     "t": "Hallo Tom, ik ben Marco. Ik laat je zien waar alles is."
     },
     {
      "s": "A",
@@ -109,7 +109,7 @@
      "v": "Van wie krijgt Tom een sleutel?",
      "o": [
       "van Lisa",
-      "van Karim",
+      "van Marco",
       "van de baas"
      ]
     },

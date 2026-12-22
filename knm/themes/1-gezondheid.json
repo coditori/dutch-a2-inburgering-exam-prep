@@ -5,15 +5,15 @@
  "titel_en": "Health",
  "max_nieuw": 30,
  "namen": [
-  "Yara",
+  "Laura",
   "Tim",
   "Mira",
-  "Omar",
+  "Oscar",
   "Lena",
-  "Noor",
-  "Karim",
+  "Nina",
+  "Marco",
   "Sam",
-  "Fatima",
+  "Clara",
   "GGD",
   "Wmo",
   "soa-test",
@@ -22,7 +22,7 @@
   "Mila",
   "Duitsland",
   "Rosa",
-  "Jamal",
+  "Simon",
   "Petra",
   "Donorregister",
   "DigiD",
@@ -349,7 +349,7 @@
  ],
  "situaties": [
   {
-   "sit": "Yara heeft al vier dagen pijn in haar buik.",
+   "sit": "Laura heeft al vier dagen pijn in haar buik.",
    "v": "Wat moet zij eerst doen?",
    "o": [
     "De huisarts bellen voor een afspraak.",
@@ -382,7 +382,7 @@
    "beeld": "🌙"
   },
   {
-   "sit": "Omar komt uit Duitsland. Daar had hij een zorgverzekering. Nu woont en werkt hij in Nederland.",
+   "sit": "Oscar komt uit Duitsland. Daar had hij een zorgverzekering. Nu woont en werkt hij in Nederland.",
    "v": "Welke zorgverzekering neemt hij?",
    "o": [
     "Een Nederlandse basisverzekering.",
@@ -404,7 +404,7 @@
    "beeld": "💊"
   },
   {
-   "sit": "Noor heeft een baby van twee maanden.",
+   "sit": "Nina heeft een baby van twee maanden.",
    "v": "Wie controleert of de baby goed groeit?",
    "o": [
     "Het consultatiebureau.",
@@ -426,7 +426,7 @@
    "beeld": "🦷"
   },
   {
-   "sit": "Fatima spreekt nog weinig Nederlands. Zij belt de huisarts voor een afspraak.",
+   "sit": "Clara spreekt nog weinig Nederlands. Zij belt de huisarts voor een afspraak.",
    "v": "Wat vraagt zij?",
    "o": [
     "Of de huisarts een tolk kan regelen.",
@@ -654,7 +654,7 @@
     "beeld": "📞"
    },
    {
-    "sit": "De vader van Karim is oud. Karim doet elke week boodschappen voor zijn vader en maakt het huis schoon.",
+    "sit": "De vader van Marco is oud. Marco doet elke week boodschappen voor zijn vader en maakt het huis schoon.",
     "v": "Hoe heet deze hulp?",
     "o": [
      "Mantelzorg.",
@@ -665,7 +665,7 @@
     "beeld": "🤲"
    },
    {
-    "sit": "Jamal heeft een laag inkomen. Hij vindt de premie van zijn zorgverzekering hoog.",
+    "sit": "Simon heeft een laag inkomen. Hij vindt de premie van zijn zorgverzekering hoog.",
     "v": "Wat kan hij aanvragen?",
     "o": [
      "Zorgtoeslag.",

@@ -15,17 +15,17 @@
   "Mila",
   "Wit",
   "Bos",
-  "Omar",
+  "Oscar",
   "Lisa",
   "Maria",
   "Anna",
   "Tom",
-  "Karim",
+  "Marco",
   "Turkije",
   "Thuis",
   "Jansen",
   "Lindelaan",
-  "Yilmaz"
+  "Silva"
  ],
  "items": [
   {
@@ -59,7 +59,7 @@
   {
    "soort": "email",
    "kop": "Een cadeau voor Lisa",
-   "situatie": "Uw collega Lisa heeft volgende week haar verjaardag. U wilt samen met de collega's een cadeau kopen. U schrijft een e-mail aan uw collega Omar.",
+   "situatie": "Uw collega Lisa heeft volgende week haar verjaardag. U wilt samen met de collega's een cadeau kopen. U schrijft een e-mail aan uw collega Oscar.",
    "punten": [
     {
      "p": "Schrijf dat u een cadeau wilt kopen voor Lisa.",
@@ -69,7 +69,7 @@
      ]
     },
     {
-     "p": "Vraag of Omar mee wil doen.",
+     "p": "Vraag of Oscar mee wil doen.",
      "model": "Doe jij ook mee?",
      "val": [
       "\\bmee\\b|meedoen|mee doen|\\book\\b|doe (?:je|jij)\\b|doen jullie"
@@ -84,9 +84,9 @@
     }
    ],
    "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
-   "aanhef": "Hallo Omar,",
+   "aanhef": "Hallo Oscar,",
    "afsluiting": "Groetjes,",
-   "aan": "Omar",
+   "aan": "Oscar",
    "onderwerp": "Een cadeau voor Lisa"
   },
   {

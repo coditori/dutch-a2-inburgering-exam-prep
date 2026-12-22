@@ -4,18 +4,18 @@
  "titel": "De gemeente en de woning",
  "titel_en": "The municipality and housing",
  "namen": [
-  "Karim",
+  "Marco",
   "Lindelaan",
   "Utrecht",
   "Emma",
   "Parkstraat",
-  "Yusuf",
-  "Yilmaz"
+  "Viktor",
+  "Silva"
  ],
  "woorden": [],
  "items": [
   {
-   "context": "Karim is in het gemeentehuis.",
+   "context": "Marco is in het gemeentehuis.",
    "soort": "gesprek",
    "regels": [
     {
@@ -57,7 +57,7 @@
    ],
    "vragen": [
     {
-     "v": "Waarom is Karim in het gemeentehuis?",
+     "v": "Waarom is Marco in het gemeentehuis?",
      "o": [
       "Hij wil zijn nieuwe adres doorgeven.",
       "Hij wil een paspoort aanvragen.",
@@ -65,7 +65,7 @@
      ]
     },
     {
-     "v": "Wat moet Karim morgen doen?",
+     "v": "Wat moet Marco morgen doen?",
      "o": [
       "een kopie van het huurcontract sturen",
       "terugkomen met zijn identiteitsbewijs",
@@ -127,12 +127,12 @@
    ]
   },
   {
-   "context": "Yusuf luistert naar een bericht van de woningcorporatie.",
+   "context": "Viktor luistert naar een bericht van de woningcorporatie.",
    "soort": "voicemail",
    "regels": [
     {
      "s": "B",
-     "t": "Goedemiddag meneer Yilmaz, met de woningcorporatie."
+     "t": "Goedemiddag meneer Silva, met de woningcorporatie."
     },
     {
      "s": "B",

@@ -4,16 +4,16 @@
  "na": "L38",
  "titel": "Oefenexamen D",
  "namen": [
-  "Demir",
+  "Rossi",
   "Jansen",
   "Bos",
   "Havenweg",
   "Lena",
-  "Fatima",
+  "Clara",
   "Zon",
   "Jeroen",
   "Sanne",
-  "Yusuf",
+  "Viktor",
   "Nu",
   "Daan",
   "Zwolle",
@@ -22,10 +22,10 @@
   "Mila",
   "Boer",
   "Thuis",
-  "Noor",
+  "Nina",
   "Molenstraat",
   "Karin",
-  "Mehmet",
+  "Martin",
   "Eva",
   "Petra",
   "Wit",
@@ -33,11 +33,11 @@
  ],
  "teksten": [
   {
-   "intro": "Mevrouw Demir krijgt een brief van het ziekenhuis.",
+   "intro": "Mevrouw Rossi krijgt een brief van het ziekenhuis.",
    "kop": "Uw afspraak is veranderd",
    "soort": "tekst",
    "tekst": [
-    "Beste mevrouw Demir,",
+    "Beste mevrouw Rossi,",
     "",
     "U hebt op dinsdag 4 maart een afspraak bij dokter Jansen. De dokter is op die dag niet aanwezig. Daarom hebben wij uw afspraak verzet.",
     "# Uw nieuwe afspraak",
@@ -54,7 +54,7 @@
    ],
    "vragen": [
     {
-     "v": "Waarom krijgt mevrouw Demir deze brief?",
+     "v": "Waarom krijgt mevrouw Rossi deze brief?",
      "o": [
       "Het ziekenhuis heeft haar afspraak verzet.",
       "Zij is niet naar haar afspraak gekomen.",
@@ -64,7 +64,7 @@
      "b": "Daarom hebben wij uw afspraak verzet."
     },
     {
-     "sit": "Mevrouw Demir kan op 13 maart niet komen. Zij wil de afdeling bellen.",
+     "sit": "Mevrouw Rossi kan op 13 maart niet komen. Zij wil de afdeling bellen.",
      "v": "Wanneer kan zij bellen?",
      "o": [
       "op vrijdag 7 maart om 9.00 uur",
@@ -75,7 +75,7 @@
      "b": "Dat kan op werkdagen tussen 8.30 en 12.00 uur."
     },
     {
-     "v": "Hoe laat moet mevrouw Demir op 13 maart in het ziekenhuis zijn?",
+     "v": "Hoe laat moet mevrouw Rossi op 13 maart in het ziekenhuis zijn?",
      "o": [
       "om 10.25 uur",
       "om 10.40 uur",
@@ -125,7 +125,7 @@
    ]
   },
   {
-   "intro": "Fatima zoekt kinderopvang voor haar kinderen. Zij leest de informatie van kinderopvang De Zon.",
+   "intro": "Clara zoekt kinderopvang voor haar kinderen. Zij leest de informatie van kinderopvang De Zon.",
    "kop": "Kinderopvang De Zon",
    "soort": "tabel",
    "tekst": [
@@ -142,8 +142,8 @@
    ],
    "vragen": [
     {
-     "sit": "De dochter van Fatima is 3 jaar.",
-     "v": "Hoeveel betaalt Fatima per uur voor haar dochter?",
+     "sit": "De dochter van Clara is 3 jaar.",
+     "v": "Hoeveel betaalt Clara per uur voor haar dochter?",
      "o": [
       "€ 9,80",
       "€ 10,50",
@@ -153,7 +153,7 @@
      "b": "Kleine kinderen | 2 tot 4 jaar | de hele dag | € 9,80"
     },
     {
-     "sit": "De zoon van Fatima is 7 jaar. Het is schoolvakantie.",
+     "sit": "De zoon van Clara is 7 jaar. Het is schoolvakantie.",
      "v": "Wanneer kan hij naar De Zon?",
      "o": [
       "de hele dag",
@@ -215,7 +215,7 @@
    ]
   },
   {
-   "intro": "Yusuf zoekt werk. Hij leest de folder van een uitzendbureau.",
+   "intro": "Viktor zoekt werk. Hij leest de folder van een uitzendbureau.",
    "kop": "Uitzendbureau Werk Nu",
    "soort": "tekst",
    "tekst": [
@@ -232,7 +232,7 @@
    ],
    "vragen": [
     {
-     "sit": "Yusuf heeft geen cv.",
+     "sit": "Viktor heeft geen cv.",
      "v": "Wat kan hij doen?",
      "o": [
       "zich inschrijven en hulp vragen bij het cv",
@@ -242,7 +242,7 @@
      "b": "Wij helpen u er een te maken."
     },
     {
-     "sit": "Yusuf heeft van het uitzendbureau werk in een fabriek gekregen. Hij wordt ziek.",
+     "sit": "Viktor heeft van het uitzendbureau werk in een fabriek gekregen. Hij wordt ziek.",
      "v": "Wie moet hij bellen?",
      "o": [
       "het uitzendbureau en de fabriek",
@@ -253,7 +253,7 @@
      "b": "Meld dat dan vóór 9.00 uur bij ons én bij het bedrijf."
     },
     {
-     "sit": "Yusuf wil op dinsdag om 16.00 uur naar het kantoor gaan.",
+     "sit": "Viktor wil op dinsdag om 16.00 uur naar het kantoor gaan.",
      "v": "Heeft hij een afspraak nodig?",
      "o": [
       "Nee, alleen op donderdagavond is een afspraak nodig.",
@@ -357,7 +357,7 @@
    ]
   },
   {
-   "intro": "Noor woont in de Molenstraat. Zij vindt deze uitnodiging in haar brievenbus.",
+   "intro": "Nina woont in de Molenstraat. Zij vindt deze uitnodiging in haar brievenbus.",
    "kop": "Feest in de Molenstraat!",
    "soort": "tekst",
    "tekst": [
@@ -375,11 +375,11 @@
     "Wilt u helpen? Wij zoeken nog mensen die om 13.00 uur de tafels buiten zetten.",
     "",
     "Groetjes,",
-    "Karin en Mehmet (nummer 17)"
+    "Karin en Martin (nummer 17)"
    ],
    "vragen": [
     {
-     "sit": "Noor komt met haar man en hun twee kinderen van 6 en 9 jaar.",
+     "sit": "Nina komt met haar man en hun twee kinderen van 6 en 9 jaar.",
      "v": "Hoeveel betalen zij samen?",
      "o": [
       "€ 10",
@@ -390,7 +390,7 @@
      "b": "Daarom vragen wij € 5 per volwassene."
     },
     {
-     "v": "Wat moet Noor meenemen naar het feest?",
+     "v": "Wat moet Nina meenemen naar het feest?",
      "o": [
       "eten voor ongeveer zes personen",
       "drinken voor haar gezin",
@@ -399,13 +399,13 @@
      "b": "Iedereen maakt iets te eten voor ongeveer zes personen."
     },
     {
-     "sit": "De auto van Noor staat in de Molenstraat.",
+     "sit": "De auto van Nina staat in de Molenstraat.",
      "v": "Wat moet zij op 30 augustus doen?",
      "o": [
       "de auto vóór 12.00 uur in een andere straat zetten",
       "de auto vóór 15.00 uur in een andere straat zetten",
       "de auto laten staan tot 24.00 uur",
-      "Karin en Mehmet bellen"
+      "Karin en Martin bellen"
      ],
      "b": "Parkeer uw auto dus vóór 12.00 uur in een andere straat."
     }

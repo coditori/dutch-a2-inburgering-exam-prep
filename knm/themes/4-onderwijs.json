@@ -8,12 +8,12 @@
   "Sara",
   "Tom",
   "Eva",
-  "Omar",
-  "Karim",
-  "Noor",
+  "Oscar",
+  "Marco",
+  "Nina",
   "Lisa",
   "Daan",
-  "Yusuf",
+  "Viktor",
   "Peter",
   "Emma",
   "DUO",
@@ -33,13 +33,13 @@
   "doorstroomtoets",
   "Stichting",
   "Leergeld",
-  "Ali",
-  "Fatima",
+  "Alex",
+  "Clara",
   "roc",
   "entree",
   "Montessori",
   "Dalton",
-  "Ahmed",
+  "Erik",
   "CJG",
   "Jeugd",
   "Raad",
@@ -398,18 +398,18 @@
    "beeld": "🧸"
   },
   {
-   "sit": "Omar is 15 jaar. Hij wil stoppen met school en gaan werken.",
+   "sit": "Oscar is 15 jaar. Hij wil stoppen met school en gaan werken.",
    "v": "Mag dat?",
    "o": [
     "Nee, hij moet nog naar school.",
     "Ja, als zijn ouders het goedvinden.",
     "Ja, als hij werk heeft."
    ],
-   "w": "Door de leerplicht moet Omar nog naar school.",
+   "w": "Door de leerplicht moet Oscar nog naar school.",
    "beeld": "📅"
   },
   {
-   "sit": "De zoon van Ali is 3 jaar en spreekt nog bijna geen Nederlands.",
+   "sit": "De zoon van Alex is 3 jaar en spreekt nog bijna geen Nederlands.",
    "v": "Waar kan hij extra hulp met de taal krijgen?",
    "o": [
     "Op de voorschoolse educatie.",
@@ -420,8 +420,8 @@
    "beeld": "🔤"
   },
   {
-   "sit": "De zoon van Karim leert niet goed op school. Karim maakt zich zorgen.",
-   "v": "Met wie praat Karim eerst?",
+   "sit": "De zoon van Marco leert niet goed op school. Marco maakt zich zorgen.",
+   "v": "Met wie praat Marco eerst?",
    "o": [
     "Met de juf of de meester van zijn zoon.",
     "Met de leerplichtambtenaar.",
@@ -431,7 +431,7 @@
    "beeld": "👩‍🏫"
   },
   {
-   "sit": "Noor gaat studeren aan het hbo. Zij heeft weinig geld.",
+   "sit": "Nina gaat studeren aan het hbo. Zij heeft weinig geld.",
    "v": "Waar kan zij geld aanvragen om te studeren?",
    "o": [
     "Bij DUO.",
@@ -453,8 +453,8 @@
    "beeld": "👶"
   },
   {
-   "sit": "De school van Yusuf vraagt een ouderbijdrage voor een dag uit. De ouders van Yusuf kunnen niet betalen.",
-   "v": "Mag Yusuf mee?",
+   "sit": "De school van Viktor vraagt een ouderbijdrage voor een dag uit. De ouders van Viktor kunnen niet betalen.",
+   "v": "Mag Viktor mee?",
    "o": [
     "Ja, de ouderbijdrage is niet verplicht.",
     "Nee, zonder geld mag hij niet mee.",
@@ -666,18 +666,18 @@
   ],
   "situaties": [
    {
-    "sit": "Er is een feest van de familie op een schooldag. De ouders van Noor willen dat zij een dag vrij krijgt.",
+    "sit": "Er is een feest van de familie op een schooldag. De ouders van Nina willen dat zij een dag vrij krijgt.",
     "v": "Wat doen de ouders?",
     "o": [
      "Zij vragen toestemming aan de school.",
-     "Zij houden Noor thuis zonder iets te zeggen.",
+     "Zij houden Nina thuis zonder iets te zeggen.",
      "Zij sturen een brief aan de leerplichtambtenaar."
     ],
     "w": "Buiten de vakanties mag een vrije dag alleen met toestemming van de school.",
     "beeld": "📅"
    },
    {
-    "sit": "Ahmed maakt zich zorgen over de opvoeding van zijn zoon. Hij weet niet wat hij moet doen.",
+    "sit": "Erik maakt zich zorgen over de opvoeding van zijn zoon. Hij weet niet wat hij moet doen.",
     "v": "Waar kan hij hulp vragen?",
     "o": [
      "Bij het CJG.",
@@ -710,7 +710,7 @@
     "beeld": "🎓"
    },
    {
-    "sit": "Fatima is 16 jaar en heeft een vmbo-diploma. Zij wil stoppen met leren.",
+    "sit": "Clara is 16 jaar en heeft een vmbo-diploma. Zij wil stoppen met leren.",
     "v": "Mag dat?",
     "o": [
      "Nee, zij moet nog leren.",

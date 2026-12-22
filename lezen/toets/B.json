@@ -4,34 +4,34 @@
  "na": "L38",
  "titel": "Oefenexamen B",
  "namen": [
-  "Yusuf",
+  "Viktor",
   "Parkzicht",
   "Visser",
   "Lindelaan",
   "Thuis",
-  "Fatima",
+  "Clara",
   "Peter",
   "Maria",
-  "Karim",
-  "Omar",
+  "Marco",
+  "Oscar",
   "Lena",
   "Anna",
   "Smit",
-  "Ali",
+  "Alex",
   "Emma",
   "Golf",
   "Linde",
   "Bakker",
   "Sara",
   "Stationsplein",
-  "Noor",
-  "Yilmaz",
+  "Nina",
+  "Silva",
   "Tom",
   "Daan"
  ],
  "teksten": [
   {
-   "intro": "Yusuf leest de folder van zijn nieuwe tandarts.",
+   "intro": "Viktor leest de folder van zijn nieuwe tandarts.",
    "kop": "Tandartspraktijk Parkzicht",
    "soort": "tekst",
    "tekst": [
@@ -50,7 +50,7 @@
    ],
    "vragen": [
     {
-     "sit": "Yusuf heeft een afspraak op donderdag om 14.00 uur. Hij belt donderdag om 9.00 uur dat hij niet kan komen.",
+     "sit": "Viktor heeft een afspraak op donderdag om 14.00 uur. Hij belt donderdag om 9.00 uur dat hij niet kan komen.",
      "v": "Wat betekent dat?",
      "o": [
       "Hij moet € 30 betalen.",
@@ -61,8 +61,8 @@
      "b": "Dan betaalt u € 30."
     },
     {
-     "sit": "Het is zaterdag. De dochter van Yusuf heeft veel pijn aan haar tanden.",
-     "v": "Wat moet Yusuf doen?",
+     "sit": "Het is zaterdag. De dochter van Viktor heeft veel pijn aan haar tanden.",
+     "v": "Wat moet Viktor doen?",
      "o": [
       "030 - 555 99 00 bellen",
       "maandag vóór 10.00 uur bellen",
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "intro": "Fatima doet een cursus Nederlands. Zij krijgt deze informatie van de taalschool.",
+   "intro": "Clara doet een cursus Nederlands. Zij krijgt deze informatie van de taalschool.",
    "kop": "Cursus Nederlands A2: lessen en vakanties",
    "soort": "tabel",
    "tekst": [
@@ -135,7 +135,7 @@
     "groep | dagen | tijd | docent",
     "groep 1 | maandag en woensdag | 9.00 - 11.30 uur | Peter",
     "groep 2 | dinsdag en donderdag | 13.00 - 15.30 uur | Maria",
-    "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Karim",
+    "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco",
     "# Vakanties",
     "herfstvakantie | 21 tot en met 25 oktober",
     "kerstvakantie | 23 december tot en met 3 januari",
@@ -147,17 +147,17 @@
    ],
    "vragen": [
     {
-     "sit": "Fatima werkt elke dag van 8.30 tot 17.00 uur.",
+     "sit": "Clara werkt elke dag van 8.30 tot 17.00 uur.",
      "v": "Welke groep is geschikt voor haar?",
      "o": [
       "groep 3",
       "groep 1",
       "groep 2"
      ],
-     "b": "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Karim"
+     "b": "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco"
     },
     {
-     "sit": "Het is 22 oktober, 10.00 uur. Fatima gaat naar de school.",
+     "sit": "Het is 22 oktober, 10.00 uur. Clara gaat naar de school.",
      "v": "Wat kan zij daar doen?",
      "o": [
       "oefenen op de computer",
@@ -168,7 +168,7 @@
      "b": "In de vakanties zijn er geen lessen. De school is dan wel open: u kunt van 9.00 tot 12.00 uur op de computers oefenen."
     },
     {
-     "sit": "Omar zit in groep 1. Hij kan woensdag niet naar de les komen.",
+     "sit": "Oscar zit in groep 1. Hij kan woensdag niet naar de les komen.",
      "v": "Wat moet hij doen?",
      "o": [
       "dit vóór de les aan Peter melden",
@@ -222,7 +222,7 @@
    ]
   },
   {
-   "intro": "Ali heeft een nieuw paspoort nodig. Hij leest de informatie op de website van de gemeente.",
+   "intro": "Alex heeft een nieuw paspoort nodig. Hij leest de informatie op de website van de gemeente.",
    "kop": "Een paspoort aanvragen",
    "soort": "tekst",
    "tekst": [
@@ -241,7 +241,7 @@
    ],
    "vragen": [
     {
-     "sit": "Ali is 35 jaar. Hij heeft het paspoort over twee dagen nodig.",
+     "sit": "Alex is 35 jaar. Hij heeft het paspoort over twee dagen nodig.",
      "v": "Hoeveel betaalt hij?",
      "o": [
       "€ 77,85 en € 53 extra",
@@ -252,18 +252,18 @@
      "b": "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra."
     },
     {
-     "sit": "De dochter van Ali is 9 jaar. Zij heeft ook een paspoort nodig.",
+     "sit": "De dochter van Alex is 9 jaar. Zij heeft ook een paspoort nodig.",
      "v": "Wie moeten naar het gemeentehuis komen?",
      "o": [
       "de dochter en één ouder",
-      "alleen Ali",
+      "alleen Alex",
       "de dochter en haar twee ouders",
       "alleen de dochter"
      ],
      "b": "Dan moet één ouder meekomen."
     },
     {
-     "v": "Hoe betaalt Ali voor het paspoort?",
+     "v": "Hoe betaalt Alex voor het paspoort?",
      "o": [
       "met zijn pinpas bij de balie",
       "online, vóór de afspraak",
@@ -328,7 +328,7 @@
    ]
   },
   {
-   "intro": "Karim en zijn vrouw zoeken een school voor hun dochter van drie. Zij krijgen deze uitnodiging.",
+   "intro": "Marco en zijn vrouw zoeken een school voor hun dochter van drie. Zij krijgen deze uitnodiging.",
    "kop": "Open dag basisschool De Linde",
    "soort": "tekst",
    "tekst": [
@@ -350,7 +350,7 @@
    ],
    "vragen": [
     {
-     "sit": "Karim wil zien hoe de juffen en meesters lesgeven.",
+     "sit": "Marco wil zien hoe de juffen en meesters lesgeven.",
      "v": "Hoe laat moet hij op de open dag komen?",
      "o": [
       "tussen 9.00 en 10.30 uur",
@@ -420,7 +420,7 @@
    "tekst": [
     "Vanaf zaterdag 4 mei is er elke week een markt op het Stationsplein. De markt is er op zaterdag van 9.00 tot 16.00 uur.",
     "Op de markt staan ongeveer dertig verkopers. U kunt er groente, fruit, vis, kaas en brood kopen. Er zijn ook verkopers met kleding en met tweedehands boeken. De gemeente wil dat minstens tien verkopers uit de eigen wijk komen.",
-    "'Veel mensen in de wijk hebben geen auto,' zegt Noor Yilmaz van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'",
+    "'Veel mensen in de wijk hebben geen auto,' zegt Nina Silva van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'",
     "Op zaterdag kunt u niet parkeren op het Stationsplein. Staat uw auto er vrijdagavond na 22.00 uur nog? Dan neemt de gemeente de auto mee en betaalt u een boete. Parkeren kan wel gratis bij het sportcentrum.",
     "De eerste zaterdag is er een feest met muziek. Kinderen krijgen dan een gratis appel.",
     "Wilt u zelf iets verkopen op de markt? Dat kan. Een plaats kost € 15 per dag.",
@@ -435,7 +435,7 @@
       "De verkopers hebben werk nodig.",
       "Er is te weinig plaats om te parkeren."
      ],
-     "b": "'Veel mensen in de wijk hebben geen auto,' zegt Noor Yilmaz van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'"
+     "b": "'Veel mensen in de wijk hebben geen auto,' zegt Nina Silva van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'"
     },
     {
      "sit": "Tom parkeert zijn auto altijd op het Stationsplein.",
@@ -453,7 +453,7 @@
      "o": [
       "zich uiterlijk woensdag 8 mei aanmelden bij de gemeente",
       "op zaterdag om 9.00 uur € 15 betalen op de markt",
-      "zich aanmelden bij Noor Yilmaz op het feest",
+      "zich aanmelden bij Nina Silva op het feest",
       "vrijdag vóór 22.00 uur een plaats kiezen"
      ],
      "b": "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt."

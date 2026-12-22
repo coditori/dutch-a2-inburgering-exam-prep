@@ -5,7 +5,7 @@
  "titel_en": "The neighbours and transport",
  "namen": [
   "Lisa",
-  "Ali",
+  "Alex",
   "Zwolle",
   "Amersfoort",
   "Rotterdam"
@@ -69,7 +69,7 @@
    ]
   },
   {
-   "context": "Ali is op het station. Hij praat met een medewerker.",
+   "context": "Alex is op het station. Hij praat met een medewerker.",
    "soort": "gesprek",
    "regels": [
     {
@@ -107,7 +107,7 @@
    ],
    "vragen": [
     {
-     "v": "Hoe reist Ali naar Zwolle?",
+     "v": "Hoe reist Alex naar Zwolle?",
      "o": [
       "eerst met de trein en dan met de bus",
       "alleen met de trein",
@@ -115,7 +115,7 @@
      ]
     },
     {
-     "v": "Wat moet Ali doen met zijn kaartje?",
+     "v": "Wat moet Alex doen met zijn kaartje?",
      "o": [
       "niets: het kaartje is ook geldig in de bus",
       "een nieuw kaartje kopen",

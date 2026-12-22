@@ -64,11 +64,11 @@
  ],
  "teksten": [
   {
-   "intro": "Meneer Haddou krijgt een brief van het ziekenhuis.",
+   "intro": "Meneer Novak krijgt een brief van het ziekenhuis.",
    "kop": "Uw afspraak in het ziekenhuis",
    "soort": "tekst",
    "tekst": [
-    "Beste meneer Haddou,",
+    "Beste meneer Novak,",
     "",
     "U hebt een afspraak voor een onderzoek van uw rug.",
     "datum | donderdag 16 mei",
@@ -85,7 +85,7 @@
    ],
    "vragen": [
     {
-     "v": "Waar meldt meneer Haddou zich eerst?",
+     "v": "Waar meldt meneer Novak zich eerst?",
      "o": [
       "bij de receptie van gebouw B",
       "bij afdeling 24",
@@ -95,7 +95,7 @@
      "b_en": "First check in at the reception of building B."
     },
     {
-     "v": "Van wie krijgt meneer Haddou de uitslag van het onderzoek?",
+     "v": "Van wie krijgt meneer Novak de uitslag van het onderzoek?",
      "o": [
       "van zijn huisarts",
       "van afdeling 24",
@@ -119,7 +119,7 @@
    ],
    "vragen": [
     {
-     "sit": "Fatima wil haar moeder bezoeken. Zij komt samen met haar man en haar twee broers.",
+     "sit": "Clara wil haar moeder bezoeken. Zij komt samen met haar man en haar twee broers.",
      "v": "Wat moeten zij doen?",
      "o": [
       "Twee mensen gaan naar de kamer en twee wachten bij de receptie.",

@@ -15,17 +15,17 @@
   "Mila",
   "Wit",
   "Bos",
-  "Omar",
+  "Oscar",
   "Lisa",
   "Maria",
   "Anna",
   "Tom",
-  "Karim",
+  "Marco",
   "Turkije",
   "Thuis",
   "Jansen",
   "Lindelaan",
-  "Yilmaz"
+  "Silva"
  ],
  "items": [
   {
@@ -147,7 +147,7 @@
   {
    "soort": "briefje",
    "kop": "Briefje voor een collega",
-   "situatie": "U werkt in een restaurant. Straks komt uw collega Omar. Hij moet een paar dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Omar. Vertel wat hij moet doen.",
+   "situatie": "U werkt in een restaurant. Straks komt uw collega Oscar. Hij moet een paar dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Oscar. Vertel wat hij moet doen.",
    "plaatjes": [
     {
      "beeld": "🍽️",
@@ -186,10 +186,10 @@
     }
    ],
    "opdracht": "Schrijf drie dingen op. Schrijf in hele zinnen.",
-   "aanhef": "Hallo Omar,",
+   "aanhef": "Hallo Oscar,",
    "extra": "Alvast bedankt!",
    "afsluiting": "Groeten,",
-   "aan": "Omar"
+   "aan": "Oscar"
   }
  ]
 }

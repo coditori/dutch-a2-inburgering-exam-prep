@@ -899,7 +899,6 @@
 3 | de handicap | disability | staat | handicaps
 3 | de abortus | abortion | staat
 3 | de euthanasie | euthanasia | staat
-3 | de hoofddoek | headscarf | staat | hoofddoeken
 3 | de seksuele intimidatie | sexual harassment | staat
 3 | het eergerelateerd geweld | honour-related violence | staat
 3 | de meisjesbesnijdenis | female genital mutilation (FGM) | staat

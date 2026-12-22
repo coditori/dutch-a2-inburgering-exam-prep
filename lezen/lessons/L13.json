@@ -101,14 +101,14 @@
    ]
   },
   {
-   "intro": "De buren van de familie Yilmaz krijgen dit briefje.",
+   "intro": "De buren van de familie Silva krijgen dit briefje.",
    "soort": "briefje",
    "tekst": [
     "Beste buren,",
     "Zaterdag geven wij een feest voor de verjaardag van onze dochter.",
     "Iedereen mag komen, ook de kinderen.",
     "Het feest begint om drie uur in de tuin.",
-    "Groetjes, de familie Yilmaz (nummer 14)"
+    "Groetjes, de familie Silva (nummer 14)"
    ],
    "vragen": [
     {
@@ -134,20 +134,20 @@
    ]
   },
   {
-   "intro": "Sam leest een briefje van Noor.",
+   "intro": "Sam leest een briefje van Nina.",
    "soort": "briefje",
    "tekst": [
     "Sam,",
     "Ik heb jouw sleutel niet. Ik heb alleen de sleutel van de auto.",
     "Misschien heeft Eva een andere sleutel van het huis. Zij is wel thuis.",
-    "Noor"
+    "Nina"
    ],
    "vragen": [
     {
      "v": "Wie heeft misschien een sleutel van het huis?",
      "o": [
       "Eva",
-      "Noor",
+      "Nina",
       "Sam"
      ],
      "b": "Misschien heeft Eva een andere sleutel van het huis.",

@@ -103,13 +103,13 @@
    ]
   },
   {
-   "intro": "Mila krijgt een bericht van Yusuf.",
+   "intro": "Mila krijgt een bericht van Viktor.",
    "soort": "sms",
    "tekst": [
     "Hallo Mila,",
     "Mijn bus heeft bijna een kwartier vertraging. Er wordt aan de weg gewerkt.",
     "Ik ben er ongeveer om half vier.",
-    "Tot straks! Yusuf"
+    "Tot straks! Viktor"
    ],
    "vragen": [
     {
@@ -123,7 +123,7 @@
      "b_en": "They are working on the road."
     },
     {
-     "v": "Hoe laat komt Yusuf ongeveer?",
+     "v": "Hoe laat komt Viktor ongeveer?",
      "o": [
       "om half vier",
       "om kwart over drie",

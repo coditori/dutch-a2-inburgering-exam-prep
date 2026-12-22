@@ -197,8 +197,8 @@ Also in the docx, lower priority: MAP is a compulsory part of inburgering (date-
 11. Sinterklaas is geen vrije dag; kinderen zetten hun schoen en geloven dat hij met de boot uit Spanje komt.
 12. Op Koningsdag is er een vrijmarkt: u mag zonder vergunning oude spullen op straat verkopen.
 13. Met Oud en Nieuw (31 december) eten mensen oliebollen en is er vuurwerk. (date-sensitive: verify - rules for fireworks are changing)
-14. Carnaval wordt vooral gevierd in Limburg en Noord-Brabant; het Suikerfeest is het feest na de ramadan; Keti Koti (1 juli) herdenkt het einde van de slavernij.
-15. U trouwt officieel bij de gemeente; daarna kan het ook nog in de kerk of de moskee.
+14. Carnaval wordt vooral gevierd in Limburg en Noord-Brabant; Keti Koti (1 juli) herdenkt het einde van de slavernij.
+15. U trouwt officieel bij de gemeente; daarna kan het ook nog in de kerk.
 
 Also in the docx, lower priority: send a card for beterschap or sterkte, no phone calls in the waiting room, give your seat to an older person in the bus, tell the neighbours beforehand if you give a party, members help their club as volunteers, buurthuis, pink muisjes for a girl and blue for a boy, a schoolbag on the flagpole when a child passes the final exam, dark clothes at a funeral, Bevrijdingsdag is a day off only once every five years (date-sensitive: verify), "u" for older people and "jij" among young people.
 
@@ -213,7 +213,7 @@ Also in the docx, lower priority: send a card for beterschap or sterkte, no phon
 **Missing:**
 1. In groep 8 maken kinderen een toets en krijgen ze een schooladvies voor het voortgezet onderwijs. (date-sensitive: verify - the docx says "CITO-toets"; the current name is doorstroomtoets)
 2. Kinderen zijn alleen vrij in de schoolvakanties; voor een vrije dag (bijvoorbeeld een begrafenis) vraagt u toestemming aan de school, anders kunt u een boete krijgen.
-3. Vrijheid van onderwijs betekent ook: iedereen mag een eigen school beginnen (christelijk, islamitisch, Dalton, Jenaplan).
+3. Vrijheid van onderwijs betekent ook: iedereen mag een eigen school beginnen (christelijk, Dalton, Jenaplan).
 4. Speciaal onderwijs is voor kinderen met een handicap of een leerprobleem.
 5. Kinderopvangtoeslag krijgt u alleen als de ouders werken of een opleiding volgen.
 6. Een gastouder vangt kinderen van 0 tot 12 jaar op, in haar eigen huis of bij het kind thuis.

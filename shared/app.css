@@ -81,7 +81,7 @@ body:not(:has(> .kop))::before { content: ""; display: block; flex: none; height
     radial-gradient(circle closest-side, var(--vlak2) 96%, transparent) right 64px top 50% / 36px 36px no-repeat,
     radial-gradient(circle closest-side, var(--vlak2) 96%, transparent) right 112px top 50% / 36px 36px no-repeat,
     radial-gradient(circle closest-side, var(--vlak2) 96%, transparent) right 160px top 50% / 36px 36px no-repeat; }
-@media (max-width: 560px) { body:not(:has(> .kop))::before { height: 56px; background-size: 110px 16px, 32px 32px, 32px 32px, 32px 32px, 32px 32px; background-position: 16px 50%, right 12px top 50%, right 52px top 50%, right 92px top 50%, right 132px top 50%; } }
+@media (max-width: 560px) { body:not(:has(> .kop))::before { height: 64px; background-size: 110px 16px, 32px 32px, 32px 32px, 32px 32px, 32px 32px; background-position: 16px 50%, right 12px top 50%, right 52px top 50%, right 92px top 50%, right 132px top 50%; } }
 @media print { body::before { display: none !important; } }
 .kop { display: flex; align-items: center; gap: var(--s-4); min-height: var(--m-balk); padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); background: var(--bg); position: sticky; top: 0; z-index: 5; transition: background .2s, box-shadow .2s; }
 body.gerold .kop { background: var(--vlak); box-shadow: 0 1px 0 var(--lijn), var(--schaduw2); }
@@ -422,7 +422,10 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 }
 #pagina:empty::before { height: 28px; width: 60%; margin: var(--s-8) 0 var(--s-16); }
 #pagina:empty::after { height: 240px; border-radius: var(--r-12); }
-#themas:empty::before, #themas:empty::after, div#ladder:empty::before, div#ladder:empty::after { height: 112px; border-radius: var(--r-12); margin: var(--s-12) 0; }
+#themas:empty, div#ladder:empty { display: grid; grid-auto-rows: 1fr; gap: var(--s-12); } #themas:empty::before, #themas:empty::after, div#ladder:empty::before, div#ladder:empty::after { min-height: 112px; border-radius: var(--r-12); }
+.cijfers:empty::before { content: ""; display: block; grid-column: 1 / -1; border-radius: var(--r-12); background: var(--vlak2); }
+main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg): niet eerst even als tekst */
+[data-plek="niets"]:empty { display: none !important; } /* dit vak bleef vorige keer leeg (shared/thema.js) */
 .tegels:empty::before, .tegels:empty::after { min-height: 92px; }
 .examens:empty::before, .examens:empty::after { min-height: 190px; border-radius: var(--r-28); grid-column: span 3; }
 .kaart:empty { min-height: 132px; }

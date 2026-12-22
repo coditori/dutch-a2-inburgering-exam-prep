@@ -11,7 +11,7 @@
   "Lisa",
   "Emma",
   "Sam",
-  "Fatima"
+  "Clara"
  ],
  "items": [
   {
@@ -128,7 +128,7 @@
    "beelden": [
     "🌧️☔🧍‍♀️🚏"
    ],
-   "sit": "Fatima wacht op de bus.",
+   "sit": "Clara wacht op de bus.",
    "vraag": "Vertel hoe het weer is. Vertel ook wat u doet als het regent.",
    "model": [
     "Het regent.",

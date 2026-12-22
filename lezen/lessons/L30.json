@@ -87,11 +87,11 @@
  ],
  "teksten": [
   {
-   "intro": "Noor doet een cursus Nederlands. Zij krijgt een e-mail van de taalschool.",
+   "intro": "Nina doet een cursus Nederlands. Zij krijgt een e-mail van de taalschool.",
    "kop": "Onderwerp: toets op niveau A2",
    "soort": "tekst",
    "tekst": [
-    "Beste Noor,",
+    "Beste Nina,",
     "",
     "Op maandag 24 juni is de toets van de cursus. De toets heeft drie onderdelen: lezen, luisteren en schrijven.",
     "De toets is niet op school, maar op een andere locatie: het buurthuis aan de Parkstraat 10. Wij beginnen om 9.30 uur. Kom op tijd, want te laat komen mag niet.",
@@ -114,7 +114,7 @@
      "b_en": "The test is not at school, but at another place: the community centre at Parkstraat 10."
     },
     {
-     "sit": "Noor heeft een 7 voor lezen, een 6 voor luisteren en een 5 voor schrijven.",
+     "sit": "Nina heeft een 7 voor lezen, een 6 voor luisteren en een 5 voor schrijven.",
      "v": "Wat betekent dat?",
      "o": [
       "Zij doet schrijven in september nog een keer.",

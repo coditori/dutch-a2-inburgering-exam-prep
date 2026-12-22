@@ -3,21 +3,21 @@
  "trede": 3,
  "titel": "Staatsinrichting en rechtsstaat",
  "titel_en": "How the state works, and the rule of law",
- "max_nieuw": 30,
+ "max_nieuw": 29,
  "namen": [
   "Staatsinrichting",
   "Sara",
   "Tom",
   "Sanne",
   "Bram",
-  "Fatima",
+  "Clara",
   "Lena",
-  "Ahmed",
+  "Erik",
   "Rosa",
   "Daan",
   "Mila",
-  "Karim",
-  "Nadia",
+  "Marco",
+  "Julia",
   "Willem-Alexander",
   "Máxima",
   "Rob",
@@ -37,7 +37,8 @@
   "Actief",
   "BSN",
   "Discriminatie.nl",
-  "nl"
+  "nl",
+  "Polen"
  ],
  "woorden": [
   {
@@ -254,17 +255,6 @@
    "meer": true
   },
   {
-   "nl": "de hoofddoek",
-   "en": "headscarf",
-   "beeld": "🧕",
-   "zin": "Zij draagt een {hoofddoek} op haar werk.",
-   "thema": "staat",
-   "vormen": [
-    "hoofddoeken"
-   ],
-   "meer": true
-  },
-  {
    "nl": "de seksuele intimidatie",
    "en": "sexual harassment",
    "beeld": "",
@@ -404,15 +394,15 @@
    "beeld": "👩‍🏭"
   },
   {
-   "sit": "Fatima draagt een hoofddoek. Een baas zegt: met een hoofddoek krijgt u hier geen werk.",
-   "v": "Waar kan Fatima dit melden?",
+   "sit": "Clara komt uit Polen. Een baas zegt: mensen uit Polen krijgen hier geen werk.",
+   "v": "Waar kan Clara dit melden?",
    "o": [
     "Bij Discriminatie.nl.",
     "Bij de gemeenteraad.",
     "Bij de Tweede Kamer."
    ],
-   "w": "Iedereen is vrij in zijn geloof: een hoofddoek dragen en bidden mag. Dit is discriminatie. U kunt het melden bij Discriminatie.nl of bij de politie.",
-   "beeld": "🧕"
+   "w": "Een baas mag niet kiezen op land, geloof of kleur. Dit is discriminatie. U kunt het melden bij Discriminatie.nl of bij de politie.",
+   "beeld": "💼🚫"
   },
   {
    "sit": "Lena woont in Utrecht. Zij wil meepraten over nieuwe huizen in haar stad.",
@@ -426,14 +416,14 @@
    "beeld": "🏘️"
   },
   {
-   "sit": "De rechter geeft Ahmed een straf. Ahmed is het niet eens met de rechter.",
-   "v": "Wat kan Ahmed doen?",
+   "sit": "De rechter geeft Erik een straf. Erik is het niet eens met de rechter.",
+   "v": "Wat kan Erik doen?",
    "o": [
     "In hoger beroep gaan.",
     "De straf niet doen.",
     "Naar de burgemeester gaan."
    ],
-   "w": "De straf niet doen mag niet. Ahmed kan wel naar een hogere rechter gaan: dat heet hoger beroep.",
+   "w": "De straf niet doen mag niet. Erik kan wel naar een hogere rechter gaan: dat heet hoger beroep.",
    "beeld": "⚖️"
   },
   {
@@ -694,7 +684,7 @@
     "beeld": "🚫"
    },
    {
-    "sit": "Karim wil zelf in de gemeenteraad komen. Mensen moeten dan op Karim kunnen stemmen.",
+    "sit": "Marco wil zelf in de gemeenteraad komen. Mensen moeten dan op Marco kunnen stemmen.",
     "v": "Welk recht heeft hij daarvoor nodig?",
     "o": [
      "Passief kiesrecht.",
@@ -705,8 +695,8 @@
     "beeld": "🗳️"
    },
    {
-    "sit": "Nadia koopt een jas in een winkel. De verkoper vraagt haar BSN.",
-    "v": "Moet Nadia haar BSN geven?",
+    "sit": "Julia koopt een jas in een winkel. De verkoper vraagt haar BSN.",
+    "v": "Moet Julia haar BSN geven?",
     "o": [
      "Nee, een winkel mag dat niet vragen.",
      "Ja, dat moet altijd.",

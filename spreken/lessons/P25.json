@@ -9,8 +9,8 @@
  "namen": [
   "Lena",
   "Sara",
-  "Omar",
-  "Fatima",
+  "Oscar",
+  "Clara",
   "Peter"
  ],
  "items": [
@@ -85,10 +85,10 @@
     "🚉🚄",
     "🏢"
    ],
-   "sit": "Omar gaat naar zijn werk. Kijk naar de plaatjes.",
-   "vraag": "Vertel wat Omar doet. Vertel iets over alle plaatjes.",
+   "sit": "Oscar gaat naar zijn werk. Kijk naar de plaatjes.",
+   "vraag": "Vertel wat Oscar doet. Vertel iets over alle plaatjes.",
    "model": [
-    "Omar fietst naar het station.",
+    "Oscar fietst naar het station.",
     "Daar neemt hij de trein.",
     "Dan loopt hij naar zijn kantoor."
    ],
@@ -116,10 +116,10 @@
     "🍲🔥",
     "🍽️👨‍👩‍👧"
    ],
-   "sit": "Fatima kookt voor haar gezin. Kijk naar de plaatjes.",
-   "vraag": "Vertel wat Fatima doet. Vertel iets over alle plaatjes.",
+   "sit": "Clara kookt voor haar gezin. Kijk naar de plaatjes.",
+   "vraag": "Vertel wat Clara doet. Vertel iets over alle plaatjes.",
    "model": [
-    "Fatima snijdt de groente.",
+    "Clara snijdt de groente.",
     "Zij kookt soep.",
     "Het gezin eet samen aan tafel."
    ],

@@ -4,19 +4,19 @@
  "na": "L38",
  "titel": "Oefenexamen C",
  "namen": [
-  "Yusuf",
+  "Viktor",
   "Lena",
   "Visser",
   "Lindelaan",
   "Midden",
-  "Fatima",
+  "Clara",
   "Brug",
-  "Karim",
+  "Marco",
   "Boer",
   "Daan",
   "Stationsweg",
-  "Noor",
-  "Omar",
+  "Nina",
+  "Oscar",
   "Maria",
   "Lisa",
   "Mila",
@@ -30,15 +30,15 @@
   "Amsterdam",
   "Utrecht",
   "Rotterdam",
-  "Ali",
-  "Yilmaz",
+  "Alex",
+  "Silva",
   "Wijk",
   "Bakker",
   "Eva"
  ],
  "teksten": [
   {
-   "intro": "Yusuf leest een folder van de huisartsenpost.",
+   "intro": "Viktor leest een folder van de huisartsenpost.",
    "kop": "Huisartsenpost Utrecht: 's avonds en in het weekend",
    "soort": "tekst",
    "tekst": [
@@ -57,7 +57,7 @@
    ],
    "vragen": [
     {
-     "sit": "Het is dinsdag 20.00 uur. Het kind van Yusuf heeft koorts en veel pijn. Yusuf wil naar de huisartsenpost.",
+     "sit": "Het is dinsdag 20.00 uur. Het kind van Viktor heeft koorts en veel pijn. Viktor wil naar de huisartsenpost.",
      "v": "Wat moet hij eerst doen?",
      "o": [
       "de huisartsenpost bellen",
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "intro": "Fatima wil vrijwilliger worden. Zij leest deze vacature van het buurthuis.",
+   "intro": "Clara wil vrijwilliger worden. Zij leest deze vacature van het buurthuis.",
    "kop": "Vrijwilliger gezocht voor de koffie-ochtend",
    "soort": "tekst",
    "tekst": [
@@ -147,11 +147,11 @@
     "# Wat krijgt u?",
     "U krijgt geen loon, maar wel € 5 per ochtend voor uw kosten voor de bus of de tram. U kunt gratis meedoen met de cursus Nederlands in het buurthuis. Na een jaar krijgt u een certificaat.",
     "# Meedoen?",
-    "Bel Karim de Boer, 030 - 555 48 48, of kom op dinsdag tussen 14.00 en 16.00 uur naar het buurthuis. U kunt eerst één ochtend komen kijken."
+    "Bel Marco de Boer, 030 - 555 48 48, of kom op dinsdag tussen 14.00 en 16.00 uur naar het buurthuis. U kunt eerst één ochtend komen kijken."
    ],
    "vragen": [
     {
-     "sit": "Fatima kan alleen op donderdag. Zij heeft nog nooit in een buurthuis gewerkt.",
+     "sit": "Clara kan alleen op donderdag. Zij heeft nog nooit in een buurthuis gewerkt.",
      "v": "Is dit werk geschikt voor haar?",
      "o": [
       "Ja, want één ochtend per week is genoeg.",
@@ -202,7 +202,7 @@
      "b": "Zwembad | elk kwartier | elk half uur"
     },
     {
-     "sit": "Noor moet op zondag 15 september naar het ziekenhuis. Zij reist met bus 8.",
+     "sit": "Nina moet op zondag 15 september naar het ziekenhuis. Zij reist met bus 8.",
      "v": "Hoe komt zij van halte Markt naar het ziekenhuis?",
      "o": [
       "Zij loopt.",
@@ -224,7 +224,7 @@
    ]
   },
   {
-   "intro": "Omar doet een cursus Nederlands. Hij krijgt een e-mail van zijn docent.",
+   "intro": "Oscar doet een cursus Nederlands. Hij krijgt een e-mail van zijn docent.",
    "kop": "Onderwerp: oefenen voor het examen lezen",
    "soort": "tekst",
    "tekst": [
@@ -243,7 +243,7 @@
    ],
    "vragen": [
     {
-     "sit": "Omar heeft bij het eerste oefenexamen 13 antwoorden goed.",
+     "sit": "Oscar heeft bij het eerste oefenexamen 13 antwoorden goed.",
      "v": "Wat moet hij doen?",
      "o": [
       "op dinsdag naar de extra les komen",
@@ -361,11 +361,11 @@
    ]
   },
   {
-   "intro": "Ali wil gaan voetballen. Hij krijgt een brief van de sportvereniging.",
+   "intro": "Alex wil gaan voetballen. Hij krijgt een brief van de sportvereniging.",
    "kop": "Lid worden van voetbalvereniging De Wijk",
    "soort": "tekst",
    "tekst": [
-    "Beste meneer Yilmaz,",
+    "Beste meneer Silva,",
     "",
     "Leuk dat u lid wilt worden van onze vereniging! In deze brief leest u hoe dat gaat.",
     "# Eerst proberen",
@@ -386,7 +386,7 @@
    ],
    "vragen": [
     {
-     "sit": "Ali is 34 jaar. Hij wil in vier termijnen betalen.",
+     "sit": "Alex is 34 jaar. Hij wil in vier termijnen betalen.",
      "v": "Hoeveel betaalt hij per jaar?",
      "o": [
       "€ 220",
@@ -397,7 +397,7 @@
      "b": "Bij betalen in termijnen betaalt u € 10 extra per jaar."
     },
     {
-     "sit": "Ali wil eerst weten of hij voetballen leuk vindt.",
+     "sit": "Alex wil eerst weten of hij voetballen leuk vindt.",
      "v": "Wat kan hij doen?",
      "o": [
       "twee keer gratis meedoen met een training",
@@ -409,7 +409,7 @@
    ]
   },
   {
-   "intro": "Karim begint morgen met werken in een fabriek. Hij leest de regels.",
+   "intro": "Marco begint morgen met werken in een fabriek. Hij leest de regels.",
    "kop": "Regels: veilig werken en werkkleding",
    "soort": "tekst",
    "tekst": [
@@ -426,7 +426,7 @@
    ],
    "vragen": [
     {
-     "sit": "Karim ziet dat een machine kapot is.",
+     "sit": "Marco ziet dat een machine kapot is.",
      "v": "Wat moet hij doen?",
      "o": [
       "het meteen aan zijn leidinggevende vertellen",

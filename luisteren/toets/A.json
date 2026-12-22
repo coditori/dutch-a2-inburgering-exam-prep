@@ -5,22 +5,22 @@
  "titel": "Oefenexamen A",
  "namen": [
   "Sara",
-  "Karim",
+  "Marco",
   "Tom",
   "Peter",
   "Bakker",
   "Bas",
-  "Fatima",
+  "Clara",
   "Jan",
-  "Yilmaz",
+  "Silva",
   "Amsterdam",
-  "Noor",
+  "Nina",
   "Rotterdam",
   "Gouda",
-  "Omar",
+  "Oscar",
   "Vries",
   "Lisa",
-  "Yusuf",
+  "Viktor",
   "Eva",
   "Utrecht",
   "Daan",
@@ -33,13 +33,13 @@
  ],
  "items": [
   {
-   "context": "Sara ziet haar buurman Karim op straat. Zij praten even met elkaar.",
+   "context": "Sara ziet haar buurman Marco op straat. Zij praten even met elkaar.",
    "soort": "gesprek",
    "foto": "A woman in her thirties with a shopping bag and a man in his thirties in a work jacket chat on a quiet street of brick terraced houses on a sunny afternoon.",
    "regels": [
     {
      "s": "B",
-     "t": "Hallo Karim! Ik heb je lang niet gezien. Hoe gaat het met je?"
+     "t": "Hallo Marco! Ik heb je lang niet gezien. Hoe gaat het met je?"
     },
     {
      "s": "A",
@@ -80,7 +80,7 @@
    ],
    "vragen": [
     {
-     "v": "Waar werkt Karim nu?",
+     "v": "Waar werkt Marco nu?",
      "o": [
       "Bij de bakker.",
       "In de supermarkt.",
@@ -88,7 +88,7 @@
      ]
     },
     {
-     "v": "Hoe laat komt Karim naar het feest?",
+     "v": "Hoe laat komt Marco naar het feest?",
      "o": [
       "Om 22.00 uur.",
       "Om 20.00 uur.",
@@ -96,7 +96,7 @@
      ]
     },
     {
-     "v": "Wat vraagt Sara aan Karim?",
+     "v": "Wat vraagt Sara aan Marco?",
      "o": [
       "Of hij stoelen wil meenemen.",
       "Of hij brood van de bakker wil meenemen.",
@@ -106,7 +106,7 @@
    ]
   },
   {
-   "context": "Omar zoekt werk. Hij kijkt op internet naar een filmpje van een schoonmaakbedrijf.",
+   "context": "Oscar zoekt werk. Hij kijkt op internet naar een filmpje van een schoonmaakbedrijf.",
    "soort": "mededeling",
    "foto": "A smiling woman in her fifties in a plain dark blue work shirt stands in a bright, empty office in the evening and speaks to the camera, with a cleaning trolley beside her.",
    "regels": [
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "context": "Yusuf heeft een probleem met de verwarming. Hij belt de woningcorporatie.",
+   "context": "Viktor heeft een probleem met de verwarming. Hij belt de woningcorporatie.",
    "soort": "gesprek",
    "foto": "A man in his forties wearing a thick sweater stands next to a radiator in a simple living room and talks on his mobile phone.",
    "regels": [
@@ -173,7 +173,7 @@
     },
     {
      "s": "A",
-     "t": "Goedemorgen, met Yusuf Yilmaz, van de Lindelaan nummer twaalf. Ik bel over de verwarming. Die doet het niet meer."
+     "t": "Goedemorgen, met Viktor Silva, van de Lindelaan nummer twaalf. Ik bel over de verwarming. Die doet het niet meer."
     },
     {
      "s": "B",
@@ -246,7 +246,7 @@
      ]
     },
     {
-     "v": "Wat moet Yusuf van Lisa doen?",
+     "v": "Wat moet Viktor van Lisa doen?",
      "o": [
       "Een kast op een andere plek zetten.",
       "De verwarming uit zetten.",
@@ -257,9 +257,9 @@
    ]
   },
   {
-   "context": "Fatima drinkt koffie in het buurthuis. Haar buren Maria en Jan praten over de speeltuin.",
+   "context": "Clara drinkt koffie in het buurthuis. Haar buren Maria en Jan praten over de speeltuin.",
    "soort": "gesprek",
-   "foto": "In a bright community centre with coffee cups on a long table, a woman in her forties and a grey-haired man talk while a younger woman in a headscarf listens.",
+   "foto": "In a bright community centre with coffee cups on a long table, a woman in her forties and a grey-haired man talk while a younger woman listens.",
    "regels": [
     {
      "s": "B",
@@ -429,7 +429,7 @@
    ]
   },
   {
-   "context": "Ali doet een cursus Nederlands. Na de les praat hij met zijn docent.",
+   "context": "Alex doet een cursus Nederlands. Na de les praat hij met zijn docent.",
    "soort": "gesprek",
    "foto": "In a classroom after the lesson, a man in his thirties sits at a desk with a notebook and talks with his female teacher in her fifties, who holds a stack of papers.",
    "regels": [
@@ -439,7 +439,7 @@
     },
     {
      "s": "B",
-     "t": "Natuurlijk, Ali. Ga zitten. Wat wil je weten?"
+     "t": "Natuurlijk, Alex. Ga zitten. Wat wil je weten?"
     },
     {
      "s": "A",
@@ -488,7 +488,7 @@
    ],
    "vragen": [
     {
-     "v": "Wat is volgens de docent nog moeilijk voor Ali?",
+     "v": "Wat is volgens de docent nog moeilijk voor Alex?",
      "o": [
       "Schrijven.",
       "Spreken.",
@@ -497,7 +497,7 @@
      ]
     },
     {
-     "v": "Wanneer doet Ali het examen schrijven?",
+     "v": "Wanneer doet Alex het examen schrijven?",
      "o": [
       "In juli.",
       "In juni.",
@@ -507,13 +507,13 @@
    ]
   },
   {
-   "context": "Noor heeft een bericht van haar vriendin Eva op haar telefoon.",
+   "context": "Nina heeft een bericht van haar vriendin Eva op haar telefoon.",
    "soort": "voicemail",
    "foto": "A woman in her twenties sits at a kitchen table at home and listens to a message on her smartphone, with a child's drawing and a cup of tea on the table.",
    "regels": [
     {
      "s": "B",
-     "t": "Hoi Noor, met Eva. Ik bel over woensdag. Wij gaan toch met de kinderen naar het zwembad?"
+     "t": "Hoi Nina, met Eva. Ik bel over woensdag. Wij gaan toch met de kinderen naar het zwembad?"
     },
     {
      "s": "B",
@@ -546,7 +546,7 @@
    ],
    "vragen": [
     {
-     "v": "Naar welk zwembad gaan Noor en Eva?",
+     "v": "Naar welk zwembad gaan Nina en Eva?",
      "o": [
       "Naar het zwembad bij het station.",
       "Naar het zwembad in de Parkstraat.",
@@ -563,7 +563,7 @@
      ]
     },
     {
-     "v": "Wat moet Noor meenemen?",
+     "v": "Wat moet Nina meenemen?",
      "o": [
       "Geld.",
       "Haar pinpas.",
@@ -575,7 +575,7 @@
   {
    "context": "Mila doet een computercursus. Aan het einde van de les vertelt de docent iets.",
    "soort": "instructie",
-   "foto": "A male teacher in his forties stands at the front of a computer classroom and speaks to a group of adult students sitting behind their computers.",
+   "foto": "A male teacher in his forties stands at the front of a computer classroom and speaks to a group of adult students sitting behind their computers. Soft daylight falls into the room.",
    "regels": [
     {
      "s": "A",
@@ -635,9 +635,9 @@
    ]
   },
   {
-   "context": "De kinderen van Sara en Fatima zitten in groep vijf. Zij praten met meester Tom.",
+   "context": "De kinderen van Sara en Clara zitten in groep vijf. Zij praten met meester Tom.",
    "soort": "gesprek",
-   "foto": "In a primary school classroom with small chairs, a male teacher in his thirties talks with two mothers, one in a headscarf, near the door at the end of the school day.",
+   "foto": "In a primary school classroom with small chairs, a male teacher in his thirties talks with two mothers near the door at the end of the school day. Soft daylight falls into the room.",
    "regels": [
     {
      "s": "A",
@@ -710,7 +710,7 @@
      ]
     },
     {
-     "sit": "Fatima wil helpen op het feest.",
+     "sit": "Clara wil helpen op het feest.",
      "v": "Hoe laat moet zij op school zijn?",
      "o": [
       "Om 15.00 uur.",

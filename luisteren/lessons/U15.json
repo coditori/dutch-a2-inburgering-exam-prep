@@ -6,22 +6,22 @@
  "namen": [
   "Sara",
   "Tom",
-  "Ali",
-  "Omar",
+  "Alex",
+  "Oscar",
   "Emma",
   "Lisa",
   "Daan",
-  "Yilmaz",
+  "Silva",
   "Sam",
-  "Noor",
+  "Nina",
   "Eva",
   "Peter",
   "Mila",
-  "Yusuf",
+  "Viktor",
   "Smit",
   "Bas",
   "Maria",
-  "Karim"
+  "Marco"
  ],
  "woorden": [],
  "items": [
@@ -65,11 +65,11 @@
    ]
   },
   {
-   "context": "Ali krijgt een bericht van zijn vriend Omar.",
+   "context": "Alex krijgt een bericht van zijn vriend Oscar.",
    "regels": [
     {
      "s": "C",
-     "t": "Hallo Ali,"
+     "t": "Hallo Alex,"
     },
     {
      "s": "C",
@@ -85,12 +85,12 @@
     },
     {
      "s": "C",
-     "t": "Groetjes, Omar"
+     "t": "Groetjes, Oscar"
     }
    ],
    "vragen": [
     {
-     "v": "Wat doen Ali en Omar eerst?",
+     "v": "Wat doen Alex en Oscar eerst?",
      "o": [
       "koffie drinken",
       "naar de markt gaan",

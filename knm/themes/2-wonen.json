@@ -9,19 +9,19 @@
   "Emma",
   "Bas",
   "Lisa",
-  "Ali",
+  "Alex",
   "Sara",
   "Tom",
-  "Noor",
+  "Nina",
   "Peter",
-  "Yusuf",
+  "Viktor",
   "UWV",
   "Huurcommissie",
   "Tim",
-  "Omar",
-  "Fatima",
+  "Oscar",
+  "Clara",
   "Juridisch",
-  "Karim",
+  "Marco",
   "AVP",
   "OZB",
   "WA"
@@ -221,7 +221,7 @@
    "nl": "de brommer",
    "en": "moped (scooter up to 45 km per hour)",
    "beeld": "🛵",
-   "zin": "Karim gaat met de {brommer} naar zijn werk.",
+   "zin": "Marco gaat met de {brommer} naar zijn werk.",
    "thema": "wonen",
    "vormen": [
     "brommers"
@@ -379,7 +379,7 @@
    "beeld": "✈️"
   },
   {
-   "sit": "Ali huurt een woning. Hij verdient weinig en de huur is te duur.",
+   "sit": "Alex huurt een woning. Hij verdient weinig en de huur is te duur.",
    "v": "Wat kan hij aanvragen?",
    "o": [
     "Huurtoeslag bij Dienst Toeslagen.",
@@ -412,7 +412,7 @@
    "beeld": "🔧"
   },
   {
-   "sit": "Noor wil stoppen met het huren van haar woning.",
+   "sit": "Nina wil stoppen met het huren van haar woning.",
    "v": "Wat moet zij doen?",
    "o": [
     "Een brief sturen aan de verhuurder en de opzegtermijn afwachten.",
@@ -434,7 +434,7 @@
    "beeld": "🔊"
   },
   {
-   "sit": "Karim koopt een brommer. De brommer rijdt hoogstens 45 kilometer per uur.",
+   "sit": "Marco koopt een brommer. De brommer rijdt hoogstens 45 kilometer per uur.",
    "v": "Wat is verplicht voor zijn brommer?",
    "o": [
     "Een WA-verzekering.",
@@ -445,12 +445,12 @@
    "beeld": "🛵"
   },
   {
-   "sit": "Het kind van Yusuf maakt een raam van de buren kapot.",
+   "sit": "Het kind van Viktor maakt een raam van de buren kapot.",
    "v": "Welke verzekering betaalt het raam?",
    "o": [
-    "De aansprakelijkheidsverzekering van Yusuf.",
-    "De inboedelverzekering van Yusuf.",
-    "De zorgverzekering van Yusuf."
+    "De aansprakelijkheidsverzekering van Viktor.",
+    "De inboedelverzekering van Viktor.",
+    "De zorgverzekering van Viktor."
    ],
    "w": "Ouders zijn verantwoordelijk voor hun kinderen. Hun aansprakelijkheidsverzekering betaalt.",
    "beeld": "🪟"
@@ -669,7 +669,7 @@
     "beeld": "⚡"
    },
    {
-    "sit": "Omar huurt een woning. Hij gaat een jaar naar het buitenland en wil zijn hele woning aan een ander verhuren.",
+    "sit": "Oscar huurt een woning. Hij gaat een jaar naar het buitenland en wil zijn hele woning aan een ander verhuren.",
     "v": "Mag dat?",
     "o": [
      "Nee, dat is verboden.",
@@ -680,7 +680,7 @@
     "beeld": "🧳"
    },
    {
-    "sit": "Fatima is verhuisd. Haar oude verhuurder geeft de borg niet terug. Zij heeft weinig geld.",
+    "sit": "Clara is verhuisd. Haar oude verhuurder geeft de borg niet terug. Zij heeft weinig geld.",
     "v": "Waar krijgt zij gratis hulp?",
     "o": [
      "Bij het Juridisch Loket.",

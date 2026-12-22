@@ -94,7 +94,7 @@ Gecontroleerd op 24 november 2026. Feiten met een getal of een naam kunnen veran
 | Prinsjesdag: derde dinsdag van september, de koning leest de troonrede. | rijksoverheid.nl: wat is Prinsjesdag; tweedekamer.nl |
 | Minister-president: Rob Jetten (kabinet beëdigd op 23 februari 2026). **Verandert na verkiezingen.** | rijksoverheid.nl: kabinet-Jetten |
 | Huwelijk voor twee mannen of twee vrouwen sinds 1 april 2001; geregistreerd partnerschap bijna gelijk aan huwelijk. | cbs.nl: 25 jaar huwelijk voor paren van gelijk geslacht (27 maart 2026); Staatsblad 2001, 9 (Wet openstelling huwelijk); rijksoverheid.nl: verschil trouwen en geregistreerd partnerschap |
-| Trouwen vanaf 18 jaar (beide partners); een huwelijk of geregistreerd partnerschap regelt u bij de gemeente; een feest of ceremonie van het geloof, bijvoorbeeld in een kerk of moskee, mag pas na het huwelijk bij de gemeente. | rijksoverheid.nl: trouwen of geregistreerd partnerschap sluiten (gelezen 6 december 2026) |
+| Trouwen vanaf 18 jaar (beide partners); een huwelijk of geregistreerd partnerschap regelt u bij de gemeente; een feest of ceremonie van het geloof, bijvoorbeeld in een kerk, mag pas na het huwelijk bij de gemeente. | rijksoverheid.nl: trouwen of geregistreerd partnerschap sluiten (gelezen 6 december 2026) |
 | Samenlevingscontract: u maakt het samen of laat het door een notaris maken; niet verplicht. | rijksoverheid.nl: samenlevingscontract afsluiten (gelezen 6 december 2026) |
 | De vlag uithangen mag altijd, bijvoorbeeld als iemand geslaagd is voor een examen; de vlag met een schooltas is een jaarlijkse traditie. | rijksoverheid.nl: wanneer kan ik de vlag uithangen en wat is de vlaginstructie; rijksoverheid.nl: landelijk moment voor geslaagden (8 april 2020) (gelezen 6 december 2026) |
 | Een ambtenaar geld of een cadeau geven zodat hij iets voor u doet, is omkoping en strafbaar (artikel 177 en 363 Wetboek van Strafrecht). Kleine geschenken regelt elke werkgever zelf: daarom vraagt de les alleen naar geld of een cadeau voor snellere hulp. | om.nl: ambtelijke corruptie; p-direkt.nl: geschenken, giften en uitnodigingen (gelezen 6 december 2026) |
@@ -105,8 +105,7 @@ Gecontroleerd op 24 november 2026. Feiten met een getal of een naam kunnen veran
 | Vrijmarkt op Koningsdag: de gemeente zegt waar, wanneer en wat u mag verkopen; de regels verschillen per gemeente. | utrecht.nl: de vrijmarkt; Gemeenteblad Amsterdam 2026, 77154 (gelezen 6 december 2026) |
 | 4 mei, Dodenherdenking: om 20.00 uur is heel Nederland twee minuten stil. | 4en5mei.nl: Nationale Herdenking op de Dam (gelezen 6 december 2026) |
 | Vlag op 4 mei halfstok, op 5 mei in top; voor burgers niet verplicht. De lessen noemen geen uur: de vlaginstructie van de overheid zegt op 4 mei 18.00 uur tot zonsondergang, het Nationaal Comité 4 en 5 mei vraagt de hele dag. | rijksoverheid.nl: wanneer kan ik de vlag uithangen en wat is de vlaginstructie; rijksoverheid.nl: Bevrijdingsdag 5 mei; 4en5mei.nl: vlagprotocol (gelezen 6 december 2026) |
-| Officiële feestdagen: Nieuwjaarsdag, Goede Vrijdag, Pasen (twee dagen), Koningsdag, Bevrijdingsdag, Hemelvaartsdag, Pinksteren (twee dagen), Kerst (25 en 26 december). Geen wet geeft een vrije dag: dat staat in de cao of het contract. Sinterklaas en het Suikerfeest zijn geen officiële feestdagen. | rijksoverheid.nl: officiële feestdagen; rijksoverheid.nl: Bevrijdingsdag (5 mei) vrije dag; ondernemersplein.overheid.nl: officiële feestdagen (gelezen 6 december 2026) |
-| Suikerfeest: een school mag alle leerlingen vrij geven; wilt u dat uw kind thuisblijft, dan vertelt u dat vooraf aan de school. | rijksoverheid.nl: vrij van school op feestdagen; rijksoverheid.nl: leerplicht, kind niet naar school (gelezen 6 december 2026) |
+| Officiële feestdagen: Nieuwjaarsdag, Goede Vrijdag, Pasen (twee dagen), Koningsdag, Bevrijdingsdag, Hemelvaartsdag, Pinksteren (twee dagen), Kerst (25 en 26 december). Geen wet geeft een vrije dag: dat staat in de cao of het contract. Sinterklaas is geen officiële feestdag. | rijksoverheid.nl: officiële feestdagen; rijksoverheid.nl: Bevrijdingsdag (5 mei) vrije dag; ondernemersplein.overheid.nl: officiële feestdagen (gelezen 6 december 2026) |
 | Keti Koti op 1 juli: de Nationale Herdenking Slavernijverleden, herdenken en vieren; geen officiële feestdag. "Keti Koti" betekent "ketenen gebroken". | rijksoverheid.nl: Nationale Herdenking Slavernijverleden; canonvannederland.nl: slavernij (gelezen 6 december 2026) |
 | Afspraak niet op tijd afgezegd of niet gekomen: de zorgverlener mag soms geld vragen (no-show, wegblijftarief), als hij dat vooraf heeft gezegd; u betaalt het zelf. De lessen noemen geen bedrag en geen vast aantal uren. | nza.nl: mag er een no-show in rekening gebracht worden; rijksoverheid.nl: moet ik een boete betalen als ik niet op een ziekenhuisafspraak kom (gelezen 6 december 2026) |
 | Democratie vanaf de Grondwet van 1848: de Tweede Kamer direct gekozen, de ministers verantwoordelijk en niet de koning. | rijksoverheid.nl: hoe de Nederlandse Grondwet is ontstaan |
@@ -212,7 +211,7 @@ Gelezen op 24 november 2026 voor de eerste versie van toets C en D (niets is ove
 
 - DUO Voorbeeldexamen KNM 1 en 2 (2025), alle 80 vragen, in de online examenomgeving.
 - harfchat.me/knm (studieboek in het Perzisch, 303 vragen): de lijst met paren die op elkaar lijken en de lijst met kleine woorden in de vraag gaven het idee voor de twee trainers.
-- dutchreview.com en nt2.nl over de nieuwe eindtermen: nieuw zijn onder andere de Holocaust en antisemitisme, de wet gaat boven regels van een geloof, zelfbeschikking van vrouwen, DigiD en privacy, de praktijkondersteuner (POH) bij de huisarts, Keti Koti en het Suikerfeest.
+- dutchreview.com en nt2.nl over de nieuwe eindtermen: nieuw zijn onder andere de Holocaust en antisemitisme, de wet gaat boven regels van een geloof, zelfbeschikking van vrouwen, DigiD en privacy, de praktijkondersteuner (POH) bij de huisarts en Keti Koti.
 
 Feiten in toets C en D die NIET online zijn gecontroleerd (algemene kennis; zelf nakijken vóór het examen):
 
@@ -222,7 +221,7 @@ Feiten in toets C en D die NIET online zijn gecontroleerd (algemene kennis; zelf
 - Wonen: grofvuil naar de milieustraat; huurbescherming.
 - Onderwijs: kinderopvangtoeslag alleen als beide ouders werken, leren of inburgeren.
 - Staat: de regering is de koning met de ministers; de officier van justitie beslist of een zaak naar de rechter gaat; de regering benoemt de burgemeester; de ministers zijn verantwoordelijk voor de koning; stempas en identiteitsbewijs bij het stemmen.
-- Omgang: eerst trouwen bij de gemeente, daarna in een kerk of moskee; met één persoon getrouwd zijn; discriminatie en bedreigen zijn strafbaar; Veilig Thuis.
+- Omgang: eerst trouwen bij de gemeente, daarna in een kerk; met één persoon getrouwd zijn; discriminatie en bedreigen zijn strafbaar; Veilig Thuis.
 - Geschiedenis: VOC en handel met Azië; Afsluitdijk 1932; meer dan 100.000 Joden uit Nederland vermoord; NAVO, Europese Unie en Verenigde Naties.
 
 Veranderd en nieuw in toets C (versie 4) en D (versie 3), 6 december 2026. Elke vraag noemt nu haar eindterm; samen vragen

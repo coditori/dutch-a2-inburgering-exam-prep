@@ -6,22 +6,22 @@
  "namen": [
   "Sara",
   "Tom",
-  "Ali",
-  "Omar",
+  "Alex",
+  "Oscar",
   "Emma",
   "Lisa",
   "Daan",
-  "Yilmaz",
+  "Silva",
   "Sam",
-  "Noor",
+  "Nina",
   "Eva",
   "Peter",
   "Mila",
-  "Yusuf",
+  "Viktor",
   "Smit",
   "Bas",
   "Maria",
-  "Karim"
+  "Marco"
  ],
  "woorden": [],
  "items": [
@@ -69,7 +69,7 @@
    ]
   },
   {
-   "context": "Mila krijgt een bericht van Yusuf.",
+   "context": "Mila krijgt een bericht van Viktor.",
    "regels": [
     {
      "s": "A",
@@ -85,7 +85,7 @@
     },
     {
      "s": "A",
-     "t": "Tot straks! Yusuf"
+     "t": "Tot straks! Viktor"
     }
    ],
    "vragen": [
@@ -98,7 +98,7 @@
      ]
     },
     {
-     "v": "Hoe laat komt Yusuf ongeveer?",
+     "v": "Hoe laat komt Viktor ongeveer?",
      "o": [
       "om half vier",
       "om kwart over drie",
@@ -147,7 +147,7 @@
    ]
   },
   {
-   "context": "Sam leest een briefje van Noor.",
+   "context": "Sam leest een briefje van Nina.",
    "regels": [
     {
      "s": "B",
@@ -163,7 +163,7 @@
     },
     {
      "s": "B",
-     "t": "Noor"
+     "t": "Nina"
     }
    ],
    "vragen": [
@@ -171,14 +171,14 @@
      "v": "Wie heeft misschien een sleutel van het huis?",
      "o": [
       "Eva",
-      "Noor",
+      "Nina",
       "Sam"
      ]
     }
    ]
   },
   {
-   "context": "De buren van de familie Yilmaz krijgen dit briefje.",
+   "context": "De buren van de familie Silva krijgen dit briefje.",
    "regels": [
     {
      "s": "A",
@@ -198,7 +198,7 @@
     },
     {
      "s": "A",
-     "t": "Groetjes, de familie Yilmaz (nummer 14)"
+     "t": "Groetjes, de familie Silva (nummer 14)"
     }
    ],
    "vragen": [

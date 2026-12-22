@@ -5,11 +5,11 @@
  "titel": "Oefenexamen B",
  "namen": [
   "Leo",
-  "Fatima",
+  "Clara",
   "Daan",
-  "Yilmaz",
-  "Noor",
-  "Karim",
+  "Silva",
+  "Nina",
+  "Marco",
   "Jan",
   "Lisa"
  ],
@@ -129,7 +129,7 @@
   {
    "soort": "vraag",
    "deel": 1,
-   "foto": "A woman of about 45 with a dark headscarf and a grey jacket, seen from the shoulders up, looks into the camera; behind her is a kitchen with a small radio on the counter.",
+   "foto": "A woman of about 45 with short dark hair and a grey jacket, seen from the shoulders up, looks into the camera; behind her is a kitchen with a small radio on the counter.",
    "sit": "Ik luister elke dag naar het nieuws op de radio.",
    "vraag": "Hoe vaak luistert u naar de radio? Vertel ook wat u dan hoort.",
    "model": [
@@ -195,10 +195,10 @@
    "fotos": [
     "A pharmacist of about 35 in a white coat stands behind the counter of a pharmacy and hands a small box of medicine to a customer; shelves with medicine boxes stand behind her, and no labels are readable."
    ],
-   "sit": "Dit is Fatima.",
-   "vraag": "Vertel waar Fatima werkt. Vertel ook wat zij daar doet.",
+   "sit": "Dit is Clara.",
+   "vraag": "Vertel waar Clara werkt. Vertel ook wat zij daar doet.",
    "model": [
-    "Fatima werkt in een apotheek.",
+    "Clara werkt in een apotheek.",
     "Zij geeft medicijnen aan klanten."
    ],
    "sleutel": [
@@ -253,8 +253,8 @@
    "fotos": [
     "A family of four, a mother, a father, a boy of about 12 and a girl of about 8, sit around the dining table at home in the evening and eat a warm meal together; a lamp above the table is on."
    ],
-   "sit": "Dit is de familie Yilmaz.",
-   "vraag": "Vertel wat over de familie Yilmaz. Noem drie dingen.",
+   "sit": "Dit is de familie Silva.",
+   "vraag": "Vertel wat over de familie Silva. Noem drie dingen.",
    "model": [
     "De familie zit aan tafel.",
     "Zij eten samen.",
@@ -433,10 +433,10 @@
     "The same woman walks to the entrance of a school building.",
     "The same woman sits at a desk in a classroom and writes on a test paper with a pen; the paper is not readable."
    ],
-   "sit": "Noor heeft vandaag een toets bij haar cursus.",
-   "vraag": "Vertel wat Noor doet.",
+   "sit": "Nina heeft vandaag een toets bij haar cursus.",
+   "vraag": "Vertel wat Nina doet.",
    "model": [
-    "Noor gaat met de bus.",
+    "Nina gaat met de bus.",
     "Zij loopt naar de school.",
     "Zij maakt de toets in het lokaal."
    ],
@@ -471,10 +471,10 @@
     "The same man puts a white envelope into a plain red postbox in the street.",
     "The same man, in a neat shirt, shakes hands with a woman in a small office at the back of a supermarket."
    ],
-   "sit": "Karim zoekt een nieuwe baan. Hij wil graag in een supermarkt werken.",
-   "vraag": "Vertel wat Karim doet.",
+   "sit": "Marco zoekt een nieuwe baan. Hij wil graag in een supermarkt werken.",
+   "vraag": "Vertel wat Marco doet.",
    "model": [
-    "Karim schrijft een brief.",
+    "Marco schrijft een brief.",
     "Hij doet de brief in de brievenbus.",
     "Hij heeft een gesprek met de baas."
    ],

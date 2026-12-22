@@ -7,14 +7,14 @@
  "namen": [
   "Tom",
   "Sara",
-  "Omar",
+  "Oscar",
   "Lena",
   "Mila",
   "Eva",
-  "Karim",
+  "Marco",
   "Daan",
-  "Noor",
-  "Yusuf",
+  "Nina",
+  "Viktor",
   "Peter",
   "Koningsdag",
   "Sinterklaas",
@@ -28,8 +28,6 @@
   "Pasen",
   "Limburg",
   "Noord-Brabant",
-  "Suikerfeest",
-  "ramadan",
   "Keti",
   "Koti",
   "carnaval",
@@ -43,10 +41,11 @@
   "Paasdag",
   "Dodenherdenking",
   "Bevrijdingsdag",
-  "moskee",
   "eer",
   "omkoping",
-  "strafbaar"
+  "strafbaar",
+  "Hemelvaartsdag",
+  "Pinksteren"
  ],
  "woorden": [
   {
@@ -446,7 +445,7 @@
    "beeld": "🖤"
   },
   {
-   "sit": "Omar heeft morgen zijn verjaardag. Hij werkt op een kantoor.",
+   "sit": "Oscar heeft morgen zijn verjaardag. Hij werkt op een kantoor.",
    "v": "Wat doen veel Nederlanders dan op het werk?",
    "o": [
     "Zij trakteren hun collega's.",
@@ -457,7 +456,7 @@
    "beeld": "🍰"
   },
   {
-   "sit": "De buurvrouw van Noor heeft een baby gekregen. Noor wil de baby graag zien.",
+   "sit": "De buurvrouw van Nina heeft een baby gekregen. Nina wil de baby graag zien.",
    "v": "Wat doet zij eerst?",
    "o": [
     "Zij maakt een afspraak voor een kraamvisite.",
@@ -468,12 +467,12 @@
    "beeld": "👶"
   },
   {
-   "sit": "Een collega van Yusuf zegt: 'Ik vind jouw idee niet goed.'",
+   "sit": "Een collega van Viktor zegt: 'Ik vind jouw idee niet goed.'",
    "v": "Wat betekent dat in Nederland?",
    "o": [
     "Nederlanders zijn direct: het is niet slecht bedoeld.",
-    "De collega wil niet meer met Yusuf werken.",
-    "Yusuf moet een andere baan zoeken."
+    "De collega wil niet meer met Viktor werken.",
+    "Viktor moet een andere baan zoeken."
    ],
    "w": "Nederlanders zeggen vaak direct wat zij denken. Dat is niet slecht bedoeld.",
    "beeld": "💬"
@@ -490,8 +489,8 @@
    "beeld": "⚽"
   },
   {
-   "sit": "Karim hoort dat zijn buurman zijn vrouw pijn doet.",
-   "v": "Wat kan Karim doen?",
+   "sit": "Marco hoort dat zijn buurman zijn vrouw pijn doet.",
+   "v": "Wat kan Marco doen?",
    "o": [
     "Hij kan Veilig Thuis of de politie bellen.",
     "Niets: dat mag hij niet melden.",
@@ -546,11 +545,11 @@
     "beeld": "🎭"
    },
    {
-    "id": "suikerfeest",
-    "v": "Wat is het Suikerfeest?",
-    "a": "Het feest aan het einde van de ramadan. Er zijn scholen die dan alle kinderen vrij geven. Wilt u dat uw kind thuisblijft? Vertel het op tijd aan de school.",
-    "en": "What is the Sugar Feast (Eid al-Fitr)? The feast at the end of Ramadan. Some schools give all children the day off. Want your child to stay home? Tell the school in good time.",
-    "beeld": "🌙"
+    "id": "hemelvaart-pinksteren",
+    "v": "Welke officiële feestdagen zijn er in mei en juni?",
+    "a": "Hemelvaartsdag en Pinksteren. Pinksteren is twee dagen: zondag en maandag. Veel mensen zijn dan vrij.",
+    "en": "Which public holidays are there in May and June? Ascension Day and Pentecost (Whitsun: Sunday and Monday). Many people have the day off.",
+    "beeld": "📅🌷"
    },
    {
     "id": "koningsdag-vrijmarkt",
@@ -632,8 +631,8 @@
    {
     "id": "trouwen-gemeente",
     "v": "Waar moet u trouwen?",
-    "a": "Eerst bij de gemeente. Pas daarna mag u ook trouwen in een kerk of moskee.",
-    "en": "Where must you marry? First at the municipality; only after that may you also marry in a church or mosque.",
+    "a": "Eerst bij de gemeente. Pas daarna mag u ook trouwen in een kerk of een ander gebouw van uw geloof.",
+    "en": "Where must you marry? First at the municipality; only after that may you also marry in a church or another building of your religion.",
     "beeld": "💍"
    },
    {
@@ -692,7 +691,7 @@
     "beeld": "🐣"
    },
    {
-    "sit": "In de winkel staan vijf mensen te wachten. Omar heeft weinig tijd.",
+    "sit": "In de winkel staan vijf mensen te wachten. Oscar heeft weinig tijd.",
     "v": "Wat doet hij?",
     "o": [
      "Hij wacht tot hij mag.",
@@ -714,7 +713,7 @@
     "beeld": "🎁"
    },
    {
-    "sit": "Noor en Tim wonen samen. Zij willen niet trouwen, maar wel afspraken maken over hun huis en hun geld.",
+    "sit": "Nina en Tim wonen samen. Zij willen niet trouwen, maar wel afspraken maken over hun huis en hun geld.",
     "v": "Wat kunnen zij doen?",
     "o": [
      "Een samenlevingscontract maken, samen of bij de notaris.",

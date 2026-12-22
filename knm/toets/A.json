@@ -7,11 +7,11 @@
  "namen": [
   "Jan",
   "Anna",
-  "Mo",
+  "Max",
   "Els",
   "Lia",
   "Kees",
-  "Aylin",
+  "Emily",
   "Bo",
   "Sanne",
   "Ilse",
@@ -76,7 +76,7 @@
   "Guus",
   "Lieke",
   "Joep",
-  "Yara",
+  "Laura",
   "Bas",
   "Maud",
   "Hanna",
@@ -142,10 +142,10 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
-   "sit": "Mo krijgt een rekening van het ziekenhuis van € 200. Zijn verzekering zegt: dit is uw eigen risico.",
+   "sit": "Max krijgt een rekening van het ziekenhuis van € 200. Zijn verzekering zegt: dit is uw eigen risico.",
    "v": "Wie betaalt de € 200?",
    "o": [
-    "Mo zelf.",
+    "Max zelf.",
     "De verzekering.",
     "Zijn werkgever."
    ],
@@ -207,12 +207,12 @@
    ],
    "w": "Bij buurtbemiddeling helpen vrijwilligers buren om samen een oplossing te vinden.",
    "beeld": "🏘️",
-   "foto": "Two neighbours sit at a table with a volunteer mediator in a community centre and talk calmly."
+   "foto": "Two neighbours sit at a table with a volunteer mediator in a community centre and talk calmly. Soft daylight falls into the room."
   },
   {
    "thema": "omgang",
    "eindterm": "1.3.1",
-   "sit": "Aylin is getrouwd met een vrouw. Een collega zegt daar steeds slechte dingen over.",
+   "sit": "Emily is getrouwd met een vrouw. Een collega zegt daar steeds slechte dingen over.",
    "v": "Mag die collega dat?",
    "o": [
     "Nee, dat is discriminatie.",
@@ -389,7 +389,7 @@
    ],
    "w": "De werkgever moet zorgen voor veilig en gezond werk.",
    "beeld": "🦺",
-   "foto": "A factory worker without protective gloves or goggles operates a large metal machine in a workshop."
+   "foto": "A factory worker without protective gloves or goggles operates a large metal machine in a workshop. Soft daylight falls into the room."
   },
   {
    "thema": "werk",
@@ -529,7 +529,7 @@
    ],
    "w": "De school verwacht dat ouders naar de gesprekken komen.",
    "beeld": "🎒",
-   "foto": "Two parents sit on small chairs across a table from a primary school teacher in a classroom after school."
+   "foto": "Two parents sit on small chairs across a table from a primary school teacher in a classroom after school. Soft daylight falls into the room."
   },
   {
    "thema": "onderwijs",
@@ -608,7 +608,7 @@
    ],
    "w": "Bij de verkiezingen kiezen de burgers de 150 mensen van de Tweede Kamer.",
    "beeld": "🗳️",
-   "foto": "People queue to vote in a polling station set up in a school gym, with a row of voting booths."
+   "foto": "People queue to vote in a polling station set up in a school gym, with a row of voting booths. Soft daylight falls into the room."
   },
   {
    "thema": "staat",

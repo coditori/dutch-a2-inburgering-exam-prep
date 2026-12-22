@@ -7,18 +7,18 @@
  "niveau": "examen",
  "namen": [
   "Elena",
-  "Ali",
+  "Alex",
   "Nora",
-  "Yusuf",
-  "Omar",
+  "Viktor",
+  "Oscar",
   "Kees",
   "Sanne",
-  "Nadia",
+  "Julia",
   "Tom",
-  "Karim",
-  "Lina",
+  "Marco",
+  "Linda",
   "Jesse",
-  "Amira",
+  "Iris",
   "Pedro",
   "Fenna",
   "Rob",
@@ -27,14 +27,14 @@
   "Schoof",
   "Mark",
   "Rutte",
-  "Ayse",
+  "Alice",
   "Sara",
   "Joris",
   "Ruud",
   "Lotte",
   "Bram",
   "Daan",
-  "Yara",
+  "Laura",
   "Willem-Alexander",
   "BSN",
   "DigiD",
@@ -78,13 +78,13 @@
   "Nederlandse",
   "Koningsdag",
   "Bevrijdingsdag",
-  "Fatima",
-  "Hamza",
+  "Clara",
+  "Henk",
   "Wendy",
   "Lisa",
   "Sem",
   "Bas",
-  "Amir",
+  "Anton",
   "OV-chipkaart"
  ],
  "vragen": [
@@ -105,8 +105,8 @@
   {
    "thema": "instanties",
    "eindterm": "6.1.1",
-   "sit": "De moeder van Ali spreekt weinig Nederlands. Ali regelt haar toeslag online.",
-   "v": "Hoe doet Ali dat op de goede manier?",
+   "sit": "De moeder van Alex spreekt weinig Nederlands. Alex regelt haar toeslag online.",
+   "v": "Hoe doet Alex dat op de goede manier?",
    "o": [
     "Met DigiD Machtigen.",
     "Met de DigiD van zijn moeder.",
@@ -133,7 +133,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
-   "sit": "Yusuf heeft het inburgeringsexamen gehaald. Hij wil Nederlander worden.",
+   "sit": "Viktor heeft het inburgeringsexamen gehaald. Hij wil Nederlander worden.",
    "v": "Waar vraagt hij dat aan?",
    "o": [
     "Bij de gemeente.",
@@ -161,7 +161,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.5.1",
-   "sit": "Omar is het niet eens met een brief van de gemeente.",
+   "sit": "Oscar is het niet eens met een brief van de gemeente.",
    "v": "Binnen welke tijd maakt hij bezwaar?",
    "o": [
     "Binnen zes weken.",
@@ -203,10 +203,10 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.3",
-   "sit": "Fatima is verhuisd naar een andere stad. Zij zoekt een nieuwe tandarts.",
+   "sit": "Clara is verhuisd naar een andere stad. Zij zoekt een nieuwe tandarts.",
    "v": "Wie kiest de tandarts?",
    "o": [
-    "Fatima zelf.",
+    "Clara zelf.",
     "De gemeente.",
     "Haar huisarts."
    ],
@@ -217,10 +217,10 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.1",
-   "sit": "De zus van Nadia belt de huisarts. Zij wil weten wat Nadia heeft.",
+   "sit": "De zus van Julia belt de huisarts. Zij wil weten wat Julia heeft.",
    "v": "Mag de huisarts dat vertellen?",
    "o": [
-    "Alleen als Nadia het goedvindt.",
+    "Alleen als Julia het goedvindt.",
     "Ja, aan familie mag dat.",
     "Nee, nooit."
    ],
@@ -231,7 +231,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.2",
-   "sit": "Hamza betaalt zelf de rekening van de fysiotherapeut. Hij heeft een aanvullende verzekering.",
+   "sit": "Henk betaalt zelf de rekening van de fysiotherapeut. Hij heeft een aanvullende verzekering.",
    "v": "Hoe krijgt hij zijn geld terug?",
    "o": [
     "Hij stuurt de rekening naar zijn zorgverzekeraar.",
@@ -259,7 +259,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.2.1",
-   "sit": "Karim heeft al maanden pijn in zijn knie. Hij wil naar een specialist.",
+   "sit": "Marco heeft al maanden pijn in zijn knie. Hij wil naar een specialist.",
    "v": "Wat heeft hij nodig?",
    "o": [
     "Een verwijsbrief van de huisarts.",
@@ -273,7 +273,7 @@
   {
    "thema": "werk",
    "eindterm": "1.1.1",
-   "sit": "Lina moet inburgeren. Zij doet ook de MAP: die gaat over werk.",
+   "sit": "Linda moet inburgeren. Zij doet ook de MAP: die gaat over werk.",
    "v": "Waar doet zij de MAP?",
    "o": [
     "Bij de gemeente.",
@@ -282,7 +282,7 @@
    ],
    "w": "De MAP (Module Arbeidsmarkt en Participatie) hoort bij de B1-route en de Z-route van de inburgering. U doet de MAP bij de gemeente.",
    "beeld": "🧭",
-   "foto": "A small group of adult learners sits around a table with a coach in a community centre room, talking about job ideas."
+   "foto": "A small group of adult learners sits around a table with a coach in a community centre room, talking about job ideas. Soft daylight falls into the room."
   },
   {
    "thema": "werk",
@@ -301,16 +301,16 @@
   {
    "thema": "werk",
    "eindterm": "1.3.1",
-   "sit": "Amira solliciteert bij een kantoor. Zij krijgt de baan niet, want zij draagt een hoofddoek.",
+   "sit": "Iris solliciteert bij een kantoor. Zij krijgt de baan niet, want zij is in een ander land geboren.",
    "v": "Mag dat?",
    "o": [
     "Nee, dat is discriminatie.",
     "Ja, de werkgever kiest zelf.",
     "Alleen bij een tijdelijk contract."
    ],
-   "w": "Een werkgever mag niet kiezen op geloof. Dat is discriminatie en dat is verboden.",
-   "beeld": "🧕",
-   "foto": "A young woman wearing a headscarf sits across a desk from a manager in a modern office during a job interview."
+   "w": "Een werkgever mag niet kiezen op het land waar u geboren bent. Dat is discriminatie en dat is verboden.",
+   "beeld": "💼🚫",
+   "foto": "A woman of about 40 sits across a desk from a manager in a modern office during a job interview."
   },
   {
    "thema": "werk",
@@ -397,7 +397,7 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
-   "sit": "Ayse heeft de Turkse nationaliteit. Zij woont zes jaar met een verblijfsvergunning in Utrecht.",
+   "sit": "Alice heeft de Turkse nationaliteit. Zij woont zes jaar met een verblijfsvergunning in Utrecht.",
    "v": "Mag zij stemmen voor de gemeenteraad?",
    "o": [
     "Ja, dat mag.",
@@ -617,8 +617,8 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.1",
-   "sit": "De klas van Yara gaat op schoolreis. Haar ouders kunnen de ouderbijdrage niet betalen.",
-   "v": "Mag Yara toch mee?",
+   "sit": "De klas van Laura gaat op schoolreis. Haar ouders kunnen de ouderbijdrage niet betalen.",
+   "v": "Mag Laura toch mee?",
    "o": [
     "Ja, dat mag.",
     "Alleen als haar ouders later betalen.",
@@ -631,7 +631,7 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.3",
-   "sit": "Amir is 19 jaar. Hij gaat studeren aan de universiteit.",
+   "sit": "Anton is 19 jaar. Hij gaat studeren aan de universiteit.",
    "v": "Waar vraagt hij studiefinanciering aan?",
    "o": [
     "Bij DUO.",

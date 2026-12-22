@@ -4,22 +4,22 @@
  "titel": "Op school",
  "titel_en": "At school",
  "namen": [
-  "Yilmaz",
+  "Silva",
   "Mila",
-  "Noor",
-  "Haddou",
+  "Nina",
+  "Novak",
   "Utrecht",
   "Peter"
  ],
  "woorden": [],
  "items": [
   {
-   "context": "Meneer Yilmaz praat met de juf van zijn dochter.",
+   "context": "Meneer Silva praat met de juf van zijn dochter.",
    "soort": "gesprek",
    "regels": [
     {
      "s": "B",
-     "t": "Goedemiddag meneer Yilmaz. Goed dat u er bent."
+     "t": "Goedemiddag meneer Silva. Goed dat u er bent."
     },
     {
      "s": "C",
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "context": "Noor belt de taalschool.",
+   "context": "Nina belt de taalschool.",
    "soort": "gesprek",
    "regels": [
     {
@@ -75,7 +75,7 @@
     },
     {
      "s": "B",
-     "t": "Goedemorgen, met Noor Haddou. Ik heb vanavond les, maar ik kan niet komen. Mijn zoon is ziek."
+     "t": "Goedemorgen, met Nina Novak. Ik heb vanavond les, maar ik kan niet komen. Mijn zoon is ziek."
     },
     {
      "s": "A",
@@ -100,7 +100,7 @@
    ],
    "vragen": [
     {
-     "v": "Waarom komt Noor vanavond niet naar de les?",
+     "v": "Waarom komt Nina vanavond niet naar de les?",
      "o": [
       "Haar zoon is ziek.",
       "Zij moet werken.",
@@ -108,7 +108,7 @@
      ]
     },
     {
-     "v": "Wanneer kan Noor de les ook doen?",
+     "v": "Wanneer kan Nina de les ook doen?",
      "o": [
       "op donderdagochtend",
       "vanavond",

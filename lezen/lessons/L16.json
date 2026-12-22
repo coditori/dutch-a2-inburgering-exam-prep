@@ -71,7 +71,7 @@
     "Zaterdag verhuizen wij naar nummer 8, boven u.",
     "Wij dragen dan veel over de trap, want de lift is te klein. Dat geeft misschien lawaai.",
     "Sorry! Om vijf uur zijn wij klaar.",
-    "Groetjes, Karim en Noor"
+    "Groetjes, Marco en Nina"
    ],
    "vragen": [
     {
@@ -85,7 +85,7 @@
      "b_en": "On Saturday we move to number 8, above you."
     },
     {
-     "v": "Hoe laat zijn Karim en Noor klaar?",
+     "v": "Hoe laat zijn Marco en Nina klaar?",
      "o": [
       "om vijf uur",
       "om acht uur",

@@ -17,12 +17,12 @@
   "Boer",
   "Jansen",
   "Smit",
-  "Karim",
+  "Marco",
   "Bakker",
-  "Yilmaz",
+  "Silva",
   "Lena",
-  "Noor",
-  "Yusuf",
+  "Nina",
+  "Viktor",
   "Eva",
   "Daan",
   "Turkije",
@@ -84,7 +84,7 @@
      {
       "p": "Schrijf welke collega uw werk kan overnemen.",
       "p_en": "Write which colleague can take over your work.",
-      "model": "Mijn collega Karim kan op die dag voor mij werken.",
+      "model": "Mijn collega Marco kan op die dag voor mij werken.",
       "val": [
        "collega|voor mij|mijn werk|\\bkan (?!.*\\bniet\\b).*werk|neemt .*\\bover\\b|overnemen|vervang"
       ]
@@ -153,8 +153,8 @@
     "soort": "email",
     "kop": "Informatie over een cursus",
     "kop_en": "Information about a course",
-    "situatie": "U wilt een cursus Nederlands volgen in het buurthuis. U schrijft een e-mail aan meneer Yilmaz van het buurthuis.",
-    "situatie_en": "You want to take a Dutch course at the community centre. You write an e-mail to Mr Yilmaz of the community centre.",
+    "situatie": "U wilt een cursus Nederlands volgen in het buurthuis. U schrijft een e-mail aan meneer Silva van het buurthuis.",
+    "situatie_en": "You want to take a Dutch course at the community centre. You write an e-mail to Mr Silva of the community centre.",
     "punten": [
      {
       "p": "Schrijf dat u de cursus wilt volgen.",
@@ -183,7 +183,7 @@
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
     "opdracht_en": "Write the e-mail. Write in whole sentences.",
-    "aanhef": "Beste meneer Yilmaz,",
+    "aanhef": "Beste meneer Silva,",
     "afsluiting": "Met vriendelijke groet,"
    },
    "stappen": [

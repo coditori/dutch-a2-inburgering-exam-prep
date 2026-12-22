@@ -206,7 +206,7 @@
    "nl": "de arbeidsmigrant",
    "en": "labour migrant",
    "beeld": "🧳👷",
-   "zin": "Yusuf kwam als {arbeidsmigrant} naar Nederland.",
+   "zin": "Viktor kwam als {arbeidsmigrant} naar Nederland.",
    "thema": "geschiedenis",
    "vormen": [
     "arbeidsmigranten"
@@ -498,7 +498,7 @@
    "beeld": "🚆"
   },
   {
-   "sit": "Karim woont in Zeeland. Hij gaat naar de hoofdstad van zijn provincie.",
+   "sit": "Marco woont in Zeeland. Hij gaat naar de hoofdstad van zijn provincie.",
    "v": "Naar welke stad gaat hij?",
    "o": [
     "Middelburg.",
@@ -763,7 +763,7 @@
     "beeld": "🏝️"
    },
    {
-    "sit": "Fatima stapt in de bus.",
+    "sit": "Clara stapt in de bus.",
     "v": "Waarmee kan zij betalen?",
     "o": [
      "Met haar betaalpas of haar OV-chipkaart.",
@@ -774,7 +774,7 @@
     "beeld": "🚌"
    },
    {
-    "sit": "Yusuf kwam in 1970 uit Turkije naar Nederland om te werken. Later kwamen zijn vrouw en kinderen ook.",
+    "sit": "Viktor kwam in 1970 uit Turkije naar Nederland om te werken. Later kwamen zijn vrouw en kinderen ook.",
     "v": "Hoe heet dat?",
     "o": [
      "Gezinshereniging.",

@@ -9,11 +9,11 @@
   "Mira",
   "Tim",
   "Lena",
-  "Youssef",
+  "Patrick",
   "Rik",
-  "Ahmed",
+  "Erik",
   "Stef",
-  "Sevda",
+  "Sonja",
   "Willem-Alexander",
   "Willem",
   "Oranje",
@@ -22,19 +22,19 @@
   "Prinsjesdag",
   "Den",
   "Haag",
-  "Selin",
+  "Sofie",
   "Turkse",
-  "Nadia",
+  "Julia",
   "Ruben",
   "Peter",
   "Joris",
-  "Mo",
-  "Karim",
+  "Max",
+  "Marco",
   "Iris",
-  "Bilal",
-  "Hamid",
+  "Bruno",
+  "Hans",
   "Sophie",
-  "Noor",
+  "Nina",
   "Wouter",
   "Lisa",
   "Bas",
@@ -63,8 +63,6 @@
   "Anoniem",
   "Veilig",
   "Thuis",
-  "Suikerfeest",
-  "ramadan",
   "Keti",
   "Koti",
   "Suriname",
@@ -89,13 +87,14 @@
   "Nederlander",
   "Nederlanders",
   "Nederlandse",
-  "Nabil",
-  "Yassin",
+  "Nick",
+  "Yannick",
   "Marokko",
-  "Esra",
+  "Ella",
   "Nora",
   "Raad",
-  "Kinderbescherming"
+  "Kinderbescherming",
+  "Pasen"
  ],
  "vragen": [
   {
@@ -143,7 +142,7 @@
   {
    "thema": "werk",
    "eindterm": "1.3.1",
-   "sit": "Collega's lachen Youssef steeds uit om zijn huidskleur.",
+   "sit": "Collega's lachen Patrick steeds uit om zijn huidskleur.",
    "v": "Waar kan hij dit melden?",
    "o": [
     "Bij Discriminatie.nl.",
@@ -171,7 +170,7 @@
   {
    "thema": "werk",
    "eindterm": "1.1.6",
-   "sit": "Nabil solliciteert als buschauffeur. De werkgever wil dat hij goed Nederlands spreekt.",
+   "sit": "Nick solliciteert als buschauffeur. De werkgever wil dat hij goed Nederlands spreekt.",
    "v": "Mag de werkgever dat vragen?",
    "o": [
     "Ja, als het nodig is voor het werk.",
@@ -212,7 +211,7 @@
   {
    "thema": "werk",
    "eindterm": "1.1.7",
-   "sit": "Ahmed verliest zijn baan. Morgen is zijn eerste dag zonder werk.",
+   "sit": "Erik verliest zijn baan. Morgen is zijn eerste dag zonder werk.",
    "v": "Hoe snel moet hij WW aanvragen?",
    "o": [
     "Binnen één week.",
@@ -240,7 +239,7 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.2",
-   "sit": "Sevda heeft weinig geld. Haar zoon wil op voetbal.",
+   "sit": "Sonja heeft weinig geld. Haar zoon wil op voetbal.",
    "v": "Wie kan helpen met de kosten?",
    "o": [
     "Stichting Leergeld.",
@@ -295,22 +294,22 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
-   "sit": "Selin heeft de Turkse nationaliteit. Zij woont al tien jaar in Nederland.",
+   "sit": "Sofie heeft de Turkse nationaliteit. Zij woont al tien jaar in Nederland.",
    "v": "Mag zij stemmen voor de Tweede Kamer?",
    "o": [
     "Nee, alleen Nederlanders mogen dat.",
     "Alleen als zij hier werkt.",
     "Ja, na vijf jaar mag dat."
    ],
-   "w": "Voor de Tweede Kamer stemmen alleen mensen met de Nederlandse nationaliteit. Voor de gemeenteraad mag Selin wel stemmen.",
+   "w": "Voor de Tweede Kamer stemmen alleen mensen met de Nederlandse nationaliteit. Voor de gemeenteraad mag Sofie wel stemmen.",
    "beeld": "🗳️",
    "foto": "A woman with dark curly hair stands outside a polling station in a school building and watches people go in."
   },
   {
    "thema": "staat",
    "eindterm": "7.2.8",
-   "sit": "Nadia is getrouwd. Zij wil gaan werken, maar haar man wil dat niet.",
-   "v": "Mag Nadia gaan werken?",
+   "sit": "Julia is getrouwd. Zij wil gaan werken, maar haar man wil dat niet.",
+   "v": "Mag Julia gaan werken?",
    "o": [
     "Ja, zij beslist zelf.",
     "Alleen als haar man tekent.",
@@ -323,7 +322,7 @@
   {
    "thema": "staat",
    "eindterm": "7.2.4",
-   "sit": "Yassin wil een huis huren. De verhuurder zegt: wij verhuren niet aan mensen uit Marokko.",
+   "sit": "Yannick wil een huis huren. De verhuurder zegt: wij verhuren niet aan mensen uit Marokko.",
    "v": "Mag dat?",
    "o": [
     "Nee, dat is discriminatie.",
@@ -351,7 +350,7 @@
   {
    "thema": "wonen",
    "eindterm": "3.1.1",
-   "sit": "Esra gaat een woning huren. Zij wil weten hoe lang haar opzegtermijn is.",
+   "sit": "Ella gaat een woning huren. Zij wil weten hoe lang haar opzegtermijn is.",
    "v": "Waar staat dat?",
    "o": [
     "In het huurcontract.",
@@ -393,8 +392,8 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.3.2",
-   "sit": "Mo ziet een ongeluk met een fiets en een auto. De fietser bloedt veel.",
-   "v": "Welk nummer belt Mo?",
+   "sit": "Max ziet een ongeluk met een fiets en een auto. De fietser bloedt veel.",
+   "v": "Welk nummer belt Max?",
    "o": [
     "112",
     "0900 - 8844",
@@ -407,11 +406,11 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
-   "sit": "De zoon van Karim is 9 jaar. Hij gaat naar de tandarts voor controle.",
+   "sit": "De zoon van Marco is 9 jaar. Hij gaat naar de tandarts voor controle.",
    "v": "Wie betaalt de tandarts?",
    "o": [
     "De basisverzekering.",
-    "Karim zelf.",
+    "Marco zelf.",
     "De school."
    ],
    "w": "Kinderen tot 18 jaar zijn gratis verzekerd, ook voor de tandarts. Volwassenen betalen de controle bij de tandarts zelf of nemen een extra verzekering.",
@@ -435,7 +434,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.5.1",
-   "sit": "De moeder van Bilal is oud. Zij kan haar huis niet meer schoonmaken.",
+   "sit": "De moeder van Bruno is oud. Zij kan haar huis niet meer schoonmaken.",
    "v": "Waar vraagt zij hulp aan?",
    "o": [
     "Bij de gemeente.",
@@ -463,7 +462,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
-   "sit": "Hamid wordt door naturalisatie Nederlander.",
+   "sit": "Hans wordt door naturalisatie Nederlander.",
    "v": "Mag hij zijn oude nationaliteit houden?",
    "o": [
     "Meestal niet.",
@@ -517,7 +516,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.5.2",
-   "sit": "Noor heeft ruzie met haar werkgever over haar contract. Zij heeft weinig geld.",
+   "sit": "Nina heeft ruzie met haar werkgever over haar contract. Zij heeft weinig geld.",
    "v": "Waar krijgt zij gratis advies over haar rechten?",
    "o": [
     "Bij het Juridisch Loket.",
@@ -559,15 +558,15 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.5",
-   "v": "Wat vieren veel moslims met het Suikerfeest?",
+   "v": "Welke feestdagen zijn er op 25 en 26 december?",
    "o": [
-    "Het einde van de ramadan",
-    "Het begin van de ramadan",
-    "Het nieuwe jaar"
+    "Kerst",
+    "Pasen",
+    "Sinterklaas"
    ],
-   "w": "Het Suikerfeest is het feest aan het einde van de ramadan, de maand van het vasten.",
-   "beeld": "🌙",
-   "foto": "A family in festive clothes shares sweets and tea around a living room table decorated with lanterns."
+   "w": "Kerst is op 25 en 26 december. Dat zijn twee officiële feestdagen.",
+   "beeld": "🎄",
+   "foto": "A family shares a meal around a living room table with a decorated Christmas tree and lit candles in the background. The light is warm."
   },
   {
    "thema": "omgang",
@@ -581,7 +580,7 @@
    ],
    "w": "Wie jarig is, trakteert in Nederland zelf, bijvoorbeeld op taart voor de collega's.",
    "beeld": "🎂",
-   "foto": "A smiling man holds out a box of pastries to colleagues gathered around his desk in an open-plan office."
+   "foto": "A smiling man holds out a box of pastries to colleagues gathered around his desk in an open-plan office. Soft daylight falls into the room."
   },
   {
    "thema": "omgang",

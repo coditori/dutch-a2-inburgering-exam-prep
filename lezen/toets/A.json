@@ -5,24 +5,24 @@
  "titel": "Oefenexamen A",
  "namen": [
   "Mila",
-  "Omar",
+  "Oscar",
   "DigiD",
   "Sara",
   "Tom",
   "Lena",
-  "Yusuf",
+  "Viktor",
   "Peter",
-  "Noor",
+  "Nina",
   "Lisa",
   "Bakker",
   "Lindelaan",
   "Eva",
-  "Karim",
+  "Marco",
   "Smit",
   "Bas",
   "Maria",
-  "Yilmaz",
-  "Fatima",
+  "Silva",
+  "Clara",
   "Tuin",
   "Markt"
  ],
@@ -78,7 +78,7 @@
    ]
   },
   {
-   "intro": "Omar gaat verhuizen. Hij leest een folder van de gemeente.",
+   "intro": "Oscar gaat verhuizen. Hij leest een folder van de gemeente.",
    "kop": "Gaat u verhuizen?",
    "soort": "tekst",
    "tekst": [
@@ -95,7 +95,7 @@
    ],
    "vragen": [
     {
-     "sit": "Omar verhuist op 10 mei.",
+     "sit": "Oscar verhuist op 10 mei.",
      "v": "Wat is de laatste dag dat hij zijn nieuwe adres kan doorgeven?",
      "o": [
       "15 mei",
@@ -106,7 +106,7 @@
      "b": "U kunt uw verhuizing doorgeven vanaf vier weken vóór de verhuizing tot uiterlijk vijf dagen na de verhuizing."
     },
     {
-     "sit": "Omar gaat bij zijn broer wonen.",
+     "sit": "Oscar gaat bij zijn broer wonen.",
      "v": "Wat heeft hij extra nodig?",
      "o": [
       "een brief van zijn broer",
@@ -140,7 +140,7 @@
     "Sara | O | O | vrij | M | M | vrij",
     "Tom | M | vrij | O | O | A | O",
     "Lena | A | A | M | vrij | O | M",
-    "Yusuf | vrij | M | A | A | vrij | A",
+    "Viktor | vrij | M | A | A | vrij | A",
     "",
     "Wilt u een dienst ruilen? Dat mag alleen met een collega die op die dag vrij is. Meld het uiterlijk twee dagen vóór de dienst bij de leidinggevende.",
     "Op zaterdag krijgt u € 2 extra per uur."
@@ -161,7 +161,7 @@
      "o": [
       "met Tom",
       "met Lena",
-      "met Yusuf",
+      "met Viktor",
       "met niemand"
      ],
      "b": "Tom | M | vrij | O | O | A | O"
@@ -169,7 +169,7 @@
     {
      "v": "Wie krijgen deze week € 2 extra per uur?",
      "o": [
-      "Tom, Lena en Yusuf",
+      "Tom, Lena en Viktor",
       "alleen Sara",
       "Sara en Tom",
       "alle vier de medewerkers"
@@ -179,7 +179,7 @@
    ]
   },
   {
-   "intro": "Peter krijgt een e-mail van zijn collega Noor.",
+   "intro": "Peter krijgt een e-mail van zijn collega Nina.",
    "kop": "Onderwerp: sleutel vergeten",
    "soort": "tekst",
    "tekst": [
@@ -191,13 +191,13 @@
     "Er is nog iets: in de kast ligt een doos voor Lisa. Wil je die morgen aan haar geven?",
     "",
     "Alvast bedankt!",
-    "Groetjes, Noor"
+    "Groetjes, Nina"
    ],
    "vragen": [
     {
      "v": "Waar is de sleutel nu?",
      "o": [
-      "in de tas van Noor",
+      "in de tas van Nina",
       "in de kast",
       "bij de receptie"
      ],
@@ -208,7 +208,7 @@
      "v": "Waar kan hij de sleutel morgen vinden?",
      "o": [
       "bij de receptie",
-      "bij Noor thuis",
+      "bij Nina thuis",
       "in de kast met de computers",
       "bij Lisa"
      ],
@@ -270,7 +270,7 @@
     "Het feest kost € 5 per volwassene. Kinderen betalen niets. Wilt u komen? Doe dan vóór 14 juni een briefje met uw naam en het geld in de brievenbus van nummer 12.",
     "Bij regen is het feest in het buurthuis.",
     "",
-    "Groetjes, Eva en Karim (nummer 12)"
+    "Groetjes, Eva en Marco (nummer 12)"
    ],
    "vragen": [
     {
@@ -377,7 +377,7 @@
      "b": "De kinderen moeten er om 8.30 uur zijn."
     },
     {
-     "sit": "De zoon van meneer Yilmaz kan niet zwemmen.",
+     "sit": "De zoon van meneer Silva kan niet zwemmen.",
      "v": "Wat betekent dat?",
      "o": [
       "Hij mag mee, maar hij gaat niet in het water.",
@@ -390,7 +390,7 @@
    ]
   },
   {
-   "intro": "Fatima wordt lid van de bibliotheek. Zij krijgt deze regels.",
+   "intro": "Clara wordt lid van de bibliotheek. Zij krijgt deze regels.",
    "kop": "Regels van de bibliotheek",
    "soort": "tekst",
    "tekst": [
@@ -407,7 +407,7 @@
    ],
    "vragen": [
     {
-     "sit": "Fatima heeft een boek al drie weken. Zij wil het langer houden. Niemand wacht op het boek.",
+     "sit": "Clara heeft een boek al drie weken. Zij wil het langer houden. Niemand wacht op het boek.",
      "v": "Wanneer moet zij het boek uiterlijk terugbrengen?",
      "o": [
       "over drie weken",
@@ -418,7 +418,7 @@
      "b": "Dan kunt u het één keer drie weken langer houden."
     },
     {
-     "sit": "De zoon van Fatima is 12 jaar. Hij brengt twee boeken drie dagen te laat terug.",
+     "sit": "De zoon van Clara is 12 jaar. Hij brengt twee boeken drie dagen te laat terug.",
      "v": "Hoeveel moet hij betalen?",
      "o": [
       "€ 0,60",
@@ -429,7 +429,7 @@
      "b": "Voor kinderen tot 18 jaar is dat € 0,10."
     },
     {
-     "sit": "Fatima wil vandaag twee uur op een computer werken.",
+     "sit": "Clara wil vandaag twee uur op een computer werken.",
      "v": "Hoeveel betaalt zij?",
      "o": [
       "€ 2",
@@ -442,7 +442,7 @@
    ]
   },
   {
-   "intro": "Karim zoekt werk. Hij leest tips op de website van het uitzendbureau.",
+   "intro": "Marco zoekt werk. Hij leest tips op de website van het uitzendbureau.",
    "kop": "Vijf tips voor een goed gesprek",
    "soort": "tekst",
    "tekst": [
@@ -457,7 +457,7 @@
    ],
    "vragen": [
     {
-     "sit": "Karim weet niet precies waar het bedrijf is.",
+     "sit": "Marco weet niet precies waar het bedrijf is.",
      "v": "Wat kan hij volgens de tekst het beste doen?",
      "o": [
       "een dag vóór het gesprek naar het adres gaan",
@@ -468,7 +468,7 @@
      "b": "Rijd of fiets dan een dag vóór het gesprek al een keer naar het adres."
     },
     {
-     "sit": "Karim heeft twee weken na het gesprek nog niets gehoord.",
+     "sit": "Marco heeft twee weken na het gesprek nog niets gehoord.",
      "v": "Wat mag hij doen?",
      "o": [
       "het bedrijf bellen",

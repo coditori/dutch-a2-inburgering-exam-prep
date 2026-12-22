@@ -4,7 +4,7 @@
  "titel": "In de winkel",
  "titel_en": "In the shop",
  "namen": [
-  "Fatima",
+  "Clara",
   "Peter",
   "Markt",
   "Vries",
@@ -21,7 +21,7 @@
  ],
  "items": [
   {
-   "context": "Fatima is in een kledingwinkel.",
+   "context": "Clara is in een kledingwinkel.",
    "soort": "gesprek",
    "regels": [
     {
@@ -63,7 +63,7 @@
    ],
    "vragen": [
     {
-     "v": "Waarom koopt Fatima de jas nu niet?",
+     "v": "Waarom koopt Clara de jas nu niet?",
      "o": [
       "Haar maat is er niet.",
       "De jas is te duur.",

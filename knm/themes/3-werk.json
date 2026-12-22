@@ -8,15 +8,15 @@
   "Sara",
   "Tom",
   "Lena",
-  "Karim",
-  "Noor",
+  "Marco",
+  "Nina",
   "Daan",
-  "Fatima",
-  "Omar",
-  "Bilal",
+  "Clara",
+  "Oscar",
+  "Bruno",
   "Ines",
   "Emma",
-  "Yusuf",
+  "Viktor",
   "Lisa",
   "Joost",
   "Anouk",
@@ -405,7 +405,7 @@
  ],
  "situaties": [
   {
-   "sit": "Bilal ziet een vacature. Er staat: 'U spreekt goed Nederlands.'",
+   "sit": "Bruno ziet een vacature. Er staat: 'U spreekt goed Nederlands.'",
    "v": "Wanneer mag een werkgever dat vragen?",
    "o": [
     "Als het nodig is voor het werk.",
@@ -416,7 +416,7 @@
    "beeld": "🗣️"
   },
   {
-   "sit": "Karim werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd. Hij vindt het werk niet leuk.",
+   "sit": "Marco werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd. Hij vindt het werk niet leuk.",
    "v": "Wat mag hij doen?",
    "o": [
     "Meteen stoppen met het werk.",
@@ -427,7 +427,7 @@
    "beeld": "⏱️"
   },
   {
-   "sit": "Een bedrijf zoekt een nieuwe medewerker. Fatima solliciteert. Het bedrijf zegt: 'Wij nemen geen vrouwen.'",
+   "sit": "Een bedrijf zoekt een nieuwe medewerker. Clara solliciteert. Het bedrijf zegt: 'Wij nemen geen vrouwen.'",
    "v": "Mag dat?",
    "o": [
     "Nee, dat is verboden.",
@@ -460,7 +460,7 @@
    "beeld": "✊"
   },
   {
-   "sit": "Noor is al zes weken ziek thuis.",
+   "sit": "Nina is al zes weken ziek thuis.",
    "v": "Met wie praat zij over weer gaan werken?",
    "o": [
     "Met de bedrijfsarts.",
@@ -493,7 +493,7 @@
    "beeld": "🔎"
   },
   {
-   "sit": "De WW-uitkering van Omar is gestopt. Hij heeft nog geen werk en geen geld meer.",
+   "sit": "De WW-uitkering van Oscar is gestopt. Hij heeft nog geen werk en geen geld meer.",
    "v": "Wat kan hij doen?",
    "o": [
     "Bijstand aanvragen bij de gemeente.",
@@ -706,7 +706,7 @@
     "beeld": "⏱️"
    },
    {
-    "sit": "Yusuf krijgt bijstand. Hij gaat samenwonen met zijn vriendin.",
+    "sit": "Viktor krijgt bijstand. Hij gaat samenwonen met zijn vriendin.",
     "v": "Wat moet hij doen?",
     "o": [
      "Het melden bij de gemeente.",

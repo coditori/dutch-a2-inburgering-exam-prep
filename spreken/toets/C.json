@@ -4,13 +4,13 @@
  "na": "P26",
  "titel": "Oefenexamen C",
  "namen": [
-  "Hassan",
+  "Hugo",
   "Ilse",
   "Jesse",
   "Mia",
-  "Demir",
-  "Jamal",
-  "Yusuf",
+  "Rossi",
+  "Simon",
+  "Viktor",
   "Sanne",
   "Peter"
  ],
@@ -164,10 +164,10 @@
    "fotos": [
     "A father of about 40 sits next to his daughter of about 9 at the kitchen table at home and points at her exercise book while she writes with a pencil."
    ],
-   "sit": "Dit zijn Hassan en zijn dochter.",
-   "vraag": "Vertel wat over Hassan en zijn dochter. Noem drie dingen.",
+   "sit": "Dit zijn Hugo en zijn dochter.",
+   "vraag": "Vertel wat over Hugo en zijn dochter. Noem drie dingen.",
    "model": [
-    "Hassan en zijn dochter zitten aan tafel.",
+    "Hugo en zijn dochter zitten aan tafel.",
     "Hij helpt haar met haar huiswerk.",
     "Ik denk dat het huiswerk moeilijk is."
    ],
@@ -238,11 +238,11 @@
    "fotos": [
     "A female family doctor of about 45 listens with a stethoscope to the chest of a man of about 70 who sits on the edge of the examination table in her practice."
    ],
-   "sit": "Dit is meneer Demir.",
-   "vraag": "Vertel wat over meneer Demir. Noem drie dingen.",
+   "sit": "Dit is meneer Rossi.",
+   "vraag": "Vertel wat over meneer Rossi. Noem drie dingen.",
    "model": [
-    "Meneer Demir is bij de huisarts.",
-    "De huisarts helpt meneer Demir.",
+    "Meneer Rossi is bij de huisarts.",
+    "De huisarts helpt meneer Rossi.",
     "Ik denk dat hij ziek is."
    ],
    "drie": true,
@@ -385,7 +385,7 @@
     "🚶‍♀️🌳"
    ],
    "fotos": [
-    "A group of people sit in a dark cinema hall and watch a film on a big screen.",
+    "A group of people sit in a dark cinema hall and watch a film on a big screen. It is a quiet evening.",
     "A couple walks on a path through a green park with tall trees on a sunny afternoon."
    ],
    "sit": "Het is zaterdag en u hebt vrij.",
@@ -435,10 +435,10 @@
     "The same man stands at the reception desk of a language school and fills in a paper form while a receptionist watches.",
     "The same man sits in a classroom with other adult students and listens to a teacher at the front."
    ],
-   "sit": "Jamal wil beter Nederlands leren. Hij zoekt een cursus.",
-   "vraag": "Vertel wat Jamal doet.",
+   "sit": "Simon wil beter Nederlands leren. Hij zoekt een cursus.",
+   "vraag": "Vertel wat Simon doet.",
    "model": [
-    "Jamal zoekt een cursus op de computer.",
+    "Simon zoekt een cursus op de computer.",
     "Hij vult een formulier in bij de balie.",
     "Nu zit hij in de les."
    ],
@@ -480,10 +480,10 @@
     "The same man cleans the washbasin in the hotel bathroom with a cloth.",
     "The same man puts folded white towels on the end of the made bed."
    ],
-   "sit": "Yusuf werkt in een hotel. Hij maakt een kamer klaar voor nieuwe gasten.",
-   "vraag": "Vertel wat Yusuf doet.",
+   "sit": "Viktor werkt in een hotel. Hij maakt een kamer klaar voor nieuwe gasten.",
+   "vraag": "Vertel wat Viktor doet.",
    "model": [
-    "Yusuf maakt het bed op.",
+    "Viktor maakt het bed op.",
     "Hij maakt de badkamer schoon.",
     "Hij legt schone handdoeken op het bed."
    ],

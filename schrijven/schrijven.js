@@ -250,7 +250,7 @@ window.Schrijven = (() => {
   const kleur = (i) => 'k' + ((i % 4) + 1);
 
   // ---------- de plaatjes bij een opdracht ----------
-  // Een plaatje is een emoji, en wat het betekent ziet een leerling niet altijd (🔑: een sleutel, maar wat moet Yusuf doen?).
+  // Een plaatje is een emoji, en wat het betekent ziet een leerling niet altijd (🔑: een sleutel, maar wat moet Viktor doen?).
   // Een plaatje met uitleg { beeld, nl, en } is daarom een knop met een vraagteken. Een tik zet eronder wat het betekent, nog een tik haalt het weg.
   //   nl: wat er moet gebeuren, in woorden uit de woordenlijst. Elk woord is klikbaar (het kaartje met geluid), de vertaling (en) staat eronder.
   //   Zonder nl (het oefenexamen): alleen de vertaling. Bij DUO is het plaatje een duidelijke tekening, maar er staan geen woorden bij.
@@ -391,7 +391,7 @@ window.Schrijven = (() => {
         const n = telWoorden(tekst);
         const vraag = /\?\s*$/.test(tekst) && !VOEGWOORD.test(tekst);
         const kaal = tekst.toLowerCase().replace(/[’‘]/g, "'").replace(VOEGWOORD, '').replace(/[.!?"'”)]+$/, '').trim();
-        // een los stuk alleen na want of omdat: "..., want ik heb een examen en Karim kan voor mij werken."
+        // een los stuk alleen na want of omdat: "..., want ik heb een examen en Marco kan voor mij werken."
         const vrij = !vraag && !VAST.test(kaal) && (soort === 'zin' ? n >= 2 : n >= 3 && (soort === 'deel' ? reden : /^(?:want|omdat|zodat|doordat)\s/i.test(tekst)));
         delen.push({ zin: s, a, b, tekst, n, vrij, deel: soort !== 'stuk' });
       };
@@ -600,7 +600,7 @@ window.Schrijven = (() => {
     const uit = [];
     let regels = tekst.split('\n').map((r) => r.trim()).filter(Boolean);
     if (t.aanhef) {
-      // "Beste mevrouw Smit," of "Hoi Noor!"; staat er tekst achter op dezelfde regel, dan telt die als tekst.
+      // "Beste mevrouw Smit," of "Hoi Nina!"; staat er tekst achter op dezelfde regel, dan telt die als tekst.
       // Kort (de groet en een naam): "Dag 20 december wil ik vrij zijn." is een zin, geen aanhef.
       let ok = false;
       const m = regels.length && GROET.test(regels[0]) && regels[0].match(/^([^,.!?]*)([,.!?]?)\s*(.*)$/);

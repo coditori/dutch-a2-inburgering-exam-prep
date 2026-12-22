@@ -73,7 +73,7 @@
  ],
  "teksten": [
   {
-   "intro": "Karim zoekt werk. Hij ziet deze vacature op internet.",
+   "intro": "Marco zoekt werk. Hij ziet deze vacature op internet.",
    "kop": "Medewerker gezocht voor restaurant De Markt",
    "soort": "tekst",
    "tekst": [
@@ -92,8 +92,8 @@
    ],
    "vragen": [
     {
-     "sit": "Karim heeft twee jaar in een keuken gewerkt. Hij heeft geen diploma. Hij kan niet op zaterdag en zondag werken.",
-     "v": "Is deze functie geschikt voor Karim?",
+     "sit": "Marco heeft twee jaar in een keuken gewerkt. Hij heeft geen diploma. Hij kan niet op zaterdag en zondag werken.",
+     "v": "Is deze functie geschikt voor Marco?",
      "o": [
       "Nee, want hij kan niet in het weekend werken.",
       "Nee, want hij heeft geen diploma.",
@@ -115,7 +115,7 @@
      "b_en": "After six months there is a chance of a contract for one year."
     },
     {
-     "sit": "Karim heeft een vraag over de vacature. Het is dinsdag 15.00 uur.",
+     "sit": "Marco heeft een vraag over de vacature. Het is dinsdag 15.00 uur.",
      "v": "Wat kan hij het beste doen?",
      "o": [
       "morgen in de ochtend bellen",
@@ -128,11 +128,11 @@
    ]
   },
   {
-   "intro": "Karim krijgt een e-mail van het restaurant.",
+   "intro": "Marco krijgt een e-mail van het restaurant.",
    "kop": "Onderwerp: uw sollicitatie",
    "soort": "tekst",
    "tekst": [
-    "Beste meneer Haddou,",
+    "Beste meneer Novak,",
     "",
     "Dank u wel voor uw sollicitatie. Wij willen graag met u praten.",
     "Het gesprek is op donderdag 9 mei om 15.30 uur in ons restaurant. U praat met Maria Smit en met Tom, de leidinggevende van de keuken.",
@@ -144,7 +144,7 @@
    ],
    "vragen": [
     {
-     "v": "Met wie heeft Karim het gesprek?",
+     "v": "Met wie heeft Marco het gesprek?",
      "o": [
       "met Maria Smit en Tom",
       "alleen met Maria Smit",
@@ -154,7 +154,7 @@
      "b_en": "You talk with Maria Smit and with Tom, the kitchen manager."
     },
     {
-     "sit": "Karim heeft geen diploma.",
+     "sit": "Marco heeft geen diploma.",
      "v": "Wat neemt hij mee naar het gesprek?",
      "o": [
       "alleen zijn identiteitsbewijs",

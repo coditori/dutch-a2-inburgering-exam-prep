@@ -17,12 +17,12 @@
   "Boer",
   "Jansen",
   "Smit",
-  "Karim",
+  "Marco",
   "Bakker",
-  "Yilmaz",
+  "Silva",
   "Lena",
-  "Noor",
-  "Yusuf",
+  "Nina",
+  "Viktor",
   "Eva",
   "Daan",
   "Turkije",
@@ -150,8 +150,8 @@
     "soort": "email",
     "kop": "Een feest voor uw verjaardag",
     "kop_en": "A party for your birthday",
-    "situatie": "U geeft een feest voor uw verjaardag. U schrijft een e-mail aan uw vriendin Noor.",
-    "situatie_en": "You are giving a party for your birthday. You write an e-mail to your friend Noor.",
+    "situatie": "U geeft een feest voor uw verjaardag. U schrijft een e-mail aan uw vriendin Nina.",
+    "situatie_en": "You are giving a party for your birthday. You write an e-mail to your friend Nina.",
     "punten": [
      {
       "p": "Schrijf wanneer het feest is.",
@@ -170,8 +170,8 @@
       ]
      },
      {
-      "p": "Vraag of Noor iets wil meenemen.",
-      "p_en": "Ask if Noor wants to bring something.",
+      "p": "Vraag of Nina iets wil meenemen.",
+      "p_en": "Ask if Nina wants to bring something.",
       "model": "Wil jij iets te drinken meenemen?",
       "val": [
        "\\bmee\\b|meenemen|meebrengen|\\bneem|breng"
@@ -180,7 +180,7 @@
     ],
     "opdracht": "Schrijf de e-mail. Schrijf in hele zinnen.",
     "opdracht_en": "Write the e-mail. Write in whole sentences.",
-    "aanhef": "Hoi Noor,",
+    "aanhef": "Hoi Nina,",
     "afsluiting": "Groetjes,"
    },
    "stappen": [

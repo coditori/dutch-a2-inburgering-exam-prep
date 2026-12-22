@@ -104,7 +104,7 @@
      "b_en": "Then call your manager immediately, at the latest one hour before your shift starts."
     },
     {
-     "sit": "Omar is ziek geweest. Hij wil donderdag weer werken.",
+     "sit": "Oscar is ziek geweest. Hij wil donderdag weer werken.",
      "v": "Wanneer meldt hij dat?",
      "o": [
       "op woensdag",
@@ -143,7 +143,7 @@
      "b_en": "In October our supermarket is ten years old."
     },
     {
-     "sit": "Yusuf heeft een idee voor het feest.",
+     "sit": "Viktor heeft een idee voor het feest.",
      "v": "Wat moet hij doen?",
      "o": [
       "het idee op een briefje aan Lisa geven",

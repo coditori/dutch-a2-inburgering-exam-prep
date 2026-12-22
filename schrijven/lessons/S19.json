@@ -17,12 +17,12 @@
   "Boer",
   "Jansen",
   "Smit",
-  "Karim",
+  "Marco",
   "Bakker",
-  "Yilmaz",
+  "Silva",
   "Lena",
-  "Noor",
-  "Yusuf",
+  "Nina",
+  "Viktor",
   "Eva",
   "Daan",
   "Turkije",
@@ -67,8 +67,8 @@
     "soort": "briefje",
     "kop": "Een briefje voor een collega",
     "kop_en": "A note for a colleague",
-    "situatie": "U werkt in een supermarkt. Straks komt uw collega Yusuf. Hij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Yusuf.",
-    "situatie_en": "You work in a supermarket. Your colleague Yusuf is coming later. He has to do three things. Look at the pictures. Write a note for Yusuf.",
+    "situatie": "U werkt in een supermarkt. Straks komt uw collega Viktor. Hij moet drie dingen doen. Kijk naar de plaatjes. Schrijf een briefje voor Viktor.",
+    "situatie_en": "You work in a supermarket. Your colleague Viktor is coming later. He has to do three things. Look at the pictures. Write a note for Viktor.",
     "plaatjes": [
      {
       "beeld": "🧹",
@@ -114,7 +114,7 @@
     ],
     "opdracht": "Schrijf het briefje. Schrijf drie zinnen.",
     "opdracht_en": "Write the note. Write three sentences.",
-    "aanhef": "Hallo Yusuf,",
+    "aanhef": "Hallo Viktor,",
     "extra": "Alvast bedankt!",
     "afsluiting": "Groetjes,"
    }

@@ -75,8 +75,8 @@ van | het hoort bij iemand of iets. Ook: het begin: ... 9 tot 5 uur
 met | samen, erbij
 voor | niet achter iets. Ook: eerder dan. Ook: dit cadeau is ... u: u krijgt het
 na | later dan
-bij | heel dicht in de buurt. Ook: ... Ali: in het huis van Ali
-uit | niet meer in iets. Ook: ik kom ... Syrië. Ook: de lamp geeft geen licht
+bij | heel dicht in de buurt. Ook: ... Tom: in het huis van Tom
+uit | niet meer in iets. Ook: ik kom ... Polen. Ook: de lamp geeft geen licht
 om | op een uur: ... drie uur. Ook: aan alle kanten: een sjaal ... uw nek
 tot | het einde: van 9 ... 5 uur
 over | dit is het onderwerp: we praten ... werk. Ook: later: ... een week
@@ -323,7 +323,7 @@ de postcode | vier cijfers en twee letters, bijvoorbeeld 1234 AB
 de woonplaats | de stad of het dorp waar uw huis staat
 de geboortedatum | de dag, de maand en het jaar waarop u geboren bent
 het telefoonnummer | de cijfers die u kiest om iemand te bellen
-het land | bijvoorbeeld Nederland, Turkije of Syrië
+het land | bijvoorbeeld Nederland, Polen of Brazilië
 de handtekening | uw naam, zoals alleen u hem schrijft
 de gegevens | uw naam, uw adres en andere informatie over u
 de nationaliteit | van welk land u het paspoort hebt
@@ -711,7 +711,7 @@ de oefening | iets dat u doet om te leren
 de grammatica | de regels van een taal
 de spelling | hoe u een woord goed schrijft
 het dictee | iemand leest, u schrijft wat u hoort
-de taal | hiermee praten mensen, bijvoorbeeld Nederlands of Turks
+de taal | hiermee praten mensen, bijvoorbeeld Nederlands of Engels
 het woord | bijvoorbeeld huis, lopen of mooi
 de zin | een rij woorden met een hoofdletter en een punt. Ook: ... hebben in iets: het graag willen
 de letter | a, b, c en verder
@@ -843,7 +843,6 @@ het respect | u bent netjes tegen een ander, ook als die anders denkt
 de discriminatie | iemand slechter behandelen om zijn kleur, land of geloof
 de diversiteit | veel verschillende mensen bij elkaar
 het antisemitisme | haat tegen Joden
-de hoofddoek | een doek om uw hoofd
 het geweld | slaan, schoppen of iemand pijn doen
 de seksuele intimidatie | iemand praat over seks of raakt u aan, en u wilt dat niet
 de eerwraak | iemand doden of pijn doen om de goede naam van de familie. Het is verboden

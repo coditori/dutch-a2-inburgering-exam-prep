@@ -6,26 +6,26 @@
  "namen": [
   "Tom",
   "Anna",
-  "Haddou",
+  "Novak",
   "Maria",
-  "Noor",
-  "Ali",
+  "Nina",
+  "Alex",
   "Lisa",
   "Jansen",
-  "Yusuf",
+  "Viktor",
   "Sam",
   "Utrecht",
   "Oost",
   "Emma",
   "Vries",
   "Bakker",
-  "Karim",
+  "Marco",
   "Peter",
-  "Fatima"
+  "Clara"
  ],
  "items": [
   {
-   "context": "Ali is bij de balie van de gemeente. Zijn vriend Sam is er ook.",
+   "context": "Alex is bij de balie van de gemeente. Zijn vriend Sam is er ook.",
    "soort": "gesprek",
    "foto": "At a municipal service counter, a female clerk in her forties sits behind the desk while two men in their thirties stand in front of her, one holding a folder of papers.",
    "regels": [
@@ -72,7 +72,7 @@
    ],
    "vragen": [
     {
-     "v": "Waarom is Ali bij de gemeente?",
+     "v": "Waarom is Alex bij de gemeente?",
      "o": [
       "Hij wil zijn nieuwe adres doorgeven.",
       "Hij wil een nieuw identiteitsbewijs.",
@@ -80,7 +80,7 @@
      ]
     },
     {
-     "v": "Wat moet Ali nog laten zien?",
+     "v": "Wat moet Alex nog laten zien?",
      "o": [
       "Zijn huurcontract.",
       "Een brief van de woningcorporatie.",
@@ -88,7 +88,7 @@
      ]
     },
     {
-     "sit": "Ali wil morgen niet lang wachten bij de balie.",
+     "sit": "Alex wil morgen niet lang wachten bij de balie.",
      "v": "Wat moet hij doen?",
      "o": [
       "Op de website een afspraak maken.",
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "context": "Karim heeft een nieuwe baan als bezorger. Hij kijkt naar een filmpje voor nieuwe medewerkers.",
+   "context": "Marco heeft een nieuwe baan als bezorger. Hij kijkt naar een filmpje voor nieuwe medewerkers.",
    "soort": "mededeling",
    "foto": "A woman in her thirties in a plain grey work jacket stands in front of a row of small white delivery vans in a company yard and speaks to the camera.",
    "regels": [
@@ -143,8 +143,8 @@
    ],
    "vragen": [
     {
-     "sit": "Karim heeft een pakje voor een klant. De klant is niet thuis.",
-     "v": "Wat moet Karim eerst doen?",
+     "sit": "Marco heeft een pakje voor een klant. De klant is niet thuis.",
+     "v": "Wat moet Marco eerst doen?",
      "o": [
       "Naar de buren gaan.",
       "Het pakje mee terug nemen.",
@@ -161,7 +161,7 @@
      ]
     },
     {
-     "sit": "Karim heeft op de weg een probleem met zijn bus.",
+     "sit": "Marco heeft op de weg een probleem met zijn bus.",
      "v": "Wie moet hij bellen?",
      "o": [
       "Zijn teamleider.",
@@ -173,13 +173,13 @@
    ]
   },
   {
-   "context": "Omar heeft morgen een afspraak bij de gemeente. Hij luistert naar zijn voicemail.",
+   "context": "Oscar heeft morgen een afspraak bij de gemeente. Hij luistert naar zijn voicemail.",
    "soort": "voicemail",
    "foto": "A man in his thirties stands at a bus stop on a city street and listens to a voicemail on his phone, with a tall modern office building in the background.",
    "regels": [
     {
      "s": "B",
-     "t": "Goedemiddag meneer Haddou, met Lisa Visser van de gemeente. Ik bel over uw afspraak van morgen om tien uur."
+     "t": "Goedemiddag meneer Novak, met Lisa Visser van de gemeente. Ik bel over uw afspraak van morgen om tien uur."
     },
     {
      "s": "B",
@@ -204,7 +204,7 @@
    ],
    "vragen": [
     {
-     "sit": "Omar stapt uit de bus bij de halte Station.",
+     "sit": "Oscar stapt uit de bus bij de halte Station.",
      "v": "Wat moet hij dan doen?",
      "o": [
       "Naar links lopen.",
@@ -214,7 +214,7 @@
      ]
     },
     {
-     "sit": "Omar gaat met de auto.",
+     "sit": "Oscar gaat met de auto.",
      "v": "Waar kan hij het beste parkeren?",
      "o": [
       "Achter de bibliotheek.",
@@ -223,7 +223,7 @@
      ]
     },
     {
-     "sit": "Omar is in het nieuwe kantoor.",
+     "sit": "Oscar is in het nieuwe kantoor.",
      "v": "Waar moet hij zich melden?",
      "o": [
       "Bij de balie op de tweede verdieping.",
@@ -286,13 +286,13 @@
    ]
   },
   {
-   "context": "Noor en Lena doen een opleiding voor de kinderopvang. Zij praten in de pauze.",
+   "context": "Nina en Lena doen een opleiding voor de kinderopvang. Zij praten in de pauze.",
    "soort": "gesprek",
-   "foto": "Two women in their twenties, one in a headscarf, sit on a bench in the corridor of a vocational school during a break, holding coffee cups and talking.",
+   "foto": "Two women in their twenties sit on a bench in the corridor of a vocational school during a break, holding coffee cups and talking.",
    "regels": [
     {
      "s": "D",
-     "t": "Noor, weet jij al waar je in mei gaat werken voor de opleiding?"
+     "t": "Nina, weet jij al waar je in mei gaat werken voor de opleiding?"
     },
     {
      "s": "B",
@@ -329,7 +329,7 @@
    ],
    "vragen": [
     {
-     "v": "Waar gaat Noor in mei werken?",
+     "v": "Waar gaat Nina in mei werken?",
      "o": [
       "In een kinderdagverblijf.",
       "Bij de buitenschoolse opvang.",
@@ -337,7 +337,7 @@
      ]
     },
     {
-     "v": "Wat moet Noor snel doen?",
+     "v": "Wat moet Nina snel doen?",
      "o": [
       "Een formulier bij de gemeente aanvragen.",
       "Veertig euro betalen.",
@@ -346,7 +346,7 @@
      ]
     },
     {
-     "v": "Hoeveel moet Noor betalen voor het formulier?",
+     "v": "Hoeveel moet Nina betalen voor het formulier?",
      "o": [
       "Niets.",
       "40 euro.",
@@ -399,7 +399,7 @@
      ]
     },
     {
-     "sit": "Fatima moet vanochtend met de trein van Utrecht naar Amsterdam.",
+     "sit": "Clara moet vanochtend met de trein van Utrecht naar Amsterdam.",
      "v": "Wat kan zij het beste doen?",
      "o": [
       "De bus nemen.",
@@ -421,7 +421,7 @@
   {
    "context": "Lisa werkt vanaf vandaag in een supermarkt. Haar collega Anna legt uit hoe de kassa werkt.",
    "soort": "instructie",
-   "foto": "At a supermarket checkout, an experienced female cashier in her forties explains the till to a new young female colleague, both wearing plain uniforms.",
+   "foto": "At a supermarket checkout, an experienced female cashier in her forties explains the till to a new young female colleague, both wearing plain uniforms. Soft daylight falls into the room.",
    "regels": [
     {
      "s": "B",
@@ -483,13 +483,13 @@
    ]
   },
   {
-   "context": "Fatima doet een cursus Nederlands. Zij luistert naar een bericht van haar docent.",
+   "context": "Clara doet een cursus Nederlands. Zij luistert naar een bericht van haar docent.",
    "soort": "voicemail",
-   "foto": "A woman in her forties in a headscarf stands in her hallway with her coat on and listens to a voicemail on her mobile phone.",
+   "foto": "A woman in her forties stands in her hallway with her coat on and listens to a voicemail on her mobile phone.",
    "regels": [
     {
      "s": "C",
-     "t": "Goedemiddag Fatima, met Bas, je docent Nederlands."
+     "t": "Goedemiddag Clara, met Bas, je docent Nederlands."
     },
     {
      "s": "C",
@@ -519,7 +519,7 @@
      ]
     },
     {
-     "v": "Welke opdracht maakt Fatima thuis?",
+     "v": "Welke opdracht maakt Clara thuis?",
      "o": [
       "Opdracht 14.",
       "Opdracht 12.",
@@ -557,7 +557,7 @@
    ],
    "vragen": [
     {
-     "sit": "Yusuf zet zijn fiets drie dagen in de nieuwe fietsenstalling.",
+     "sit": "Viktor zet zijn fiets drie dagen in de nieuwe fietsenstalling.",
      "v": "Hoeveel moet hij betalen?",
      "o": [
       "2 euro.",

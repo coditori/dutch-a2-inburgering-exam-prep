@@ -20,7 +20,7 @@
  "namen": [
   "Eva",
   "Daan",
-  "Omar",
+  "Oscar",
   "Anna",
   "Bas",
   "Visser",
@@ -48,12 +48,12 @@
    "beelden": [
     "👴🧒📖🛋️"
    ],
-   "sit": "Dit zijn Omar en zijn opa.",
-   "vraag": "Vertel wat over Omar en zijn opa. Noem drie dingen.",
+   "sit": "Dit zijn Oscar en zijn opa.",
+   "vraag": "Vertel wat over Oscar en zijn opa. Noem drie dingen.",
    "model": [
-    "Omar zit naast zijn opa.",
+    "Oscar zit naast zijn opa.",
     "Opa leest een boek.",
-    "Ik denk dat Omar blij is."
+    "Ik denk dat Oscar blij is."
    ],
    "drie": true
   },

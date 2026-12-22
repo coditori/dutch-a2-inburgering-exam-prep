@@ -8,11 +8,11 @@
   "Lena",
   "Tom",
   "Sara",
-  "Omar",
+  "Oscar",
   "Mila",
-  "Karim",
-  "Noor",
-  "Yusuf",
+  "Marco",
+  "Nina",
+  "Viktor",
   "Eva",
   "UWV",
   "DigiD",
@@ -413,7 +413,7 @@
    "beeld": "👶"
   },
   {
-   "sit": "Omar krijgt een brief van de Belastingdienst. Hij moet € 800 betalen. Hij denkt dat dit niet goed is.",
+   "sit": "Oscar krijgt een brief van de Belastingdienst. Hij moet € 800 betalen. Hij denkt dat dit niet goed is.",
    "v": "Wat kan hij doen?",
    "o": [
     "Bezwaar maken.",
@@ -435,7 +435,7 @@
    "beeld": "🪪"
   },
   {
-   "sit": "Karim krijgt huurtoeslag. Hij gaat meer verdienen.",
+   "sit": "Marco krijgt huurtoeslag. Hij gaat meer verdienen.",
    "v": "Wat moet hij doen?",
    "o": [
     "Het doorgeven aan Dienst Toeslagen.",
@@ -446,7 +446,7 @@
    "beeld": "💶"
   },
   {
-   "sit": "Noor heeft een probleem met haar verhuurder. Zij heeft weinig geld en wil weten wat haar rechten zijn.",
+   "sit": "Nina heeft een probleem met haar verhuurder. Zij heeft weinig geld en wil weten wat haar rechten zijn.",
    "v": "Waar kan zij gratis hulp vragen?",
    "o": [
     "Bij het Juridisch Loket.",
@@ -468,7 +468,7 @@
    "beeld": "📮"
   },
   {
-   "sit": "Yusuf hoort van de IND: hij mag Nederlander worden.",
+   "sit": "Viktor hoort van de IND: hij mag Nederlander worden.",
    "v": "Wanneer is hij Nederlander?",
    "o": [
     "Na de ceremonie bij de gemeente.",
@@ -703,7 +703,7 @@
     "beeld": "🔒"
    },
    {
-    "sit": "Omar heeft veel schulden. Hij kan zijn rekeningen niet meer betalen.",
+    "sit": "Oscar heeft veel schulden. Hij kan zijn rekeningen niet meer betalen.",
     "v": "Waar vraagt hij hulp?",
     "o": [
      "Bij de gemeente.",

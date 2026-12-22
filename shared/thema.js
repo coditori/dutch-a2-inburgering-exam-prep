@@ -60,3 +60,54 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
   const t = document.querySelector('title');
   if (t) new MutationObserver(zet).observe(t, { childList: true, characterData: true, subtree: true });
 })();
+
+// Een pagina die springt als de inhoud komt, leest niet: de grijze blokken waren op een laptop de helft te laag. Daarom onthoudt de site
+// per pagina en per breedte hoe hoog elk vak (main > [id]) werd, en houdt die plek vrij vóór de pagina getekend wordt. De eerste keer
+// gelden de hoogten in shared/app.css (skelet). Alleen in deze browser; niets persoonlijks.
+(() => {
+  const K = 'dutch-exam:plek', VAK = 'main > [id]:not(h1, h2, h3, p)', html = document.documentElement;
+  const lees = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
+  const hulp = (() => { try { return JSON.parse(localStorage.getItem('dutch-exam:en')) ? 'h' : ''; } catch (e) { return ''; } })();
+  const pagina = location.pathname.replace(/index\.html$/, '') + location.search + '|' + (html.style.getPropertyValue('--schaal') || 1) + hulp;
+  // [[breedte, { id: hoogte }], ...]: precies deze breedte, of een die er bijna gelijk aan is
+  const dichtst = (rij, ver) => (rij.map(([b, h]) => [Math.abs(b - innerWidth), h]).filter(([d]) => d <= ver).sort((a, b) => a[0] - b[0])[0] || [])[1];
+  // de eerste keer: gemeten bij een nieuwe bezoeker op een telefoon, een tablet en een laptop (22 december 2026)
+  const EERSTE = {
+    start: [[375, { vandaag: 263, gereed: 328, cijfers: 82, examens: 1070, ladder: 465 }], [768, { vandaag: 201, gereed: 328, cijfers: 84, examens: 777, ladder: 373 }], [1280, { vandaag: 201, gereed: 328, cijfers: 84, examens: 520, ladder: 373 }]],
+    lezen: [[375, { vandaag: 223, ladder: 964, toetsen: 66 }], [1024, { vandaag: 234, ladder: 952, toetsen: 66 }]],
+    luisteren: [[375, { vandaag: 223, ladder: 964, toetsen: 66 }], [1024, { vandaag: 234, ladder: 952, toetsen: 66 }]],
+    schrijven: [[375, { vandaag: 233, ladder: 748, toetsen: 66 }], [1024, { vandaag: 234, ladder: 720, toetsen: 66 }]],
+    spreken: [[375, { vandaag: 223, ladder: 806, toetsen: 66 }], [1024, { vandaag: 234, ladder: 778, toetsen: 66 }]],
+    knm: [[375, { vandaag: 247, themas: 958, toetsen: 66 }], [1024, { vandaag: 258, themas: 909, toetsen: 66 }]],
+  };
+  const map = (location.pathname.match(/(?:^|\/)(lezen|luisteren|schrijven|spreken|knm)\/(?:index\.html)?$/) || [])[1] || (/\/(?:index\.html)?$/.test(location.pathname) ? 'start' : '');
+  const weet = dichtst(lees()[pagina] || [], 40) || (EERSTE[map] ? dichtst(EERSTE[map], 9999) : null);
+  const leeg = (e) => !e.childElementCount && !e.textContent.trim();
+  const gezien = new Set(), vrij = new Set(); // vrij: de vakken waarvoor plek vrij is, tot de inhoud er staat
+  const los = (e) => { e.style.minHeight = ''; delete e.dataset.plek; vrij.delete(e); };
+  const kijk = () => document.querySelectorAll(VAK).forEach((e) => {
+    if (gezien.has(e)) return;
+    gezien.add(e);
+    if (!weet || weet[e.id] == null || !leeg(e)) return;
+    if (weet[e.id]) { e.style.minHeight = weet[e.id] + 'px'; e.dataset.plek = e.hidden ? 'verborgen' : 'open'; e.hidden = false; } else e.dataset.plek = 'niets';
+    vrij.add(e);
+    new MutationObserver((_, o) => {
+      o.disconnect(); los(e);
+      // de pagina vult nu: wat ze zelf verborgen laat (leeg en vroeger hidden), gaat weer weg
+      for (const x of [...vrij]) if (x.dataset.plek === 'verborgen' && leeg(x)) { x.hidden = true; los(x); }
+    }).observe(e, { childList: true });
+  });
+  const wacht = new MutationObserver(kijk); // de vakken komen er een voor een bij terwijl de browser de pagina leest
+  wacht.observe(html, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => { kijk(); wacht.disconnect(); });
+  const bewaar = () => {
+    const vakken = [...document.querySelectorAll(VAK)];
+    if (!vakken.length || vakken.some((e) => e.dataset.plek && e.dataset.plek !== 'niets')) return; // nog niet klaar met laden
+    const h = Object.fromEntries(vakken.map((e) => [e.id, e.hidden ? 0 : e.offsetHeight])), al = lees();
+    al[pagina] = [[innerWidth, h], ...(al[pagina] || []).filter(([b]) => Math.abs(b - innerWidth) > 40)].slice(0, 3);
+    const namen = Object.keys(al); while (namen.length > 40) delete al[namen.shift()];
+    try { localStorage.setItem(K, JSON.stringify(al)); } catch (e) { /* geen opslag */ }
+  };
+  addEventListener('load', () => setTimeout(bewaar, 1500));
+  addEventListener('pagehide', bewaar);
+})();

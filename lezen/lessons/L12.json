@@ -99,18 +99,18 @@
    ]
   },
   {
-   "intro": "Ali krijgt een bericht van zijn vriend Omar.",
+   "intro": "Alex krijgt een bericht van zijn vriend Oscar.",
    "soort": "sms",
    "tekst": [
-    "Hallo Ali,",
+    "Hallo Alex,",
     "Gaan wij zaterdag samen naar de markt?",
     "Eerst drinken wij koffie bij mij thuis. Daarna lopen wij naar het centrum.",
     "Kom je om tien uur?",
-    "Groetjes, Omar"
+    "Groetjes, Oscar"
    ],
    "vragen": [
     {
-     "v": "Wat doen Ali en Omar eerst?",
+     "v": "Wat doen Alex en Oscar eerst?",
      "o": [
       "koffie drinken",
       "naar de markt gaan",

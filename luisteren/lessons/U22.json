@@ -8,8 +8,8 @@
   "Visser",
   "Peter",
   "Smit",
-  "Omar",
-  "Haddou"
+  "Oscar",
+  "Novak"
  ],
  "woorden": [
   {
@@ -138,12 +138,12 @@
    ]
   },
   {
-   "context": "Omar haalt een medicijn bij de apotheek.",
+   "context": "Oscar haalt een medicijn bij de apotheek.",
    "soort": "gesprek",
    "regels": [
     {
      "s": "A",
-     "t": "Goedemiddag. Ik kom een medicijn halen. Mijn naam is Omar Haddou."
+     "t": "Goedemiddag. Ik kom een medicijn halen. Mijn naam is Oscar Novak."
     },
     {
      "s": "B",
@@ -168,7 +168,7 @@
    ],
    "vragen": [
     {
-     "v": "Hoe vaak moet Omar het medicijn nemen?",
+     "v": "Hoe vaak moet Oscar het medicijn nemen?",
      "o": [
       "drie keer per dag",
       "één keer per dag",

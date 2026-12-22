@@ -9,7 +9,7 @@
   "Emma",
   "Bas",
   "Anna",
-  "Ali",
+  "Alex",
   "Tom",
   "Mila",
   "Smit"
@@ -158,7 +158,7 @@
     "👩‍🦰👩📚✏️"
    ],
    "fotos": [
-    "Two young women of about 20 sit side by side at a wooden table in a public library; open books and notebooks lie in front of them, one points at a page while the other writes, and there are bookshelves behind them."
+    "Two young women of about 20 sit side by side at a wooden table in a public library; open books and notebooks lie in front of them, one points at a page while the other writes, and there are bookshelves behind them. Soft daylight falls into the room."
    ],
    "sit": "Dit zijn Lisa en Emma.",
    "vraag": "Vertel wat over Lisa en Emma. Noem drie dingen.",
@@ -443,12 +443,12 @@
     "The same man cycles slowly across the square while the teacher walks next to him.",
     "The same man cycles alone on a quiet street and smiles."
    ],
-   "sit": "Ali kan nog niet fietsen. Hij volgt een cursus.",
-   "vraag": "Vertel wat Ali doet.",
+   "sit": "Alex kan nog niet fietsen. Hij volgt een cursus.",
+   "vraag": "Vertel wat Alex doet.",
    "model": [
-    "Ali stapt op de fiets. De docent houdt de fiets vast.",
-    "Ali fietst langzaam. De docent loopt mee.",
-    "Daarna fietst Ali alleen op straat."
+    "Alex stapt op de fiets. De docent houdt de fiets vast.",
+    "Alex fietst langzaam. De docent loopt mee.",
+    "Daarna fietst Alex alleen op straat."
    ],
    "sleutel": [
     [

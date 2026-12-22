@@ -7,8 +7,8 @@
  "en": "One picture (exam part 2). Say what you see: who, where, what. Then answer the second half. 'Ik denk dat ...' is always allowed.",
  "woorden": [],
  "namen": [
-  "Noor",
-  "Karim"
+  "Nina",
+  "Marco"
  ],
  "items": [
   {
@@ -69,10 +69,10 @@
    "beelden": [
     "👩‍💻🏢☕"
    ],
-   "sit": "Dit is Noor.",
-   "vraag": "Vertel wat Noor doet. Vertel ook wat u van dit werk vindt.",
+   "sit": "Dit is Nina.",
+   "vraag": "Vertel wat Nina doet. Vertel ook wat u van dit werk vindt.",
    "model": [
-    "Noor werkt op een kantoor.",
+    "Nina werkt op een kantoor.",
     "Ik vind dat werk saai."
    ],
    "sleutel": [
@@ -123,10 +123,10 @@
    "beelden": [
     "🧹🧽👨🏠"
    ],
-   "sit": "Dit is Karim.",
-   "vraag": "Vertel wat Karim doet. Vertel ook hoe vaak u dat doet.",
+   "sit": "Dit is Marco.",
+   "vraag": "Vertel wat Marco doet. Vertel ook hoe vaak u dat doet.",
    "model": [
-    "Karim maakt zijn huis schoon.",
+    "Marco maakt zijn huis schoon.",
     "Ik maak elke week schoon."
    ],
    "sleutel": [

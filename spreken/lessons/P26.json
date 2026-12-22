@@ -33,9 +33,9 @@
  ],
  "namen": [
   "Jansen",
-  "Karim",
+  "Marco",
   "Eva",
-  "Noor"
+  "Nina"
  ],
  "items": [
   {
@@ -110,11 +110,11 @@
    "beelden": [
     "🧒🤕🚲"
    ],
-   "sit": "De zoon van Karim heeft een probleem.",
-   "vraag": "Vertel wat er is gebeurd. Vertel ook wat Karim nu moet doen.",
+   "sit": "De zoon van Marco heeft een probleem.",
+   "vraag": "Vertel wat er is gebeurd. Vertel ook wat Marco nu moet doen.",
    "model": [
     "Het kind is met de fiets gevallen. Hij heeft pijn.",
-    "Karim moet de huisarts bellen."
+    "Marco moet de huisarts bellen."
    ],
    "sleutel": [
     [
@@ -234,7 +234,7 @@
     "🎁",
     "🎉"
    ],
-   "sit": "Noor heeft haar verjaardag.",
+   "sit": "Nina heeft haar verjaardag.",
    "vraag": "Vertel wat u ziet. Vertel ook wat u doet op uw verjaardag.",
    "model": [
     "Ik zie een taart.",

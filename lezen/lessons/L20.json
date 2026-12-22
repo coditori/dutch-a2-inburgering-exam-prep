@@ -73,7 +73,7 @@
    "tekst": [
     "dag | tijd | lokaal | docent",
     "maandag | 9.00 - 11.30 uur | 2 | Peter",
-    "woensdag | 9.00 - 11.30 uur | 5 | Fatima",
+    "woensdag | 9.00 - 11.30 uur | 5 | Clara",
     "vrijdag | 13.00 - 15.00 uur | 2 | Peter",
     "",
     "Op vrijdag maakt u een toets op de computer.",
@@ -83,12 +83,12 @@
     {
      "v": "Wie is de docent op woensdag?",
      "o": [
-      "Fatima",
+      "Clara",
       "Peter",
-      "Peter en Fatima"
+      "Peter en Clara"
      ],
-     "b": "woensdag | 9.00 - 11.30 uur | 5 | Fatima",
-     "b_en": "Wednesday | 9.00 to 11.30 | 5 | Fatima"
+     "b": "woensdag | 9.00 - 11.30 uur | 5 | Clara",
+     "b_en": "Wednesday | 9.00 to 11.30 | 5 | Clara"
     },
     {
      "v": "Wanneer is de les in de middag?",
