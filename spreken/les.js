@@ -5,7 +5,7 @@
   const { el } = App;
   const q = new URLSearchParams(location.search);
   const pagina = document.getElementById('pagina');
-  await Spraak.map('audio/');
+  Spraak.map('audio/');
   const index = await Spreken.json('lessons/index.json');
   let les, items, terugModus = q.get('terug') === '1';
 

@@ -14,11 +14,7 @@ window.Spreken = (() => {
   const bewaar = () => App.schrijf('spreken', P);
   const gehaald = (id) => { const r = P.lessen[id]; return !!r && r.beste / r.totaal >= 0.8; };
   const isOpen = (lijst, i) => P.open || i === 0 || gehaald(lijst[i - 1].id);
-  async function json(pad) {
-    const r = await fetch(pad, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(pad + ' niet gevonden');
-    return r.json();
-  }
+  const json = (pad) => App.json(pad); // een les, een toets of een lijst
 
   // ---------- vragen die fout gingen komen terug (zelfde dagen als de woorddozen) ----------
   const terug = {

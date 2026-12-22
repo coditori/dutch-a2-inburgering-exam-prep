@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b661aee5">
-<script src="shared/thema.js?v=b661aee5"></script>
+<link rel="stylesheet" href="shared/app.css?v=759536fd">
+<script src="shared/thema.js?v=759536fd"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count too.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=b661aee5"></script>
-<script src="shared/srs.js?v=b661aee5"></script>
-<script src="shared/audio.js?v=b661aee5"></script>
-<script src="shared/app.js?v=b661aee5"></script>
-<script src="shared/woordspel.js?v=b661aee5"></script>
+<script src="shared/woorden.js?v=759536fd"></script>
+<script src="shared/srs.js?v=759536fd"></script>
+<script src="shared/audio.js?v=759536fd"></script>
+<script src="shared/app.js?v=759536fd"></script>
+<script src="shared/woordspel.js?v=759536fd"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -181,7 +181,7 @@
   const tip = document.getElementById('accounttip');
   let wasIn = null;
   const toonInlog = () => {
-    const s = window.Account.staat, weg = App.lees('account-tip-weg', 0) > SRS.vandaag();
+    const s = App.account(), weg = App.lees('account-tip-weg', 0) > SRS.vandaag();
     if (wasIn === false && s.gebruiker) App.toast('✔ U bent ingelogd', 'you are logged in');
     if (s.beschikbaar) wasIn = !!s.gebruiker;
     tip.textContent = '';
@@ -192,11 +192,11 @@
         el('h3', { en: 'keep your progress' }, 'Bewaar uw voortgang'),
         s.fout ? el('p', { class: 'uitslag fout klein', en: 'Logging in did not work. Try again.' }, s.fout === 'venster' ? 'De browser hield het venster van Google tegen. Sta pop-ups toe en probeer het opnieuw.' : 'Inloggen is niet gelukt. Probeer het opnieuw.') : null),
       el('div', { class: 'knoppen', style: 'margin:0' },
-        el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => window.Account.login() }, 'Log in met Google'),
+        el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'),
         el('button', { type: 'button', class: 'knop tekst klein', 'data-tel': 'account.later', en: 'not now', onclick: () => { App.schrijf('account-tip-weg', SRS.vandaag() + 7); tip.textContent = ''; } }, 'Niet nu'))));
   };
   document.addEventListener('account', toonInlog);
-  if (window.Account && window.Account.staat.geladen) toonInlog(); // shared/account.js was al klaar (tweede bezoek): het teken is dan al geweest
+  toonInlog(); // meteen: wat deze browser weet (App.account); daarna bij elk teken van shared/account.js
   // kwam er voortgang van het account (u logde in op een nieuw apparaat)? Dan de pagina opnieuw, met de nieuwe getallen.
   document.addEventListener('account-gegevens', () => App.herlaad()); // hoogstens één keer per 30 seconden (shared/app.js)
 

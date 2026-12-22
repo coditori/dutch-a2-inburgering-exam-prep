@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profiel | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b661aee5">
-<script src="shared/thema.js?v=b661aee5"></script>
+<link rel="stylesheet" href="shared/app.css?v=759536fd">
+<script src="shared/thema.js?v=759536fd"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=b661aee5"></script>
-<script src="shared/srs.js?v=b661aee5"></script>
-<script src="shared/audio.js?v=b661aee5"></script>
-<script src="shared/app.js?v=b661aee5"></script>
+<script src="shared/woorden.js?v=759536fd"></script>
+<script src="shared/srs.js?v=759536fd"></script>
+<script src="shared/audio.js?v=759536fd"></script>
+<script src="shared/app.js?v=759536fd"></script>
 <script>
 // Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
 // Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
@@ -86,15 +86,15 @@
     fout: ['Niet bewaard: geen verbinding. Uw voortgang staat nog in deze browser.', 'not saved: no connection. Your progress is still in this browser.'],
   };
   function accountVak() {
-    const A = window.Account, s = A && A.staat;
-    if (!s || !s.beschikbaar) return null;
+    const A = window.Account, s = App.account(); // tot shared/account.js klaar is: wat deze browser nog weet
+    if (!s.beschikbaar) return null;
     const g = s.gebruiker;
     if (!g) return el('div', { class: 'kaart acc' },
       el('div', {},
         el('h3', { en: 'keep your progress' }, 'Bewaar uw voortgang'),
         s.fout ? el('p', { class: 'uitslag fout klein', en: s.fout === 'venster' ? 'The browser stopped the Google window. Allow pop-ups for this site and try again.' : 'Logging in did not work. Try again.' },
           s.fout === 'venster' ? 'De browser hield het venster van Google tegen. Sta pop-ups toe voor deze site en probeer het opnieuw.' : 'Inloggen is niet gelukt. Probeer het opnieuw.') : null),
-      el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => A.login() }, 'Log in met Google'));
+      el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'));
     const [tekst, en] = STATUS[s.status] || STATUS.bezig;
     return el('div', { class: 'kaart acc' },
       el('span', { class: 'avatar', 'aria-hidden': 'true' }, (g.naam || g.email || '?').slice(0, 1)),
@@ -130,7 +130,7 @@
     if (!accVak) return;
     const A = window.Account;
     accVak.textContent = '';
-    if (!A || !A.staat.geladen) { if (App.lees('account-kan', null)) accVak.append(el('div', { class: 'kaart acc-skelet', 'aria-hidden': 'true' })); return; }
+    if ((!A || !A.staat.geladen) && App.account().gebruiker) { if (App.lees('account-kan', null)) accVak.append(el('div', { class: 'kaart acc-skelet', 'aria-hidden': 'true' })); return; }
     const vak = accountVak();
     if (vak) accVak.append(vak);
   }

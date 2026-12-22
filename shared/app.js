@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.54.2';
+  const VERSIE = '1.54.3';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1284,6 +1284,19 @@ window.App = (() => {
   // het eindscherm van een les die nog niet gehaald is: hoeveel er nog bij moet, in een hele zin
   const nogNodig = (n) => el('p', { class: 'uitslag', en: 'You need more right answers to pass. Practise your mistakes.' }, `U hebt nog ${n} ${n === 1 ? 'goed antwoord' : 'goede antwoorden'} nodig.`);
 
+  // Wie is er ingelogd? Tot shared/account.js klaar is: wat deze browser van het vorige bezoek weet. Zo staan de knop Profiel en het vak
+  // "Bewaar uw voortgang" er meteen, en komen ze niet pas later in beeld.
+  function account() {
+    const A = window.Account;
+    if (A && A.staat.geladen) return A.staat;
+    const in_ = ruw('account-in', null) || ruw('demo-in', null);
+    return { geladen: false, beschikbaar: !!ruw('account-kan', null), gebruiker: in_ ? { naam: '' } : null, status: 'uit', fout: '' };
+  }
+  function inloggen() { // ook als u klikt voordat account.js er is
+    if (window.Account && window.Account.staat.geladen) return window.Account.login();
+    document.addEventListener('account', () => window.Account.login(), { once: true });
+  }
+
   // kop met terug-pijl, de knop Delen, Meld een probleem, het menu en de taal van de hulp
   function kop(titel, terug) {
     const h = el('header', { class: 'kop' },
@@ -1309,13 +1322,15 @@ window.App = (() => {
     uitleg();
     ververs();
     // inloggen met Google (als de site dat heeft): laadt na de pagina, en zet de eerste letter van de naam op de knop Profiel
-    document.addEventListener('account', () => {
-      const g = window.Account && window.Account.staat.gebruiker, k = h.querySelector('.profielknop');
+    const zetProfiel = () => {
+      const s = account(), g = s.gebruiker, k = h.querySelector('.profielknop');
       if (!k) return;
       k.classList.toggle('in', !!g); k.textContent = '';
-      k.classList.toggle('tip', !g && window.Account.staat.beschikbaar); // een stip: u kunt inloggen
+      k.classList.toggle('tip', !g && s.beschikbaar); // een stip: u kunt inloggen
       k.append(g ? ((ruw('profiel', {}) || {}).naam || g.naam || g.email || '?').trim().slice(0, 1).toUpperCase() : teken('mens'));
-    });
+    };
+    document.addEventListener('account', zetProfiel);
+    zetProfiel(); // meteen, met wat deze browser nog weet: de knop verandert dan niet als account.js klaar is
     document.head.append(el('script', { src: WORTEL + 'shared/account.js?v=' + VERSIE }));
     vraagHulp();
     const vak = document.getElementById('pagina') || document.querySelector('main');
@@ -1694,7 +1709,17 @@ window.App = (() => {
 
   // ---------- overzicht van de vijf examens: lessen, toetsen en wat de leerling al deed (startpagina en profiel) ----------
   const NAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
-  const haal = (pad) => fetch(WORTEL + pad, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  // De lijsten met lessen en toetsen staan in shared/woorden.js (tools/bouw.py): een pagina hoeft niet te wachten en staat er meteen,
+  // zonder grijze blokken. Geeft een eigen kopie, of null als dit bestand er niet bij is. pad: vanaf deze pagina, of een heel adres.
+  function lijst(pad) {
+    const u = new URL(pad, location.href).href, l = u.startsWith(WORTEL) && (window.LIJSTEN || {})[u.slice(WORTEL.length)];
+    return l ? JSON.parse(JSON.stringify(l)) : null;
+  }
+  // een bestand met data (een les, een toets, een lijst): shared/thema.js is er meestal al mee bezig (haalBestand)
+  async function json(pad) {
+    return lijst(pad) || window.haalBestand(new URL(pad, location.href).href);
+  }
+  const haal = async (pad) => lijst(WORTEL + pad) || fetch(WORTEL + pad, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   // de kop van het grote vak boven aan een overzicht: het teken en de naam van het examen, groot. Zo ziet u meteen waar u bent.
   // ---------- de lessen van een examen: per trede (of thema) een vak dat open- en dichtgaat ----------
   // Het vak met de volgende les staat open. Wat klaar is en wat nog komt is dicht: één regel met hoe ver u bent. Tik = open.
@@ -1738,7 +1763,7 @@ window.App = (() => {
       // een examen is klaar als de map een index.html heeft
       // alleen wat bestaat: KNM heeft geen lessons/, de andere vier geen themes/ (anders vijf keer "niet gevonden" in de console)
       const [klaar, lessen, themas, toetsen] = await Promise.all([
-        fetch(`${WORTEL}${map}/index.html`, { method: 'HEAD' }).then((r) => r.ok).catch(() => false),
+        !!lijst(`${WORTEL}${map}/toets/index.json`) || fetch(`${WORTEL}${map}/index.html`, { method: 'HEAD' }).then((r) => r.ok).catch(() => false),
         map === 'knm' ? [] : haal(`${map}/lessons/index.json`), map === 'knm' ? haal(`${map}/themes/index.json`) : [], haal(`${map}/toets/index.json`)]);
       const P = lees(map, {});
       const n = lessen.length || 4 * themas.length;
@@ -2613,5 +2638,5 @@ window.App = (() => {
   }
 
   return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

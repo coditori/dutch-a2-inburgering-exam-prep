@@ -11,11 +11,7 @@ window.Lezen = (() => {
   const isOpen = (lijst, i) => P.open || i === 0 || gehaald(lijst[i - 1].id);
   const naLes = (id) => P.open || !id || gehaald(id);
 
-  async function json(pad) {
-    const r = await fetch(pad, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(pad + ' niet gevonden');
-    return r.json();
-  }
+  const json = (pad) => App.json(pad); // een les, een toets of een lijst
 
   // ---------- tekst ----------
   // t = { intro, kop, soort, tekst: [regels] }

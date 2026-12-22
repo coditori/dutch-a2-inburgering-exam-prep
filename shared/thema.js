@@ -61,6 +61,78 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
   if (t) new MutationObserver(zet).observe(t, { childList: true, characterData: true, subtree: true });
 })();
 
+// Eerst klaar, dan tonen. Een pagina is meestal in een kwart seconde klaar; grijze blokken die zo kort in beeld komen, knipperen alleen.
+// 1. De browser tekent pas als de hele pagina gelezen is (rel=expect: Chrome en Safari); tot dan blijft de vorige pagina staan.
+// 2. Zijn er dan nog lege vakken (een les die laadt), dan blijven die onzichtbaar tot ze gevuld zijn; de kop staat er al.
+// Duurt het langer dan een seconde (traag internet), dan komen de grijze blokken toch. Opacity en geen visibility: een
+// pagina die de cursor meteen in een invulvak zet, kan dat dan gewoon doen.
+(() => {
+  const html = document.documentElement, LANGST = 1000;
+  const VAK = '#pagina, #themas, div#ladder, .tegels, .examens, .kaart, .cijfers';
+  const leeg = (e) => !e.hidden && !['niets', 'verborgen'].includes(e.dataset.plek) && !e.classList.contains('acc-skelet') && ((!e.childElementCount && !e.textContent.trim()) || (e.id === 'pagina' && /^\s*Even wachten\.\.\.\s*$/.test(e.textContent)));
+  const rem = document.createElement('link');
+  rem.rel = 'expect'; rem.href = '#einde'; rem.dataset.rem = ''; rem.setAttribute('blocking', 'render'); // #einde bestaat niet: de browser wacht tot de pagina uit is
+  document.head.append(rem);
+  let kijker = null, gelezen = false;
+  const toon = () => { html.classList.remove('nog-niet'); if (kijker) kijker.disconnect(); };
+  // de kop komt van het script onder aan de pagina: staat hij er, dan zijn alle vakken er ook
+  const kijk = () => { if ((gelezen || document.querySelector('.kop')) && ![...document.querySelectorAll(VAK)].some(leeg)) toon(); };
+  html.classList.add('nog-niet');
+  kijker = new MutationObserver(kijk);
+  kijker.observe(html, { childList: true, subtree: true });
+  setTimeout(() => { document.querySelectorAll('[data-rem]').forEach((e) => e.remove()); toon(); }, LANGST);
+  document.addEventListener('DOMContentLoaded', () => { gelezen = true; kijk(); });
+})();
+
+// Een les, een toets en een trainer hebben elk één bestand nodig. Dat halen we hier al op, tegelijk met de scripts, en al als de leerling
+// een link aanwijst of aanraakt: het is er dan als de pagina zich tekent. App.json (shared/app.js) neemt het hier over.
+(() => {
+  const V = new URL(document.currentScript.src).searchParams.get('v'); // de versie van de site (tools/cachebreker.py); lokaal is die er niet
+  const EERSTE_LES = { lezen: 'L01', luisteren: 'U01', schrijven: 'S01', spreken: 'P01' };
+  const SOORT = [
+    [/\/(lezen|luisteren|schrijven|spreken)\/les\.html$/, (m, q) => !q.get('terug') && `lessons/${q.get('les') || EERSTE_LES[m[1]]}.json`],
+    [/\/knm\/thema\.html$/, (m, q) => `themes/${q.get('t') || '1-gezondheid'}.json`],
+    [/\/toets\/toets\.html$/, (m, q) => `${q.get('t') || 'A'}.json`],
+    [/\/knm\/trainers\/oefen\.html$/, (m, q) => (q.get('t') === 'lezen' ? 'lezen.json' : 'verwar.json')],
+    [/\/trainers\/(\w+)\.html$/, (m) => `${m[1]}.json`],
+    [/\/schrijven\/(kaders|formulier)\.html$/, (m) => `trainers/${m[1]}.json`],
+    [/\/spreken\/patronen\.html$/, () => 'patronen.json'],
+  ];
+  const bestandVan = (adres) => {
+    for (const [r, f] of SOORT) { const m = r.exec(adres.pathname), b = m && f(m, adres.searchParams); if (m) return b && /^[\w/-]+\.json$/.test(b) ? new URL(b, adres).href.split(/[?#]/)[0] : null; }
+    return null;
+  };
+  const klaar = {}; // adres -> Promise<de data>
+  const haal = (u) => {
+    const p = fetch(V ? `${u}?v=${V}` : u, V ? {} : { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u + ' niet gevonden'); return r.json(); });
+    p.catch(() => {}); // de pagina die erom vraagt, krijgt de fout zelf
+    return p;
+  };
+  // één keer uit de voorraad; daarna gewoon opnieuw (dan komt het uit de cache van de browser)
+  window.haalBestand = (u) => { const p = klaar[u] || haal(u); delete klaar[u]; return p; };
+  const hier = bestandVan(new URL(location.href));
+  // De browser wacht met tekenen tot dit bestand er is (blocking=render), dan staat de les er in het eerste beeld. Een browser die dat
+  // niet kan (Firefox), of die geen json als module kent, haalt het gewoon op.
+  if (hier) klaar[hier] = !('blocking' in HTMLScriptElement.prototype) ? haal(hier) : new Promise((goed, fout) => {
+    const s = document.createElement('script');
+    let binnen = false;
+    window.bestandKlaar = (d) => { binnen = true; goed(d); };
+    s.type = 'module'; s.dataset.rem = ''; s.setAttribute('blocking', 'render');
+    s.textContent = `import d from ${JSON.stringify(V ? `${hier}?v=${V}` : hier)} with { type: 'json' }; window.bestandKlaar(d);`;
+    s.onload = s.onerror = () => { if (!binnen) haal(hier).then(goed, fout); };
+    document.head.append(s);
+  });
+  if (hier) klaar[hier].catch(() => {});
+  const gezien = new Set(hier ? [hier] : []);
+  const straks = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!V || !a || a.origin !== location.origin) return;
+    const u = bestandVan(new URL(a.href));
+    if (u && !gezien.has(u)) { gezien.add(u); haal(u); }
+  };
+  for (const soort of ['mouseover', 'touchstart', 'focusin']) document.addEventListener(soort, straks, { passive: true });
+})();
+
 // Een pagina die springt als de inhoud komt, leest niet: de grijze blokken waren op een laptop de helft te laag. Daarom onthoudt de site
 // per pagina en per breedte hoe hoog elk vak (main > [id]) werd, en houdt die plek vrij vóór de pagina getekend wordt. De eerste keer
 // gelden de hoogten in shared/app.css (skelet). Alleen in deze browser; niets persoonlijks.

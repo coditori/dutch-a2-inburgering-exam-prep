@@ -14,7 +14,7 @@
 .lijstje input { transform: scale(1.3); margin-right: var(--s-8); }
 .model { border-left: 4px solid var(--goed); padding: var(--s-4) var(--s-12); margin: var(--s-12) 0; }
 .model p { margin: 2px 0; }
-.tip { color: var(--zacht); font-size: var(--t-14); margin: var(--s-8) 0; }
+p.tip { color: var(--zacht); font-size: var(--t-14); margin: var(--s-8) 0; }
 .patroon { font-size: var(--t-22); font-weight: var(--w-700); color: var(--accent); }
 table.zinnen { width: 100%; border-collapse: collapse; } table.zinnen td { -webkit-hyphens: manual; hyphens: manual; } /* korte woorden: niet "va-kantie" */
 table.zinnen td { padding: var(--s-8) var(--s-8); border-bottom: 1px solid var(--lijn); vertical-align: middle; }

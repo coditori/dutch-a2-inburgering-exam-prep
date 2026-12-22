@@ -8,11 +8,7 @@ window.Schrijven = (() => {
   const gehaald = (id) => { const r = P.lessen[id]; return !!r && r.beste / r.totaal >= 0.8; };
   const isOpen = (lijst, i) => P.open || i === 0 || gehaald(lijst[i - 1].id);
   const naLes = (id) => P.open || !id || gehaald(id);
-  async function json(pad) {
-    const r = await fetch(pad, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(pad + ' niet gevonden');
-    return r.json();
-  }
+  const json = (pad) => App.json(pad); // een les, een toets of een lijst
 
   const strak = (s) => s.trim().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
   const los = (s) => App.kaal(strak(s)).replace(/[.,!?;:]/g, '');

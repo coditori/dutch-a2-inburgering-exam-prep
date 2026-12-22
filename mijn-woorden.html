@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b661aee5">
-<script src="shared/thema.js?v=b661aee5"></script>
+<link rel="stylesheet" href="shared/app.css?v=759536fd">
+<script src="shared/thema.js?v=759536fd"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=b661aee5"></script>
-<script src="shared/srs.js?v=b661aee5"></script>
-<script src="shared/audio.js?v=b661aee5"></script>
-<script src="shared/app.js?v=b661aee5"></script>
-<script src="shared/woordspel.js?v=b661aee5"></script>
+<script src="shared/woorden.js?v=759536fd"></script>
+<script src="shared/srs.js?v=759536fd"></script>
+<script src="shared/audio.js?v=759536fd"></script>
+<script src="shared/app.js?v=759536fd"></script>
+<script src="shared/woordspel.js?v=759536fd"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -62,8 +62,7 @@
   const EXAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
   const KNM_STAP = { a: 'Woorden', b: 'Weetjes', c: 'Situaties', d: 'Meer weetjes' };
   const titels = {}; // examen -> Promise<{ id: titel }>, één keer gehaald
-  const titelsVan = (x) => titels[x] || (titels[x] = fetch(x === 'knm' ? 'knm/themes/index.json' : `${x}/lessons/index.json`)
-    .then((r) => (r.ok ? r.json() : [])).then((l) => Object.fromEntries((Array.isArray(l) ? l : []).map((y) => [y.id, y.titel]))).catch(() => ({})));
+  const titelsVan = (x) => titels[x] || (titels[x] = App.haal(x === 'knm' ? 'knm/themes/index.json' : `${x}/lessons/index.json`).then((l) => Object.fromEntries((Array.isArray(l) ? l : []).map((y) => [y.id, y.titel]))).catch(() => ({})));
   function bronLink(b) {
     const m = /^(?:(lezen|luisteren|schrijven|spreken|knm)\/)?([\w/-]+)\.html(?:\?([\w=&-]*))?$/.exec(b || '');
     if (!m) return null;
@@ -213,17 +212,17 @@
 
   // ---------- waar de lijst bewaard wordt ----------
   const toonWaar = () => {
-    const s = window.Account.staat;
+    const s = App.account(); // tot shared/account.js klaar is: wat deze browser nog weet
     accountDoel.textContent = '';
-    if (!s.geladen) return;
+    if (!s.geladen && !s.beschikbaar) return;
     if (s.gebruiker) accountDoel.append(teken('mens'), el('span', { en: 'your words and notes are kept with your Google account' },
       s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan alleen op dit apparaat.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : 'Uw woorden en notities staan bij uw Google-account.'));
     else if (s.beschikbaar) accountDoel.append(teken('mens'), el('span', { en: 'your words are in this browser only. Log in with Google to keep them and see them on your phone too' }, 'Uw woorden staan alleen in deze browser.'),
-      el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => window.Account.login() }, 'Log in met Google'));
+      el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'));
     else accountDoel.append(teken('info'), el('span', { en: 'your words are kept on this device only' }, 'Uw woorden staan alleen op dit apparaat.'));
   };
   document.addEventListener('account', toonWaar);
-  if (window.Account && window.Account.staat.geladen) toonWaar(); // shared/account.js was al klaar
+  toonWaar(); // meteen, en daarna bij elk teken van shared/account.js
 
   pagina.append(kop, balk, lijstDoel, accountDoel);
   toon();

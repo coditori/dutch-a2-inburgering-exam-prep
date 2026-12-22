@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=b661aee5">
-<script src="shared/thema.js?v=b661aee5"></script>
+<link rel="stylesheet" href="shared/app.css?v=759536fd">
+<script src="shared/thema.js?v=759536fd"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=b661aee5"></script>
-<script src="shared/srs.js?v=b661aee5"></script>
-<script src="shared/audio.js?v=b661aee5"></script>
-<script src="shared/app.js?v=b661aee5"></script>
+<script src="shared/woorden.js?v=759536fd"></script>
+<script src="shared/srs.js?v=759536fd"></script>
+<script src="shared/audio.js?v=759536fd"></script>
+<script src="shared/app.js?v=759536fd"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -158,7 +158,7 @@
   // de stem van de verteller: de lijst staat in shared/stemmen.json, de keuze in Spraak (shared/audio.js)
   const stemDoel = document.getElementById('stemmen');
   const stemKeuze = () => stemDoel.querySelectorAll('input').forEach((r) => { r.checked = r.value === Spraak.stem(); });
-  fetch('shared/stemmen.json', { cache: 'no-cache' }).then((r) => r.json()).then((lijst) => {
+  App.json('shared/stemmen.json').then((lijst) => {
     for (const s of lijst.stemmen) {
       stemDoel.append(el('div', { class: 'stemrij' },
         el('label', {}, el('input', { type: 'radio', name: 'stem', value: s.id, onchange: () => Spraak.kiesStem(s.id) }),

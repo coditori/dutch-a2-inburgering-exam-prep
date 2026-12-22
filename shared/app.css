@@ -413,6 +413,8 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* ---------- skelet: grijze blokken zolang de inhoud nog laadt ----------
    Een vak dat nog leeg is, toont twee blokken met een lichte glans. Zodra de pagina het vak vult, zijn ze weg (:empty geldt niet meer). */
+/* de pagina is nog niet klaar: niets tonen behalve de kop (shared/thema.js). */
+.nog-niet > body > :not(.kop), .nog-niet > body::before { opacity: 0 !important; }
 @keyframes glans { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 #pagina:empty::before, #pagina:empty::after, #themas:empty::before, #themas:empty::after, div#ladder:empty::before, div#ladder:empty::after,
 .tegels:empty::before, .tegels:empty::after, .examens:empty::before, .examens:empty::after, .kaart:empty::before, .kaart:empty::after {
@@ -549,11 +551,7 @@ main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg
   .ring::before { -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
   .cijfers { gap: var(--s-8); } .cijfers > * { padding: var(--s-12); border-radius: var(--r-12); } .cijfers b { font-size: var(--t-22); } .cijfers span { font-size: var(--t-12); }
 }
-/* de inhoud komt zacht in beeld */
 @keyframes op { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.examens > .ex, .cijfers > *, #vandaag.kaart > * { animation: op .4s cubic-bezier(.2,.8,.2,1) both; }
-.examens > .ex:nth-child(2) { animation-delay: .04s; } .examens > .ex:nth-child(3) { animation-delay: .08s; } .examens > .ex:nth-child(4) { animation-delay: .12s; } .examens > .ex:nth-child(5) { animation-delay: .16s; }
-@media (prefers-reduced-motion: reduce) { .examens > .ex, .cijfers > *, #vandaag.kaart > * { animation: none; } }
 
 /* ---------- profiel: de kaart die de leerling deelt met vrienden (profiel.html) ---------- */
 .knop .icoon { width: calc(18px * var(--schaal, 1)); height: calc(18px * var(--schaal, 1)); }
