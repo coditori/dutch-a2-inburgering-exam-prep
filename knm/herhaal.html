@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: weetjes herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=54986978">
-<script src="../shared/thema.js?v=54986978"></script>
-<link rel="stylesheet" href="knm.css?v=54986978">
+<link rel="stylesheet" href="../shared/app.css?v=d080ce79">
+<script src="../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="knm.css?v=d080ce79">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=54986978"></script>
-<script src="../shared/srs.js?v=54986978"></script>
-<script src="../shared/audio.js?v=54986978"></script>
-<script src="../shared/app.js?v=54986978"></script>
-<script src="../lezen/lezen.js?v=54986978"></script>
-<script src="knm.js?v=54986978"></script>
+<script src="../shared/woorden.js?v=d080ce79"></script>
+<script src="../shared/srs.js?v=d080ce79"></script>
+<script src="../shared/audio.js?v=d080ce79"></script>
+<script src="../shared/app.js?v=d080ce79"></script>
+<script src="../lezen/lezen.js?v=d080ce79"></script>
+<script src="knm.js?v=d080ce79"></script>
 <script>
 // Weetjes herhalen met Leitner-dozen: fout = morgen terug, goed = over 2, 4, 8, 16 dagen.
 (async () => {
@@ -86,7 +86,7 @@
       achter.hidden = false; knoppen.textContent = '';
       knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => klaar(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => klaar(true) }, '✔ Wist ik'));
     } }, 'Toon het antwoord'));
-    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:6px' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
+    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
       el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}, ${k.thema}`),
       el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'),
         el('div', { class: 'vraagtekst' }, App.woorden(k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter, knoppen));

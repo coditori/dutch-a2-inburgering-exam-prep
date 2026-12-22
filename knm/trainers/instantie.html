@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: instantie-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=54986978">
-<script src="../../shared/thema.js?v=54986978"></script>
-<link rel="stylesheet" href="../knm.css?v=54986978">
+<link rel="stylesheet" href="../../shared/app.css?v=d080ce79">
+<script src="../../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="../knm.css?v=d080ce79">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,13 +22,13 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=54986978"></script>
-<script src="../../shared/srs.js?v=54986978"></script>
-<script src="../../shared/audio.js?v=54986978"></script>
-<script src="../../shared/app.js?v=54986978"></script>
-<script src="../../shared/woordspel.js?v=54986978"></script>
-<script src="../../lezen/lezen.js?v=54986978"></script>
-<script src="../knm.js?v=54986978"></script>
+<script src="../../shared/woorden.js?v=d080ce79"></script>
+<script src="../../shared/srs.js?v=d080ce79"></script>
+<script src="../../shared/audio.js?v=d080ce79"></script>
+<script src="../../shared/app.js?v=d080ce79"></script>
+<script src="../../shared/woordspel.js?v=d080ce79"></script>
+<script src="../../lezen/lezen.js?v=d080ce79"></script>
+<script src="../knm.js?v=d080ce79"></script>
 <script>
 // Instantie-trainer: bij welke organisatie moet u zijn? Inhoud: instantie.json
 // De knop Luister leest de situatie voor (knm/audio/, tools/tts_trainers.py).
@@ -75,7 +75,7 @@
       requestAnimationFrame(() => Woordspel.inBeeld(verder)); // op een telefoon: Verder in beeld, onder de vertaling en de uitleg
     } }, el('span', { class: 'l' }, k.beeld), el('span', {}, k.naam)));
     pagina.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`), el('div', { class: 'tekstvak soort-zin' }, App.woorden(item.v), ' ', App.luisterKnop(() => Spraak.zeg(item.v))),
-      el('p', { class: 'v', style: 'font-weight:700;margin-top:14px', en: 'Where do you go?' }, 'Waar moet u zijn?'), el('div', {}, knoppen), onder);
+      el('p', { class: 'v', style: 'font-weight:var(--w-700);margin-top:var(--s-16)', en: 'Where do you go?' }, 'Waar moet u zijn?'), el('div', {}, knoppen), onder);
   }
   pagina.append(el('div', { class: 'kaart' }, el('p', { en: 'Read the situation. Choose the right organisation.' }, 'Lees de situatie. Kies de goede organisatie.'), el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'start', onclick: start }, 'Start'))));
 })();

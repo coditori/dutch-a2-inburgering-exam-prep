@@ -66,7 +66,7 @@
     const rij = knopVerder(uit[nr] == null);
     return { rij, af: (goed) => { if (uit[nr] == null) { uit[nr] = !!goed; if (goed) stand.uitslag[nr] = true; bewaar(); } rij.firstChild.disabled = false; } };
   }
-  const kopje = (s) => pagina.append(el('p', { class: 'zacht klein' }, `Oefening ${s.nr + 1} van ${les.oefeningen.length}`));
+  const kopje = (s) => pagina.append(el('p', { class: 'zacht klein oefening-nr' }, `Oefening ${s.nr + 1} van ${les.oefeningen.length}`));
 
   function toonBegin() {
     if (les.uitleg) pagina.append(el('div', { class: 'kaart' }, el('h3', { en: 'the rule' }, 'De regel'), les.uitleg.map((u) => el('p', { en: u.en || '' }, App.woorden(u.nl, nieuw)))));
@@ -107,7 +107,7 @@
       // twee delen: eerst het gat of de tegels, dan de hele zin typen (o.typ === false: alleen het eerste deel)
       const tweede = (g1, nu) => {
         if (o.typ === false) { if (nu) af(g1); return; }
-        const d = el('div', { style: 'margin-top:18px' });
+        const d = el('div', { style: 'margin-top:var(--s-16)' });
         vak.append(d);
         Schrijven.typ(d, s.soort === 'gat' ? { toon: o.zin.replace(/[{}]/g, ''), vraag: 'Typ nu de hele zin.', opgelost: al } : { toon: o.zin, geheugen: true, opgelost: al }, (g2) => af(g1 && g2));
         if (nu) Schrijven.inBeeld(d); // het nieuwe deel in beeld, onder de vaste balk met Verder

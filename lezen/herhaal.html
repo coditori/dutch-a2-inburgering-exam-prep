@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=54986978">
-<script src="../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="../shared/app.css?v=d080ce79">
+<script src="../shared/thema.js?v=d080ce79"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=54986978"></script>
-<script src="../shared/srs.js?v=54986978"></script>
-<script src="../shared/audio.js?v=54986978"></script>
-<script src="../shared/app.js?v=54986978"></script>
-<script src="../shared/woordspel.js?v=54986978"></script>
+<script src="../shared/woorden.js?v=d080ce79"></script>
+<script src="../shared/srs.js?v=d080ce79"></script>
+<script src="../shared/audio.js?v=d080ce79"></script>
+<script src="../shared/app.js?v=d080ce79"></script>
+<script src="../shared/woordspel.js?v=d080ce79"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -109,7 +109,7 @@
           el('a', { class: 'knop licht', href: '../index.html#woorden', en: 'to the ladder' }, 'Naar de ladder'))));
       return;
     }
-    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:6px' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
+    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
       el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}`));
     // Het eerste antwoord telt (voor de uitslag en voor het vak). Fout? Dan komt de kaart aan het einde van de ronde terug, tot het goed is.
     // Fout getypt (vak 3 en 4) telt niet: de kaart komt terug als keuzevraag, en dat antwoord telt.
@@ -173,8 +173,8 @@
       invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') stuur(); });
       pagina.append(el('div', { class: 'kaart midden' },
         el('p', { class: 'zacht', en: 'You know this word well. Type it in Dutch.' }, 'Dit woord kent u goed. Typ het in het Nederlands.'),
-        r[4] ? el('div', { class: 'beeld', style: 'font-size:3.4rem;line-height:1.2', 'aria-hidden': 'true' }, r[4]) : null,
-        el('p', { style: 'font-size:1.2rem;font-style:italic', hulp: r[2] }),
+        r[4] ? el('div', { class: 'beeld', style: 'font-size:var(--t-57);line-height:1.2', 'aria-hidden': 'true' }, r[4]) : null,
+        el('p', { style: 'font-size:var(--t-22);font-style:italic', hulp: r[2] }),
         el('p', {}, invoer), knoppen, uit));
       invoer.focus();
       return;
@@ -192,7 +192,7 @@
 
   // kaart zonder regel in de woordenlijst: omdraaien en zelf zeggen of u het wist (de pagina kan dit niet nakijken)
   function losseKaart(k, klaar) {
-    const achter = el('div', { hidden: true }, k.beeld ? el('div', { class: 'beeld', style: 'font-size:3rem' }, k.beeld) : null, el('p', { class: 'zacht', style: 'font-style:italic', hulp: k.en || '' }));
+    const achter = el('div', { hidden: true }, k.beeld ? el('div', { class: 'beeld', style: 'font-size:var(--t-45)' }, k.beeld) : null, el('p', { class: 'zacht', style: 'font-style:italic', hulp: k.en || '' }));
     const knoppen = el('div', { class: 'knoppen', style: 'justify-content:center' },
       el('button', { class: 'knop', en: 'show', onclick: () => { achter.hidden = false; knoppen.textContent = ''; knoppen.append(
         el('button', { class: 'knop licht', en: 'I did not know it', onclick: () => klaar(false) }, '✘ Wist ik niet'),
@@ -227,7 +227,7 @@
     invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') stuur(); });
     pagina.append(el('div', { class: 'kaart midden' },
       el('p', { class: 'zacht', en: 'Type the missing word.' }, 'Typ het woord in het gat.'),
-      el('p', { style: 'font-size:1.2rem' }, voor, invoer, na),
+      el('p', { style: 'font-size:var(--t-22)' }, voor, invoer, na),
       el('p', { class: 'zacht klein' }, `uit les ${k.les || ''}`),
       el('div', { class: 'knoppen', style: 'justify-content:center' }, knop, hint, weet), uit));
     invoer.focus();

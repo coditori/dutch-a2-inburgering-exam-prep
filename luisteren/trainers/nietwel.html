@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: niet of wel | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=54986978">
-<script src="../../shared/thema.js?v=54986978"></script>
-<link rel="stylesheet" href="../luisteren.css?v=54986978">
+<link rel="stylesheet" href="../../shared/app.css?v=d080ce79">
+<script src="../../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="../luisteren.css?v=d080ce79">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=54986978"></script>
-<script src="../../shared/srs.js?v=54986978"></script>
-<script src="../../shared/audio.js?v=54986978"></script>
-<script src="../../shared/app.js?v=54986978"></script>
-<script src="../../lezen/lezen.js?v=54986978"></script>
-<script src="../luisteren.js?v=54986978"></script>
+<script src="../../shared/woorden.js?v=d080ce79"></script>
+<script src="../../shared/srs.js?v=d080ce79"></script>
+<script src="../../shared/audio.js?v=d080ce79"></script>
+<script src="../../shared/app.js?v=d080ce79"></script>
+<script src="../../lezen/lezen.js?v=d080ce79"></script>
+<script src="../luisteren.js?v=d080ce79"></script>
 <script>
 // Niet-of-wel: u hoort een zin. Zit er "niet" of "geen" in? Inhoud: nietwel.json
 (async () => {
@@ -44,7 +44,7 @@
         knoppen.forEach((x, j) => { x.disabled = true; if (keuzes[j][0] === item.goed) x.classList.add('goed'); });
         if (k !== item.goed) knoppen[keuzes.findIndex((c) => c[0] === k)].classList.add('fout');
         // waarom: de zin, met niet en geen geel
-        const zin = el('p', { style: 'font-size:1.15rem' }, App.woorden(item.t));
+        const zin = el('p', { style: 'font-size:var(--t-22)' }, App.woorden(item.t));
         zin.querySelectorAll('.w').forEach((w) => { if (/^(niet|geen)$/i.test(w.textContent)) w.classList.add('gatwoord'); });
         klaar(k === item.goed, zin, [item.t, keuzes.find((c) => c[0] === item.goed)[1]]);
       } }, el('span', { class: 'l' }, k === 'ja' ? '✔' : '✘'), el('span', { en }, tekst)));

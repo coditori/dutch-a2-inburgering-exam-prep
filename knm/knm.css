@@ -1,11 +1,11 @@
 /* Alleen voor KNM. De rest staat in shared/app.css. */
-.kplaat { font-size: 3.2rem; text-align: center; line-height: 1.3; margin: 4px 0 10px; }
+.kplaat { font-size: var(--t-57); text-align: center; line-height: 1.3; margin: var(--s-4) 0 var(--s-12); }
 .weetje { text-align: center; min-height: 220px; }
-.weetje .vraagtekst { font-size: 1.2rem; font-weight: 700; }
-.weetje .antwoord { font-size: 1.1rem; margin-top: 14px; padding: 14px; background: var(--accent-zacht); color: var(--op-accent-zacht); border-radius: var(--rond); }
-.waarom { background: var(--geel); color: var(--tekst); border-radius: var(--rond); padding: 12px 16px; margin-top: 12px; }
-.stapjes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.stapje { flex: 1; min-width: 86px; text-align: center; padding: 8px 6px; border-radius: 12px; text-decoration: none; color: var(--tekst); font-size: .875rem; font-weight: 500; background: var(--vlak2); transition: background .15s; }
+.weetje .vraagtekst { font-size: var(--t-22); font-weight: var(--w-700); }
+.weetje .antwoord { font-size: var(--t-16); margin-top: var(--s-16); padding: var(--s-16); background: var(--accent-zacht); color: var(--op-accent-zacht); border-radius: var(--rond); }
+.waarom { background: var(--geel); color: var(--tekst); border-radius: var(--rond); padding: var(--s-12) var(--s-16); margin-top: var(--s-12); }
+.stapjes { display: flex; gap: var(--s-8); margin-top: var(--s-12); flex-wrap: wrap; }
+.stapje { flex: 1; min-width: 86px; text-align: center; padding: var(--s-8) var(--s-8); border-radius: var(--r-12); text-decoration: none; color: var(--tekst); font-size: var(--t-14); font-weight: var(--w-400); background: var(--vlak2); transition: background .15s; }
 @media (hover: hover) { .stapje:hover { background: var(--lijn); } }
 .stapje.klaar { background: var(--goed-zacht); }
 .stapje.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); }
@@ -20,33 +20,33 @@
 .kaartvak .stad { fill: #1f5fa8; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
 .kaartvak .stad.goed { fill: #1d7a46 !important; } .kaartvak .stad.fout { fill: #b3261e !important; }
 .kaartvak text { font: 11px system-ui, sans-serif; fill: #333; pointer-events: none; }
-.toetsvak { max-width: 760px; margin: 0 auto; padding: 14px 14px 100px; }
-@media (max-width: 560px) { .kplaat { font-size: 2.6rem; } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
+.toetsvak { max-width: 760px; margin: 0 auto; padding: var(--s-16) var(--s-16) 100px; }
+@media (max-width: 560px) { .kplaat { font-size: var(--t-45); } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
 /* kleine telefoon: de vier stappen van een thema in twee rijen van twee */
-@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: 2.3rem; } .toetsvak { padding-inline: 12px; } .waarom { padding: 10px 12px; } }
-.speelt { outline: 3px solid #f08c00; outline-offset: 3px; border-radius: 10px; }
+@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: var(--t-36); } .toetsvak { padding-inline: var(--s-12); } .waarom { padding: var(--s-12) var(--s-12); } }
+.speelt { outline: 3px solid var(--hoofd); outline-offset: 3px; border-radius: var(--r-12); }
 /* de vraag van een KNM-toets zoals bij DUO: links de foto, luisteren en de vraag; rechts de drie antwoorden */
 .knm-examen > section { min-height: 0; }
-.knm-examen .kplaat { margin: 0 0 10px; }
+.knm-examen .kplaat { margin: 0 0 var(--s-12); }
 .knm-examen .kplaat .met-foto img { max-width: 100%; max-height: 40vh; width: auto; object-fit: cover; } /* de vraag onder de foto blijft op het scherm */
-.knm-stam { margin-top: 10px; font-size: 1.1rem; }
-.knm-stam .v { font-weight: 650; }
+.knm-stam { margin-top: var(--s-12); font-size: var(--t-22); }
+.knm-stam .v { font-weight: var(--w-600); }
 .knm-antwoorden { display: flex; flex-direction: column; justify-content: center; }
 .knm-antwoorden .vraag { margin: 0; }
 /* het einde van Weetjes herhalen en van een trainer: wat fout was, met het goede antwoord */
-.gemist { text-align: start; margin-top: 14px; }
-.gemist-item { background: var(--vlak2); border-radius: 14px; padding: 10px 14px; margin: 8px 0; overflow-wrap: anywhere; }
-.gemist-item p { margin: 4px 0; }
-.gemist-item .goed-antwoord { color: var(--goed); font-weight: 600; }
+.gemist { text-align: start; margin-top: var(--s-16); }
+.gemist-item { background: var(--vlak2); border-radius: var(--r-12); padding: var(--s-12) var(--s-16); margin: var(--s-8) 0; overflow-wrap: anywhere; }
+.gemist-item p { margin: var(--s-4) 0; }
+.gemist-item .goed-antwoord { color: var(--goed); font-weight: var(--w-600); }
 .midden .gemist-item .vertaal-rij { justify-content: flex-start; } .midden .gemist-item [data-hulp] { text-align: start; }
 /* de uitslag van stap b en d: hoeveel u al wist, en de knop naar Weetjes herhalen */
-.komt-terug { margin-top: 12px; }
-.komt-terug .knop { margin-top: 4px; }
+.komt-terug { margin-top: var(--s-12); }
+.komt-terug .knop { margin-top: var(--s-4); }
 /* bronnen.html: elke rij van BRONNEN.md als een blok, het feit en daaronder de bron; lange adressen breken af */
 .bronnen { overflow-wrap: anywhere; }
-.bronnen .bron { padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.bronnen .bron { padding: var(--s-12) 0; border-bottom: 1px solid var(--lijn); }
 .bronnen .bron p { margin: 2px 0; }
-.bronnen ul { padding-inline-start: 20px; }
+.bronnen ul { padding-inline-start: var(--s-24); }
 /* de test van stap a, na het antwoord: de drie woorden met hun betekenis, de knop Vertaling ernaast (bovenaan) */
 .vertaal-rij:has(> .betekenissen) { align-items: flex-start; }
-.betekenissen p { margin: 4px 0; }
+.betekenissen p { margin: var(--s-4) 0; }

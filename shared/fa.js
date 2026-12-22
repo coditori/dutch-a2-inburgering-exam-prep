@@ -2027,6 +2027,7 @@ window.FA = {
 "the": "حرف تعریف معرفه",
 "the 4-sentence formula": "فرمول 4 جمله‌ای",
 "the 7 sentence patterns": "7 الگوی جمله",
+"the 7 sentences": "۷ جمله",
 "The address is the street and the house number.": "نشانی یعنی نام خیابان و پلاک خانه.",
 "the Allies (Second World War)": "متفقین (جنگ جهانی دوم)",
 "The amount is € 138,50.": "مبلغ € 138,50 است.",

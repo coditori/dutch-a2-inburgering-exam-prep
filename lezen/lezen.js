@@ -24,7 +24,7 @@ window.Lezen = (() => {
     const o = opties || {};
     doel.textContent = '';
     if (t.intro) doel.append(el('p', { class: 'intro' }, App.woorden(t.intro, o.nieuw)));
-    if (o.leesEerst) doel.append(el('p', { class: 'lees-eerst' }, 'Lees eerst de vraag.', el('br'), 'Lees daarna de tekst.'));
+    if (o.leesEerst) doel.append(el('p', { class: 'lees-eerst' }, 'Lees eerst de vraag.', el('br'), ' Lees daarna de tekst.'));
     const vak = el('div', { class: 'tekstvak soort-' + (t.soort || 'tekst') });
     if (t.kop) vak.append(el('h3', {}, App.woorden(t.kop, o.nieuw)));
     let tabel = null, lijst = null;
@@ -163,7 +163,7 @@ window.Lezen = (() => {
         // de fouten van deze ronde met het goede antwoord: zo ziet u wat u nog moet leren
         const lijst = fouten.length ? el('div', { class: 'foutlijst gehaald', style: 'text-align:start' },
           el('p', { class: 'klein', en: 'These were wrong. The right answer is green.' }, 'Deze waren fout. Het goede antwoord is groen.'),
-          fouten.map(([v, a]) => el('p', { style: 'margin:12px 0 0' }, el('span', {}, v), el('br'), el('b', { style: 'color:var(--goed)' }, '✔ ', a)))) : null;
+          fouten.map(([v, a]) => el('p', { style: 'margin:var(--s-12) 0 0' }, el('span', {}, v), el('br'), el('b', { style: 'color:var(--goed)' }, '✔ ', a)))) : null;
         doel.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${goed} / ${rij.length}`),
           el('p', { class: 'zacht', en: 'best score' }, `Beste score: ${x.P.trainers[o.id].beste} / ${rij.length}`),
           lijst,

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=54986978">
-<script src="../../shared/thema.js?v=54986978"></script>
-<link rel="stylesheet" href="../knm.css?v=54986978">
+<link rel="stylesheet" href="../../shared/app.css?v=d080ce79">
+<script src="../../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="../knm.css?v=d080ce79">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,13 +22,13 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=54986978"></script>
-<script src="../../shared/srs.js?v=54986978"></script>
-<script src="../../shared/audio.js?v=54986978"></script>
-<script src="../../shared/app.js?v=54986978"></script>
-<script src="../../shared/woordspel.js?v=54986978"></script>
-<script src="../../lezen/lezen.js?v=54986978"></script>
-<script src="../knm.js?v=54986978"></script>
+<script src="../../shared/woorden.js?v=d080ce79"></script>
+<script src="../../shared/srs.js?v=d080ce79"></script>
+<script src="../../shared/audio.js?v=d080ce79"></script>
+<script src="../../shared/app.js?v=d080ce79"></script>
+<script src="../../shared/woordspel.js?v=d080ce79"></script>
+<script src="../../lezen/lezen.js?v=d080ce79"></script>
+<script src="../knm.js?v=d080ce79"></script>
 <script>
 // Twee trainers op examenniveau, één pagina: oefen.html?t=verwar (twee woorden die op elkaar lijken)
 // en oefen.html?t=lezen (kleine woorden in de vraag). Inhoud: verwar.json en lezen.json.
@@ -73,7 +73,7 @@
     if (ok) App.goed(verder);
     requestAnimationFrame(() => Woordspel.inBeeld(verder)); // op een telefoon: Verder in beeld, onder de vertaling en de uitleg
   }
-  const paarUitleg = (p) => el('div', { class: 'waarom' }, [p.a, p.b].map(([naam, wat]) => el('p', { style: 'margin:4px 0' }, el('b', {}, naam + ': '), wat)));
+  const paarUitleg = (p) => el('div', { class: 'waarom' }, [p.a, p.b].map(([naam, wat]) => el('p', { style: 'margin:var(--s-4) 0' }, el('b', {}, naam + ': '), wat)));
 
   const voorlezen = (item) => [item.sit, item.v].filter(Boolean).join(' ');
   function volgende() {
@@ -92,7 +92,7 @@
         klaar(onder, k === item.goed, paarUitleg(p), item.en);
       } }, el('span', {}, p[k][0])));
       pagina.append(el('div', { class: 'tekstvak soort-zin' }, App.woorden(item.v), ' ', App.luisterKnop(() => Spraak.zeg(item.v))),
-        el('p', { class: 'v', style: 'font-weight:700;margin-top:14px', en: 'Which word fits?' }, 'Welk woord past?'), el('div', {}, knoppen), onder);
+        el('p', { class: 'v', style: 'font-weight:var(--w-700);margin-top:var(--s-16)', en: 'Which word fits?' }, 'Welk woord past?'), el('div', {}, knoppen), onder);
     } else { // gewone vraag met drie antwoorden
       const doel = el('div');
       pagina.append(doel, onder);
@@ -107,8 +107,8 @@
     Spraak.stop();
     pagina.textContent = '';
     const lijst = data.paren
-      ? data.paren.map((p) => el('div', { class: 'kaart', style: 'padding:12px 16px;margin:8px 0' }, [p.a, p.b].map(([naam, wat]) => el('p', { style: 'margin:4px 0' }, el('b', {}, naam + ': '), App.woorden(wat)))))
-      : data.woorden.map(([woord, wat, en]) => el('p', { style: 'margin:6px 0', en }, el('b', {}, woord + ': '), App.woorden(wat)));
+      ? data.paren.map((p) => el('div', { class: 'kaart', style: 'padding:var(--s-12) var(--s-16);margin:var(--s-8) 0' }, [p.a, p.b].map(([naam, wat]) => el('p', { style: 'margin:var(--s-4) 0' }, el('b', {}, naam + ': '), App.woorden(wat)))))
+      : data.woorden.map(([woord, wat, en]) => el('p', { style: 'margin:var(--s-8) 0', en }, el('b', {}, woord + ': '), App.woorden(wat)));
     // eerst de uitleg en de lijst, dan één knop Start onderaan (op een telefoon blijft hij onder in beeld)
     pagina.append(el('div', { class: 'kaart' }, el('p', { en: data.uitleg_en }, data.uitleg),
         el('p', { class: 'zacht', en: 'Read the list first. Then: 15 questions.' }, 'Lees eerst de lijst. Daarna komen er 15 vragen.')),

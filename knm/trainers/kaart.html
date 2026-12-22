@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: kaart-trainer | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=54986978">
-<script src="../../shared/thema.js?v=54986978"></script>
-<link rel="stylesheet" href="../knm.css?v=54986978">
+<link rel="stylesheet" href="../../shared/app.css?v=d080ce79">
+<script src="../../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="../knm.css?v=d080ce79">
 <style>
 /* alleen de kaart-trainer: de plekken (een ruit), de stippen en namen op de kaart met namen, het paar na een hoofdstad */
 .kaartvak .plek { fill: #7a4b1f; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
 .kaartvak .plek.goed { fill: #1d7a46 !important; } .kaartvak .plek.fout { fill: #b3261e !important; }
 .kaartvak .stip { fill: #1f5fa8; } .kaartvak .plek-klein { fill: #7a4b1f; }
 .kaartvak text.stadnaam { fill: #1f5fa8; } .kaartvak text.pleknaam { fill: #7a4b1f; font-style: italic; }
-.paar { font-weight: 700; margin: 4px 0; }
+.paar { font-weight:var(--w-700); margin: var(--s-4) 0; }
 </style>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
@@ -30,13 +30,13 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=54986978"></script>
-<script src="../../shared/srs.js?v=54986978"></script>
-<script src="../../shared/audio.js?v=54986978"></script>
-<script src="../../shared/app.js?v=54986978"></script>
-<script src="../../shared/woordspel.js?v=54986978"></script>
-<script src="../../lezen/lezen.js?v=54986978"></script>
-<script src="../knm.js?v=54986978"></script>
+<script src="../../shared/woorden.js?v=d080ce79"></script>
+<script src="../../shared/srs.js?v=d080ce79"></script>
+<script src="../../shared/audio.js?v=d080ce79"></script>
+<script src="../../shared/app.js?v=d080ce79"></script>
+<script src="../../shared/woordspel.js?v=d080ce79"></script>
+<script src="../../lezen/lezen.js?v=d080ce79"></script>
+<script src="../knm.js?v=d080ce79"></script>
 <script>
 // Kaart-trainer: klik op de provincie, de stad, de plek of het buurland, of op de hoofdstad van een provincie. Inhoud: kaart.json
 // De vragen komen uit de zinnen in "vraagzinnen" van kaart.json; tools/tts_trainers.py maakt ze op dezelfde manier (de opname hoort bij de tekst).
@@ -74,7 +74,7 @@
     }
     if (namen) {
       data.provincies.forEach((p) => { const [x, y] = p.label ? xy(p.label) : midden(p.punten); svg.append(svgEl('text', { x, y, 'text-anchor': 'middle' }, p.naam)); });
-      data.buren.forEach((b) => { const [x, y] = xy(b.label); svg.append(svgEl('text', { x, y, 'text-anchor': 'middle', style: 'font-weight:700' }, b.naam)); });
+      data.buren.forEach((b) => { const [x, y] = xy(b.label); svg.append(svgEl('text', { x, y, 'text-anchor': 'middle', style: 'font-weight:var(--w-700)' }, b.naam)); });
       data.steden.forEach((s) => { const [x, y] = xy(s.plek); svg.append(svgEl('circle', { cx: x, cy: y, r: 3, class: 'stip' }), naamBij(x, y, s, 'stadnaam')); });
       (data.plekken || []).forEach((s) => { const [x, y] = xy(s.plek); svg.append(svgEl('polygon', { points: ruit(x, y, 4), class: 'plek-klein' }), naamBij(x, y, s, 'pleknaam')); });
     }
@@ -145,7 +145,7 @@
       // op een telefoon: de uitslag, het paar, de vertaling en Verder in beeld; na een fout blijft het groene antwoord ook in beeld
       requestAnimationFrame(() => (ok ? Woordspel.inBeeld(verder) : naFout(vormen[q.id], svg, onder.firstChild, verder)));
     });
-    pagina.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`), el('p', { style: 'font-weight:700;font-size:1.2rem' }, el('span', { en: q.en }, q.v), ' ', App.luisterKnop(() => Spraak.zeg(q.v))), el('div', { class: 'kaartvak' }, svg), onder);
+    pagina.append(el('p', { class: 'zacht klein' }, `${nr + 1} / ${rij.length}`), el('p', { style: 'font-weight:var(--w-700);font-size:var(--t-16)' }, el('span', { en: q.en }, q.v), ' ', App.luisterKnop(() => Spraak.zeg(q.v))), el('div', { class: 'kaartvak' }, svg), onder);
   }
   function leer() {
     Spraak.stop();

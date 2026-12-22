@@ -80,7 +80,7 @@
     function toonKijk() {
       const tr = Luister.transcript(it.regels, nieuw);
       kijk.textContent = '';
-      kijk.append(el('h3', { style: 'margin-top:18px', en: 'look: the text' }, 'Kijk: de tekst'),
+      kijk.append(el('h3', { style: 'margin-top:var(--s-16)', en: 'look: the text' }, 'Kijk: de tekst'),
         el('p', { class: 'zacht klein', en: 'Play again and read along. Tap a word for help.' }, 'Luister nog een keer en lees mee. Tik op een woord voor hulp.'),
         Luister.speler(it.regels, { opRegel: tr.opRegel, opTijd: tr.opTijd }), tr.vak,
         el('div', { class: 'knoppen' }, knopVerder()));
@@ -171,7 +171,7 @@
           rec.start(); knop.textContent = ''; knop.append(App.teken('stop'), 'Stop');
         } catch (e) { App.tel('mic.fout', App.micFout(e)); App.geluidStand('afspelen'); terug.textContent = 'Geen microfoon. Zeg de zin gewoon hardop.'; }
       } }, App.teken('microfoon'), 'Neem op');
-      pagina.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:1.15rem;margin:0' }, App.woorden(zin, nieuw)), Luister.speler(regels), el('div', { class: 'knoppen' }, knop, terug)));
+      pagina.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:var(--t-22);margin:0' }, App.woorden(zin, nieuw)), Luister.speler(regels), el('div', { class: 'knoppen' }, knop, terug)));
       SRS.voegToe(`z:${les.id}:${zin}`, { soort: 'z', zin: gatZin(zin), les: les.id });
     });
     pagina.append(el('div', { class: 'knoppen' }, knopVerder('Klaar', 'done')));

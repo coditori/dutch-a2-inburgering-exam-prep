@@ -6,7 +6,7 @@
 .woordtegel.weg { visibility: hidden; }
 /* minstens 8 regels; Schrijven.schrijfvak maakt het vak zo hoog als de tekst, dus het schuift niet zelf */
 .schrijfvak { width: 100%; min-height: calc(8 * 1.9em + 26px); font: inherit; line-height: 1.9; padding: var(--s-12) var(--s-16); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); resize: none; overflow-y: hidden; }
-input.regel { font: inherit; width: 100%; padding: var(--s-8) var(--s-12); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); }
+input.regel { font: inherit; width: 100%; min-height: var(--m-veld); padding: var(--s-8) var(--s-16); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); }
 input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--goed); } input.regel.fout { border-color: var(--fout); box-shadow: inset 0 0 0 1px var(--fout); }
 .voorbeeld { font-size: var(--t-22); font-weight: var(--w-600); padding: var(--s-16); background: var(--vlak); border: 1px dashed var(--lijn); border-radius: var(--r-12); margin: var(--s-12) 0; }
 .voorbeeld.dicht { color: transparent; text-shadow: 0 0 12px var(--zacht); user-select: none; }
@@ -77,7 +77,7 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
   .plaatjes .plaatje-knop { border: 0; box-shadow: none; background: none; }
   .w { color: #000 !important; border: 0 !important; font-weight: inherit !important; }
 }
-@media (max-width: 380px) { .woordtegel { padding: var(--s-8) var(--s-12); } .taak { padding: var(--s-16); } .plaatjes { font-size: var(--t-36); gap: var(--s-12); } .brief { padding: var(--s-12); } .voorbeeld { font-size: var(--t-18); padding: var(--s-12); } }
+@media (max-width: 380px) { .woordtegel { padding: var(--s-8) var(--s-12); } .taak { padding: var(--s-16); } .plaatjes { font-size: var(--t-36); gap: var(--s-12); } .brief { padding: var(--s-12); } .voorbeeld { font-size: var(--t-16); padding: var(--s-12); } }
 /* het papier van het examen, zoals bij DUO: geen lijnen. Een e-mail in een venster met Van, Aan en Onderwerp; een tekst in een leeg vak. */
 .mailvenster { max-width: 640px; border: 1px solid #8aa4d6; border-radius: var(--r-8); overflow: hidden; margin: var(--s-12) 0; background: #fff; color: #1d2330; }
 .mail-balk { background: #2f5aa8; color: #fff; font-weight: var(--w-600); padding: var(--s-8) var(--s-12); }
