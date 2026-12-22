@@ -11,7 +11,7 @@
 .stapje.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .stapje.slot { opacity: .45; pointer-events: none; }
 .themakaart h3 { margin: 0; }
-.kaartvak svg { width: 100%; max-height: 70vh; background: #cfe6f5; border-radius: var(--rond); }
+.kaartvak svg { display: block; width: min(100%, calc(70vh * .93)); margin-inline: auto; /* .93: breedte door hoogte van de tekening, zodat er geen zee naast Duitsland komt */ background: #cfe6f5; border-radius: var(--rond); }
 .kaartvak .prov { fill: #e9e2c8; stroke: #6b6b5a; stroke-width: 1.2; cursor: pointer; }
 .kaartvak .prov:hover { fill: #f6efd2; }
 .kaartvak .buur { fill: #d8d8d8; stroke: #999; cursor: pointer; }
@@ -23,10 +23,11 @@
 .toetsvak { max-width: 760px; margin: 0 auto; padding: var(--s-16) var(--s-16) 100px; }
 @media (max-width: 560px) { .kplaat { font-size: var(--t-45); } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
 /* kleine telefoon: de vier stappen van een thema in twee rijen van twee */
-@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: var(--t-36); } .toetsvak { padding-inline: var(--s-12); } .waarom { padding: var(--s-12) var(--s-12); } }
+@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: var(--t-36); } .waarom { padding: var(--s-12) var(--s-12); } }
 .speelt { outline: 3px solid var(--hoofd); outline-offset: 3px; border-radius: var(--r-12); }
 /* de vraag van een KNM-toets zoals bij DUO: links de foto, luisteren en de vraag; rechts de drie antwoorden */
 .knm-examen > section { min-height: 0; }
+@media screen and (max-width: 560px) { .toetsvak { padding-top: 0; } .toetsvak > .kaart:first-child { margin-top: 0; } .examen.knm-examen { gap: var(--s-8); padding-inline: 0; padding-top: 0; } .examen.knm-examen > section { border-radius: 0; } } /* van rand tot rand, zoals de andere examens */
 .knm-examen .kplaat { margin: 0 0 var(--s-12); }
 .knm-examen .kplaat .met-foto img { max-width: 100%; max-height: 40vh; width: auto; object-fit: cover; } /* de vraag onder de foto blijft op het scherm */
 .knm-stam { margin-top: var(--s-12); font-size: var(--t-22); }

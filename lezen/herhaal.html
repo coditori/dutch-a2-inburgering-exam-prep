@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=d080ce79">
-<script src="../shared/thema.js?v=d080ce79"></script>
+<link rel="stylesheet" href="../shared/app.css?v=5b32b86b">
+<script src="../shared/thema.js?v=5b32b86b"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=d080ce79"></script>
-<script src="../shared/srs.js?v=d080ce79"></script>
-<script src="../shared/audio.js?v=d080ce79"></script>
-<script src="../shared/app.js?v=d080ce79"></script>
-<script src="../shared/woordspel.js?v=d080ce79"></script>
+<script src="../shared/woorden.js?v=5b32b86b"></script>
+<script src="../shared/srs.js?v=5b32b86b"></script>
+<script src="../shared/audio.js?v=5b32b86b"></script>
+<script src="../shared/app.js?v=5b32b86b"></script>
+<script src="../shared/woordspel.js?v=5b32b86b"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -68,7 +68,8 @@
     const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'learn new words' }, 'Leer nieuwe woorden');
     const leeg = !stand.some((x) => x.bekend); // nog geen enkel woord gekend: geen "klaar" en geen lijst met nullen
     pagina.append(
-      el('div', { class: 'kaart' },
+      el('div', { class: 'kaart' + (leeg ? ' mv-leeg' : '') },
+        leeg ? el('p', { class: 'mv-leeg-teken', 'aria-hidden': 'true' }, App.teken('opnieuw')) : null,
         el('h3', {}, n ? `Vandaag: ${woorden(n)}` : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
         el('div', { class: 'zacht klein uitleg' }, // achter de i naast de kop
           el('p', { en: 'Here you keep the words you know. You see a sentence with a gap, and choose the word. Do you know a word very well? Then you type it. Never more than 10 at a time.' },

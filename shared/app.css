@@ -91,7 +91,7 @@ body.gerold .kop { background: var(--vlak); box-shadow: 0 1px 0 var(--lijn), var
 /* ronde knop met alleen een teken */
 .rond { display: inline-flex; align-items: center; justify-content: center; width: calc(40px * var(--schaal, 1)); height: calc(40px * var(--schaal, 1)); flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--vlak2); color: var(--tekst); font: inherit; font-size: var(--t-16); cursor: pointer; text-decoration: none; transition: background .15s, transform .1s; }
 .rond:active { transform: scale(.94); }
-.kop h1.lang { font-size: var(--t-16); line-height: 1.5; } /* een lange titel (een les): title medium op twee regels */
+@media (max-width: 560px) { .kop h1.lang { font-size: var(--t-16); line-height: 1.5; } } /* telefoon, een lange titel (een les): title medium op twee regels */
 .kop .rond, .kop a.terug { width: calc(var(--m-tik) * var(--schaal, 1)); height: calc(var(--m-tik) * var(--schaal, 1)); background: transparent; color: var(--tekst); }
 .kop a.terug { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; flex: none; transition: background .15s; }
 .kop .rond.taal { font-size: var(--t-14); font-weight: var(--w-700); letter-spacing: .04em; }
@@ -180,7 +180,7 @@ body > main, body > #pagina { flex: 1 0 auto; }
 .ook-les span { min-width: 0; }
 @media (hover: hover) { .ook-les:hover { background: color-mix(in srgb, var(--held-vlak) 60%, var(--vlak)); } }
 .tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-12); }
-.tegel { display: flex; flex-direction: column; gap: 2px; background: var(--vlak); border: 0; border-radius: var(--r-12); padding: var(--s-16) var(--s-16); text-decoration: none; color: var(--tekst); min-height: 92px; font-size: var(--t-16); line-height: 1.4; box-shadow: var(--schaduw1); transition: box-shadow .15s, transform .15s; }
+.tegel { display: flex; flex-direction: column; gap: 2px; background: var(--vlak); border: 0; border-radius: var(--r-12); padding: var(--s-16) var(--s-16); text-decoration: none; color: var(--tekst); min-height: var(--m-rij); font-size: var(--t-16); line-height: 1.4; box-shadow: var(--schaduw1); transition: box-shadow .15s, transform .15s; }
 .tegel b { display: block; color: var(--accent); font-weight: var(--w-700); font-size: var(--t-16); }
 .tegel.klaar { background: var(--goed-zacht); border-color: transparent; box-shadow: none; }
 .tegel.klaar b { color: var(--goed); }
@@ -195,6 +195,7 @@ body > main, body > #pagina { flex: 1 0 auto; }
 .kaart .ladder { box-shadow: none; border-radius: 0; }
 .ladder td, .ladder th { padding: var(--s-12) var(--s-16); border-bottom: 1px solid var(--lijn); text-align: left; vertical-align: middle; }
 .kaart .ladder td, .kaart .ladder th { padding: var(--s-12) var(--s-8); }
+.kaart .ladder :is(td, th):first-child { padding-inline-start: 0; } .kaart .ladder :is(td, th):last-child { padding-inline-end: 0; }
 /* de hulp onder een knop in een tabel (Opnieuw in Instellingen) mag op twee regels: anders duwt een grote tekst de tabel uit het vak */
 .ladder .knop::after { white-space: normal; }
 .ladder tr:last-child td, .ladder tr:last-child th { border-bottom: 0; }
@@ -212,7 +213,7 @@ body > main, body > #pagina { flex: 1 0 auto; }
 #wpop .rij + .rij { border-top: 1px solid var(--lijn); margin-top: var(--s-12); padding-top: var(--s-12); }
 #wpop .en { color: var(--zacht); font-style: italic; }
 .wkaarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--s-12); }
-.wkaart { background: var(--vlak); border: 0; border-radius: var(--r-12); padding: var(--s-16) var(--s-12); text-align: center; cursor: pointer; min-height: 160px; box-shadow: var(--schaduw1); transition: box-shadow .15s, background .15s; }
+.wkaart { display: flex; flex-direction: column; background: var(--vlak); border: 0; border-radius: var(--r-12); padding: var(--s-16) var(--s-12); text-align: center; cursor: pointer; min-height: 160px; box-shadow: var(--schaduw1); transition: box-shadow .15s, background .15s; }
 .wkaart .beeld { font-size: var(--t-57); line-height: 1.25; }
 .wkaart .nl { font-weight: var(--w-600); }
 .wkaart .zin, .wkaart .en { margin-top: var(--s-8); font-size: var(--t-16); }
@@ -281,10 +282,14 @@ button.stappen-rij.smal { width: calc(100% + 4px); padding: 0; border: 0; backgr
 .stap.nu::before { top: 8px; height: 8px; border-radius: var(--r-4); }
 .stap:disabled { cursor: default; }
 @media (hover: hover) { .stap:not(:disabled):hover::before { top: 8px; height: 8px; border-radius: var(--r-4); } }
-.stappen-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); margin-top: 2px; }
-.stappen-nav > span { white-space: nowrap; flex: none; }
-.stappen-nav .knop { background: transparent; color: var(--accent); padding: var(--s-4) var(--s-12); box-shadow: none; }
+/* drie vakken: Vorige links, het rondje (of 2 / 8) precies in het midden, Volgende rechts. De letters van Vorige en Volgende staan op de
+   lijn van de balk erboven. Met het rondje geen 2 / 8: dat zegt de balk al, en het duwde het rondje uit het midden. */
+.stappen-nav { min-height: calc(44px * var(--schaal, 1)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--s-8); margin: 2px calc(-1 * var(--s-12)) 0; }
+.stappen-nav > * { grid-row: 1; } .stappen-nav > .knop:first-child { grid-column: 1; justify-self: start; } .stappen-nav > .knop:last-child { grid-column: 3; justify-self: end; }
+.stappen-nav > span, .stappen-nav > .opnieuw { grid-column: 2; white-space: nowrap; } .stappen-nav:has(> .opnieuw) > span { display: none; }
+.stappen-nav .knop { background: transparent; color: var(--accent); border-width: 0; padding: var(--s-4) var(--s-12); box-shadow: none; }
 .stappen-nav .knop:disabled { visibility: hidden; }
+body.en .stappen-nav > .knop:first-child { align-items: flex-start; } body.en .stappen-nav > .knop:last-child { align-items: flex-end; } /* de hulp eronder op dezelfde lijn als het woord */
 @media (hover: hover) { .stappen-nav .knop:hover:not(:disabled) { background: var(--accent-zacht); color: var(--op-accent-zacht); box-shadow: none; filter: none; } }
 /* het teken "Begin opnieuw" (alleen in Schrijven): 44 px, met de hulp eronder als EN / FA aan staat */
 .stappen-nav .rond.opnieuw { width: calc(44px * var(--schaal, 1)); height: calc(44px * var(--schaal, 1)); background: transparent; color: var(--accent); }
@@ -305,9 +310,10 @@ body:has(.voet) .toetsvak { padding-bottom: calc(var(--voet, 76px) + 24px); }
 /* een antwoord dat in beeld rolt (tab, scrollIntoView) komt boven de balk en onder de kop, niet erachter */
 html:has(.voet) { scroll-padding-top: calc(var(--kop, 64px) + 8px); scroll-padding-bottom: calc(var(--voet, 76px) + 8px); }
 .examen > section { background: var(--vlak); border: 0; border-radius: var(--r-12); padding: var(--s-16); min-height: 60vh; box-shadow: var(--schaduw1); }
-.examen .tekstvak { border: 0; padding: 0 var(--s-4); box-shadow: none; } /* een beetje ruimte: anders valt de linkerkant van een vette T weg (overflow) */
+.examen .tekstvak { border: 0; margin-inline: calc(-1 * var(--s-4)); padding: 0 var(--s-4); box-shadow: none; } /* een beetje ruimte: anders valt de linkerkant van een vette T weg (overflow) */
+.examen > section > .vraag:first-child, .examen > section > div:first-child > .vraag:first-child { margin-top: 0; }
 .examen .lees-eerst { border-bottom: 1px solid var(--lijn); padding-bottom: var(--s-12); margin-bottom: var(--s-16); }
-.voet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--vlak); color: var(--tekst); box-shadow: 0 -1px 3px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: var(--s-12); z-index: 6; }
+.voet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--vlak); color: var(--tekst); box-shadow: 0 -1px 3px rgba(0,0,0,.18); display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: var(--s-12); z-index: 6; }
 .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: var(--s-8); }
 .raster button { font: inherit; font-weight: var(--w-600); padding: var(--s-8) 0; border: 1px solid var(--lijn); border-radius: var(--r-12); background: var(--vlak); color: var(--tekst); cursor: pointer; transition: background .15s; }
 .raster button.af { background: var(--accent-zacht); color: var(--op-accent-zacht); border-color: transparent; }
@@ -366,7 +372,7 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 @media (max-width: 560px) {
   main { padding-top: var(--s-12); }
   h2 { margin-top: 1.6em; }
-  .kop { gap: 0; padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right)); } .kop h1 { margin: 0 var(--s-4); } .kop .merk-link { padding-inline-start: var(--s-12); }
+  .kop { gap: 0; padding-inline: max(4px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); } .kop h1 { margin: 0; } .kop .merk-link { padding-inline-start: var(--s-12); }
   .kaart { padding: var(--s-16); } #vandaag.kaart { padding: var(--s-16); border-radius: var(--r-28); }
   .tekstvak { padding: var(--s-16); }
   .knoppen > .knop { flex: 1 1 140px; }
@@ -375,7 +381,7 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
   .stappen-nav .knop { flex: none; }
   .wkaarten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
   .wkaart { padding: var(--s-12) var(--s-8); min-height: 140px; overflow-wrap: anywhere; }
-  .wkaart .beeld { font-size: var(--t-45); }
+  .wkaart .beeld { font-size: min(var(--t-45), 36cqi); } /* cqi: twee plaatjes staan ook met grote letters naast elkaar */
   .tegels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
   .ladder td, .ladder th { padding: var(--s-12) var(--s-12); }
   .optie.beeld { font-size: var(--t-57); min-height: 96px; }
@@ -424,7 +430,7 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 @media (prefers-reduced-motion: reduce) { *::before, *::after { animation: none !important; } }
 /* kleine telefoon: de balk onder een toets blijft één rij: Vorige | 1 / 25, overzicht, markeren | Volgende */
 @media (max-width: 380px) {
-  .voet { flex-wrap: nowrap; gap: var(--s-4); padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .voet { gap: var(--s-4); }
   .voet .knop { padding: var(--s-4) var(--s-12); flex: none; }
   body.en .voet .knop[data-en]::after { display: none; }
 }
@@ -511,11 +517,11 @@ button, a, label, .wkaart { touch-action: manipulation; -webkit-tap-highlight-co
 .ex:nth-child(-n+2) { grid-column: span 3; }
 .ex.k-lezen { --k: var(--k-lezen); } .ex.k-luisteren { --k: var(--k-luisteren); } .ex.k-schrijven { --k: var(--k-schrijven); } .ex.k-spreken { --k: var(--k-spreken); } .ex.k-knm { --k: var(--k-knm); }
 @media (hover: hover) { .ex:hover { box-shadow: var(--schaduw2); border-color: var(--k); transform: translateY(-2px); } }
-.ex-kop { display: flex; align-items: center; gap: var(--s-16); }
+.ex-kop { display: flex; align-items: flex-start; gap: var(--s-16); } .ex-kop > .icoon { align-self: center; }
 .ex-link { display: flex; flex-direction: column; gap: var(--s-16); color: var(--tekst); text-decoration: none; border-radius: var(--r-12); }
 .ex-icoon { display: flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: var(--r-12); color: var(--k); background: var(--vlak2); background: color-mix(in srgb, var(--k) 14%, transparent); }
 .ex-icoon .icoon { width: calc(26px * var(--schaal, 1)); height: calc(26px * var(--schaal, 1)); }
-.ex-naam { flex: 1; min-width: 0; line-height: 1.3; }
+.ex-naam { flex: 1; min-width: 0; margin-top: var(--s-4); line-height: 1.3; } /* 4: een regel uitleg staat zo in het midden van het teken, en twee regels beginnen op dezelfde hoogte */
 .ex-naam b { display: block; font-size: var(--t-16); font-weight: var(--w-700); letter-spacing: -.015em; }
 .ex-kop > .icoon { flex: none; width: calc(20px * var(--schaal, 1)); height: calc(20px * var(--schaal, 1)); color: var(--zacht); transition: transform .2s, color .2s; }
 @media (hover: hover) { .ex-link:hover .ex-kop > .icoon { transform: translateX(3px); color: var(--k); } }
@@ -693,7 +699,7 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .spel .opties { max-width: 560px; }
 .spel .opties.beelden { flex-wrap: nowrap; }
 @media (max-width: 560px) {
-  .trap { height: 160px; gap: var(--s-8); padding: var(--s-24) var(--s-12) 0; } .trap-trede b { font-size: var(--t-16); } .trap-trede span { font-size: var(--t-12); }
+  .trap { height: 160px; gap: var(--s-8); padding: var(--s-24) var(--s-16) 0; } .trap-trede b { font-size: var(--t-16); } .trap-trede span { font-size: var(--t-12); }
   .trap-paneel { padding: var(--s-16); } .trap-kop .knoppen { width: 100%; } .spel-woord span { font-size: var(--t-28); }
 }
 @media (prefers-reduced-motion: reduce) { .trap-trede.nu::before { animation: none; } }
@@ -714,7 +720,7 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .spel-kop .balk { flex: 1 1 auto; }
 .spel-kop > b { flex: 1 1 auto; min-width: 0; }
 .spel-kop .getal { font-weight: var(--w-700); font-variant-numeric: tabular-nums; }
-.spel-kop .knop { flex: none; margin-left: auto; }
+.spel-kop .knop { flex: none; margin-inline: auto calc(-1 * var(--s-12)); font-size: var(--t-16); } /* Stop: de letters op de lijn van de antwoorden, en even groot als de naam links */
 .spel-vraag .opties { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); max-width: 560px; margin: var(--s-12) 0 var(--s-4); }
 .spel-vraag .opties .optie { margin: 0; min-height: 56px; min-width: 0; }
 .spel-vraag .opties.lang { grid-template-columns: 1fr; } /* een lang woord (praktijkondersteuner): de antwoorden onder elkaar, het woord blijft heel */
@@ -729,15 +735,15 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .groot-geluid .icoon { width: 30px; height: 30px; }
 .spel-melding .uitslag { margin-top: var(--s-12); }
 .spel-antwoord { margin-top: var(--s-12); }
-.spel-antwoord .kaart-antwoord { margin: 0; }
-.spel-antwoord .kaart-zin { display: flex; width: fit-content; max-width: 100%; margin: var(--s-12) 0 0; }
+.spel-antwoord .kaart-antwoord { display: flex; margin: 0; } .spel-antwoord { max-width: 560px; }
+.spel-antwoord .kaart-zin { display: flex; justify-content: space-between; margin: var(--s-12) 0 0; border-radius: var(--r-12); }
 .spel-melding .zacht { margin: var(--s-8) 0 0; }
 .spel-eind .balk { margin: var(--s-16) 0 var(--s-12); height: 12px; }
 .spel-eind .groot { font-size: var(--t-22); font-weight: var(--w-700); margin: var(--s-12) 0 var(--s-4); }
 .trap-lijst .thema-kop { display: flex; align-items: center; justify-content: space-between; gap: var(--s-12); margin: var(--s-16) 0 var(--s-8); font-size: var(--t-16); }
 .trap-lijst .thema-kop:first-of-type { margin-top: var(--s-4); }
 dialog.spelvenster { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
-dialog.spelvenster .spel-stippen { margin-top: var(--s-4); }
+dialog.spelvenster .spel-stippen { margin-top: var(--s-4); } dialog.spelvenster :is(.opties, .spel-antwoord) { max-width: none; }
 @media (max-width: 560px) {
   .spel-vraag .opties { gap: var(--s-8); } .spel-vraag .opties .optie { min-height: 52px; }
   .spel-vraag .opties.beelden .optie { min-height: 72px; font-size: var(--t-36); }
@@ -758,10 +764,10 @@ dialog.spelvenster .spel-stippen { margin-top: var(--s-4); }
 /* ---------- uitleg achter een knop met een i (App.uitleg) ---------- */
 .infoknop { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8); vertical-align: middle; width: calc(36px * var(--schaal, 1)); height: calc(36px * var(--schaal, 1)); margin: calc(-1 * var(--s-8)) 0 calc(-1 * var(--s-8)) var(--s-4); padding: 0; border: 0; border-radius: var(--r-rond); background: transparent; color: var(--accent); font: inherit; font-size: var(--t-16); font-weight: var(--w-600); cursor: pointer; transition: background .15s; }
 .infoknop .icoon { width: calc(22px * var(--schaal, 1)); height: calc(22px * var(--schaal, 1)); flex: none; }
-.infoknop.met-tekst { width: auto; height: auto; min-height: calc(40px * var(--schaal, 1)); margin: 0; padding: var(--s-8) var(--s-16) var(--s-8) var(--s-12); background: var(--vlak2); color: var(--tekst); }
+.infoknop.met-tekst { text-align: start; width: auto; height: auto; min-height: calc(40px * var(--schaal, 1)); margin: 0; padding: var(--s-8) var(--s-16) var(--s-8) var(--s-12); background: var(--vlak2); color: var(--tekst); }
 .infoknop.open { background: var(--accent-zacht); color: var(--op-accent-zacht); }
 @media (hover: hover) { .infoknop:hover { background: var(--accent-zacht); color: var(--op-accent-zacht); } }
-.uitleg-rij { margin: var(--s-12) 0 0; }
+.uitleg-rij { margin: var(--s-12) 0; }
 .uitleg-tekst:not([hidden]) { animation: op .25s ease both; }
 p.uitleg-tekst { margin-top: var(--s-8); padding: var(--s-12) var(--s-16); border-radius: var(--r-12); background: var(--vlak2); color: var(--tekst); }
 h2 + p.uitleg-tekst { margin-top: calc(-1 * var(--s-4)); margin-bottom: var(--s-16); }
@@ -863,7 +869,7 @@ body.en #toast.met-knop [data-en]::after { color: inherit; opacity: .75; }
 .mw-bron { display: inline-flex; align-items: center; gap: var(--s-8); width: fit-content; max-width: 100%; min-height: 44px; margin: calc(-1 * var(--s-8)) 0; font-size: var(--t-14); color: var(--zacht); text-decoration: none; }
 .mw-bron span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 a.mw-bron { color: var(--accent); }
-.mw-bron .icoon { flex: none; width: calc(16px * var(--schaal, 1)); height: calc(16px * var(--schaal, 1)); }
+.mw-bron .icoon { flex: none; margin-inline-start: -2px; width: calc(16px * var(--schaal, 1)); height: calc(16px * var(--schaal, 1)); }
 @media (hover: hover) { a.mw-bron:hover span { text-decoration: underline; } }
 .mw-notitie { display: flex; align-items: flex-start; gap: var(--s-8); }
 .mw-notitie textarea { flex: 1; min-width: 0; min-height: 40px; padding: var(--s-8) var(--s-12); border: 1px dashed var(--lijn); border-radius: var(--r-12); background: transparent; color: var(--tekst); font: inherit; font-size: var(--t-16); line-height: 1.5; resize: none; overflow: hidden; field-sizing: content; }
@@ -879,7 +885,8 @@ a.mw-bron { color: var(--accent); }
 .mw-leeg .knoppen { justify-content: center; }
 .mw-voorbeeld { display: inline-flex; align-items: center; gap: var(--s-4); padding: 0 var(--s-8); border-radius: var(--r-rond); background: var(--accent-zacht); color: var(--op-accent-zacht); font-weight: var(--w-600); vertical-align: middle; }
 .mw-voorbeeld .icoon { width: calc(16px * var(--schaal, 1)); height: calc(16px * var(--schaal, 1)); }
-.mw-account { display: flex; align-items: center; gap: var(--s-12); flex-wrap: wrap; margin: var(--s-16) 0 0; font-size: var(--t-16); color: var(--zacht); }
+.mw-account { display: flex; align-items: center; gap: var(--s-8) var(--s-12); flex-wrap: wrap; margin: var(--s-16) 0 0; font-size: var(--t-14); color: var(--zacht); }
+.mw-account > .icoon { margin-inline-start: -2px; } .mw-account > .icoon + * { flex: 1 1 0; min-width: 12rem; } /* naast het teken, niet eronder */
 .mw-account .icoon { width: calc(18px * var(--schaal, 1)); height: calc(18px * var(--schaal, 1)); flex: none; }
 @media (max-width: 560px) {
   .mw-balk { top: 56px; }
@@ -901,8 +908,8 @@ a.mw-bron { color: var(--accent); }
 .mw-zin .w.hier { font-weight: var(--w-700); }
 @media (hover: hover) { .wpop-lijst:hover { background: var(--vlak2); } }
 /* ---------- grootte van de tekst (instellingen.html, shared/thema.js): --schaal maakt letters, plaatjes en tekens groter of kleiner ---------- */
-.tekstkeuze .keuze-rij label > span b { line-height: 1.1; font-weight: var(--w-700); }
-.tekstkeuze .keuze-rij label > span { min-height: 72px; justify-content: flex-end; gap: var(--s-4); }
+.tekstkeuze .keuze-rij label > span b { line-height: 0; font-weight: var(--w-700); } .tekstkeuze .keuze-rij label > span b::before { content: ""; display: inline-block; height: 1.25rem; } /* een stok van vaste hoogte: vier maten letters op een lijn */
+.tekstkeuze .keuze-rij label > span { min-height: 72px; gap: var(--s-4); }
 .tekstproef { display: flex; align-items: center; gap: var(--s-12); margin: var(--s-16) 0 0; padding: var(--s-16) var(--s-16); border-radius: var(--r-12); background: var(--vlak2); font-size: var(--t-16);  line-height: 1.4; }
 .tekstproef > span { font-size: var(--t-36); line-height: 1; }
 /* plaatjes in een les (emoji) hebben details: ruim groot, ook bij een gewone tekst */
@@ -917,6 +924,7 @@ a.mw-bron { color: var(--accent); }
 .stap.fout.nu::before { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fout); }
 .foutlijst { margin: var(--s-16) 0 var(--s-4); padding: var(--s-16) var(--s-16); border-radius: var(--r-12); background: var(--fout-zacht); }
 .foutlijst.gehaald { background: var(--vlak2); } /* de les is gehaald: geen rood alarm */
+.rond { vertical-align: middle; }
 .vertaal-rij { display: flex; align-items: center; gap: var(--s-12); margin: var(--s-8) 0; text-align: start; }
 .vertaal-rij .rond { flex: none; }
 .vertaal-rij .vertaling { font-style: italic; color: var(--zacht); }
@@ -935,7 +943,7 @@ a.mw-bron { color: var(--accent); }
 #vandaag.kaart p.uitleg-tekst { background: var(--held-vlak); color: var(--op-held); opacity: 1; }
 /* knoppen naast elkaar als ze op één regel passen; past het niet, dan elk op een eigen regel over de hele breedte. Nooit een halve regel leeg. */
 @media (max-width: 560px) {
-  .knoppen > .knop { flex: 1 1 max-content; }
+  .knoppen > .knop { flex: 1 1 0; min-width: fit-content; } /* twee knoppen: twee gelijke helften, als de woorden passen */
   /* blauw vak: het rondje staat rechtsboven, de tekst en de knoppen gebruiken de hele breedte */
   .held-rij { display: block; position: relative; }
   /* het rondje groeit mee met de grootte van de tekst (--schaal): anders past "klaar" met de hulp eronder er niet in */
@@ -978,7 +986,7 @@ a.mw-bron { color: var(--accent); }
 .mw-notitie .stand { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 0 var(--s-8); border-radius: var(--r-rond); background: var(--vlak); pointer-events: none; }
 @media (max-width: 560px) {
   /* de filters op één regel die opzij rolt, in plaats van drie regels */
-  .mw-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--s-4)); padding: 2px var(--s-4); }
+  .mw-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--s-16)); padding: 2px var(--s-16); } /* tot de rand van het scherm: zo ziet u dat er meer is */
   .mw-filters::-webkit-scrollbar { display: none; }
   .mw-filters > *, .mw-filters .rechts > * { flex: none; }
   /* de vier groottes van de tekst passen naast elkaar */
@@ -1002,10 +1010,11 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 /* de balk onder een oefenexamen: op elke telefoon één rij, Vorige | 1 / 25, overzicht, markeren | Volgende. Vroeger stonden het nummer,
    het overzicht en de bladwijzer onder elkaar: de balk werd 133 px hoog en lag over het laatste antwoord. */
 @media (max-width: 560px) {
-  .voet { flex-wrap: nowrap; gap: var(--s-8); }
-  .voet > span { display: flex; align-items: center; justify-content: center; gap: 0; min-width: 0; font-size: var(--t-16); white-space: nowrap; }
+  .voet { gap: var(--s-8); }
+  .voet > span { gap: 0; min-width: 0; white-space: nowrap; }
   .voet > span > b { padding-inline: 2px var(--s-4); font-variant-numeric: tabular-nums; }
   .voet .knop { flex: none; padding-inline: var(--s-16); }
+  .voet:has(.vlag-knop) .knop { padding-inline: var(--s-12); } /* met 1 / 25 en twee tekens ertussen: smaller, dan staat het midden in het midden */
   .voet .knop.klein { min-height: 32px; padding: 2px var(--s-12); }
 }
 /* een antwoord dat alleen uit cijfers bestaat (112, 0900 - 8844, 3.30): kleiner dan een plaatje, en het mag afbreken */
@@ -1061,13 +1070,13 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 #toast.pop { animation: toast-sprong .4s cubic-bezier(.2, 1.6, .4, 1); } #toast.vuur { font-size: var(--t-16); padding-inline: var(--s-24); }
 @keyframes toast-sprong { 45% { scale: 1.14; } }
 /* aanmoediging (App.aanmoediging): de week in zeven rondjes, de rij dagen, uw medailles en een zin. In het blauwe vak en op de profielkaart. */
-.moed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin: var(--s-16) 0 var(--s-4); }
+.moed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-16); margin: var(--s-16) 0 var(--s-4); }
 .moed-week { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-4); }
 .moed-dag { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--t-12); font-weight: var(--w-600); opacity: .8; }
 .moed-dag i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-style: normal; font-size: var(--t-16); font-weight: var(--w-700); opacity: .7; }
 .moed-dag.aan i { opacity: 1; background: currentColor; -webkit-text-fill-color: var(--moed-op, var(--vlak)); }
 .moed-dag.vandaag i { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 30%, transparent); } .moed-dag.straks { opacity: .8; }
-.moed-reeks { margin-left: var(--s-8); align-self: center; font-size: var(--t-16); font-weight: var(--w-700); white-space: nowrap; }
+.moed-reeks { align-self: center; font-size: var(--t-16); font-weight: var(--w-700); white-space: nowrap; }
 .moed-medailles { display: flex; gap: var(--s-12); font-weight: var(--w-700); font-variant-numeric: tabular-nums; } .moed-medailles span { display: inline-flex; align-items: center; gap: var(--s-4); } .moed-medailles .medaille { width: 26px; height: 26px; }
 .moed-tekst { flex-basis: 100%; margin: 0; font-weight: var(--w-600); }
 #vandaag .moed { --moed-op: var(--held); } #vandaag .moed .m-lint { fill: var(--op-held); } #vandaag.kaart.groot-held .moed-tekst { font-size: var(--t-16); }
@@ -1133,13 +1142,13 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 .raster-groep .raster { display: flex; gap: var(--s-8); }
 .raster-groep .raster button { width: 44px; }
 /* onder in een oefenexamen: het overzicht (raster) en markeren (bladwijzer) als teken, zoals bij DUO */
-.voet-icoon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-12); background: transparent; color: var(--tekst); cursor: pointer; vertical-align: middle; }
+.voet-icoon { font-family: inherit; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-12); background: transparent; color: var(--tekst); cursor: pointer; vertical-align: middle; }
 .voet-icoon .icoon { width: 26px; height: 26px; }
 @media (hover: hover) { .voet-icoon:hover { background: var(--vlak2); } }
 .voet-icoon.vlag-knop[aria-pressed="true"] { color: var(--nieuw); }
 .voet-icoon.vlag-knop[aria-pressed="true"] .icoon { fill: currentColor; }
 /* de klok in het midden van de balk (zoals bij DUO); op een smal scherm gewoon in de rij */
-@media (min-width: 900px) { .kop .klok { position: absolute; left: 50%; transform: translateX(-50%); } }
+@media (min-width: 900px) { .kop .klok { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); } }
 /* met hulp aan (EN / FA) op een smal scherm: de hulp van de klok klein onder de wekker en de tijd, en de klok nooit breder dan
    9rem. Zo wordt de kop nooit breder dan de telefoon en blijven Volgende en de andere knoppen op het scherm.
    Staat de tijd erin, dan maakt de hulp de klok niet breder dan de wekker met de tijd (contain): anders hield de titel
@@ -1331,7 +1340,7 @@ body:has(.voet) #toast { bottom: calc(var(--voet, 76px) + 12px); }
    Een kop met een knop ernaast (De vijf examens + Mijn examens); een kaart per examen in drie regels: naam, de balk met
    lessen (5/38), de oefenexamens A B C D. De titel van het blauwe vak breekt nooit midden in een woord. */
 .kop-rij { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8) var(--s-12); flex-wrap: wrap; margin: 1.6em 0 .6em; }
-.kop-rij h2 { margin: 0; }
+.kop-rij :is(h2, h3) { margin: 0; }
 .ex-toets { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8) var(--s-12); flex-wrap: wrap; }
 .ex-toets > span { margin: 0; }
 .ex-stand span { min-width: 3.2em; }
@@ -1505,9 +1514,9 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
   body.en.fa .kop:has(> .meld) .klok[data-fa]::after { content: "(\2068" attr(data-fa) "\2069)"; }
 }
 @media (max-width: 1199px) {
-  .kop:has(> .meld) .klok { margin: 0 2px; padding-inline: var(--s-8); gap: var(--s-4); }
+  .kop:has(> .meld) .klok { margin: 0 var(--s-4); padding-inline: var(--s-8); gap: var(--s-4); }
   body.en .kop:has(> .meld) .klok[data-en] { max-width: 6rem; }
-  .kop:has(> .meld):has(> .klok) { gap: 0; padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); }
+  .kop:has(> .meld):has(> .klok) { gap: 0; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
   .kop:has(> .meld):has(> .klok) h1 { margin-inline: 0; }
   .kop:has(> .meld) .klok:has(.klok-tijd:not(:empty)) .icoon { display: none; }
   body.en .kop:has(> .meld) .klok[data-en]::after { font-size: min(.72rem, 11px); }
@@ -1520,11 +1529,11 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 .lesplan { margin-bottom: var(--s-8); }
 .lesplan .trede-nr .icoon { width: 18px; height: 18px; }
 .les-lijst { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--s-8) var(--s-12); }
-.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: var(--s-12); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
+.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; align-content: center; gap: var(--s-12); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
 @media (hover: hover) { .les-rij:hover { background: var(--vlak2); } }
 .les-rij:active { background: var(--vlak2); }
 .les-rij:focus-visible { outline-offset: -2px; }
-.les-stip { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-inline: 2px; border: 2px solid var(--lijn); border-radius: 50%; color: var(--zacht); }
+.les-stip { display: inline-grid; place-items: center; align-self: center; width: 30px; height: 30px; margin: calc(-1 * var(--s-4)) 2px; border: 2px solid var(--lijn); border-radius: 50%; color: var(--zacht); }
 .les-stip .icoon { width: 16px; height: 16px; }
 .les-rij.klaar .les-stip { background: var(--goed); border-color: var(--goed); color: #fff; }
 .les-rij.nu { background: var(--accent-zacht); }
@@ -1592,7 +1601,7 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 .cijfers { container: cijfers / inline-size; }
 @container cijfers (max-width: 19.5rem) {
   .cijfers > * { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px var(--s-12); padding: var(--s-12) var(--s-16); }
-  .cijfers > * b { flex: none; }
+  .cijfers > * b { flex: none; min-width: 3.75rem; }
   .cijfers > * span { flex: 1 1 8em; font-size: var(--t-16); }
 }
 /* een woordkaart (stap 1 van een les): een lang woord (de servicekosten) blijft met grote tekst binnen de kaart; de letters worden
@@ -1613,16 +1622,10 @@ body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { disp
 .mw-voorbeeld { padding: 2px var(--s-8); }
 /* "Ook vandaag" op de startpagina: op een telefoon ook 44 px hoog, zoals elke knop */
 @media (max-width: 600px) { .ook-les { min-height: 44px; align-items: center; } }
-/* De hoofdknoppen van een les (Verder, Controleer, Probeer opnieuw: een rij .knoppen in #pagina, ook de vaste balk onderaan),
-   van het woordspel en van het blad van de eerste keer: op een telefoon 48 px hoog, ook met de hulp uit. Kleine knoppen
-   (Vorige, Volgende, .klein) en tekstknoppen blijven 44 px. */
-@media (max-width: 600px) {
-  #pagina .knoppen > .knop:not(.klein):not(.tekst), .spel-vraag > .knoppen > .knop, .spel-eind .knoppen > .knop:not(.klein),
-}
 /* Controleer komt op een smal scherm onder het vak: niet ertegenaan */
 .vraag > input.typ { margin-bottom: var(--s-8); }
 /* Een woord onder de drie tekens van een woordkaart: een teken alleen zegt een leerling niets. Altijd 12 px, ook met grote letters (anders raken ze elkaar). */
-.wkaart .knoppen { margin-bottom: var(--s-16); gap: var(--s-8); }
+.wkaart .knoppen { margin-block: auto var(--s-16); padding-top: var(--s-12); gap: var(--s-8); } /* auto: onderaan, dus naast elkaar op een hoogte, ook als een woord twee regels heeft */
 .wkaart .rond { position: relative; }
 .wkaart .rond::after { position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: calc(var(--t-12) / var(--schaal, 1)); font-weight: var(--w-600); line-height: 1.3; white-space: nowrap; color: var(--zacht); }
 .wkaart .rond[title="luister"]::after { content: "luister"; }
@@ -1633,9 +1636,9 @@ body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { disp
 /* de twee rondjes van een woord pas als er een vol is: twee lege rondjes zeggen een leerling niets */
 .wkaart .nl .stipjes:not(:has(.vol)) { display: none; }
 /* de tabel met uw voortgang (Instellingen) op een smalle telefoon met grote letters */
-@media (max-width: 380px) { #stand td { padding-inline: var(--s-4); } #stand .knop { padding-inline: var(--s-8); } }
+@media (max-width: 380px) { #stand td { padding-inline: var(--s-4) 0; } #stand .knop { padding-inline: var(--s-8); } }
 /* de uitslag op een telefoon: het getal (1/4) zegt het al, de rij blokjes niet */
-@media (max-width: 560px) { .ps-balk { display: none !important; } }
+@media (max-width: 560px) { .ps-balk { display: none !important; } .ps-rij { grid-template-columns: minmax(0, 1fr) auto 18px; } }
 /* het oefenexamen Schrijven: eerst "Schrijf op papier" */
 .papier-eerst { display: flex; gap: var(--s-16); align-items: flex-start; } .papier-eerst p { margin: var(--s-4) 0 var(--s-12); }
 .papier-teken { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-zacht); color: var(--op-accent-zacht); }
@@ -1643,7 +1646,7 @@ body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { disp
 /* het vak om te typen met Controleer ernaast: op één lijn, met ruimte ertussen */
 .typ-rij { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-12); margin-top: var(--s-12); } .typ-rij > * { margin: 0; }
 /* Snel zoeken: de seconden met een klok, zodat het geen balk van de les lijkt */
-.tijd-rij { display: flex; align-items: center; gap: var(--s-8); margin-bottom: var(--s-12); font-variant-numeric: tabular-nums; } .tijd-rij .icoon { width: 20px; height: 20px; flex: none; } .tijd-rij .balk { flex: 1; min-width: 40px; } .tijd-rij > b { min-width: 1.4em; text-align: end; }
+.tijd-rij { display: flex; align-items: center; gap: var(--s-8); margin-bottom: var(--s-12); font-variant-numeric: tabular-nums; } .tijd-rij .icoon { width: 20px; height: 20px; flex: none; margin-inline-start: -2px; } .tijd-rij .balk { flex: 1; min-width: 40px; } .tijd-rij > b { min-width: 1.4em; text-align: end; }
 .tekstvak p > .knop.klein { margin: var(--s-4) 2px; }
 /* het woordspel: twee gewone knoppen, geen losse tekst */
 dialog.spelvenster .spel-vraag > .knop.licht { background: var(--accent-zacht); color: var(--op-accent-zacht); }
@@ -1651,6 +1654,8 @@ dialog.spelvenster .spel-vraag > .knop.licht { background: var(--accent-zacht); 
 .opname { align-items: stretch !important; }
 /* de balk van een oefenexamen: een woord onder de twee tekens */
 .voet-icoon { flex: none; width: auto; min-width: 48px; height: 48px; padding: 0 2px; grid-template-rows: auto auto; align-content: center; }
+.voet > :is(b, span) { font-size: var(--t-14); line-height: 1.4286; } /* 1 / 25 op de lijn van Vorige en Volgende */
+.voet > span { display: flex; align-items: center; justify-content: center; gap: var(--s-4); } .voet > .knop:first-child { justify-self: start; } .voet > .knop:last-child { justify-self: end; } /* het middelste vak staat in het midden van het scherm, hoe breed Vorige en Volgende ook zijn */
 .voet-icoon::after { content: "vragen"; font-size: calc(var(--t-12) / var(--schaal, 1)); font-weight: var(--w-600); line-height: 1.2; color: var(--zacht); }
 .voet-icoon.vlag-knop::after { content: "bewaar"; } .voet-icoon.vlag-knop[aria-pressed="true"]::after { content: "bewaard"; }
 @media (max-width: 560px) {
@@ -1658,7 +1663,7 @@ dialog.spelvenster .spel-vraag > .knop.licht { background: var(--accent-zacht); 
   body.geen-woorden .fragment-beeld img { max-height: 19vh; width: 100%; object-fit: cover; object-position: 50% 22%; /* de gezichten blijven in beeld */ } html[style*="--schaal"] body.geen-woorden .fragment-beeld img { max-height: 10vh; }
   /* tijdens een oefenexamen is de titel belangrijker dan Meld een probleem en Profiel */
   .kop:has(> .klok) > .rond:not(.taal):not(:first-child), .kop:has(> .klok) > .rond.taal.uit { display: none; }
-  html[style*="--schaal"] .voet .knop { font-size: calc(var(--t-16) * 1.1 / var(--schaal, 1)); padding-inline: var(--s-12); } html[style*="--schaal"] .voet > :not(.knop):not(.voet-icoon) { font-size: var(--t-14); }
+  html[style*="--schaal"] .voet .knop { font-size: calc(var(--t-16) / var(--schaal, 1)); padding-inline: var(--s-8); } html[style*="--schaal"] .voet > :not(.knop):not(.voet-icoon) { font-size: var(--t-14); }
 }
 .spel-vraag .optie { justify-content: center; text-align: center; }
 input.regel::placeholder { color: var(--zacht); opacity: 1; }
@@ -1687,9 +1692,8 @@ input.regel::placeholder { color: var(--zacht); opacity: 1; }
   main > .kaart:first-child:not(#vandaag), #pagina > .kaart:first-child { margin-top: 0; }
   /* minder lege hoogte boven de inhoud */
   h2 { margin-top: var(--s-24); }
-  .oefening-nr { margin: 0; } .oefening-nr + h2 { margin-top: 0; }
   /* oefenexamen: de twee vakken ook van rand tot rand */
-  body.geen-woorden .examen.twee { padding-inline: 0; }
+  body.geen-woorden .examen.twee { padding: 0 0 var(--s-8); }
   /* leesexamen: de vraag krijgt de hoogte die hij nodig heeft (hoogstens 56%), zodat alle antwoorden in beeld staan; de tekst krijgt de rest */
   body.geen-woorden .examen.twee:not(.kort) { grid-template-rows: minmax(0, 1fr) fit-content(56%); }
   body.geen-woorden .examen.twee .optie { min-height: var(--m-tik); margin-block: var(--s-8) 0; padding-block: var(--s-4); }
@@ -1707,12 +1711,16 @@ input.regel::placeholder { color: var(--zacht); opacity: 1; }
    Wat kleiner is dan 48, heeft om zich heen onzichtbare ruimte: een vinger heeft altijd 48. */
 .knop.licht, .knop.tekst, .knop.klein, .voet .knop { min-height: var(--m-knop); font-size: var(--t-14); line-height: 1.4286; }
 .knoppen:has(> .knop:not(.licht, .tekst, .klein)) > .knop:not(.tekst, .klein) { min-height: var(--m-knop-groot); font-size: var(--t-16); line-height: 1.5; }
+:is(.knoppen, .opname):has(> .knop:not(.licht, .tekst, .klein, .kalm)) > .knop:is(.licht, .tekst):not(.klein) { font-size: var(--t-16); line-height: 1.5; } /* even grote letters: dan staan ze op een lijn */
 :is(.knop.licht, .knop.tekst, .knop.klein, .voet .knop, .rond:not(.kop *), .keuze label)::before { content: ""; position: absolute; inset: -4px 0; }
 .rond { position: relative; } .rond:not(.kop *)::before { inset: -4px; border-radius: 50%; } .mw-chip::before { content: ""; position: absolute; inset: -8px 0; }
 @media (max-width: 560px) { .mw-filters { padding-block: var(--s-8); margin-block: calc(-1 * var(--s-8)); } .wkaarten, .tegels { gap: var(--s-8); } }
-#toast { min-height: var(--m-tik); border-radius: var(--r-4); padding: var(--s-12) var(--s-16); font-size: var(--t-14); line-height: 1.4286; }
+#toast { align-content: center; min-height: var(--m-tik); border-radius: var(--r-4); padding: var(--s-12) var(--s-16); font-size: var(--t-14); line-height: 1.4286; }
 /* een les in de lijst: het nummer en de naam op een regel (list item, 56 hoog) */
-.les-naam { display: block; line-height: 1.5; } .les-naam small { margin-inline-end: var(--s-8); }
+.les-naam { display: block; line-height: 1.5; }
+/* het nummer in een eigen kolom: een naam van twee regels begint op een lijn, en alle namen onder elkaar ook. Een lang opschrift (Extra oefening) staat erboven. */
+.les-naam:has(> small) { display: grid; grid-template-columns: 2.35em minmax(0, 1fr); align-items: baseline; } .les-naam small { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.les-rij.extra .les-naam:has(> small) { display: block; } .les-rij.extra .les-naam small { display: block; line-height: 1.3333; }
 /* telefoon: een grijze Verder onder Controleer kan nog niets; hij komt pas als er een antwoord is (en staat dan vast onderaan) */
 @media screen and (max-width: 560px) { #pagina > .knoppen:last-child:has(> .knop:only-child:disabled) { display: none; } }
 
@@ -1724,6 +1732,31 @@ input.regel::placeholder { color: var(--zacht); opacity: 1; }
 
 /* wie grote letters koos, wil ze overal: ook op de kleine knoppen. En de naam van een les krijgt de hele regel, met het nummer erboven. */
 html[style*="--schaal"] :is(.knop.licht, .knop.tekst, .knop.klein):not(.voet *) { font-size: var(--t-16); line-height: 1.5; }
-@media screen and (max-width: 560px) { html[style*="--schaal"] .les-naam small { display: block; } html[style*="--schaal"] .gereed h2 { font-size: var(--t-16); } }
+@media screen and (max-width: 560px) { html[style*="--schaal"] .les-naam:has(> small) { display: block; } html[style*="--schaal"] .les-naam small { display: block; } html[style*="--schaal"] .gereed h2 { font-size: var(--t-16); } }
 /* met hulp onder de woorden is een keuze hoger: een kleinere hoek, zodat de hulp de rand niet raakt */
-body.en .keuze label:first-of-type > span { border-radius: var(--r-28) 0 0 var(--r-28); padding-inline-start: var(--s-8); } body.en .keuze label:last-of-type > span { border-radius: 0 var(--r-28) var(--r-28) 0; padding-inline-end: var(--s-8); }
+body.en .keuze label:first-of-type > span { border-radius: var(--r-28) 0 0 var(--r-28); padding-inline: var(--s-8); } body.en .keuze label:last-of-type > span { border-radius: 0 var(--r-28) var(--r-28) 0; padding-inline: var(--s-8); }
+
+/* ---------- rechte lijnen (Vera, december 2026) ----------
+   Wat bij elkaar hoort, staat op een lijn: 1 tot 6 px ernaast is een fout, 0 of duidelijk meer is een keuze. Meten: reports/leerlingen/uitlijnen.mjs. */
+/* een regel met een knop erachter (de vaste zinnen, de zinnen van Spreken): de knoppen onder elkaar aan de rechterkant */
+.zin-rij { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--s-8); min-height: var(--m-rij); margin: 0; padding-block: var(--s-4); border-bottom: 1px solid var(--lijn); font-variant-numeric: tabular-nums; }
+.zin-rij:last-child { border-bottom: 0; } .zin-rij > span:first-child { display: flex; } .zin-rij > span:first-child > span { flex: none; width: 1.75em; } .zin-rij [data-uitleg]:not([hidden]) { display: block; }
+/* het nummer van de oefening hoort bij de kop eronder; Start is op een groot scherm overal een gewone knop; een vak dat met een knop begint, heeft geen extra ruimte */
+.oefening-nr { margin: 0; } .oefening-nr + h2 { margin-top: 0; }
+@media (min-width: 561px) { .toets-begin .knoppen .knop { flex: none; } }
+.kaart > .knoppen:first-child { margin-top: 0; }
+body.en .knop[data-en]:has(> .icoon) { flex-flow: row wrap; column-gap: var(--s-8); } body.en .knop[data-en]:has(> .icoon)::after { flex-basis: 100%; contain: inline-size; } /* het teken naast het woord, de hulp eronder */
+/* de namen van de examens op een groot scherm: bij alle vijf de knoppen onder het woord, niet bij twee ernaast en bij drie eronder */
+@media (max-width: 350px) { .ex-toets > span { flex: 1 0 100%; } } :is(html[style*="--schaal"], body.en) .ex-toets > span { flex: 1 0 100%; }
+@media (min-width: 561px) { .ex-toets > span { flex: 1 0 100%; } .ex-link { flex: 1; } .ex-stand { margin-top: auto; } }
+/* een foto of kaart die van rand tot rand loopt, heeft geen ronde hoek */
+@media screen and (max-width: 560px) {
+  .kop a.terug { margin-inline-start: calc(-1 * var(--s-4)); } /* de pijl zelf op 16, zoals de tekst eronder */ .kop .merk { margin-left: 0; }
+  .kop .klok { margin-inline-end: var(--s-4); }
+  #pagina > .kaartvak svg { border-radius: 0; }
+  .tegels.drie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.tegels.drie > .tegel { min-height: var(--m-rij); justify-content: center; }
+/* heel smal: de balk onder een examen heeft de rand nodig voor de knoppen */
+@media (max-width: 370px) { .voet { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); } }
+@media (max-width: 340px) { .voet:has(.vlag-knop) .knop { padding-inline: var(--s-8); } .voet-icoon { min-width: 42px; } }

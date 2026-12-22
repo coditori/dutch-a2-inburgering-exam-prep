@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=d080ce79">
-<script src="../shared/thema.js?v=d080ce79"></script>
-<link rel="stylesheet" href="schrijven.css?v=d080ce79">
+<link rel="stylesheet" href="../shared/app.css?v=5b32b86b">
+<script src="../shared/thema.js?v=5b32b86b"></script>
+<link rel="stylesheet" href="schrijven.css?v=5b32b86b">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,18 +34,19 @@
     <a class="tegel" href="formulier.html"><b>Formulier</b>uw eigen naam, adres, postcode</a>
   </div>
   <h2 data-en="the official DUO practice exams (PDF): do these last">Oefenexamens van DUO (pdf)</h2>
-  <div class="tegels" id="duo">
-    <a class="tegel" href="toets/schrijven1.pdf" target="_blank"><b>DUO 1</b>pdf</a>
-    <a class="tegel" href="toets/schrijven2.pdf" target="_blank"><b>DUO 2</b>pdf</a>
-    <a class="tegel" href="toets/schrijven3.pdf" target="_blank"><b>DUO 3</b>pdf</a>
+  <p class="zacht klein toets-info" id="duo-waar" hidden>op inburgeren.nl</p>
+  <div class="tegels drie" id="duo">
+    <a class="tegel" href="toets/schrijven1.pdf" target="_blank"><b>DUO 1</b></a>
+    <a class="tegel" href="toets/schrijven2.pdf" target="_blank"><b>DUO 2</b></a>
+    <a class="tegel" href="toets/schrijven3.pdf" target="_blank"><b>DUO 3</b></a>
   </div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Ready when: both e-mail frames from memory by hand, and a full set on paper in under 35 minutes with all points answered.">Klaar voor het examen: u schrijft de twee kaders uit het hoofd met de hand, en u maakt een set op papier in 35 minuten met alle punten.</p>
 </main>
-<script src="../shared/woorden.js?v=d080ce79"></script>
-<script src="../shared/srs.js?v=d080ce79"></script>
-<script src="../shared/audio.js?v=d080ce79"></script>
-<script src="../shared/app.js?v=d080ce79"></script>
-<script src="schrijven.js?v=d080ce79"></script>
+<script src="../shared/woorden.js?v=5b32b86b"></script>
+<script src="../shared/srs.js?v=5b32b86b"></script>
+<script src="../shared/audio.js?v=5b32b86b"></script>
+<script src="../shared/app.js?v=5b32b86b"></script>
+<script src="schrijven.js?v=5b32b86b"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -54,7 +55,8 @@
   // Ontbreken ze, dan gaan de tegels naar de pagina van DUO zelf.
   fetch('toets/schrijven1.pdf', { method: 'HEAD' }).then((r) => r.ok).catch(() => false).then((er) => {
     if (er) return;
-    document.querySelectorAll('#duo a').forEach((a) => { a.href = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp'; a.rel = 'noopener'; a.dataset.tel = 'uit.duo'; a.lastChild.textContent = 'op inburgeren.nl'; });
+    document.getElementById('duo-waar').hidden = false;
+    document.querySelectorAll('#duo a').forEach((a) => { a.href = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp'; a.rel = 'noopener'; a.dataset.tel = 'uit.duo'; });
   });
   const TREDE = { 1: 'Trede 1: woorden, zinnen, uw gegevens', 2: 'Trede 2: een zin bouwen', 3: 'Trede 3: e-mail en korte tekst', 4: 'Trede 4: examen op papier' };
   const TREDE_EN = { 1: 'words, sentences, your details', 2: 'build a sentence', 3: 'e-mail and short text', 4: 'exam on paper' }; // de hulp bij de naam van een trede
