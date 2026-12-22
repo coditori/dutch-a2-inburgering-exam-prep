@@ -609,7 +609,7 @@ main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg
 .kop .profielknop.tip { position: relative; }
 .kop .profielknop.tip::after { content: ""; position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--fout); box-shadow: 0 0 0 2px var(--bg); }
 body.gerold .kop .profielknop.tip::after { box-shadow: 0 0 0 2px var(--vlak); }
-#accounttip:empty { display: none; }
+#accounttip:empty:not([data-plek="open"]) { display: none; } #accounttip[data-plek="open"] { margin-block: var(--s-12); } /* open: de plek is vrijgehouden (shared/thema.js); de marge is die van het vak dat er komt */
 #accounttip .acc { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--schaduw1); }
 #accounttip .ex-icoon { color: var(--accent); background: var(--accent-zacht); }
 /* het menu achter de knop Profiel: profiel, instellingen, thema. Zelfde vak als het taalmenu, met een teken voor elke regel. */

@@ -73,7 +73,7 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
   const dichtst = (rij, ver) => (rij.map(([b, h]) => [Math.abs(b - innerWidth), h]).filter(([d]) => d <= ver).sort((a, b) => a[0] - b[0])[0] || [])[1];
   // de eerste keer: gemeten bij een nieuwe bezoeker op een telefoon, een tablet en een laptop (22 december 2026)
   const EERSTE = {
-    start: [[375, { vandaag: 263, gereed: 328, cijfers: 82, examens: 1070, ladder: 465 }], [768, { vandaag: 201, gereed: 328, cijfers: 84, examens: 777, ladder: 373 }], [1280, { vandaag: 201, gereed: 328, cijfers: 84, examens: 520, ladder: 373 }]],
+    start: [[375, { vandaag: 263, accounttip: 124, gereed: 328, cijfers: 82, examens: 1070, ladder: 465 }], [768, { vandaag: 201, accounttip: 88, gereed: 328, cijfers: 84, examens: 777, ladder: 373 }], [1280, { vandaag: 201, accounttip: 88, gereed: 328, cijfers: 84, examens: 520, ladder: 373 }]],
     lezen: [[375, { vandaag: 223, ladder: 964, toetsen: 66 }], [1024, { vandaag: 234, ladder: 952, toetsen: 66 }]],
     luisteren: [[375, { vandaag: 223, ladder: 964, toetsen: 66 }], [1024, { vandaag: 234, ladder: 952, toetsen: 66 }]],
     schrijven: [[375, { vandaag: 233, ladder: 748, toetsen: 66 }], [1024, { vandaag: 234, ladder: 720, toetsen: 66 }]],
@@ -108,6 +108,7 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
     const namen = Object.keys(al); while (namen.length > 40) delete al[namen.shift()];
     try { localStorage.setItem(K, JSON.stringify(al)); } catch (e) { /* geen opslag */ }
   };
-  addEventListener('load', () => setTimeout(bewaar, 1500));
+  // komt een vak deze keer niet (u bent nu ingelogd), dan gaat de vrije plek na een paar tellen weg
+  addEventListener('load', () => { setTimeout(bewaar, 1500); setTimeout(() => { [...vrij].forEach((e) => { if (e.dataset.plek === 'verborgen') e.hidden = true; if (e.dataset.plek !== 'niets') los(e); }); bewaar(); }, 4000); });
   addEventListener('pagehide', bewaar);
 })();
