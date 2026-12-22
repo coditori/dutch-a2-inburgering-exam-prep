@@ -439,6 +439,12 @@
 4 | de samenhang | coherence (how the sentences fit together) | schrijven
 4 | de beoordelaar | examiner (the person who gives the points) | onderwijs | beoordelaars
 4 | ervan | of it / about it | algemeen
+2 | hardop | aloud | algemeen
+2 | uzelf | yourself (formal) | persoon
+2 | het getal | number (45) | getal | getallen
+3 | het thema | theme / topic | algemeen | thema's
+2 | de video | video | vrije tijd | video's
+4 | het dictee | dictation (write what you hear) | schrijven
 3 | kopiëren | to copy | werkwoord (extra) | kopieer kopieert kopieerde kopieerden gekopieerd
 
 # ---------- UIT DE LESSEN (automatisch toegevoegd door tools/bouw.py) ----------

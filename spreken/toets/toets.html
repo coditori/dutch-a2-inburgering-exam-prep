@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=59e91caf">
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=54986978">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../../spreken/stilte.js?v=59e91caf"></script>
-<script src="../../spreken/spreken.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../../spreken/stilte.js?v=54986978"></script>
+<script src="../../spreken/spreken.js?v=54986978"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -192,7 +192,7 @@
       el('section', {}, tekst, hint ? el('p', { class: 'zacht' }, hint) : null,
         huidig.vak)),
       el('div', { class: 'voet' },
-        el('button', { class: 'knop', disabled: nr === 0, onclick: () => ga(nr - 1) }, 'Vorige'),
+        el('button', { class: 'knop licht', disabled: nr === 0, onclick: () => ga(nr - 1) }, 'Vorige'),
         el('span', {}, el('b', {}, `${nr + 1} / ${vragen.length}`), ' ', App.overzichtKnop(overzicht), ' ', App.vlagKnop(stand.vlag, nr, bewaar)),
         nr < vragen.length - 1 ? el('button', { class: 'knop', onclick: () => ga(nr + 1) }, 'Volgende') : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
     speler.speel(); // de vraag speelt vanzelf, zoals bij DUO
@@ -344,8 +344,8 @@
       ...App.cijferBlok(score, TOTAAL, 'punten', { map: 'spreken', zelf: true, eerder: (Spreken.P.toets[id] || []).slice(0, -1).map((r) => App.cijferDeel('spreken', r.score, r.totaal || TOTAAL)) }),
       el('p', { class: 'zacht klein' }, `Tijd: ${Math.floor(stand.sec / 60)} ${Math.floor(stand.sec / 60) === 1 ? 'minuut' : 'minuten'}. Groen: een vraag met 7 of meer punten en een goed antwoord.`),
       el('div', { class: 'raster' }, vragen.map((_, i) => el('button', { class: goedGenoeg(i) ? 'goed' : 'fout', disabled: true, title: `${puntenVan(i)} van 12 punten` }, String(i + 1)))),
-      App.perSoort(rijen, 'Per onderdeel'),
       herstel(score, rijen, lessen),
+      App.perSoort(rijen, 'Per onderdeel'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('spreken-toets-bezig', null); welkom(); } }, 'Nog een keer'),
         el('a', { class: 'knop', href: '../index.html' }, 'Naar de lessen')))));

@@ -201,7 +201,7 @@ window.Schrijven = (() => {
         lees = () => { const c = vak.querySelector('input:checked'); return c ? c.value : ''; };
         zet = (w) => { vak.querySelectorAll('input').forEach((i) => { i.checked = i.value === w; }); };
       } else {
-        vak = el('input', { class: 'regel', autocomplete: 'off', spellcheck: 'false' });
+        vak = el('input', { class: 'regel', autocomplete: 'off', spellcheck: 'false', placeholder: v.vb ? 'zoals ' + v.vb : null }); // vb: een voorbeeld in het lege vak
         lees = () => vak.value.trim();
         zet = (w) => { vak.value = w; };
       }
@@ -215,7 +215,7 @@ window.Schrijven = (() => {
       uit.textContent = '';
       uit.append(el('p', { class: 'uitslag goed' }, '✔ Het formulier is goed ingevuld.'));
     };
-    const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: () => {
+    const knop = el('button', { class: 'knop', en: f.knop ? f.knop_en : 'check', disabled: true, onclick: () => {
       if (!vol()) return;
       uitVak(...rijen.map((r) => r.vak));
       pogingen++;
@@ -235,7 +235,7 @@ window.Schrijven = (() => {
       if (!fout) { opgelost(); klaar(pogingen === 1, rijen.map((r) => r.lees())); }
       else uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`));
       toonUitslag(uit.firstChild);
-    } }, 'Controleer');
+    } }, f.knop || 'Controleer');
     const taak = el('div', { class: 'taak' }, el('h3', { en: f.kop_en }, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null, App.vertaling(f.situatie_en),
       f.plaatjes ? plaatjes(f.plaatjes) : null, rijen.map((r) => r.rij));
     const zetKnop = () => { knop.disabled = !vol(); };

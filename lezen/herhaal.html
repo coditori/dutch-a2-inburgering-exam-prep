@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=59e91caf">
-<script src="../shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="../shared/app.css?v=54986978">
+<script src="../shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=59e91caf"></script>
-<script src="../shared/srs.js?v=59e91caf"></script>
-<script src="../shared/audio.js?v=59e91caf"></script>
-<script src="../shared/app.js?v=59e91caf"></script>
-<script src="../shared/woordspel.js?v=59e91caf"></script>
+<script src="../shared/woorden.js?v=54986978"></script>
+<script src="../shared/srs.js?v=54986978"></script>
+<script src="../shared/audio.js?v=54986978"></script>
+<script src="../shared/app.js?v=54986978"></script>
+<script src="../shared/woordspel.js?v=54986978"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -65,10 +65,11 @@
     if (!n) for (let d = 1; d <= 60 && !dan; d++) { dan = Math.min(RONDE, App.herhaalLijst(SRS.vandaag() + d).length); over = d; }
     const woorden = (x) => `${x} ${x === 1 ? 'woord' : 'woorden'}`;
     // Begin is alleen de grote knop als er iets is. Anders: de ladder (nieuwe woorden), en wat er te oefenen valt.
-    const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'new words: play on the ladder' }, 'Nieuwe woorden: de ladder');
+    const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'learn new words' }, 'Leer nieuwe woorden');
+    const leeg = !stand.some((x) => x.bekend); // nog geen enkel woord gekend: geen "klaar" en geen lijst met nullen
     pagina.append(
       el('div', { class: 'kaart' },
-        el('h3', {}, n ? `Vandaag: ${woorden(n)}` : 'Vandaag: klaar'),
+        el('h3', {}, n ? `Vandaag: ${woorden(n)}` : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
         el('div', { class: 'zacht klein uitleg' }, // achter de i naast de kop
           el('p', { en: 'Here you keep the words you know. You see a sentence with a gap, and choose the word. Do you know a word very well? Then you type it. Never more than 10 at a time.' },
             'Hier houdt u de woorden vast die u kent. U ziet een zin met een gat en kiest het woord. Kent u een woord heel goed? Dan typt u het. Nooit meer dan 10 per keer.'),
@@ -76,19 +77,19 @@
         // na de uitleg (die hoort bij de kop): niets vandaag? Dan wanneer er weer iets komt, of hoe het hier komt
         n ? null : dan ? el('p', { class: 'herhaal-later' }, App.teken('klok'),
           el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${woorden(dan)}` : `Over ${over} dagen: ${woorden(dan)}`))
-          : el('p', { class: 'zacht', en: 'A word you know comes back here. Learn words on the ladder.' }, 'Een woord dat u kent, komt hier terug. Leer woorden op de ladder.'),
+          : el('p', { class: 'zacht', en: 'Learn new words first. The words you know come back here.' }, 'Leer eerst nieuwe woorden. De woorden die u kent, komen hier terug.'),
         el('div', { class: 'knoppen' },
           n ? el('button', { class: 'knop', en: 'start', onclick: () => start(App.herhaalLijst()) }, 'Begin') : ladder,
           kanOefenen ? el('button', { class: 'knop licht', en: 'practise anyway: 10 words you know (nothing changes)', onclick: () => start(App.schud(gekend()), true) }, 'Toch nu oefenen') : null,
           n ? ladder : null)),
-      el('h2', { en: 'words you know, per step' }, 'Woorden die u kent'),
+      ...(leeg ? [] : [el('h2', { en: 'words you know, per step' }, 'Woorden die u kent'),
       el('p', { class: 'klein zacht uitleg', en: 'Two right answers = known. Still right after 4 days = strong.' }, 'Twee keer goed = gekend. Na 4 dagen nog goed = sterk.'),
       // de cijfers zonder eigen hulp: de kop en de regel hierboven zeggen wat gekend en sterk is (in een smalle cel werd de hulp vijf regels Perzisch)
       el('table', { class: 'ladder' }, stand.map((s, t) => el('tr', {},
         el('td', { style: 'white-space:nowrap' }, `Trede ${t}`),
         el('td', { style: 'width:50%' }, el('div', { class: 'balk twee', title: `${s.sterk} sterk, ${s.bekend} gekend` },
           el('b', { style: `width:${s.totaal ? (100 * s.sterk / s.totaal).toFixed(1) : 0}%` }), el('i', { style: `width:${s.totaal ? (100 * s.bekend / s.totaal).toFixed(1) : 0}%` }))),
-        el('td', { class: 'klein zacht getal' }, `${s.bekend} / ${s.totaal}`, el('br'), `${s.sterk} sterk`)))));
+        el('td', { class: 'klein zacht getal' }, `${s.bekend} / ${s.totaal}`, s.sterk ? [el('br'), `${s.sterk} sterk`] : null))))]));
     App.uitleg(pagina);
   }
 

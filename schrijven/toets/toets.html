@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
-<link rel="stylesheet" href="../schrijven.css?v=59e91caf">
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="../schrijven.css?v=54986978">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../schrijven.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../schrijven.js?v=54986978"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -113,15 +113,18 @@
     pagina.textContent = '';
     stopKlok();
     klok = App.examenKlok({ kop, minuten: MINUTEN, start: stand.start });
-    pagina.append(el('div', { class: 'knoppen niet-print' },
-      el('button', { class: 'knop licht', en: 'print the tasks', onclick: () => window.print() }, '🖨 Afdrukken'),
-      el('button', { class: 'knop', en: 'I am done: check my work', onclick: () => { stand.minuten = Math.round((Date.now() - stand.start) / 60000); stand.klaar = true; stand.punten = {}; bewaar(); nakijken(); } }, 'Ik ben klaar: nakijken')),
+    // eerst wat u moet doen; de knop "Ik ben klaar" staat pas na de laatste opdracht
+    pagina.append(el('div', { class: 'kaart niet-print papier-eerst' }, el('span', { class: 'papier-teken', 'aria-hidden': 'true' }, App.teken('schrijven')),
+      el('div', {}, el('h3', { en: 'write on paper' }, 'Schrijf op papier'), el('p', { en: 'Take paper and a pen. Write your answers on your paper. Done? Tap the button at the bottom of this page.' }, 'Pak papier en een pen. Schrijf uw antwoorden op uw papier. Klaar? Tik op de knop onder aan deze pagina.'),
+        el('button', { class: 'knop licht klein', en: 'print the tasks', onclick: () => window.print() }, App.teken('print'), 'Afdrukken'))));
+    const klaarKnop = el('div', { class: 'knoppen niet-print' }, el('button', { class: 'knop', en: 'I am done: check my work', onclick: () => { stand.minuten = Math.round((Date.now() - stand.start) / 60000); stand.klaar = true; stand.punten = {}; bewaar(); nakijken(); } }, 'Ik ben klaar: nakijken'));
+    pagina.append(
       // het voorblad, zoals bij DUO
       el('div', { class: 'taak blad voorblad' }, el('h3', {}, `Schrijven A2: ${set.titel}`),
         el('p', {}, `U beantwoordt ${set.items.length} opdrachten. Elke opdracht staat op een eigen blad.`),
         el('p', {}, el('b', {}, 'Vul de opgave in met de blauwe pen.')),
         el('p', { class: 'naamregel' }, 'Naam: ')),
-      ...set.items.map(blad));
+      ...set.items.map(blad), el('div', {}, klaarKnop)); // in een eigen vak: anders blijft de knop onder in beeld, en dat was juist verwarrend
   }
 
   // knoppen met punten
@@ -220,7 +223,7 @@
     if (!poging) return null;
     const b = App.zwakTaak(App.zwaksteRij(rijen), 'schrijven'), k = zwaksteCriterium((App.zwaksteRij(rijen) || {}).soort);
     const d = k ? App.oefenDoel('schrijven', PUNT_LES[k][2], lessen.find((l) => l.id === PUNT_LES[k][2])) : null;
-    const a = d ? { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: `${PUNT_LES[k][0]} → ${d.naam}`, href: App.WORTEL + d.href, sleutel: d.sleutel }
+    const a = d ? { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: `${PUNT_LES[k][0]}: ${d.naam}`, href: App.WORTEL + d.href, sleutel: d.sleutel }
       : { naam: 'Verbeter uw fouten', en: 'correct your mistakes: practise the point where you lost the most', klein: '', href: '../index.html', bijTik: true };
     const teksten = set.items.flatMap((t, nr) => (puntenVan(nr) < maxVan(t) ? [t.situatie, ...(t.punten || []).map((x) => x.model), ...(t.velden || []).map((v) => v.model)] : []));
     return App.herstelKaart({ map: 'schrijven', toets: id, poging, P: Schrijven.P, a, b, woorden: App.leerWoorden(teksten) });
@@ -235,8 +238,8 @@
     pagina.append(el('div', { class: 'kaart midden' },
       ...App.cijferBlok(stand.score, TOTAAL, 'punten', { map: 'schrijven', zelf: true, eerder: pogingen.filter((_, i) => i !== (hier < 0 ? pogingen.length - 1 : hier)).map((r) => App.cijferDeel('schrijven', r.score, r.totaal || TOTAAL)) }),
       stand.minuten != null ? el('p', { class: 'zacht' }, `Tijd: ${stand.minuten} ${stand.minuten === 1 ? 'minuut' : 'minuten'}` + (stand.minuten > MINUTEN ? ' (te lang: het examen is 40 minuten)' : '')) : null,
-      App.perSoort(rijen, 'Punten per opdracht'),
       herstel(rijen, lessen),
+      App.perSoort(rijen, 'Punten per opdracht'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; App.schrijf('schrijven-toets-bezig', null); welkom(); } }, 'Nog een keer'),
         el('a', { class: 'knop', href: '../index.html' }, 'Naar de lessen'))));

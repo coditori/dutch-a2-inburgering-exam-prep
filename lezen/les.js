@@ -76,7 +76,7 @@
     const onder = el('div');
     const nav = el('div');
     pagina.append(...[
-      el('h2', { en: 'read, then answer' }, `2. Lees en kies (${ti + 1} / ${les.teksten.length})`),
+      el('h2', { en: 'read, then answer' }, 'Lees en kies'),
       les.trede >= 4 ? el('p', { class: 'zacht klein', en: 'Read the question first. Then the text.' }, 'Lees eerst de vraag. Lees daarna de tekst.') : null,
       tekstDoel, nav, vraagDoel, onder].filter(Boolean)); // append(null) zou het woord "null" tonen
     Lezen.tekst(tekstDoel, t, { nieuw });

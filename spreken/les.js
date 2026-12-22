@@ -65,21 +65,23 @@
 
   function toonItem(i) {
     const it = items[i];
-    pagina.append(el('p', { class: 'zacht klein' }, `${i + 1} / ${items.length}`));
     const vak = el('div');
     const onder = el('div');
     pagina.append(vak, onder);
 
     if (it.soort === 'zegna') {
+      // één oranje knop: eerst Luister, en na het luisteren Opnemen
+      const luister = el('button', { class: 'knop', en: 'listen', onclick: () => { Spreken.speel(it.tekst); luister.classList.add('licht'); const op = onder.querySelector('.opname > .knop'); if (op) op.classList.remove('licht'); } }, App.teken('luid'), 'Luister');
       vak.append(el('div', { class: 'kaart midden' },
-        el('p', { class: 'zacht', en: 'Listen. Say it together with the voice. Then record and compare.' }, 'Luister. Zeg het samen met de stem. Neem daarna op en vergelijk.'),
+        el('p', { class: 'zacht', en: 'Listen. Say the sentence. Then record your voice.' }, 'Luister. Zeg de zin. Neem dan uw stem op.'),
         it.beeld ? el('div', { class: 'klemtoon' }, it.beeld) : null,
         el('p', { class: 'spreekvraag' }, App.woorden(it.tekst, nieuw)),
         it.en ? (() => { const e = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: it.en }); return el('div', {}, el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { e.hidden = !e.hidden; } }, App.teken('vertaal')), e); })() : null,
         el('div', { class: 'knoppen', style: 'justify-content:center' },
-          el('button', { class: 'knop licht', en: 'listen', onclick: () => Spreken.speel(it.tekst) }, App.teken('luid'), 'Luister'))));
+          luister)));
       Spreken.speel(it.tekst);
       Spreken.opnameBlok(onder, Object.assign(Spreken.punten(it), { id: `${les.id}:${i}`, klaar: (ok) => klaarMetItem(i, ok) }));
+      const op = onder.querySelector('.opname > .knop'); if (op) op.classList.add('licht');
       return;
     }
 

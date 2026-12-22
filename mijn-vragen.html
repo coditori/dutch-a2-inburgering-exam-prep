@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=59e91caf">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=59e91caf">
-<link rel="stylesheet" href="knm/knm.css?v=59e91caf">
-<script src="shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="shared/app.css?v=54986978">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=54986978">
+<link rel="stylesheet" href="knm/knm.css?v=54986978">
+<script src="shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=59e91caf"></script>
-<script src="shared/srs.js?v=59e91caf"></script>
-<script src="shared/audio.js?v=59e91caf"></script>
-<script src="shared/app.js?v=59e91caf"></script>
-<script src="lezen/lezen.js?v=59e91caf"></script>
-<script src="luisteren/luisteren.js?v=59e91caf"></script>
+<script src="shared/woorden.js?v=54986978"></script>
+<script src="shared/srs.js?v=54986978"></script>
+<script src="shared/audio.js?v=54986978"></script>
+<script src="shared/app.js?v=54986978"></script>
+<script src="lezen/lezen.js?v=54986978"></script>
+<script src="luisteren/luisteren.js?v=54986978"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -87,10 +87,9 @@
     if (!alle.length) {
       main.append(el('div', { class: 'kaart mv-leeg' },
         el('p', { class: 'mv-leeg-teken', 'aria-hidden': 'true' }, teken('bewaar')),
-        el('h3', { en: 'you have not saved any questions yet' }, 'U hebt nog geen vragen bewaard'),
-        el('p', { en: 'After a practice exam you can save questions: the ones you got wrong, the ones you marked, or one by one when you look at a question. Here you practise them again, from all exams together.' },
-          'Na een oefenexamen kunt u vragen bewaren: de foute vragen, de vragen die u markeerde, of één vraag als u die bekijkt. Hier oefent u ze nog een keer, uit alle examens samen.'),
-        el('div', { class: 'knoppen' }, ...['lezen', 'luisteren', 'knm'].map((m) => el('a', { class: 'knop licht', href: `${m}/index.html` }, el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(m)), NAAM[m])))));
+        el('h3', { en: 'no questions saved yet' }, 'Nog geen vragen bewaard'),
+        el('p', { en: 'Take a practice exam first. Then you can practise your wrong questions again here.' }, 'Maak eerst een oefenexamen. Daarna oefent u hier uw foute vragen nog een keer.'),
+        el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: 'index.html#kies', en: 'choose a practice exam' }, 'Kies een oefenexamen'))));
       return;
     }
     // filter per examen, met het aantal

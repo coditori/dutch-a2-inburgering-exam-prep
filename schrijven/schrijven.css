@@ -82,7 +82,8 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
 .mailvenster { max-width: 640px; border: 1px solid #8aa4d6; border-radius: var(--r-8); overflow: hidden; margin: var(--s-12) 0; background: #fff; color: #1d2330; }
 .mail-balk { background: #2f5aa8; color: #fff; font-weight: var(--w-600); padding: var(--s-8) var(--s-12); }
 .mail-rij { display: flex; gap: var(--s-12); padding: var(--s-4) var(--s-12); border-bottom: 1px solid #d7dfee; }
-.mail-rij span { width: 112px; flex: none; color: #4a5468; }
+.mail-rij span { min-width: min(112px, 40%); flex: none; color: #4a5468; }
+.mail-rij { overflow-wrap: anywhere; }
 .mail-tekst { padding: var(--s-12) var(--s-16); }
 .mail-tekst p { margin: var(--s-4) 0; }
 .leeg-vak { min-height: 9em; }

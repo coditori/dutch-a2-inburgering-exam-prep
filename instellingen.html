@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=59e91caf">
-<script src="shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="shared/app.css?v=54986978">
+<script src="shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,24 @@
 </head>
 <body>
 <main>
-  <h2 data-en="look" style="margin-top:.4em">Uiterlijk</h2>
+  <h2 data-en="text size" id="tekst-kop" style="margin-top:.4em">Grootte van de tekst</h2>
+  <div class="kaart">
+    <fieldset class="keuze tekstkeuze" id="tekst">
+      <legend class="zacht klein" data-en="Bigger letters, pictures and buttons on every page. Choose what reads easily for you.">Grotere letters, plaatjes en knoppen op elke pagina. Kies wat u goed kunt lezen.</legend>
+      <div class="keuze-rij">
+        <label><input type="radio" name="tekst" value="klein"><span data-en="small"><b style="font-size:.9em" aria-hidden="true">Aa</b>Klein</span></label>
+        <label><input type="radio" name="tekst" value="gewoon"><span data-en="normal"><b style="font-size:1.1em" aria-hidden="true">Aa</b>Gewoon</span></label>
+        <label><input type="radio" name="tekst" value="groot"><span data-en="large"><b style="font-size:1.35em" aria-hidden="true">Aa</b>Groot</span></label>
+        <label><input type="radio" name="tekst" value="extra"><span data-en="extra large"><b style="font-size:1.6em" aria-hidden="true">Aa</b>Extra</span></label>
+      </div>
+    </fieldset>
+    <p class="tekstproef" id="tekstproef"><span aria-hidden="true">🚲</span> Zij gaat met de fiets naar de winkel.</p>
+  </div>
+
+  <h2 data-en="light or dark">Licht of donker</h2>
   <div class="kaart">
     <fieldset class="keuze" id="thema">
-      <legend class="zacht klein" data-en="theme">Thema</legend>
+      <legend class="zacht klein" data-en="the colours of the site">De kleuren van de site</legend>
       <div class="keuze-rij">
         <label><input type="radio" name="thema" value="auto"><span data-en="like this device">Automatisch</span></label>
         <label><input type="radio" name="thema" value="licht"><span data-en="light">Licht</span></label>
@@ -65,20 +79,6 @@
   <p class="zacht klein uitleg" data-en="Did you already pass an exam, or do you not need to take it? Switch it off: on the start page it moves down, under Klaar.">Hebt u een examen al gehaald, of hoeft u het niet te doen? Zet het uit: op de startpagina staat het dan onderaan, onder Klaar.</p>
   <div class="kaart" id="mijn-examens" role="group" aria-label="de examens die u nog moet doen"></div>
 
-  <h2 data-en="text size" id="tekst-kop">Grootte van de tekst</h2>
-  <div class="kaart">
-    <fieldset class="keuze tekstkeuze" id="tekst">
-      <legend class="zacht klein" data-en="Bigger letters, pictures and buttons on every page. Choose what reads easily for you.">Grotere letters, plaatjes en knoppen op elke pagina. Kies wat u goed kunt lezen.</legend>
-      <div class="keuze-rij">
-        <label><input type="radio" name="tekst" value="klein"><span data-en="small"><b style="font-size:.9em" aria-hidden="true">Aa</b>Klein</span></label>
-        <label><input type="radio" name="tekst" value="gewoon"><span data-en="normal"><b style="font-size:1.1em" aria-hidden="true">Aa</b>Gewoon</span></label>
-        <label><input type="radio" name="tekst" value="groot"><span data-en="large"><b style="font-size:1.35em" aria-hidden="true">Aa</b>Groot</span></label>
-        <label><input type="radio" name="tekst" value="extra"><span data-en="extra large"><b style="font-size:1.6em" aria-hidden="true">Aa</b>Extra groot</span></label>
-      </div>
-    </fieldset>
-    <p class="tekstproef" id="tekstproef"><span aria-hidden="true">🚲</span> Zij gaat met de fiets naar de winkel.</p>
-  </div>
-
   <h2 data-en="help language">Taal van de hulp</h2>
   <div class="kaart">
     <fieldset class="keuze" id="hulptaal">
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=59e91caf"></script>
-<script src="shared/srs.js?v=59e91caf"></script>
-<script src="shared/audio.js?v=59e91caf"></script>
-<script src="shared/app.js?v=59e91caf"></script>
+<script src="shared/woorden.js?v=54986978"></script>
+<script src="shared/srs.js?v=54986978"></script>
+<script src="shared/audio.js?v=54986978"></script>
+<script src="shared/app.js?v=54986978"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -162,7 +162,7 @@
     for (const s of lijst.stemmen) {
       stemDoel.append(el('div', { class: 'stemrij' },
         el('label', {}, el('input', { type: 'radio', name: 'stem', value: s.id, onchange: () => Spraak.kiesStem(s.id) }),
-          el('span', {}, el('b', {}, s.naam), ' ', el('span', { class: 'zacht', en: s.soort === 'vrouw' ? 'woman' : 'man' }, s.soort))),
+          el('span', {}, el('b', { en: s.soort === 'vrouw' ? 'woman' : 'man' }, s.naam))),
         el('button', { type: 'button', class: 'rond', title: 'luister', 'aria-label': 'luister naar ' + s.naam, onclick: () => Spraak.proef(s.id) }, App.teken('luid'))));
     }
     stemKeuze();

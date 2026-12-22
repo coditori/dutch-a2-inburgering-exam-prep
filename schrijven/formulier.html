@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: formulier | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=59e91caf">
-<script src="../shared/thema.js?v=59e91caf"></script>
-<link rel="stylesheet" href="schrijven.css?v=59e91caf">
+<link rel="stylesheet" href="../shared/app.css?v=54986978">
+<script src="../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="schrijven.css?v=54986978">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=59e91caf"></script>
-<script src="../shared/srs.js?v=59e91caf"></script>
-<script src="../shared/audio.js?v=59e91caf"></script>
-<script src="../shared/app.js?v=59e91caf"></script>
-<script src="schrijven.js?v=59e91caf"></script>
+<script src="../shared/woorden.js?v=54986978"></script>
+<script src="../shared/srs.js?v=54986978"></script>
+<script src="../shared/audio.js?v=54986978"></script>
+<script src="../shared/app.js?v=54986978"></script>
+<script src="schrijven.js?v=54986978"></script>
 <script>
 // Formulier-trainer met uw eigen gegevens. De gegevens blijven alleen in deze browser (localStorage). Formulieren: trainers/formulier.json
 (async () => {
@@ -34,13 +34,15 @@
   App.kop('Formulier', 'index.html');
   const pagina = document.getElementById('pagina');
   const data = await Schrijven.json('trainers/formulier.json');
-  const EIGEN = [['voornaam', 'Voornaam'], ['achternaam', 'Achternaam'], ['adres', 'Adres (straat en huisnummer)'], ['postcode', 'Postcode'], ['woonplaats', 'Woonplaats'], ['telefoon', 'Telefoonnummer'], ['email', 'E-mail'], ['geboortedatum', 'Geboortedatum']];
+  const EIGEN = [['voornaam', 'Voornaam', 'first name', 'Sara'], ['achternaam', 'Achternaam', 'surname', 'Smit'], ['adres', 'Adres (straat en huisnummer)', 'address: street and house number', 'Parkstraat 12'], ['postcode', 'Postcode', 'postcode', '1234 AB'], ['woonplaats', 'Woonplaats', 'town or city', 'Utrecht'], ['telefoon', 'Telefoonnummer', 'telephone number', '06 12345678'], ['email', 'E-mail', 'e-mail', 'sara@mail.nl'], ['geboortedatum', 'Geboortedatum', 'date of birth', '14-03-1990']];
   let eigen = App.lees('schrijven-gegevens', null);
 
   function vraagGegevens() {
     pagina.textContent = '';
-    pagina.append(el('p', { en: 'Fill in your own data once. It stays only in this browser. Then you practise forms from memory.' }, 'Vul één keer uw eigen gegevens in. Ze blijven alleen in deze browser. Daarna oefent u formulieren uit het hoofd.'));
-    const f = { kop: 'Mijn gegevens', velden: EIGEN.map(([soort, label]) => ({ soort, label })) };
+    pagina.append(el('p', { en: 'Fill in your details. Only you see them. Then you practise with forms.' }, 'Vul uw gegevens in. Alleen u ziet ze. Daarna oefent u met formulieren.'));
+    // liever niet uw eigen gegevens? Dan met een voorbeeld (boven de vakken: wie dit wil, hoeft niet eerst acht vakken te zien)
+    pagina.append(el('p', {}, el('button', { class: 'knop licht klein', type: 'button', en: 'use the details of an example person', onclick: () => [...pagina.querySelectorAll('.veld input')].forEach((i, n) => { i.value = EIGEN[n][3]; i.dispatchEvent(new Event('input', { bubbles: true })); }) }, 'Vul een voorbeeld in')));
+    const f = { kop: 'Mijn gegevens', knop: 'Bewaar en oefen', knop_en: 'save and practise', velden: EIGEN.map(([soort, label, label_en, vb]) => ({ soort, label, label_en, vb })) };
     Schrijven.formulier(pagina, f, () => {
       const waarden = [...pagina.querySelectorAll('.veld input')].map((i) => i.value.trim());
       eigen = {};

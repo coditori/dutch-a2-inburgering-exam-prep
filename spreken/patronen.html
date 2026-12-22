@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spreken: de 7 patronen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=59e91caf">
-<script src="../shared/thema.js?v=59e91caf"></script>
-<link rel="stylesheet" href="../spreken/spreken.css?v=59e91caf">
+<title>Spreken: de 7 zinnen | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=54986978">
+<script src="../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="../spreken/spreken.css?v=54986978">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
-<meta property="og:title" content="Spreken: de 7 patronen | Taal Klim">
+<meta property="og:title" content="Spreken: de 7 zinnen | Taal Klim">
 <meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/spreken/patronen.html">
 <meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
@@ -22,16 +22,16 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=59e91caf"></script>
-<script src="../shared/srs.js?v=59e91caf"></script>
-<script src="../shared/audio.js?v=59e91caf"></script>
-<script src="../shared/app.js?v=59e91caf"></script>
-<script src="../spreken/spreken.js?v=59e91caf"></script>
+<script src="../shared/woorden.js?v=54986978"></script>
+<script src="../shared/srs.js?v=54986978"></script>
+<script src="../shared/audio.js?v=54986978"></script>
+<script src="../shared/app.js?v=54986978"></script>
+<script src="../spreken/spreken.js?v=54986978"></script>
 <script>
 // De 7 zinspatronen + de formule van 4 zinnen, met geluid. Inhoud: patronen.json
 (async () => {
   const { el } = App;
-  App.kop('De 7 patronen', 'index.html');
+  App.kop('De 7 zinnen', 'index.html');
   await Spraak.map('audio/');
   const data = await Spreken.json('patronen.json');
   const pagina = document.getElementById('pagina');
@@ -46,7 +46,7 @@
           el('button', { class: 'rond', title: 'luister', onclick: () => Spreken.speel(z.nl) }, App.teken('luid')), ' ',
           el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { en.hidden = !en.hidden; } }, App.teken('vertaal'))));
     })),
-    el('div', { class: 'knoppen' }, el('button', { class: 'knop licht klein', en: 'play all', onclick: () => Spreken.speel(p.zinnen.map((z) => z.nl)) }, 'Speel alles')));
+    el('div', { class: 'knoppen' }, el('button', { class: 'knop licht klein', en: 'listen to all', onclick: () => Spreken.speel(p.zinnen.map((z) => z.nl)) }, 'Luister naar alles')));
   pagina.append(...data.patronen.map(blok));
   pagina.append(el('h2', { en: 'the 4-sentence formula' }, 'De formule van 4 zinnen'), el('p', { class: 'zacht', en: data.formule_en }, data.formule_uitleg));
   pagina.append(...data.formules.map((f) => blok({ patroon: f.titel, zinnen: f.zinnen })));

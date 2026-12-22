@@ -72,7 +72,7 @@
       : plaatjes ? el('p', { class: 'speel-uitleg', en: 'Listen first. Then tap the right picture.' }, 'Luister eerst. Tik dan op het goede plaatje.')
         : el('p', { class: 'speel-uitleg', en: 'Listen first. Then choose the right answer.' }, 'Luister eerst. Kies dan het goede antwoord.'));
     pagina.append(...[
-      el('h2', { en: v0.typ ? 'listen, then type' : 'listen, then choose' }, `Luister en ${v0.typ ? 'typ' : 'kies'} (${ii + 1} / ${items.length})`),
+      el('h2', { en: v0.typ ? 'listen, then type' : 'listen, then choose' }, `Luister en ${v0.typ ? 'typ' : 'kies'}`),
       les.trede >= 3 ? el('p', { class: 'zacht klein', en: 'Read the question first. Then listen.' }, 'Lees eerst de vraag. Luister daarna.') : null,
       it.context ? el('p', { class: 'context' }, App.woorden(it.context, nieuw)) : null,
       speler, nav, vraagDoel, onder, kijk].filter(Boolean));
@@ -116,7 +116,7 @@
         invoer.addEventListener('input', zetKnop);
         invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') klaar(); });
         vraagDoel.textContent = '';
-        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type digits (1, 2, 3). Which number do you hear?' }, v.v || 'Typ cijfers (1, 2, 3). Welk getal hoort u?'), invoer, ' ', knop));
+        vraagDoel.append(el('div', { class: 'vraag' }, el('p', { class: 'v', en: v.en || 'Type digits (1, 2, 3). Which number do you hear?' }, v.v || 'Typ cijfers (1, 2, 3). Welk getal hoort u?'), el('div', { class: 'typ-rij' }, invoer, knop)));
         if (al != null) { invoer.value = al === 0 ? v.typ : ''; invoer.disabled = true; na(al === 0); } else invoer.focus();
         return;
       }

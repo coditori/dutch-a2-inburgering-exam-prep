@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../lezen.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../lezen.js?v=54986978"></script>
 <script>
 // Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
 // De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
@@ -78,18 +78,18 @@
     pagina.textContent = '';
     pagina.append(el('div', { class: 'examen twee' }, links, rechts),
       el('div', { class: 'voet' },
-        el('button', { class: 'knop', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
+        el('button', { class: 'knop licht', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
         el('span', {}, el('b', {}, `${stand.nu + 1} / ${vragen.length}`), ' ',
           App.overzichtKnop(overzicht), ' ', App.vlagKnop(stand.vlag, stand.nu, bewaar, { map: 'lezen', toets: id, v: vragen[stand.nu].v.v })),
         stand.nu < vragen.length - 1
-          ? el('button', { class: 'knop', onclick: () => ga(stand.nu + 1) }, 'Volgende')
+          ? el('button', { class: 'knop' + (stand.antwoorden[stand.nu] == null ? ' licht' : ''), onclick: () => ga(stand.nu + 1) }, 'Volgende')
           : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
     Lezen.tekst(links, toets.teksten[q.ti], { leesEerst: true });
     rechts.append(vraagDoel);
     const blok = Lezen.vraag(vraagDoel, q.v, {
       volgorde: stand.volgorde[stand.nu],
       gekozen: stand.antwoorden[stand.nu],
-      op: (keuze) => { stand.antwoorden[stand.nu] = keuze; bewaar(); blok.teken(keuze, false); },
+      op: (keuze) => { stand.antwoorden[stand.nu] = keuze; bewaar(); blok.teken(keuze, false); App.volgendeOranje(); },
     });
     window.scrollTo(0, 0);
   }
@@ -150,10 +150,10 @@
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart' },
       ...App.cijferBlok(stand.score, n, null, { map: 'lezen', eerder: (Lezen.P.toets[id] || []).slice(0, -1).map((x) => App.cijferDeel('lezen', x.score, x.totaal || n)) }),
-      App.perSoort(rijen),
       // onder de 6,0: drie kleine taken (verbeter de fouten, oefen de zwakste soort, leer de woorden). De woorden: de vraag, het goede
       // antwoord en de zin in de tekst waar het antwoord staat.
       App.herstelNaToets({ map: 'lezen', toets: id, stand, P: Lezen.P, n, rijen, fout: fout.map((i) => [vragen[i].v.v, vragen[i].v.o[0], vragen[i].v.b]) }),
+      App.perSoort(rijen),
       App.bewaarVragenRij('lezen', id, vragen.map((q, i) => [i, q.v.v]).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
       el('div', { class: 'kop-rij uitslag-kop' }, el('h3', { en: 'your answers' }, 'Uw antwoorden'),
         el('span', { class: 'feit', title: 'uw tijd', en: 'time you used' }, App.teken('klok'), `${min} min`)),

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: getallen | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
-<link rel="stylesheet" href="../luisteren.css?v=59e91caf">
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
+<link rel="stylesheet" href="../luisteren.css?v=54986978">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../../lezen/lezen.js?v=59e91caf"></script>
-<script src="../luisteren.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../../lezen/lezen.js?v=54986978"></script>
+<script src="../luisteren.js?v=54986978"></script>
 <script>
 // Getallen-trainer: u hoort een getal, een prijs of een tijd en typt het in cijfers. Inhoud: getallen.json
 (async () => {
@@ -47,9 +47,9 @@
       const knop = el('button', { class: 'knop', en: 'check', disabled: true, onclick: af }, 'Controleer');
       invoer.addEventListener('input', () => { knop.disabled = !invoer.value.trim(); }); // Controleer pas als er iets staat
       invoer.addEventListener('keydown', (e) => { if (e.key === 'Enter') af(); });
-      doel.append(el('p', { class: 'zacht', en: item.soort === 'tijd' ? 'Type the time like 2.45' : item.soort === 'prijs' ? 'Type the price like 3,50' : 'Type the number' },
-        item.soort === 'tijd' ? 'Typ de tijd, zo: 2.45' : item.soort === 'prijs' ? 'Typ de prijs, zo: 3,50' : 'Typ het getal'),
-        Luister.speler(regels), invoer, ' ', knop);
+      doel.append(el('p', { class: 'v', en: item.soort === 'tijd' ? 'Listen. Type the time like this: 2.45' : item.soort === 'prijs' ? 'Listen. Type the price like this: 3,50' : 'Listen. Type the number.' },
+        item.soort === 'tijd' ? 'Luister. Typ de tijd zo: 2.45' : item.soort === 'prijs' ? 'Luister. Typ de prijs zo: 3,50' : 'Luister. Typ het getal.'),
+        Luister.speler(regels), el('div', { class: 'typ-rij' }, invoer, knop));
       invoer.focus();
       Luister.speel(regels);
     },

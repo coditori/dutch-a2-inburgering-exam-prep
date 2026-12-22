@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: valwoorden | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,18 +21,18 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../lezen.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../lezen.js?v=54986978"></script>
 <script>
 // Valwoorden-trainer: twee bijna dezelfde zinnen. Bij welke zin hoort de uitspraak? Inhoud: valwoorden.json
 (async () => {
   const { el } = App;
   const data = await Lezen.json('valwoorden.json');
   Lezen.ronde({
-    id: 'valwoorden', titel: 'Valwoorden', na: data.na, items: data.items, n: 10,
+    id: 'valwoorden', titel: 'Kleine woorden', na: data.na, items: data.items, n: 10,
     uitleg: 'U ziet een zin en daaronder twee zinnen: A en B. Eén klein woord is anders. Welke zin past?', uitlegEn: 'You see a statement and two sentences under it: A and B. One small word differs. Which sentence matches?', groen: true,
     teken(doel, item, klaar) {
       const om = Math.random() < 0.5; // A en B soms omdraaien

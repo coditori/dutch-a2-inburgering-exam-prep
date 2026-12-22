@@ -7,3 +7,4 @@ het scherm | 🖥️
 de tekening | 🖍️
 de kaart | 🗺️
 de lijst | 🗒️
+de video | 🎬

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: snel zoeken | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=59e91caf">
-<script src="../../shared/thema.js?v=59e91caf"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=54986978">
+<script src="../../shared/thema.js?v=54986978"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=59e91caf"></script>
-<script src="../../shared/srs.js?v=59e91caf"></script>
-<script src="../../shared/audio.js?v=59e91caf"></script>
-<script src="../../shared/app.js?v=59e91caf"></script>
-<script src="../lezen.js?v=59e91caf"></script>
+<script src="../../shared/woorden.js?v=54986978"></script>
+<script src="../../shared/srs.js?v=54986978"></script>
+<script src="../../shared/audio.js?v=54986978"></script>
+<script src="../../shared/app.js?v=54986978"></script>
+<script src="../lezen.js?v=54986978"></script>
 <script>
 // Snel zoeken: vind de prijs / datum / tijd in de tekst binnen 20 seconden. Tik op het antwoord. Inhoud: snelzoeken.json
 // In de tekst staan de stukjes om op te tikken tussen [haken]; "goed" is het nummer van het goede stukje (0 = eerste).
@@ -39,7 +39,7 @@
     teken(doel, item, klaar) {
       let nr = 0, af = false;
       const stukjes = [];
-      const balk = el('i', { style: 'width:100%;background:var(--accent)' });
+      const balk = el('i', { style: 'width:100%;background:var(--accent)' }), teller = el('b', {}, String(SECONDEN));
       const vak = el('div', { class: 'tekstvak soort-' + (item.soort || 'bordje') }, item.kop ? el('h3', {}, item.kop) : null);
       item.tekst.forEach((regel) => {
         const p = el('p');
@@ -55,7 +55,7 @@
       const start = Date.now();
       const tik = setInterval(() => {
         const over = SECONDEN - (Date.now() - start) / 1000;
-        balk.style.width = Math.max(0, 100 * over / SECONDEN) + '%';
+        balk.style.width = Math.max(0, 100 * over / SECONDEN) + '%'; teller.textContent = Math.max(0, Math.ceil(over));
         if (over <= 0) einde(-1);
       }, 100);
       function einde(keuze) {
@@ -66,7 +66,8 @@
         if (keuze >= 0 && keuze !== item.goed) stukjes[keuze].style.cssText = 'background:var(--fout-zacht);border-color:var(--fout);color:var(--tekst);opacity:1';
         klaar(keuze === item.goed, keuze < 0 ? el('p', { class: 'zacht', en: 'Time is up.' }, 'De tijd is om.') : null, [item.v, stukjes[item.goed].textContent]);
       }
-      doel.append(el('p', { class: 'v', style: 'font-weight:700;font-size:1.2rem' }, App.woorden(item.v)), el('div', { class: 'balk', style: 'margin-bottom:12px' }, balk), vak);
+      doel.append(el('p', { class: 'v', style: 'font-weight:700;font-size:1.2rem' }, App.woorden(item.v)), el('p', { class: 'zacht', en: 'Tap the answer in the text.' }, 'Tik op het antwoord in de tekst.'),
+        el('div', { class: 'tijd-rij', role: 'timer' }, App.teken('klok'), teller, el('span', { en: 'seconds' }, 'seconden'), el('div', { class: 'balk' }, balk)), vak);
     },
   });
 })();
