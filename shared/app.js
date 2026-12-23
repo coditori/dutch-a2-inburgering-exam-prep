@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.54.3';
+  const VERSIE = '1.55.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1343,7 +1343,8 @@ window.App = (() => {
   // Elk woord heeft twee punten. Een goed antwoord vult een punt; twee keer goed achter elkaar = gekend. Gekend gaat nooit meer weg
   // (k op de kaart). Sterk = gekend en ook later nog goed (vak 3 of 4): dat werk doet Herhalen. Een les die u haalde (80%) geeft
   // elk ladderwoord in die les één punt, tot het woord beantwoord is (W.lessen, gemaakt door tools/bouw.py).
-  const opLadder = (r) => !!r && (r[3] !== 'werkwoord' || r[0] <= 2);
+  // Trede 5 (woorden die alleen in de examenteksten staan) hoort er niet bij: die hebben wel een kaartje, maar geen plaats op de ladder.
+  const opLadder = (r) => !!r && r[0] <= 4 && (r[3] !== 'werkwoord' || r[0] <= 2);
   // De woordkaarten per regel van de woordenlijst: nummer -> { ids, box, due, k, a }.
   // Eén woord kan twee kaarten hebben: "de koffie" uit een les en "de koffie / de thee" van de ladder. Samen zijn ze één woord:
   // het hoogste vak, de vroegste datum, de vroegste dag van gekend, en beantwoord als één van de twee beantwoord is.
@@ -2523,7 +2524,7 @@ window.App = (() => {
   }
   // De woorden uit teksten die in de woordenlijst staan (de betekenis die bij de zin past, zoals het kaartje), voor "Leer de woorden".
   // Niet trede 0 en 1 (de, het, ik, niet, wat: die kent de leerling al of oefent hij op de ladder) en niet de woorden die al gekend zijn.
-  // Hoogstens max woorden (een kleine taak): eerst de examenwoorden (trede 3 en 4), dan trede 2, elk in de volgorde van de teksten.
+  // Hoogstens max woorden (een kleine taak): eerst de examenwoorden (trede 3, 4 en 5), dan trede 2, elk in de volgorde van de teksten.
   function leerWoorden(teksten, max = 20) {
     const st = woordStand(), uit = new Set();
     for (const ruweTekst of teksten) {

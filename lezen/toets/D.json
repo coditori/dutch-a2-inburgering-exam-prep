@@ -1,5 +1,6 @@
 {
  "id": "D",
+ "versie": 2,
  "trede": 4,
  "na": "L38",
  "titel": "Oefenexamen D",
@@ -16,14 +17,13 @@
   "Viktor",
   "Nu",
   "Daan",
-  "Zwolle",
-  "Meppel",
-  "Staphorst",
+  "Utrecht",
+  "Gouda",
+  "Woerden",
   "Mila",
   "Boer",
   "Thuis",
   "Nina",
-  "Molenstraat",
   "Karin",
   "Martin",
   "Eva",
@@ -39,15 +39,16 @@
    "tekst": [
     "Beste mevrouw Rossi,",
     "",
-    "U hebt op dinsdag 4 maart een afspraak bij dokter Jansen. De dokter is op die dag niet aanwezig. Daarom hebben wij uw afspraak verzet.",
+    "U hebt op dinsdag 4 maart een afspraak bij dokter Jansen. De dokter is op die dag afwezig. Daarom hebben wij uw afspraak verzet.",
     "# Uw nieuwe afspraak",
     "datum | donderdag 13 maart",
     "tijd | 10.40 uur",
     "plaats | gebouw A, eerste verdieping, afdeling 12",
     "",
-    "Kunt u op deze dag niet komen? Bel dan uiterlijk maandag 10 maart naar de afdeling: 030 - 555 30 30. Dat kan op werkdagen tussen 8.30 en 12.00 uur. U kunt de afspraak ook zelf veranderen op onze website.",
+    "Kunt u op deze dag niet komen? Bel dan uiterlijk maandag 10 maart naar de afdeling: 030 - 555 30 30. Dat kan op werkdagen tussen 8.30 en 12.00 uur. U kunt de afspraak ook zelf wijzigen op onze website.",
     "Belt u niet en komt u niet? Dan betaalt u € 45.",
     "Neem uw identiteitsbewijs en een lijst van uw medicijnen mee. Meld u eerst bij de balie van afdeling 12. Kom een kwartier vóór uw afspraak, want u moet eerst een formulier invullen.",
+    "U mag iemand uit uw familie meenemen. Parkeren kan in de garage onder het ziekenhuis. Het tarief is € 2 per uur. De garage is dag en nacht open.",
     "",
     "Met vriendelijke groet,",
     "Afdeling 12"
@@ -94,11 +95,13 @@
     "# Hoe werkt het?",
     "- Maak een afspraak op de website van de gemeente of bel 14 030.",
     "- U hoort meteen op welke dag wij komen. Wij komen meestal binnen twee weken.",
-    "- Zet de spullen op de dag van de afspraak vóór 7.30 uur buiten, naast de weg. Niet op de avond vóór de afspraak.",
+    "- U moet de spullen op de dag van de afspraak vóór 7.30 uur buiten zetten, op de stoep naast de weg. Het mag niet op de avond vóór de afspraak.",
+    "- Kunt u toch niet? Annuleren kan tot één dag vooraf.",
     "# Wat kost het?",
-    "Twee keer per jaar is het ophalen gratis. Daarna betaalt u € 20 per keer. Wij nemen maximaal vijf grote spullen per keer mee.",
+    "Twee keer per jaar is het ophalen gratis. Daarna betaalt u € 20 per keer. U mag maximaal vijf grote spullen per keer buiten zetten.",
     "# Wat nemen wij niet mee?",
-    "Koelkasten en wasmachines nemen wij niet mee. Koopt u een nieuwe koelkast of wasmachine? Dan neemt de winkel de oude gratis mee. U kunt deze spullen ook zelf naar het afvalpunt aan de Havenweg brengen. Dat is open van dinsdag tot en met zaterdag."
+    "Koelkasten en wasmachines nemen wij niet mee. Koopt u een nieuwe koelkast of wasmachine? Dan neemt de winkel de oude gratis mee. U kunt deze spullen ook zelf naar het afvalpunt aan de Havenweg brengen. Dat is open van dinsdag tot en met zaterdag.",
+    "Ook verf, batterijen en gereedschap mogen niet bij de grote spullen. Die kunt u ook naar het afvalpunt brengen."
    ],
    "vragen": [
     {
@@ -129,16 +132,17 @@
    "kop": "Kinderopvang De Zon",
    "soort": "tabel",
    "tekst": [
-    "Wij zijn open van maandag tot en met vrijdag, van 7.30 tot 18.30 uur. In de eerste week van augustus zijn wij gesloten.",
-    "groep | voor wie? | wanneer? | prijs per uur",
-    "Baby's | 0 tot 2 jaar | de hele dag | € 10,50",
-    "Kleine kinderen | 2 tot 4 jaar | de hele dag | € 9,80",
-    "Schoolkinderen | 4 tot 12 jaar | na school, tot 18.30 uur | € 8,90",
+    "Wij zijn open op werkdagen, van 7.30 tot 18.30 uur.",
+    "leeftijd | wanneer? | tarief per uur",
+    "0 tot 2 jaar | de hele dag | € 10,50",
+    "2 tot 4 jaar | de hele dag | € 9,80",
+    "4 tot 12 jaar | na school, tot 18.30 uur | € 8,90",
     "",
-    "U kiest minstens twee dagen per week. In de schoolvakanties kunnen schoolkinderen de hele dag komen. Dat kost niets extra.",
-    "Het eten en drinken zit bij de prijs. Alleen eten voor baby's neemt u zelf mee.",
+    "In de schoolvakanties kunnen schoolkinderen de hele dag komen.",
+    "Eten en drinken krijgt uw kind van ons. Alleen eten voor baby's neemt u zelf mee.",
     "Haalt u uw kind na 18.30 uur op? Dan betaalt u € 15 extra per keer.",
-    "Wilt u komen kijken? Elke eerste woensdag van de maand is er om 9.30 uur een ochtend voor nieuwe ouders. Aanmelden is niet nodig."
+    "Heeft uw kind een allergie? Dan moet u dat vooraf melden.",
+    "Elke eerste woensdag van de maand is er een rondleiding."
    ],
    "vragen": [
     {
@@ -150,7 +154,7 @@
       "€ 8,90",
       "€ 15"
      ],
-     "b": "Kleine kinderen | 2 tot 4 jaar | de hele dag | € 9,80"
+     "b": "2 tot 4 jaar | de hele dag | € 9,80"
     },
     {
      "sit": "De zoon van Clara is 7 jaar. Het is schoolvakantie.",
@@ -182,10 +186,11 @@
     "Hallo allemaal,",
     "",
     "Op vrijdag 20 juni gaan wij een dag uit met het hele team! Wij gaan naar het strand.",
-    "Wij vertrekken om 9.00 uur met de bus vanaf het kantoor. Kom je met de auto naar het strand? Stuur mij dan vóór 13 juni een bericht. Dan weet ik hoeveel plaatsen wij in de bus nodig hebben.",
-    "In de ochtend wandelen wij over het strand. Om 12.30 uur eten wij samen in een restaurant. Het bedrijf betaalt de lunch. In de middag kun je kiezen: zwemmen of sporten op het strand.",
-    "Neem een handdoek en warme kleren mee, want aan het water is het vaak koud. Eet je geen vlees of vis? Laat het mij dan weten. Dan bel ik het restaurant.",
-    "Om 17.00 uur rijdt de bus terug. Wij zijn ongeveer om 18.00 uur weer bij het kantoor.",
+    "Wij vertrekken om 9.00 uur met de bus vanaf het kantoor. Wil je met de auto naar het strand? Dat mag ook. Stuur mij dan vóór 13 juni een bericht. Dan weet ik hoeveel plaatsen wij in de bus nodig hebben.",
+    "In de ochtend wandelen wij over het strand. De route is ongeveer vijf kilometer. Kun je niet zo ver lopen? Dan kun je met Karin op een terras zitten.",
+    "Om 12.30 uur eten wij samen in een restaurant. Het bedrijf betaalt de lunch. In de middag kun je kiezen: zwemmen of sporten op het strand. Bij het sporten helpt een trainer.",
+    "Neem een handdoek, een pet en warme kleren mee, want aan het water kan het koud zijn. Eet je geen vlees of vis? Of heb je een allergie? Laat het mij dan weten. Dan bel ik het restaurant.",
+    "Om 17.00 uur rijdt de bus terug. Wij zijn ongeveer om 18.00 uur weer bij het kantoor. Je hoeft die dag niet meer te werken.",
     "",
     "Groetjes,",
     "Sanne"
@@ -219,14 +224,15 @@
    "kop": "Uitzendbureau Werk Nu",
    "soort": "tekst",
    "tekst": [
-    "Zoekt u werk? Wij helpen u! Wij hebben elke week nieuwe vacatures in winkels, fabrieken, restaurants en op kantoren.",
+    "Zoekt u werk? Wij kunnen u helpen! Wij hebben elke week nieuwe vacatures in winkels, fabrieken, restaurants en op kantoren. Ook zoeken wij vaak mensen die in een magazijn willen werken. Soms is dat een klus van één dag, soms werk voor langere tijd.",
     "# Hoe werkt het?",
     "- Schrijf u in op onze website of kom naar ons kantoor. Inschrijven is gratis.",
     "- Neem uw identiteitsbewijs en uw cv mee. Hebt u geen cv? Wij helpen u er een te maken.",
-    "- U hebt een gesprek met een van onze medewerkers. Wij kijken samen welk werk bij u past.",
-    "- Hebben wij werk voor u? Dan bellen wij u. Soms kunt u de volgende dag al beginnen.",
+    "- U hebt een gesprek met een van onze medewerkers. Wij willen weten wat u kunt en op welke dagen u beschikbaar bent.",
+    "- Hebben wij een klus voor u? Dan bellen wij u. Soms kunt u de volgende dag al beginnen.",
     "# Loon",
-    "U krijgt elke week uw loon van ons, niet van het bedrijf waar u werkt. Bent u ziek? Meld dat dan vóór 9.00 uur bij ons én bij het bedrijf.",
+    "U krijgt elke week uw loon van ons, niet van het bedrijf waar u werkt. U moet uw uren elke vrijdag op onze website invullen. Doet u dat te laat? Dan krijgt u uw loon een week later.",
+    "Bent u ziek? Meld dat dan vóór 9.00 uur bij ons én bij het bedrijf.",
     "# Openingstijden",
     "Ons kantoor is open van maandag tot en met vrijdag van 8.30 tot 17.00 uur. Op donderdag zijn wij open tot 20.00 uur. Een afspraak maken is alleen nodig op donderdagavond."
    ],
@@ -269,27 +275,28 @@
    "kop": "Werkzaamheden aan het spoor",
    "soort": "tabel",
    "tekst": [
-    "Van zaterdag 5 april tot en met zondag 13 april rijden er geen treinen tussen Zwolle en Meppel. Er wordt aan het spoor gewerkt. In plaats van de trein rijden er bussen.",
+    "Van zaterdag 5 april tot en met zondag 13 april rijden er geen treinen tussen Utrecht en Gouda. Er wordt aan het spoor gewerkt. In plaats van de trein rijden er bussen.",
     "bus | van | naar | hoe vaak?",
-    "Snelbus | station Zwolle | station Meppel | twee keer per uur",
-    "Stopbus | station Zwolle | alle haltes tot station Meppel | één keer per uur",
+    "Snelbus | Utrecht | Gouda | twee keer per uur",
+    "Stopbus | Utrecht | alle haltes tot Gouda | één keer per uur",
     "",
     "De bussen vertrekken bij de uitgang aan de kant van het centrum.",
     "Uw treinkaartje is ook geldig in de bus. U hoeft geen nieuw kaartje te kopen.",
-    "Uw reis duurt ongeveer een half uur langer. In de bus is geen plaats voor fietsen. Alleen een fiets die u klein kunt maken, mag mee.",
-    "Tussen 24.00 en 6.00 uur rijden er geen bussen.",
+    "Uw reis duurt in deze periode ongeveer een half uur langer. Moet u op tijd op uw werk zijn? Dan kunt u beter eerder vertrekken.",
+    "In de bus is geen plaats voor fietsen. Alleen een vouwfiets mag mee: een fiets die u klein kunt maken.",
+    "Tussen 24.00 en 6.00 uur rijden er geen bussen. U kunt een overzicht van alle tijden downloaden op onze website.",
     "Vanaf maandag 14 april rijden de treinen weer."
    ],
    "vragen": [
     {
-     "sit": "Daan moet op dinsdag 8 april naar Staphorst. Dat is een halte tussen Zwolle en Meppel.",
+     "sit": "Daan moet op dinsdag 8 april naar Woerden. Dat is een halte tussen Utrecht en Gouda.",
      "v": "Welke bus neemt hij?",
      "o": [
       "de stopbus",
       "de snelbus",
       "geen bus: hij kan met de trein"
      ],
-     "b": "Stopbus | station Zwolle | alle haltes tot station Meppel | één keer per uur"
+     "b": "Stopbus | Utrecht | alle haltes tot Gouda | één keer per uur"
     },
     {
      "v": "Wat moet een reiziger met een treinkaartje doen?",
@@ -302,7 +309,7 @@
      "b": "Uw treinkaartje is ook geldig in de bus."
     },
     {
-     "sit": "Mila wil haar gewone fiets meenemen van Zwolle naar Meppel.",
+     "sit": "Mila wil haar gewone fiets meenemen van Utrecht naar Gouda.",
      "v": "Kan dat op 10 april?",
      "o": [
       "Nee, in de bus is geen plaats voor haar fiets.",
@@ -320,13 +327,12 @@
    "tekst": [
     "Beste meneer De Boer,",
     "",
-    "Elk jaar verandert de huur van uw woning. Vanaf 1 juli wordt uw huur hoger.",
-    "huur tot 1 juli | € 640,00 per maand",
-    "huur vanaf 1 juli | € 662,40 per maand",
-    "",
-    "Betaalt u automatisch? Dan hoeft u niets te doen. Wij veranderen het bedrag voor u. Maakt u de huur elke maand zelf over? Dan moet u vanaf juli zelf het nieuwe bedrag overmaken.",
+    "Elk jaar verandert de huur van uw woning. Vanaf 1 juli wordt uw huur hoger. U betaalt nu € 640,00 per maand. Vanaf 1 juli is dat € 662,40 per maand.",
+    "Betaalt u automatisch? Dan hoeft u niets te doen. Wij wijzigen het bedrag voor u. Maakt u de huur elke maand zelf over? Dan moet u vanaf juli zelf het nieuwe bedrag overmaken.",
     "Krijgt u huurtoeslag? De Belastingdienst krijgt de nieuwe huur van ons. U hoeft dit niet door te geven.",
-    "Bent u het niet eens met de nieuwe huur? Stuur ons dan vóór 1 juni een brief. Schrijf in de brief waarom u het er niet mee eens bent. U krijgt binnen vier weken antwoord.",
+    "Bent u het niet eens met de nieuwe huur? Stuur ons dan vóór 1 juli een brief. Schrijf in de brief waarom u het er niet mee eens bent. U krijgt eerst een bevestiging en binnen vier weken een antwoord.",
+    "Kunt u de nieuwe huur niet betalen? Wacht dan niet te lang. Wij kunnen samen met u naar een oplossing zoeken. Maak hiervoor een afspraak met ons.",
+    "Wij gebruiken het geld van de huur voor uw woning. Dit jaar begint de verbouwing van alle keukens in uw straat. De verbouwing begint in september. Per woning duurt het ongeveer twee weken. Daarover krijgt u later een brief.",
     "Hebt u vragen? Bel ons op werkdagen van 9.00 tot 12.00 uur: 030 - 555 80 80.",
     "",
     "Met vriendelijke groet,",
@@ -348,66 +354,67 @@
      "sit": "Meneer De Boer is het niet eens met de nieuwe huur.",
      "v": "Wat kan hij doen?",
      "o": [
-      "vóór 1 juni een brief sturen",
-      "vóór 1 juli bellen",
+      "vóór 1 juli een brief sturen",
+      "in juli bellen",
       "de huurtoeslag stoppen"
      ],
-     "b": "Stuur ons dan vóór 1 juni een brief."
+     "b": "Stuur ons dan vóór 1 juli een brief."
     }
    ]
   },
   {
-   "intro": "Nina woont in de Molenstraat. Zij vindt deze uitnodiging in haar brievenbus.",
-   "kop": "Feest in de Molenstraat!",
+   "intro": "Nina krijgt een brief van het buurthuis in haar wijk.",
+   "kop": "Samen de wijk schoonmaken",
    "soort": "tekst",
    "tekst": [
-    "Beste buren,",
+    "Beste bewoners,",
     "",
-    "Op zaterdag 30 augustus is er weer een feest in onze straat. Vorig jaar was het heel gezellig. Komt u ook?",
-    "15.00 uur | spelen voor de kinderen",
-    "17.30 uur | samen eten",
-    "20.00 uur | muziek en dansen",
-    "23.00 uur | het feest is klaar",
+    "Op zaterdag 22 maart maken wij samen onze wijk schoon. Vorig jaar deden 40 bewoners mee. Toen haalden wij 65 zakken afval op! Komt u dit jaar ook?",
+    "9.30 uur | koffie en thee in het buurthuis",
+    "10.00 uur | afval zoeken op straat en in het park",
+    "12.30 uur | samen lunchen in het buurthuis",
     "",
-    "De straat is die dag van 12.00 tot 24.00 uur dicht voor auto's. Parkeer uw auto dus vóór 12.00 uur in een andere straat.",
-    "Iedereen maakt iets te eten voor ongeveer zes personen. Wij zorgen voor het drinken, de tafels en de stoelen. Daarom vragen wij € 5 per volwassene. Kinderen betalen niets.",
-    "Wilt u komen? Vul dan het briefje bij deze uitnodiging in en doe het uiterlijk 20 augustus in de brievenbus van nummer 17. Schrijf ook op wat u gaat maken. Dan eten wij niet allemaal hetzelfde!",
-    "Wilt u helpen? Wij zoeken nog mensen die om 13.00 uur de tafels buiten zetten.",
+    "Wij werken in groepen van vijf personen. Elke groep krijgt een eigen straat. U krijgt van ons zakken en handschoenen. Doe zelf oude kleren en goede schoenen aan.",
+    "Ziet u een kapotte fiets, een kast of een ander zwaar ding? Laat het dan staan en bel de organisatie: 06 - 555 40 40. De gemeente haalt het op maandag op.",
+    "Kinderen mogen meedoen als er een volwassene bij is. Voor hen is er limonade.",
+    "Meedoen is gratis. Voor de lunch betaalt u € 3 per persoon. Kinderen tot 12 jaar betalen niets.",
+    "Wilt u meedoen? Stuur dan uiterlijk 15 maart een bericht naar hetzelfde nummer. Schrijf daarin met hoeveel personen u komt. Dan kunnen wij genoeg brood kopen.",
+    "Bij slecht weer doen wij het een week later, op 29 maart. Dat hoort u vooraf van ons.",
     "",
     "Groetjes,",
-    "Karin en Martin (nummer 17)"
+    "Karin en Martin van het buurthuis"
    ],
    "vragen": [
     {
-     "sit": "Nina komt met haar man en hun twee kinderen van 6 en 9 jaar.",
-     "v": "Hoeveel betalen zij samen?",
+     "sit": "Nina komt met haar zoon van 8 jaar. Zij willen ook lunchen.",
+     "v": "Hoeveel betaalt Nina?",
      "o": [
-      "€ 10",
-      "€ 5",
-      "€ 20",
+      "€ 3",
+      "€ 6",
+      "€ 12",
       "niets"
      ],
-     "b": "Daarom vragen wij € 5 per volwassene."
+     "b": "Kinderen tot 12 jaar betalen niets."
     },
     {
-     "v": "Wat moet Nina meenemen naar het feest?",
+     "v": "Wat krijgt Nina van de organisatie?",
      "o": [
-      "eten voor ongeveer zes personen",
-      "drinken voor haar gezin",
-      "een tafel en vier stoelen"
+      "handschoenen",
+      "oude kleren",
+      "goede schoenen"
      ],
-     "b": "Iedereen maakt iets te eten voor ongeveer zes personen."
+     "b": "U krijgt van ons zakken en handschoenen."
     },
     {
-     "sit": "De auto van Nina staat in de Molenstraat.",
-     "v": "Wat moet zij op 30 augustus doen?",
+     "sit": "De groep van Nina ziet een oude kast in het park.",
+     "v": "Wat moet de groep doen?",
      "o": [
-      "de auto vóór 12.00 uur in een andere straat zetten",
-      "de auto vóór 15.00 uur in een andere straat zetten",
-      "de auto laten staan tot 24.00 uur",
-      "Karin en Martin bellen"
+      "de kast laten staan en bellen",
+      "de kast naar het buurthuis brengen",
+      "de kast naast de weg zetten",
+      "maandag met de kast terugkomen"
      ],
-     "b": "Parkeer uw auto dus vóór 12.00 uur in een andere straat."
+     "b": "Laat het dan staan en bel de organisatie"
     }
    ]
   },
@@ -417,11 +424,12 @@
    "soort": "tekst",
    "tekst": [
     "De bibliotheek in het centrum zoekt tien nieuwe vrijwilligers. Zij gaan voorlezen aan kinderen van 2 tot 6 jaar die thuis weinig Nederlands horen.",
-    "De vrijwilliger komt twintig weken lang één keer per week bij een gezin thuis. Hij of zij leest een uur voor en praat met het kind over het boek. De ouders zijn er altijd bij. Zo leren zij hoe zij zelf kunnen voorlezen.",
-    "'Kinderen die vaak een boek horen, leren sneller nieuwe woorden,' zegt Petra de Wit van de bibliotheek. 'En op school gaat het daarna beter.'",
-    "U hoeft geen docent te zijn. U moet wel goed Nederlands spreken en minstens 18 jaar zijn. Nieuwe vrijwilligers krijgen eerst een gratis cursus van twee avonden.",
-    "Voor het werk krijgt u geen geld, maar de bibliotheek betaalt wel uw kosten voor de bus of de trein.",
-    "Wilt u meedoen? Kom dan op dinsdag 9 september om 19.30 uur naar de bijeenkomst in de bibliotheek. Aanmelden kan tot 5 september per e-mail."
+    "De vrijwilliger komt twintig weken lang één keer per week bij een gezin thuis. Hij of zij leest een uur voor en praat met het kind over het boek. De ouders zijn er altijd bij. Zo leren zij hoe zij zelf kunnen voorlezen. U kiest samen met de ouders een vaste dag. Dat mag doordeweeks zijn, maar het kan ook in het weekend.",
+    "'Kinderen die vaak naar een verhaal luisteren, leren sneller nieuwe woorden,' zegt Petra de Wit van de bibliotheek. 'En op school gaat het daarna beter.'",
+    "Vorig jaar kregen 35 gezinnen een vrijwilliger. Dit jaar willen er in totaal 45 gezinnen meedoen. Daarom zoekt de organisatie nu extra mensen.",
+    "U hoeft geen docent te zijn. U moet wel goed Nederlands spreken en minstens 18 jaar zijn. Nieuwe vrijwilligers krijgen eerst een gratis cursus van twee avonden. Daar leert u hoe u een verhaal spannend kunt maken.",
+    "Voor het werk krijgt u geen geld, maar de bibliotheek betaalt wel uw kosten voor de bus of de trein. Deze vergoeding krijgt u elke maand.",
+    "Wilt u meedoen? Kom dan op dinsdag 9 september om 19.30 uur naar de bijeenkomst in de bibliotheek. U kunt daar al uw vragen stellen. Het programma kunt u downloaden op de website. Aanmelden kan tot 5 september per e-mail."
    ],
    "vragen": [
     {
@@ -456,11 +464,12 @@
     "- Drink na 15.00 uur geen koffie meer. Water en melk mogen wel.",
     "- Eet 's avonds niet te laat en niet te veel.",
     "- Beweeg elke dag minstens een half uur, maar sport niet in het laatste uur voor het slapen.",
-    "- Kijk het laatste uur voor het slapen niet op uw telefoon of computer. Lees liever een boek.",
-    "- Zorg dat uw slaapkamer rustig, donker en niet te warm is.",
+    "- Kijk het laatste uur voor het slapen niet op uw telefoon of computer. U kunt beter een boek lezen.",
+    "- Zorg dat uw slaapkamer rustig, donker en niet te warm is. Dikke gordijnen kunnen daarbij helpen.",
     "- Kunt u na een half uur nog niet slapen? Blijf dan niet in bed liggen. Sta op en doe iets rustigs in een andere kamer. Ga terug naar bed als u moe bent.",
     "",
-    "Slaapt u na vier weken nog steeds slecht? Maak dan een afspraak met uw huisarts. Neem geen medicijnen om te slapen zonder advies van de huisarts."
+    "Slaapt u na vier weken nog steeds slecht? Maak dan een afspraak met uw huisarts. Maak vooraf een overzicht. Schrijf een week lang op hoe laat u gaat slapen en hoe laat de wekker gaat. Met dat overzicht kan de huisarts u beter helpen.",
+    "Neem geen medicijnen om te slapen zonder advies van de huisarts."
    ],
    "vragen": [
     {
@@ -475,10 +484,10 @@
      "b": "Sta op en doe iets rustigs in een andere kamer."
     },
     {
-     "sit": "Tom doet alle tips al twee weken. Hij slaapt nog steeds slecht.",
+     "sit": "Tom volgt alle tips al twee weken. Hij slaapt nog steeds slecht.",
      "v": "Wat moet hij nu doen?",
      "o": [
-      "nog twee weken de tips blijven doen",
+      "de tips nog twee weken volgen",
       "meteen een afspraak maken met de huisarts",
       "medicijnen kopen bij de apotheek",
       "stoppen met sporten"

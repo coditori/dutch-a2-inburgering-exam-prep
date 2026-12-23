@@ -1,5 +1,6 @@
 {
  "id": "A",
+ "versie": 2,
  "trede": 4,
  "na": "L38",
  "titel": "Oefenexamen A",
@@ -34,18 +35,19 @@
    "tekst": [
     "Beste ouders,",
     "",
-    "Vanaf 1 januari hebben wij een paar nieuwe regels.",
+    "Vanaf 1 januari hebben wij een paar nieuwe regels. Hieronder leest u wat er verandert.",
     "U kunt uw kind 's ochtends brengen tussen 7.30 en 9.00 uur. Om 9.00 uur gaat de deur dicht. Komt u later? Bel dan eerst.",
-    "Halen kan tussen 16.30 en 18.00 uur. Haalt u uw kind na 18.00 uur? Dan betaalt u € 10 voor elk kwartier dat u te laat bent.",
-    "Haalt iemand anders uw kind, bijvoorbeeld opa, oma of de buurvrouw? Vertel dat dan 's ochtends aan de medewerker van de groep. Deze persoon moet een identiteitsbewijs meenemen. Zonder identiteitsbewijs geven wij uw kind niet mee.",
-    "Is uw kind ziek? Meld dat vóór 8.30 uur. Een kind met koorts mag niet komen.",
+    "Halen kan tussen 16.30 en 18.00 uur. Haalt u uw kind na 18.00 uur op? Dan betaalt u € 10 voor elk kwartier dat u te laat bent. U krijgt daarvoor aan het einde van de maand een rekening.",
+    "Haalt iemand anders uw kind op, bijvoorbeeld opa, oma of de buurvrouw? Vertel dat dan 's ochtends aan de medewerker van de groep. De persoon die uw kind ophaalt, moet een identiteitsbewijs meenemen. Zonder identiteitsbewijs geven wij uw kind niet mee.",
+    "Is uw kind ziek? Meld dat vóór 8.30 uur. Een kind met koorts mag niet komen. Heeft uw kind een allergie? Schrijf dat dan op het formulier bij deze brief.",
+    "De tarieven blijven dit jaar hetzelfde. In de vakantieperiode zijn wij een week langer open dan vorig jaar.",
     "",
     "Met vriendelijke groet,",
     "Kinderopvang De Tuin"
    ],
    "vragen": [
     {
-     "sit": "De vader van Mila haalt haar om 18.30 uur.",
+     "sit": "De vader van Mila haalt haar om 18.30 uur op.",
      "v": "Hoeveel moet hij betalen?",
      "o": [
       "€ 20",
@@ -56,14 +58,14 @@
      "b": "Dan betaalt u € 10 voor elk kwartier dat u te laat bent."
     },
     {
-     "sit": "De oma van Mila haalt haar vandaag.",
+     "sit": "De oma van Mila haalt haar vandaag op.",
      "v": "Wat moet oma meenemen?",
      "o": [
       "een identiteitsbewijs",
       "een brief van de ouders",
       "€ 10"
      ],
-     "b": "Deze persoon moet een identiteitsbewijs meenemen."
+     "b": "De persoon die uw kind ophaalt, moet een identiteitsbewijs meenemen."
     },
     {
      "sit": "Mila heeft koorts.",
@@ -88,10 +90,11 @@
     "# Hoe?",
     "- online, met uw DigiD. Dit is de snelste manier.",
     "- aan de balie van het gemeentehuis. U moet eerst een afspraak maken. Neem een identiteitsbewijs en uw huurcontract mee.",
+    "Verhuist u met uw gezin? Dan kan één persoon de verhuizing voor het hele gezin doorgeven. U krijgt binnen vijf werkdagen een bevestiging per e-mail. Is er na een week nog geen bevestiging? Bel dan de gemeente.",
     "# Gaat u bij iemand wonen?",
     "Dan hebt u ook een brief nodig van de persoon die er al woont. In de brief staat dat u er mag wonen. Deze persoon moet de brief tekenen.",
     "",
-    "Doorgeven van een verhuizing is gratis. De gemeente geeft uw nieuwe adres door aan de Belastingdienst. Uw huisarts, uw werkgever en uw bank moet u zelf een bericht sturen."
+    "Doorgeven van een verhuizing is gratis. De gemeente geeft uw nieuwe adres door aan de Belastingdienst. U moet zelf een bericht sturen naar uw huisarts, uw werkgever en uw bank."
    ],
    "vragen": [
     {
@@ -128,7 +131,7 @@
    ]
   },
   {
-   "intro": "Sara werkt bij supermarkt De Markt. Zij krijgt het rooster voor volgende week.",
+   "intro": "Sara werkt bij supermarkt De Markt. Zij krijgt het rooster van week 23.",
    "kop": "Rooster week 23",
    "soort": "tabel",
    "tekst": [
@@ -143,7 +146,8 @@
     "Viktor | vrij | M | A | A | vrij | A",
     "",
     "Wilt u een dienst ruilen? Dat mag alleen met een collega die op die dag vrij is. Meld het uiterlijk twee dagen vóór de dienst bij de leidinggevende.",
-    "Op zaterdag krijgt u € 2 extra per uur."
+    "Op zaterdag krijgt u € 2 extra per uur.",
+    "De kantine is in week 23 dicht door een verbouwing. Neem dus zelf eten mee. In week 24 is de kantine weer open."
    ],
    "vragen": [
     {
@@ -167,7 +171,7 @@
      "b": "Tom | M | vrij | O | O | A | O"
     },
     {
-     "v": "Wie krijgen deze week € 2 extra per uur?",
+     "v": "Wie krijgen in week 23 € 2 extra per uur?",
      "o": [
       "Tom, Lena en Viktor",
       "alleen Sara",
@@ -186,9 +190,10 @@
     "Hoi Peter,",
     "",
     "Ik heb een probleem. Ik ben vanmiddag snel naar huis gegaan, want mijn dochter was ziek. Nu zie ik dat de sleutel van de kast met de computers nog in mijn tas zit. Sorry!",
-    "Morgen ben ik vrij en jij hebt de sleutel om 8.00 uur nodig. Ik kan de sleutel vanavond bij je thuis brengen. Ben je na 19.00 uur thuis? Als dat niet kan, leg ik de sleutel morgen vroeg bij de receptie. Dan ligt hij er om 7.30 uur.",
+    "Morgen ben ik vrij en jij hebt de sleutel om 8.00 uur nodig. Ik kan de sleutel vanavond bij je langsbrengen. Ben je na 19.00 uur thuis? Als dat niet kan, leg ik de sleutel morgen vroeg bij de receptie. Dan ligt hij er om 7.30 uur.",
     "Wil je mij een bericht sturen? Dan weet ik wat ik moet doen.",
-    "Er is nog iets: in de kast ligt een doos voor Lisa. Wil je die morgen aan haar geven?",
+    "Er is nog iets: in de kast ligt een doos voor Lisa. Wil je die morgen aan haar geven? Zij werkt deze week in het magazijn, op de begane grond.",
+    "En om 10.00 uur komt er iemand voor de printer. Die doet het al een week niet goed. Kun jij hem de printer laten zien?",
     "",
     "Alvast bedankt!",
     "Groetjes, Nina"
@@ -224,14 +229,16 @@
     "Gebruikt u elke dag dezelfde medicijnen? Dan kunt u ze bij ons opnieuw bestellen. U hoeft dan niet eerst naar de huisarts.",
     "# Zo bestelt u",
     "- online, op onze website: dag en nacht",
-    "- met de telefoon: op werkdagen tussen 9.00 en 12.00 uur",
+    "- per telefoon: op werkdagen tussen 9.00 en 12.00 uur",
     "- aan de balie van de apotheek",
     "# Wanneer zijn de medicijnen klaar?",
     "Bestelt u vóór 12.00 uur? Dan kunt u de medicijnen de volgende werkdag na 15.00 uur ophalen. Bestelt u na 12.00 uur? Dan duurt het een dag langer.",
-    "# Bezorgen",
-    "Kunt u niet naar de apotheek komen, bijvoorbeeld omdat u ziek bent of slecht loopt? Dan bezorgen wij de medicijnen gratis bij u thuis. Wij bezorgen op dinsdag en vrijdag tussen 14.00 en 17.00 uur.",
-    "",
-    "Let op: bestel op tijd. Wacht niet tot uw medicijnen op zijn."
+    "# Bezorging",
+    "Kunt u niet naar de apotheek komen, bijvoorbeeld omdat u ziek bent of slecht loopt? Dan bezorgen wij de medicijnen gratis bij u thuis. Wij bezorgen op dinsdag en vrijdag tussen 14.00 en 17.00 uur. Bezorging op een andere dag is niet mogelijk. Bent u afwezig als wij komen? Dan mogen wij de medicijnen alleen met uw toestemming aan de buren geven.",
+    "# Let op",
+    "- Bestel op tijd. Wacht niet tot uw medicijnen op zijn.",
+    "- De verpakking kan er anders uitzien. Het medicijn is wel hetzelfde.",
+    "- Bent u allergisch voor een medicijn? Vertel ons dat dan altijd."
    ],
    "vragen": [
     {
@@ -250,7 +257,7 @@
      "v": "Hoe kan zij dat nu doen?",
      "o": [
       "op de website",
-      "met de telefoon",
+      "per telefoon",
       "aan de balie"
      ],
      "b": "- online, op onze website: dag en nacht"
@@ -265,10 +272,11 @@
     "Beste buren,",
     "",
     "Op zaterdag 21 juni is er weer een feest in onze straat. Vorig jaar was het heel gezellig. Wij hopen dat er dit jaar nog meer buren komen.",
-    "Het feest begint om 15.00 uur met spelen voor de kinderen. Om 18.00 uur gaan wij samen eten. Iedereen neemt iets te eten mee voor ongeveer vier personen. Wij zorgen voor het drinken, de tafels en de stoelen. Na het eten is er muziek tot 22.00 uur.",
-    "De straat is die dag vanaf 12.00 uur dicht voor auto's. Parkeer uw auto dus op tijd in een andere straat.",
+    "Het feest begint om 15.00 uur met spelletjes voor de kinderen. Zij kunnen bij ons ook limonade halen. Om 18.00 uur gaan wij samen eten. Vorig jaar was er een barbecue voor iedereen, maar dat was te duur. Daarom doen wij het nu anders. Iedereen neemt iets te eten mee voor ongeveer vier personen. Wij zorgen voor het drinken, de tafels en de stoelen. Na het eten is er muziek tot 22.00 uur.",
+    "De straat is die dag vanaf 12.00 uur dicht voor auto's. Parkeer uw auto dus op tijd in een andere straat. Staat uw auto om 12.00 uur nog in onze straat? Dan kan de politie hem laten wegslepen.",
     "Het feest kost € 5 per volwassene. Kinderen betalen niets. Wilt u komen? Doe dan vóór 14 juni een briefje met uw naam en het geld in de brievenbus van nummer 12.",
-    "Bij regen is het feest in het buurthuis.",
+    "Bij regen is het feest in het buurthuis. Dat hoort u dan 's ochtends van ons.",
+    "Wilt u ons helpen met de organisatie? Wij zoeken nog vier buren die na het feest willen opruimen.",
     "",
     "Groetjes, Eva en Marco (nummer 12)"
    ],
@@ -313,14 +321,15 @@
    "tekst": [
     "reparatie | prijs | klaar",
     "nieuwe band | € 28 | dezelfde dag",
-    "nieuw licht | € 15 | dezelfde dag",
+    "nieuw licht met batterij | € 15 | dezelfde dag",
     "nieuwe remmen | € 45 | na twee werkdagen",
     "controle van de hele fiets | € 35 | na twee werkdagen",
     "",
     "Brengt u uw fiets vóór 10.00 uur? Dan is een kleine reparatie dezelfde dag om 17.00 uur klaar.",
     "U kunt gratis een fiets van ons lenen als de reparatie langer dan één dag duurt. Vraag het aan de balie.",
     "Betalen doet u als u de fiets ophaalt. Haalt u de fiets niet binnen vier weken op? Dan verkopen wij de fiets.",
-    "Kinderen tot 12 jaar krijgen 10% korting."
+    "Kinderen tot 12 jaar krijgen 10% korting.",
+    "Wilt u uw fiets liever zelf repareren? Op zaterdag kunt u ons gereedschap gebruiken. Dat kost € 5 per uur. Een medewerker kan u dan helpen."
    ],
    "vragen": [
     {
@@ -352,16 +361,18 @@
    "tekst": [
     "Beste ouders,",
     "",
-    "Op donderdag 19 juni gaan wij met groep 6 een dag naar het strand. Wij gaan met de bus. De bus vertrekt om 8.45 uur bij de school. De kinderen moeten er om 8.30 uur zijn. Om 16.00 uur zijn wij terug.",
+    "Op donderdag 19 juni gaan wij met groep 6 een dag naar het strand. Wij gaan met de bus. De bus vertrekt om 8.45 uur bij de school. De kinderen moeten er om 8.30 uur zijn. Zij kunnen op het schoolplein wachten. Om 16.00 uur zijn wij terug.",
     "# Wat neemt uw kind mee?",
     "- een tas met eten en drinken voor de hele dag",
     "- zwemkleding en een handdoek",
     "- een jas voor als het regent",
     "Geef uw kind geen geld en geen telefoon mee.",
     "",
-    "Kan uw kind niet zwemmen? Schrijf dat dan op het formulier. Uw kind mag dan niet in het water, maar speelt op het strand.",
+    "Kan uw kind niet zwemmen? Schrijf dat dan op het formulier bij deze brief. Uw kind mag dan niet in het water, maar speelt op het strand.",
+    "Heeft uw kind een allergie, bijvoorbeeld voor noten? Ook dat moeten wij weten.",
     "Wij zoeken nog vier ouders die mee willen gaan. Kunt u mee? Schrijf dat dan ook op het formulier.",
     "Lever het formulier uiterlijk vrijdag 13 juni in bij juf Maria. De dag kost € 7,50. U kunt dit bedrag overmaken of aan de juf geven.",
+    "Is het heel slecht weer? Dan gaan wij die dag naar een museum. Het museum is voor de kinderen gratis. U krijgt daarover woensdag een bericht.",
     "",
     "Met vriendelijke groet,",
     "Juf Maria"
@@ -395,15 +406,16 @@
    "soort": "tekst",
    "tekst": [
     "# Lenen",
-    "Met uw pasje kunt u maximaal tien boeken lenen. U mag de boeken drie weken houden. Hebt u een boek nog niet uit? Dan kunt u het één keer drie weken langer houden. Dat kan op de website of aan de balie. Het kan niet als iemand anders op het boek wacht.",
+    "Met uw pasje kunt u maximaal tien boeken lenen. U mag de boeken drie weken houden. Hebt u een boek nog niet uit? Dan kunt u het één keer drie weken langer houden. Verlengen kan op de website of aan de balie. Het kan niet als iemand anders op het boek wacht.",
+    "U kunt ook boeken downloaden en op uw telefoon lezen. Die hoeft u niet terug te brengen.",
     "# Te laat",
     "Brengt u een boek te laat terug? Dan betaalt u € 0,20 per boek per dag. Voor kinderen tot 18 jaar is dat € 0,10.",
     "# Pasje verloren?",
     "Meld het meteen aan de balie. Een nieuw pasje kost € 3.",
     "# Computers",
-    "In de bibliotheek staan computers. Met uw pasje mag u een computer een uur per dag gratis gebruiken. Wilt u langer? Dan betaalt u € 1 per half uur.",
+    "In de bibliotheek staan computers. Met uw pasje mag u een computer een uur per dag gratis gebruiken. Wilt u langer? Dan betaalt u € 1 per half uur. Printen kost € 0,15 per bladzijde.",
     "",
-    "Eten is in de bibliotheek verboden. Drinken mag alleen bij de ingang."
+    "Eten is in de bibliotheek verboden. Drinken mag alleen bij de ingang. Uw jas en uw tas kunt u in een kluisje leggen."
    ],
    "vragen": [
     {
@@ -446,14 +458,17 @@
    "kop": "Vijf tips voor een goed gesprek",
    "soort": "tekst",
    "tekst": [
-    "U hebt gesolliciteerd en u mag komen voor een gesprek. Wat nu?",
-    "- Zoek informatie over het bedrijf. Kijk op de website wat het bedrijf doet. Dan kunt u goede vragen stellen.",
-    "- Kom op tijd. Tien minuten te vroeg is goed. Te laat komen is een slecht begin. Weet u de weg niet? Rijd of fiets dan een dag vóór het gesprek al een keer naar het adres.",
-    "- Doe schone kleren aan die bij het werk passen.",
-    "- Zet uw telefoon uit vóór u naar binnen gaat.",
-    "- Vertel wat u goed kunt en geef een voorbeeld. Zeg niet alleen: 'Ik ben snel.' Vertel ook waar u dat geleerd hebt.",
-    "",
-    "Na het gesprek hoort u meestal binnen een week of u de baan krijgt. Hoort u na twee weken nog niets? Dan mag u het bedrijf bellen."
+    "U hebt gesolliciteerd en u mag komen voor een gesprek. Wat nu? Veel mensen vinden een gesprek spannend. Met deze tips gaat het beter.",
+    "- Zoek informatie over het bedrijf. Kijk op de website wat het bedrijf doet. Dan kunt u goede vragen stellen. Schrijf vooraf twee of drie vragen op en neem die mee.",
+    "- Kom op tijd. Tien minuten te vroeg is goed. Te laat komen is een slecht begin. Weet u de weg niet? Rijd of fiets dan een dag vóór het gesprek al een keer naar het adres. Dan kent u de route.",
+    "- Doe schone kleren aan die bij het werk passen. Voor werk op kantoor kunt u andere kleren kiezen dan voor werk in een magazijn.",
+    "- Zet uw telefoon uit voordat u naar binnen gaat.",
+    "- Vertel wat u goed kunt en geef een voorbeeld. Zeg niet alleen: 'Ik kan goed met computers werken.' Vertel ook waar u dat geleerd hebt. U hoeft niet alles al te kunnen. Vraag of u het werk bij het bedrijf kunt leren.",
+    "# Na het gesprek",
+    "Stuur dezelfde dag een korte e-mail. Schrijf dat u het een goed gesprek vond en dat u het werk graag wilt doen.",
+    "Meestal hoort u binnen een week of u de baan krijgt. Hoort u na twee weken nog niets? Dan mag u het bedrijf bellen. Krijgt u de baan niet? Vraag dan waarom. Dat kan u de volgende keer helpen.",
+    "# Oefenen",
+    "Wilt u eerst een gesprek oefenen? Dat kan elke dinsdagmiddag op ons kantoor. U moet daarvoor een afspraak maken, want er zijn elke week maar zes plaatsen beschikbaar."
    ],
    "vragen": [
     {

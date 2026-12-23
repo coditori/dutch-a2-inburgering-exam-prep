@@ -1,6 +1,6 @@
 # WOORDEN - gedeelde lijst voor alle 5 examens (0 -> A2)
 # Formaat:  trede | nederlands | engels | thema | (extra vormen, als de vorm niet volgens de regel gaat)
-# trede 0 = ken je al   1 = bouwstenen   2 = dagelijks leven   3 = examenthema's   4 = examentaal
+# trede 0 = ken je al   1 = bouwstenen   2 = dagelijks leven   3 = examenthema's   4 = examentaal   5 = alleen in de examenteksten (niet op de ladder)
 # Werkwoorden: zie werkwoorden-a2.tsv (466 stuks, trede 1 = 46 eerst leren)
 # Zelfstandige naamwoorden altijd MET de/het leren.
 # Dit is de startlijst (ca. 400). Doel bij A2: ca. 1000-1200 woorden herkennen.
@@ -111,7 +111,7 @@
 1 | groot / klein | big / small | eigenschap
 1 | nieuw / oud | new / old | eigenschap
 1 | jong | young | eigenschap
-1 | duur / goedkoop | expensive / cheap | eigenschap
+1 | duur / goedkoop | expensive / cheap | eigenschap | duurder duurste
 1 | warm / koud | warm / cold | eigenschap
 1 | open / dicht | open / closed | eigenschap
 1 | druk / rustig | busy / quiet | eigenschap
@@ -280,6 +280,7 @@
 3 | de vergadering | meeting | werk
 3 | ruilen | to swap | werk | ruil ruilt ruilde geruild
 3 | vrij nemen / vrij zijn | to take time off / be off | werk
+3 | de verkoper | seller, salesperson | winkelen
 3 | de dokter / de huisarts | doctor / GP | gezondheid
 3 | het ziekenhuis | hospital | gezondheid
 3 | de tandarts | dentist | gezondheid
@@ -446,6 +447,86 @@
 2 | de video | video | vrije tijd | video's
 4 | het dictee | dictation (write what you hear) | schrijven
 3 | kopiëren | to copy | werkwoord (extra) | kopieer kopieert kopieerde kopieerden gekopieerd
+
+# ---------- TREDE 5: woorden die alleen in de examenteksten staan ----------
+# Op het echte examen staan ook woorden die u niet kent. Ze hebben een kaartje (na het examen), maar staan niet op de ladder en niet in een les.
+5 | afwezig | absent | onderwijs
+5 | de allergie / allergisch | allergy / allergic | gezondheid
+5 | de band | tyre | vervoer
+5 | de barbecue | barbecue | eten
+5 | de batterij | battery | algemeen
+5 | de begane grond | ground floor | wonen
+5 | beschikbaar | available | werk
+5 | de bevestiging | confirmation | schrijven
+5 | de bezorging | delivery | winkelen
+5 | de bladzijde | page | onderwijs
+5 | bruin | brown | eigenschap
+5 | de contributie | membership fee | vrije tijd
+5 | de directeur | head teacher / director | onderwijs
+5 | donker | dark | eigenschap
+5 | doordeweeks | on weekdays | tijd
+5 | eerder | earlier, before | tijd
+5 | de foto | photo | algemeen
+5 | de garage | garage / car park | vervoer
+5 | het gereedschap | tools | werk
+5 | het gevaar | danger | gezondheid
+5 | glad | slippery | eigenschap
+5 | het gordijn | curtain | wonen
+5 | de gymzaal | gym hall | onderwijs
+5 | de helm | helmet | werk
+5 | de herkansing | resit | onderwijs
+5 | hieronder | below | lezen
+5 | de kant | side | plaats
+5 | de kantine | canteen | werk
+5 | het kluisje | locker | algemeen
+5 | de klus | job, chore | werk
+5 | de kraam | market stall | winkelen
+5 | het licht | light (of a lamp or the sun) | wonen
+5 | de limonade | squash, lemonade | eten
+5 | de machine | machine | werk
+5 | het magazijn | warehouse, stockroom | werk
+5 | het materiaal | material | werk
+5 | de mediatheek | school library | onderwijs
+5 | de munt | coin | winkelen
+5 | het museum | museum | vrije tijd
+5 | nat | wet | eigenschap
+5 | de noot | nut | eten | noten nootje nootjes
+5 | onder | under, below | voorzetsel
+5 | het ongeluk | accident | gezondheid
+5 | de oplossing | solution | algemeen
+5 | de organisatie | organisation | algemeen
+5 | het overzicht | overview | algemeen
+5 | het pakket | parcel | winkelen
+5 | de pan | pan | eten
+5 | de periode | period | tijd
+5 | de pet | cap | winkelen
+5 | de post | post, mail | algemeen
+5 | de printer | printer | algemeen
+5 | de rem | brake | vervoer
+5 | de rondleiding | guided tour | vrije tijd
+5 | de route | route | vervoer
+5 | het schoolplein | school playground | onderwijs
+5 | de schuur / het schuurtje | shed | wonen
+5 | spannend | exciting, tense | eigenschap
+5 | de spoed | urgency | gezondheid
+5 | het springkussen | bouncy castle | vrije tijd
+5 | de steiger | scaffolding | wonen
+5 | de stoep | pavement | plaats
+5 | het succes | success | algemeen
+5 | het tarief | rate, price | winkelen
+5 | het terras | outdoor seating of a café | vrije tijd
+5 | totaal | total | hoeveel
+5 | de trainer | coach, trainer | vrije tijd
+5 | de training | training, practice | vrije tijd
+5 | de trui | sweater | winkelen
+5 | de verbouwing | renovation | wonen
+5 | de verf | paint | wonen
+5 | de vergoeding | compensation, allowance | werk
+5 | de verhuizing | move (to another home) | wonen
+5 | de verpakking | packaging | winkelen
+5 | vooraf | beforehand | tijd
+5 | de waterleiding | water pipe | wonen
+5 | zwaar | heavy | eigenschap
 
 # ---------- UIT DE LESSEN (automatisch toegevoegd door tools/bouw.py) ----------
 1 | de baby | baby | familie | baby's

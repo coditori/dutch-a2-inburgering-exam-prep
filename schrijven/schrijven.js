@@ -581,6 +581,8 @@ window.Schrijven = (() => {
         if (info.anders.has(n) || (lw === 'het' && info.ww.has(n))) continue; // "Het spijt me", "Ik doe het morgen"
         // het als onderwerp bij een tijd: "Morgen is het vakantie.", "Ik denk dat het avond is." (niet "Het school is groot.")
         if (lw === 'het' && (ZIJN.test(laag[i - 1] || '') || (i > 0 && !/^(?:en|maar|want|dus)$/.test(laag[i - 1]) && ZIJN.test(laag[i + 2] || '')))) continue;
+        // het als onderwerp in een bijzin: "omdat het tijd kost", "Ik denk niet dat het zin heeft."
+        if (lw === 'het' && i > 0 && BIJZIN_WOORD.test(laag[i - 1]) && /^(?:kost|kostte|geeft|gaf|vraagt|vroeg|heeft|had)$/.test(laag[i + 2] || '')) continue;
         if (los(i + 1) && i + 2 < w.length && info.lidwoord.has(laag[i + 2])) continue; // een samengesteld woord in twee delen
         voeg({ soort: 'lidwoord', en: 'This word takes the other article (de or het).', nl: ['Schrijf ', { b: `${goed} ${n}` }, ', niet ', { b: `${lw} ${n}` }, '.'] });
       }

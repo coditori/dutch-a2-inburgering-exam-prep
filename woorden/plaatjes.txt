@@ -22,3 +22,10 @@ de vis | 🐟
 de rijst | 🍚
 het ei | 🥚
 het eiland | 🏝️
+de batterij | 🔋
+het gereedschap | 🧰
+de munt | 🪙
+het museum | 🏛️
+de noot | 🥜
+de pet | 🧢
+de printer | 🖨️

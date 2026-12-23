@@ -1,5 +1,6 @@
 {
  "id": "C",
+ "versie": 2,
  "trede": 4,
  "na": "L38",
  "titel": "Oefenexamen C",
@@ -48,12 +49,14 @@
     "zaterdag, zondag en feestdagen | de hele dag en de hele nacht",
     "",
     "# Bel altijd eerst",
-    "U kunt niet zonder afspraak komen. Bel eerst 030 - 555 30 30. De assistente stelt u een paar vragen. Daarna zegt zij wat u moet doen: thuis blijven met een advies, naar de huisartsenpost komen, of wachten op een huisarts die bij u thuis komt.",
+    "U kunt niet zonder afspraak komen. Bel eerst 030 - 555 30 30. De assistente stelt u een paar vragen. Daarna zegt zij wat u moet doen. Soms kunt u thuisblijven en krijgt u een advies. Soms moet u naar de huisartsenpost komen. Bent u te ziek om te komen? Dan komt er een huisarts bij u thuis.",
     "# Wat neemt u mee?",
-    "Neem uw identiteitsbewijs, uw pasje van de zorgverzekering en uw medicijnen mee.",
+    "Neem uw identiteitsbewijs, uw pasje van de zorgverzekering en uw medicijnen mee. Bent u allergisch voor een medicijn? Vertel dat dan meteen.",
     "# Kosten",
-    "Een bezoek aan de huisartsenpost is gratis. De medicijnen van de apotheek betaalt u soms zelf.",
-    "Is er gevaar voor uw leven? Bel dan niet de huisartsenpost, maar meteen 112."
+    "Uw zorgverzekering betaalt het bezoek aan de huisartsenpost. U betaalt daarvoor zelf niets. De medicijnen van de apotheek moet u soms wel zelf betalen.",
+    "# Waar?",
+    "De huisartsenpost is op de begane grond van het ziekenhuis.",
+    "Is uw leven in gevaar? Bel dan niet de huisartsenpost, maar meteen 112."
    ],
    "vragen": [
     {
@@ -61,9 +64,9 @@
      "v": "Wat moet hij eerst doen?",
      "o": [
       "de huisartsenpost bellen",
-      "meteen naar de huisartsenpost gaan",
+      "er meteen naartoe gaan",
       "112 bellen",
-      "wachten tot woensdag 8.00 uur"
+      "wachten tot morgen"
      ],
      "b": "U kunt niet zonder afspraak komen."
     },
@@ -82,9 +85,9 @@
      "o": [
       "niets",
       "€ 30",
-      "Dat hangt af van uw zorgverzekering."
+      "een deel van de kosten"
      ],
-     "b": "Een bezoek aan de huisartsenpost is gratis."
+     "b": "U betaalt daarvoor zelf niets."
     }
    ]
   },
@@ -95,15 +98,13 @@
    "tekst": [
     "Beste bewoner,",
     "",
-    "Op dinsdag 14 mei werken wij aan de waterleiding in uw straat. Daarom hebt u die dag van 9.00 tot 15.00 uur geen water. Dit is voor alle woningen in de Lindelaan met de nummers 1 tot en met 40.",
-    "# Wat kunt u doen?",
-    "- Doe vóór 9.00 uur water in flessen of in een pan. Dat water kunt u gebruiken om te drinken en te koken.",
-    "- Gebruik de wasmachine niet tussen 9.00 en 15.00 uur.",
+    "Op dinsdag 14 mei werken wij aan de waterleiding in uw straat. Daarom hebt u die dag van 9.00 tot 15.00 uur geen water. Dit geldt voor alle woningen in de Lindelaan met de nummers 1 tot en met 40.",
+    "# Wat moet u doen?",
+    "- Doe vóór 9.00 uur water in flessen of in een pan.",
     "- Houd alle kranen dicht tijdens de werkzaamheden.",
-    "# Na de werkzaamheden",
-    "Het water kan na 15.00 uur een beetje bruin zijn. Dat is niet erg. Zet de kraan in de keuken een paar minuten open. Daarna is het water weer schoon en kunt u het gewoon drinken.",
-    "Zijn de werkzaamheden door slecht weer niet mogelijk? Dan komen wij op donderdag 16 mei. U krijgt dan geen nieuwe brief.",
-    "Hebt u vragen? Bel onze klantenservice: 0800 - 555 14 14 (gratis).",
+    "",
+    "Het water kan daarna een beetje bruin zijn. Zet de kraan dan een paar minuten open.",
+    "Kunnen wij door slecht weer niet werken? Dan komen wij op donderdag 16 mei. U krijgt dan geen nieuwe brief.",
     "",
     "Met vriendelijke groet,",
     "Waterbedrijf Midden"
@@ -116,9 +117,9 @@
       "Ja, want haar woning heeft een ander nummer.",
       "Nee, van 9.00 tot 15.00 uur niet.",
       "Nee, de hele dag niet.",
-      "Alleen in de keuken."
+      "Ja, maar het water is bruin."
      ],
-     "b": "Dit is voor alle woningen in de Lindelaan met de nummers 1 tot en met 40."
+     "b": "Dit geldt voor alle woningen in de Lindelaan met de nummers 1 tot en met 40."
     },
     {
      "v": "Wat gebeurt er als het op 14 mei heel slecht weer is?",
@@ -134,20 +135,21 @@
   },
   {
    "intro": "Clara wil vrijwilliger worden. Zij leest deze vacature van het buurthuis.",
-   "kop": "Vrijwilliger gezocht voor de koffie-ochtend",
+   "kop": "Vrijwilliger gezocht voor de koffieochtend",
    "soort": "tekst",
    "tekst": [
-    "Buurthuis De Brug zoekt een vrijwilliger voor de koffie-ochtend op maandag en donderdag. Op die ochtenden komen ongeveer dertig oudere bewoners uit de wijk koffie drinken en praten.",
+    "Buurthuis De Brug zoekt een vrijwilliger voor de koffieochtend op maandag en donderdag. Op die ochtenden komen ongeveer dertig oudere bewoners uit de wijk. Zij drinken koffie en praten met elkaar.",
     "# Wat doet u?",
-    "U zet koffie en thee, u praat met de bezoekers en u helpt bij het schoonmaken na de koffie-ochtend. U werkt samen met twee andere vrijwilligers.",
+    "U zet koffie en thee en u praat met de bezoekers. Daarna helpt u bij het opruimen en schoonmaken. U werkt samen met twee andere vrijwilligers.",
     "# Wie zoeken wij?",
     "- U vindt het leuk om met mensen te praten.",
     "- U kunt minstens één ochtend per week, van 9.00 tot 12.30 uur.",
-    "- U spreekt een beetje Nederlands. Ervaring is niet nodig.",
+    "- U moet een beetje Nederlands kunnen spreken. Ervaring is niet nodig.",
     "# Wat krijgt u?",
-    "U krijgt geen loon, maar wel € 5 per ochtend voor uw kosten voor de bus of de tram. U kunt gratis meedoen met de cursus Nederlands in het buurthuis. Na een jaar krijgt u een certificaat.",
+    "U krijgt geen loon, maar wel € 5 per ochtend voor uw kosten voor de bus of de tram. Deze vergoeding krijgt u aan het einde van de maand. U mag gratis meedoen met de cursus Nederlands in het buurthuis. Na een jaar krijgt u een certificaat.",
     "# Meedoen?",
-    "Bel Marco de Boer, 030 - 555 48 48, of kom op dinsdag tussen 14.00 en 16.00 uur naar het buurthuis. U kunt eerst één ochtend komen kijken."
+    "Bel Marco de Boer, 030 - 555 48 48. U kunt ook op dinsdag tussen 14.00 en 16.00 uur naar het buurthuis komen. Wilt u eerst een ochtend komen kijken? Dat mag altijd.",
+    "Wilt u liever iets anders doen? Wij hebben ook klussen in de tuin en in de keuken. Gereedschap krijgt u van ons."
    ],
    "vragen": [
     {
@@ -177,17 +179,17 @@
    "kop": "Bus 8: andere tijden en andere haltes vanaf 2 september",
    "soort": "tabel",
    "tekst": [
-    "Van 2 september tot en met 18 oktober wordt er gewerkt aan de Stationsweg. Bus 8 rijdt daarom door andere straten en stopt niet bij alle haltes.",
+    "Van 2 september tot en met 18 oktober wordt er gewerkt aan de Stationsweg. Bus 8 heeft daarom een andere route en stopt niet bij alle haltes. De nieuwe route duurt ongeveer vijf minuten langer.",
     "halte | tot 2 september | vanaf 2 september",
     "Station | elk kwartier | elk half uur",
     "Markt | elk kwartier | elk half uur",
     "Ziekenhuis | elk kwartier | bus stopt hier niet",
     "Zwembad | elk kwartier | elk half uur",
     "",
-    "Moet u naar het ziekenhuis? Stap dan uit bij halte Markt. Daar staat een kleine bus die u gratis naar het ziekenhuis brengt. Deze bus rijdt alleen op werkdagen, van 7.00 tot 19.00 uur.",
+    "Moet u naar het ziekenhuis? Stap dan uit bij halte Markt. Daar kunt u een kleine bus nemen die gratis is. Deze bus rijdt alleen op werkdagen, van 7.00 tot 19.00 uur.",
     "Op zaterdag en zondag is het ongeveer tien minuten lopen van halte Markt naar het ziekenhuis.",
-    "De laatste bus 8 vertrekt vanaf 2 september om 23.00 uur van het station. Dat is een uur vroeger dan nu.",
-    "Meer informatie vindt u op onze website of bij de chauffeur."
+    "De laatste bus 8 vertrekt vanaf 2 september om 23.00 uur van het station. Dat is een uur eerder dan nu.",
+    "U kunt een overzicht van alle nieuwe tijden downloaden op onze website. Hebt u een vraag? Dan mag u die ook aan de chauffeur stellen. Doe dat niet als de bus rijdt."
    ],
    "vragen": [
     {
@@ -197,7 +199,7 @@
       "elk half uur",
       "elk kwartier",
       "elk uur",
-      "De bus stopt daar niet."
+      "helemaal niet"
      ],
      "b": "Zwembad | elk kwartier | elk half uur"
     },
@@ -205,7 +207,7 @@
      "sit": "Nina moet op zondag 15 september naar het ziekenhuis. Zij reist met bus 8.",
      "v": "Hoe komt zij van halte Markt naar het ziekenhuis?",
      "o": [
-      "Zij loopt.",
+      "lopend",
       "met de kleine gratis bus",
       "met bus 8",
       "met een andere bus die zij moet betalen"
@@ -219,7 +221,7 @@
       "om 23.00 uur",
       "om 22.00 uur"
      ],
-     "b": "Dat is een uur vroeger dan nu."
+     "b": "Dat is een uur eerder dan nu."
     }
    ]
   },
@@ -232,10 +234,11 @@
     "",
     "Over vier weken doen jullie het examen lezen. Ik wil jullie graag helpen met oefenen.",
     "Op de website van de school staan vanaf vandaag vier oefenexamens. Maak elke week één oefenexamen. Doe dat thuis, op een rustig moment. Gebruik geen woordenboek, want dat mag bij het examen ook niet.",
-    "Schrijf op hoeveel antwoorden goed zijn en neem dat briefje mee naar de les van donderdag. Wij bespreken dan samen de moeilijke vragen.",
+    "Schrijf op hoeveel antwoorden goed zijn en neem dat briefje mee naar de les van donderdag. Wij kunnen dan samen de moeilijke vragen bespreken.",
     "Hebben jullie minder dan 15 van de 25 antwoorden goed? Kom dan ook op dinsdag van 18.00 tot 19.00 uur naar de extra les in lokaal 3. Aanmelden is niet nodig.",
-    "Thuis geen computer? Elke woensdagmiddag is het computerlokaal van de school open van 13.00 tot 17.00 uur.",
+    "Thuis geen computer? Elke woensdagmiddag is het computerlokaal van de school open van 13.00 tot 17.00 uur. Daar mag je ook iets printen. Dat kost € 0,10 per bladzijde.",
     "Een tip: lees altijd eerst de vraag en daarna de tekst.",
+    "Haal je het examen niet? Dan kun je later een herkansing doen. Je moet dan wel opnieuw betalen.",
     "",
     "Veel succes!",
     "Groetjes,",
@@ -254,13 +257,13 @@
      "b": "Kom dan ook op dinsdag van 18.00 tot 19.00 uur naar de extra les in lokaal 3."
     },
     {
-     "v": "Wat mogen de cursisten niet gebruiken bij het oefenen?",
+     "v": "Hoe vaak moeten de cursisten een oefenexamen maken?",
      "o": [
-      "een woordenboek",
-      "een computer",
-      "de website van de school"
+      "één keer per week",
+      "vier keer per week",
+      "één keer per maand"
      ],
-     "b": "Gebruik geen woordenboek, want dat mag bij het examen ook niet."
+     "b": "Maak elke week één oefenexamen."
     },
     {
      "sit": "Lisa heeft thuis geen computer.",
@@ -268,7 +271,7 @@
      "o": [
       "op woensdagmiddag",
       "op dinsdag van 18.00 tot 19.00 uur",
-      "op donderdag tijdens de les"
+      "donderdag in de les"
      ],
      "b": "Elke woensdagmiddag is het computerlokaal van de school open van 13.00 tot 17.00 uur."
     }
@@ -279,15 +282,15 @@
    "kop": "Taalcafé in de bibliotheek",
    "soort": "tekst",
    "tekst": [
-    "Wilt u Nederlands oefenen? Kom dan naar het Taalcafé! U praat in kleine groepen met vrijwilligers en met andere bezoekers. Het is geen les: er is geen docent en u krijgt geen huiswerk.",
+    "Wilt u Nederlands oefenen? Kom dan naar het Taalcafé! U praat in kleine groepen met vrijwilligers en met andere bezoekers. Het is geen les. Er is geen docent en u krijgt geen huiswerk. Fouten maken mag, want daar kunt u van leren.",
     "# Wanneer en waar?",
-    "Elke dinsdag van 10.00 tot 11.30 uur en elke donderdag van 19.00 tot 20.30 uur, in de bibliotheek aan de Marktstraat 5, op de eerste verdieping.",
-    "In de schoolvakanties is er alleen op dinsdag een Taalcafé.",
+    "U kunt elke dinsdag van 10.00 tot 11.30 uur komen en elke donderdag van 19.00 tot 20.30 uur. In de schoolvakanties is er alleen op dinsdag een Taalcafé.",
+    "Wij zitten in de bibliotheek aan de Marktstraat 5, op de begane grond.",
     "# Voor wie?",
     "Voor iedereen van 18 jaar en ouder die een beetje Nederlands spreekt. U hoeft geen lid van de bibliotheek te zijn.",
     "# Kosten en aanmelden",
-    "Het Taalcafé is gratis. Koffie en thee kosten € 1. Aanmelden is niet nodig, behalve als u met een groep van meer dan vijf personen komt. Stuur dan een e-mail naar de bibliotheek.",
-    "Elke week praten wij over een ander onderwerp, bijvoorbeeld werk, eten of de huisarts. Het onderwerp van de volgende week staat op de website."
+    "Het Taalcafé is gratis. Koffie en thee kosten € 1. Aanmelden is niet nodig, behalve als u met een groep van meer dan vijf personen komt. Dan moet u vooraf een e-mail naar de bibliotheek sturen.",
+    "Elke week praten wij over een ander onderwerp, bijvoorbeeld werk, eten of de huisarts. Op de website kunt u een overzicht van alle onderwerpen downloaden."
    ],
    "vragen": [
     {
@@ -302,12 +305,12 @@
      "b": "elke donderdag van 19.00 tot 20.30 uur"
     },
     {
-     "sit": "Sam wil alleen naar het Taalcafé komen. Hij is geen lid van de bibliotheek.",
+     "sit": "Sam wil zonder groep naar het Taalcafé komen. Hij is geen lid van de bibliotheek.",
      "v": "Wat moet hij doen?",
      "o": [
       "Hij kan gewoon komen.",
-      "Hij moet eerst lid worden.",
-      "Hij moet een e-mail sturen.",
+      "Hij wordt eerst lid.",
+      "Hij stuurt een e-mail.",
       "Hij moet € 1 betalen bij de ingang."
      ],
      "b": "Aanmelden is niet nodig, behalve als u met een groep van meer dan vijf personen komt."
@@ -315,7 +318,7 @@
    ]
   },
   {
-   "intro": "Peter zoekt tweedehands spullen voor zijn nieuwe woning. Hij leest drie advertenties op internet.",
+   "intro": "Peter zoekt tweedehands spullen voor zijn nieuwe woning. Hij leest vier advertenties op internet.",
    "kop": "Te koop",
    "soort": "tekst",
    "tekst": [
@@ -324,7 +327,9 @@
     "# 2. Tafel met vier stoelen",
     "Grote tafel met vier stoelen, bijna nieuw. Prijs: € 120. Alleen de tafel kost € 90. Ik kan de tafel en de stoelen voor € 15 extra bij u thuis bezorgen, maar alleen in Utrecht. Stuur een bericht naar Tom: 06 - 555 34 34.",
     "# 3. Wasmachine",
-    "Wasmachine van vijf jaar oud. De wasmachine werkt goed, maar de deur is een beetje beschadigd. Daarom is de wasmachine goedkoop: € 60. U krijgt geen garantie. Ophalen in Rotterdam, alleen op zaterdag of zondag. Bel Emma: 06 - 555 56 56."
+    "Wasmachine van vijf jaar oud. De wasmachine werkt goed, maar de deur is een beetje beschadigd. Daarom is de wasmachine goedkoop: € 60. U krijgt geen garantie. Ophalen in Rotterdam, alleen op zaterdag of zondag. Bel Emma: 06 - 555 56 56.",
+    "# 4. Gereedschap",
+    "Doos met gereedschap voor kleine klussen in huis. Alles zit nog in de verpakking. Prijs: € 25. U kunt de doos ophalen in Utrecht. Ik kan hem ook met de post sturen. Dan moet u € 7 extra betalen. Stuur een bericht naar Lena: 06 - 555 78 78."
    ],
    "vragen": [
     {
@@ -369,17 +374,17 @@
     "",
     "Leuk dat u lid wilt worden van onze vereniging! In deze brief leest u hoe dat gaat.",
     "# Eerst proberen",
-    "U mag twee keer gratis meedoen met een training. De trainingen voor volwassenen zijn op dinsdag en donderdag van 19.30 tot 21.00 uur.",
+    "U mag twee keer gratis meedoen met een training. De trainingen voor volwassenen zijn op dinsdag en donderdag van 19.30 tot 21.00 uur. U hoeft vooraf niet te bellen. Vraag bij de ingang naar de trainer.",
     "# Lid worden",
     "Wilt u daarna lid worden? Vul dan het formulier bij deze brief in en lever het in bij de balie. Neem ook een kopie van uw identiteitsbewijs mee.",
-    "# Betalen",
+    "# Contributie",
     "wie? | per jaar",
     "kinderen tot 12 jaar | € 110",
     "kinderen van 12 tot 18 jaar | € 150",
     "volwassenen | € 210",
     "",
-    "U kunt het bedrag in één keer betalen of in vier termijnen. Bij betalen in termijnen betaalt u € 10 extra per jaar.",
-    "Wilt u stoppen? Zeg dan vóór 1 juni op. Zegt u later op? Dan betaalt u ook voor het volgende jaar.",
+    "U kunt de contributie in één keer betalen of in vier termijnen. Betaalt u in termijnen? Dan betaalt u € 10 extra per jaar.",
+    "Wilt u stoppen? Dan moet u vóór 1 juni opzeggen. Zegt u later op? Dan betaalt u ook voor het volgende jaar.",
     "",
     "Met vriendelijke groet,",
     "Lena Bakker"
@@ -394,7 +399,7 @@
       "€ 160",
       "€ 150"
      ],
-     "b": "Bij betalen in termijnen betaalt u € 10 extra per jaar."
+     "b": "Dan betaalt u € 10 extra per jaar."
     },
     {
      "sit": "Alex wil eerst weten of hij voetballen leuk vindt.",
@@ -415,14 +420,18 @@
    "tekst": [
     "In onze fabriek werken wij met grote machines. Daarom zijn er regels. Deze regels zijn verplicht voor alle medewerkers en ook voor bezoekers.",
     "# Werkkleding",
-    "- U draagt altijd de jas en de schoenen van het bedrijf. U krijgt ze op uw eerste werkdag van uw leidinggevende.",
+    "- U draagt altijd de helm, de jas en de schoenen van het bedrijf. U krijgt ze op uw eerste werkdag van uw leidinggevende.",
     "- De werkkleding blijft in de fabriek. Wij wassen de jassen elke week. De schoenen maakt u zelf schoon.",
     "# In de fabriek",
-    "- Eten en drinken mag alleen in de keuken van het bedrijf, niet bij de machines.",
-    "- Uw telefoon legt u in de kast in de kleedkamer. Alleen in de pauze mag u bellen.",
+    "- Eten en drinken mag alleen in de kantine, niet bij de machines.",
+    "- Uw telefoon legt u in een kluisje in de kleedkamer. Alleen in de pauze mag u bellen.",
     "- Ziet u iets dat niet veilig is? Of is een machine kapot? Probeer het niet zelf te repareren, maar meld het meteen bij uw leidinggevende.",
     "# Een ongeluk",
-    "Is er een ongeluk? Bel het nummer van de fabriek: 555. Dat nummer staat op elke telefoon in de fabriek. Blijf bij uw collega tot er hulp komt."
+    "Is er een ongeluk gebeurd? Bel het nummer van de fabriek: 555. Dat nummer staat op elke telefoon in de fabriek. Blijf bij uw collega tot er hulp komt.",
+    "# Brand",
+    "Is er brand? Dan moet u meteen stoppen met werken. U mag de lift niet gebruiken. Ga naar buiten en wacht op de parkeerplaats. Uw leidinggevende kijkt daar of iedereen er is. U mag pas weer naar binnen als hij dat zegt.",
+    "# Bezoek",
+    "Krijgt u bezoek? Dan moet u dat eerst bij de receptie melden. Uw bezoeker krijgt daar een pasje en een helm. Hij mag niet alleen door de fabriek lopen."
    ],
    "vragen": [
     {
@@ -452,15 +461,16 @@
    "kop": "Goedkoper boodschappen doen: zes tips",
    "soort": "tekst",
    "tekst": [
-    "Boodschappen worden steeds duurder. Met deze tips betaalt u minder.",
-    "- Schrijf thuis op een briefje wat u nodig hebt en koop alleen dat.",
+    "Boodschappen worden steeds duurder. Met deze tips kunt u minder betalen.",
+    "- Maak thuis een lijstje van wat u nodig hebt en koop alleen dat.",
     "- Ga niet naar de supermarkt als u nog niet gegeten hebt. U koopt dan meer dan u nodig hebt.",
-    "- Kijk naar de prijs per kilo en niet naar de prijs van het pak. Een groot pak is niet altijd goedkoper.",
-    "- Kijk ook beneden in de kast. De dure producten staan vaak boven.",
+    "- Kijk naar de prijs per kilo en niet naar de prijs van het pak. Een grote verpakking is niet altijd goedkoper. Een bekend merk is vaak duurder.",
+    "- Kijk ook op de onderste planken. De dure producten staan vaak hoger.",
     "- Koop groente en fruit op de markt, het liefst laat in de middag. Dan is alles daar goedkoper.",
-    "- Kijk in de folder welke producten in de aanbieding zijn. Maar let op: koop een aanbieding alleen als u het product gaat gebruiken.",
+    "- Kijk vooraf in de folder welke producten in de aanbieding zijn. Maar let op: koop een aanbieding alleen als u het product gaat gebruiken.",
     "",
-    "Veel supermarkten verkopen na 18.00 uur brood en vlees met 35% korting. Die producten moet u wel dezelfde dag of de volgende dag opeten."
+    "Veel supermarkten verkopen na 18.00 uur brood en vlees met 35% korting. Die producten moet u wel dezelfde dag of de volgende dag opeten.",
+    "Schrijf een maand lang op wat u uitgeeft. Dan kunt u zien hoeveel geld u in totaal voor eten nodig hebt. Veel mensen willen dat niet, omdat het tijd kost. Maar het kan u echt geld opleveren."
    ],
    "vragen": [
     {
@@ -469,19 +479,19 @@
      "o": [
       "laat in de middag naar de markt gaan",
       "'s ochtends vroeg naar de supermarkt gaan",
-      "een groot pak appels kopen",
-      "appels kopen met 35% korting"
+      "een groot pak kopen",
+      "na 18.00 uur naar de supermarkt gaan"
      ],
      "b": "- Koop groente en fruit op de markt, het liefst laat in de middag."
     },
     {
-     "v": "Wanneer moet u een aanbieding niet kopen?",
+     "v": "Waar staan de dure producten vaak?",
      "o": [
-      "als u het product niet gaat gebruiken",
-      "als het product niet in de folder staat",
-      "als het product op de markt te koop is"
+      "op de hoge planken",
+      "op de onderste planken",
+      "bij de kassa"
      ],
-     "b": "Maar let op: koop een aanbieding alleen als u het product gaat gebruiken."
+     "b": "De dure producten staan vaak hoger."
     },
     {
      "sit": "Eva koopt om 19.00 uur vlees met 35% korting.",

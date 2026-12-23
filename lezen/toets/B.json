@@ -1,5 +1,6 @@
 {
  "id": "B",
+ "versie": 2,
  "trede": 4,
  "na": "L38",
  "titel": "Oefenexamen B",
@@ -38,24 +39,26 @@
     "Welkom bij onze praktijk. In deze folder leest u hoe wij werken.",
     "# Afspraak maken",
     "U kunt een afspraak maken op onze website of u kunt bellen: 030 - 555 31 31. Bellen kan op werkdagen van 8.00 tot 12.00 uur.",
-    "Kunt u niet komen? Zeg uw afspraak dan minstens één dag vóór de afspraak af. Doet u dat niet? Dan betaalt u € 30.",
+    "Wilt u uw afspraak wijzigen? Dat kan alleen per telefoon. Kunt u niet komen? Zeg uw afspraak dan minstens één dag van tevoren af. Doet u dat niet? Dan betaalt u € 30.",
     "# Controle",
     "Wij willen uw tanden twee keer per jaar controleren. U krijgt van ons een e-mail als het tijd is voor een nieuwe controle. Een controle duurt ongeveer tien minuten.",
     "# Pijn",
-    "Hebt u veel pijn? Bel dan vóór 10.00 uur. U kunt dan dezelfde dag nog komen.",
+    "Hebt u veel pijn? Bel dan vóór 10.00 uur. U kunt dan dezelfde dag nog komen voor een spoedafspraak.",
     "'s Avonds en in het weekend belt u een ander nummer: 030 - 555 99 00.",
     "# Kosten",
-    "Kinderen tot 18 jaar betalen niets. Volwassenen betalen de tandarts zelf, of de zorgverzekering betaalt een deel. Vraag dat aan uw verzekering.",
-    "U krijgt de rekening per e-mail en u betaalt binnen 30 dagen."
+    "Kinderen tot 18 jaar betalen niets. Volwassenen betalen de tandarts zelf, of de zorgverzekering betaalt een deel. Vraag dat aan uw verzekering. Onze tarieven kunt u op de website vinden.",
+    "U krijgt de rekening per e-mail en u betaalt binnen 30 dagen.",
+    "# Waar?",
+    "De praktijk is op de begane grond. U kunt achter het gebouw gratis parkeren."
    ],
    "vragen": [
     {
-     "sit": "Viktor heeft een afspraak op donderdag om 14.00 uur. Hij belt donderdag om 9.00 uur dat hij niet kan komen.",
+     "sit": "Viktor heeft donderdag om 14.00 uur een afspraak. Hij belt donderdag om 9.00 uur dat hij niet komt.",
      "v": "Wat betekent dat?",
      "o": [
       "Hij moet € 30 betalen.",
       "Hij betaalt niets.",
-      "Hij krijgt meteen een nieuwe afspraak.",
+      "Hij krijgt een nieuwe afspraak.",
       "Hij moet een e-mail sturen."
      ],
      "b": "Dan betaalt u € 30."
@@ -65,19 +68,19 @@
      "v": "Wat moet Viktor doen?",
      "o": [
       "030 - 555 99 00 bellen",
-      "maandag vóór 10.00 uur bellen",
-      "een afspraak maken op de website"
+      "maandagochtend bellen",
+      "naar de website gaan"
      ],
      "b": "'s Avonds en in het weekend belt u een ander nummer: 030 - 555 99 00."
     },
     {
-     "v": "Wie betaalt niets bij de tandarts?",
+     "v": "Hoe kan Viktor zijn afspraak wijzigen?",
      "o": [
-      "kinderen tot 18 jaar",
-      "alle volwassenen",
-      "iedereen met een zorgverzekering"
+      "per telefoon",
+      "op de website",
+      "per e-mail"
      ],
-     "b": "Kinderen tot 18 jaar betalen niets."
+     "b": "Dat kan alleen per telefoon."
     }
    ]
   },
@@ -92,11 +95,12 @@
     "De schilders beginnen op maandag 6 mei bij nummer 1. Zij werken van 7.30 tot 16.00 uur. Het werk duurt ongeveer drie weken.",
     "# Wat vragen wij van u?",
     "- Haal vóór 6 mei de planten en andere spullen bij uw ramen en deuren weg.",
-    "- Zet uw fiets tijdelijk in de fietsenkamer.",
+    "- Zet uw fiets tijdelijk in de fietsenstalling.",
     "- Houd uw ramen en deuren dicht op de dag dat de schilders bij u werken. U hoeft niet thuis te zijn.",
+    "- De schilders gebruiken een steiger. Kinderen mogen daar niet op spelen. Ook staat er materiaal op de stoep.",
     "",
-    "Op welke dag de schilders bij u komen, leest u in een tweede brief. Die krijgt u een week vóór het werk begint.",
-    "Bij regen kunnen de schilders niet werken. Het werk duurt dan langer.",
+    "Op welke dag de schilders bij u komen, leest u in een tweede brief. Die krijgt u een week voordat het werk begint.",
+    "Bij regen kunnen de schilders niet werken. Het werk duurt dan langer. Na het schilderen moet de verf een dag drogen.",
     "Hebt u vragen? Bel ons kantoor: 030 - 555 20 20.",
     "",
     "Met vriendelijke groet,",
@@ -107,10 +111,10 @@
      "sit": "Mevrouw Visser wil weten op welke dag de schilders bij haar woning werken.",
      "v": "Hoe krijgt zij die informatie?",
      "o": [
-      "Zij krijgt een tweede brief.",
-      "Zij moet het kantoor bellen.",
-      "Dat staat in deze brief.",
-      "De schilders bellen haar."
+      "in een tweede brief",
+      "op de website",
+      "in deze brief",
+      "van de schilders"
      ],
      "b": "Op welke dag de schilders bij u komen, leest u in een tweede brief."
     },
@@ -118,9 +122,9 @@
      "sit": "Mevrouw Visser moet werken op de dag dat de schilders komen.",
      "v": "Wat moet zij doen?",
      "o": [
-      "haar ramen en deuren dicht houden",
-      "thuis blijven",
-      "een sleutel aan de buren geven"
+      "haar ramen en deuren dichthouden",
+      "thuisblijven",
+      "de buren een sleutel geven"
      ],
      "b": "- Houd uw ramen en deuren dicht op de dag dat de schilders bij u werken. U hoeft niet thuis te zijn."
     }
@@ -136,14 +140,15 @@
     "groep 1 | maandag en woensdag | 9.00 - 11.30 uur | Peter",
     "groep 2 | dinsdag en donderdag | 13.00 - 15.30 uur | Maria",
     "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco",
+    "Alle lessen zijn op de begane grond. Het cursusboek kunt u lenen in de mediatheek.",
     "# Vakanties",
     "herfstvakantie | 21 tot en met 25 oktober",
     "kerstvakantie | 23 december tot en met 3 januari",
     "meivakantie | 28 april tot en met 2 mei",
     "",
-    "In de vakanties zijn er geen lessen. De school is dan wel open: u kunt van 9.00 tot 12.00 uur op de computers oefenen.",
-    "Kunt u een keer niet naar de les komen? Meld dat vóór de les bij uw docent. U mag de les dan in dezelfde week bij een andere groep doen.",
-    "Bent u meer dan drie keer weg zonder dit te melden? Dan krijgt u een gesprek met de docent."
+    "In de vakanties zijn er geen lessen. De school is dan wel open, maar niet op feestdagen. U kunt van 9.00 tot 12.00 uur op de computers oefenen.",
+    "Kunt u een keer niet naar de les komen? Meld dat vóór de les bij uw docent. U mag de les dan in dezelfde week bij een andere groep volgen.",
+    "Bent u meer dan drie keer afwezig zonder dit te melden? Dan krijgt u een gesprek met de docent."
    ],
    "vragen": [
     {
@@ -157,7 +162,7 @@
      "b": "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco"
     },
     {
-     "sit": "Het is 22 oktober, 10.00 uur. Clara gaat naar de school.",
+     "sit": "Clara gaat op 22 oktober om 10.00 uur naar school.",
      "v": "Wat kan zij daar doen?",
      "o": [
       "oefenen op de computer",
@@ -165,16 +170,16 @@
       "naar de les van een andere groep gaan",
       "niets, want de school is dicht"
      ],
-     "b": "In de vakanties zijn er geen lessen. De school is dan wel open: u kunt van 9.00 tot 12.00 uur op de computers oefenen."
+     "b": "U kunt van 9.00 tot 12.00 uur op de computers oefenen."
     },
     {
-     "sit": "Oscar zit in groep 1. Hij kan woensdag niet naar de les komen.",
+     "sit": "Oscar zit in groep 1. Hij kan woensdag niet komen.",
      "v": "Wat moet hij doen?",
      "o": [
       "dit vóór de les aan Peter melden",
       "dit na de les aan Maria melden",
       "een gesprek met de docent vragen",
-      "de les volgende week bij een andere groep doen"
+      "de les volgende week bij een andere groep volgen"
      ],
      "b": "Meld dat vóór de les bij uw docent."
     }
@@ -192,19 +197,20 @@
     "Voor de avonddienst krijgt u na 18.00 uur 25% meer loon.",
     "Niemand hoeft meer uren te werken dan nu. Werkt u op donderdagavond? Dan bent u vrijdagochtend vrij.",
     "Ik wil graag weten wie op donderdagavond kan werken. Stuur mij uiterlijk 15 oktober een e-mail. Kunt u nooit op donderdagavond? Schrijf dan ook waarom.",
-    "Het nieuwe rooster hangt vanaf 22 oktober in de keuken.",
+    "Het nieuwe rooster hangt vanaf 22 oktober in de kantine.",
+    "Dan nog iets anders. Volgende maand komen de nieuwe kleren voor de winter. Daarvoor moeten wij eerst het magazijn opruimen. Dat doen wij op zondag 27 oktober. In het magazijn is het koud, dus neem een trui mee. Wilt u die dag helpen? Zet uw naam dan op de lijst in de kantine. Deze uren betalen wij ook.",
     "",
     "Groeten,",
     "Anna Smit"
    ],
    "vragen": [
     {
-     "sit": "Lena werkt op donderdag van 15.00 tot 21.00 uur.",
+     "sit": "Lena werkt donderdag van 15.00 tot 21.00 uur.",
      "v": "Voor welke uren krijgt zij meer loon?",
      "o": [
       "voor de uren na 18.00 uur",
       "voor alle uren van haar dienst",
-      "voor de uren op vrijdagochtend"
+      "voor de vrijdagochtend"
      ],
      "b": "Voor de avonddienst krijgt u na 18.00 uur 25% meer loon."
     },
@@ -213,9 +219,9 @@
      "v": "Wat moet zij doen?",
      "o": [
       "uiterlijk 15 oktober een e-mail sturen met de reden",
-      "wachten op het nieuwe rooster",
+      "op het rooster wachten",
       "op 22 oktober met Anna praten",
-      "een collega vragen om te ruilen"
+      "met een collega ruilen"
      ],
      "b": "Ik wil graag weten wie op donderdagavond kan werken. Stuur mij uiterlijk 15 oktober een e-mail. Kunt u nooit op donderdagavond? Schrijf dan ook waarom."
     }
@@ -226,18 +232,19 @@
    "kop": "Een paspoort aanvragen",
    "soort": "tekst",
    "tekst": [
-    "U vraagt een paspoort aan bij de gemeente waar u woont. U moet zelf naar het gemeentehuis komen. Dat kan alleen met een afspraak. Een afspraak maakt u online of u belt 14 030.",
+    "U vraagt een paspoort aan bij de gemeente waar u woont. U moet zelf naar het gemeentehuis komen. Dat kan alleen met een afspraak. Een afspraak maakt u online of u belt 14 030. Wijzigen of annuleren kan tot één dag vooraf.",
     "# Wat neemt u mee?",
     "- uw oude paspoort of een ander identiteitsbewijs",
-    "- één nieuwe foto (niet ouder dan zes maanden)",
+    "- één nieuwe foto (niet ouder dan zes maanden). Op de foto mag u geen pet dragen.",
     "- uw pinpas: u betaalt meteen bij de balie",
     "# Kosten",
     "volwassenen (18 jaar en ouder) | € 77,85 | 10 jaar geldig",
     "kinderen (tot 18 jaar) | € 58,85 | 5 jaar geldig",
     "",
-    "Een kind moet zelf meekomen. Is uw kind jonger dan 12 jaar? Dan moet één ouder meekomen. De andere ouder vult thuis een formulier in en zet daar een handtekening op.",
+    "Een kind moet zelf meekomen. Is uw kind jonger dan 18 jaar? Dan moet één ouder meekomen. De andere ouder vult thuis een formulier in en zet daar een handtekening op.",
     "Na zes werkdagen is het paspoort klaar. U haalt het zelf op.",
-    "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra."
+    "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra.",
+    "Bent u uw oude paspoort verloren? Dan moet u dat eerst bij de gemeente melden. U hoeft daarvoor niet naar de politie."
    ],
    "vragen": [
     {
@@ -283,7 +290,7 @@
     "zwemmen voor volwassenen | maandag tot en met vrijdag 7.00 - 9.00 uur en dinsdag 19.00 - 21.00 uur",
     "zwemmen voor ouders met een baby | woensdag 9.30 - 10.30 uur",
     "zwemles voor kinderen | woensdag en zaterdag 9.00 - 10.00 uur",
-    "# Prijzen",
+    "# Tarieven",
     "kinderen tot 4 jaar | gratis",
     "kinderen van 4 tot en met 15 jaar | € 4,00",
     "volwassenen | € 5,50",
@@ -291,7 +298,7 @@
     "",
     "Kinderen tot 8 jaar mogen alleen zwemmen als er een volwassene mee het water in gaat.",
     "Op feestdagen is het zwembad gesloten.",
-    "Een kast voor uw kleren kost € 0,50. Neem dus een beetje geld mee."
+    "Een kluisje voor uw kleren kost € 0,50. Neem dus een munt mee."
    ],
    "vragen": [
     {
@@ -340,9 +347,10 @@
     "10.30 - 11.00 uur | koffie en thee met de juffen en meesters",
     "11.00 - 11.45 uur | de directeur vertelt over de school",
     "",
-    "Uw kind mag natuurlijk meekomen. Tijdens het gesprek met de directeur kunnen de kinderen spelen in het lokaal van groep 1.",
+    "De hele ochtend kunt u ook de gymzaal en het schoolplein bekijken. Op het schoolplein staat iemand die u de weg kan wijzen.",
+    "Uw kind mag natuurlijk meekomen. Als de directeur vertelt, kunnen de kinderen spelen in het lokaal van groep 1.",
     "Aanmelden voor de open dag is niet nodig. Kunt u niet op 13 maart? Bel dan voor een afspraak op een andere dag: 030 - 555 45 45.",
-    "Wilt u uw kind inschrijven op onze school? Dat kan op de open dag, maar ook later. Doe het wel vóór 1 juni.",
+    "Wilt u uw kind inschrijven op onze school? Dat kan op de open dag, maar ook later. U kunt het formulier downloaden op onze website. Doe het wel vóór 1 juni.",
     "Na die datum is er misschien geen plaats meer.",
     "",
     "Met vriendelijke groet,",
@@ -379,13 +387,13 @@
     "Beste bewoners,",
     "",
     "De lift in ons gebouw is kapot. De monteur heeft een nieuw onderdeel nodig. Dat onderdeel komt uit het buitenland en is er pas op donderdag.",
-    "Wij denken dat de lift vrijdag in de middag weer werkt.",
+    "Wij denken dat de lift vrijdagmiddag weer werkt.",
     "Tot die tijd moet u de trap gebruiken. Wij weten dat dit voor veel bewoners moeilijk is.",
     "# Hulp nodig?",
     "- Kunt u de trap niet nemen en moet u toch naar buiten, bijvoorbeeld naar de dokter? Bel dan 06 - 555 30 30. Twee medewerkers helpen u dan naar beneden en naar boven. Dat kan elke dag tussen 8.00 en 20.00 uur.",
-    "- Hebt u zware boodschappen? Zet ze beneden bij de receptie. Een vrijwilliger brengt ze tussen 17.00 en 18.00 uur naar uw woning.",
+    "- Hebt u zware boodschappen of een zwaar pakket? Zet ze beneden bij de receptie. Een vrijwilliger brengt ze tussen 17.00 en 18.00 uur naar uw woning.",
     "",
-    "Let op: de trap wordt elke ochtend van 7.00 tot 7.30 uur schoongemaakt. De trap is dan nat. Loop dan langzaam!",
+    "Let op: de trap wordt elke ochtend van 7.00 tot 7.30 uur schoongemaakt. De trap is dan nat en glad. Loop dan langzaam! Zet geen fietsen of andere spullen op de trap. Zo kan iedereen er goed langs.",
     "",
     "Met vriendelijke groet,",
     "Woningcorporatie Thuis"
@@ -397,7 +405,7 @@
      "o": [
       "06 - 555 30 30 bellen voor hulp op de trap",
       "wachten tot de lift weer werkt",
-      "de receptie vragen om een vrijwilliger",
+      "een vrijwilliger vragen",
       "de dokter vragen om naar het gebouw te komen"
      ],
      "b": "Bel dan 06 - 555 30 30."
@@ -409,7 +417,7 @@
       "op donderdag",
       "op woensdag"
      ],
-     "b": "Wij denken dat de lift vrijdag in de middag weer werkt."
+     "b": "Wij denken dat de lift vrijdagmiddag weer werkt."
     }
    ]
   },
@@ -418,12 +426,13 @@
    "kop": "Nieuwe markt op het Stationsplein",
    "soort": "tekst",
    "tekst": [
-    "Vanaf zaterdag 4 mei is er elke week een markt op het Stationsplein. De markt is er op zaterdag van 9.00 tot 16.00 uur.",
-    "Op de markt staan ongeveer dertig verkopers. U kunt er groente, fruit, vis, kaas en brood kopen. Er zijn ook verkopers met kleding en met tweedehands boeken. De gemeente wil dat minstens tien verkopers uit de eigen wijk komen.",
+    "Vanaf zaterdag 11 mei is er elke week een markt op het Stationsplein. De markt is er op zaterdag van 9.00 tot 16.00 uur.",
+    "Op de markt staan ongeveer dertig kramen. U kunt er groente, fruit, vis, kaas en brood kopen. Er zijn ook verkopers met kleding en met tweedehands boeken. De gemeente wil dat minstens tien verkopers uit de eigen wijk komen.",
+    "Vorig jaar vroeg de gemeente aan de bewoners wat zij in hun wijk nodig hebben. Een markt stond toen op nummer één. Op nummer twee stond een zwembad, maar dat is te duur.",
     "'Veel mensen in de wijk hebben geen auto,' zegt Nina Silva van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'",
-    "Op zaterdag kunt u niet parkeren op het Stationsplein. Staat uw auto er vrijdagavond na 22.00 uur nog? Dan neemt de gemeente de auto mee en betaalt u een boete. Parkeren kan wel gratis bij het sportcentrum.",
+    "Op zaterdag kunt u niet parkeren op het Stationsplein. Staat uw auto er vrijdagavond na 22.00 uur nog? Dan laat de gemeente de auto wegslepen en betaalt u een boete. Parkeren kan wel gratis bij het sportcentrum. U moet dan vijf minuten lopen.",
     "De eerste zaterdag is er een feest met muziek. Kinderen krijgen dan een gratis appel.",
-    "Wilt u zelf iets verkopen op de markt? Dat kan. Een plaats kost € 15 per dag.",
+    "Wilt u zelf iets verkopen op de markt? Dat kan. Een plaats kost € 15 per dag. U hoeft geen eigen kraam mee te nemen. Die krijgt u van de gemeente. Aan het einde van de dag moet u de kraam schoonmaken.",
     "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt."
    ],
    "vragen": [
@@ -441,19 +450,19 @@
      "sit": "Tom parkeert zijn auto altijd op het Stationsplein.",
      "v": "Wanneer moet zijn auto daar weg zijn?",
      "o": [
-      "op vrijdag vóór 22.00 uur",
-      "op zaterdag vóór 9.00 uur",
-      "op zaterdag na 16.00 uur"
+      "vrijdag vóór 22.00 uur",
+      "zaterdag vóór 9.00 uur",
+      "zaterdag na 16.00 uur"
      ],
      "b": "Staat uw auto er vrijdagavond na 22.00 uur nog?"
     },
     {
-     "sit": "Sara wil op zaterdag 11 mei kleren verkopen op de markt.",
+     "sit": "Sara wil op zaterdag 18 mei kleren verkopen op de markt.",
      "v": "Wat moet zij doen?",
      "o": [
-      "zich uiterlijk woensdag 8 mei aanmelden bij de gemeente",
+      "zich uiterlijk woensdag 15 mei aanmelden bij de gemeente",
       "op zaterdag om 9.00 uur € 15 betalen op de markt",
-      "zich aanmelden bij Nina Silva op het feest",
+      "zich vrijdag 17 mei aanmelden bij de gemeente",
       "vrijdag vóór 22.00 uur een plaats kiezen"
      ],
      "b": "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt."
@@ -465,35 +474,35 @@
    "kop": "Veilig kopen op internet: vijf tips",
    "soort": "tekst",
    "tekst": [
-    "Kopen op internet is makkelijk, maar het gaat soms fout. Met deze tips koopt u veilig.",
+    "Kopen op internet is makkelijk, maar het gaat soms fout. Met deze tips koopt u veilig. Lees ze vooraf.",
     "- Koop bij een winkel die u kent. Kent u de winkel niet? Zoek dan eerst op internet wat andere klanten over de winkel schrijven.",
     "- Kijk of het adres en het telefoonnummer van de winkel op de website staan. Staat er geen adres en geen telefoonnummer? Koop dan niet.",
-    "- Is het product veel goedkoper dan in andere winkels? Let dan goed op.",
+    "- Is het product veel goedkoper dan in andere winkels? Let dan goed op. Kijk ook wat u in totaal moet betalen, ook voor de bezorging.",
     "- Betaal het liefst pas als u het product hebt gekregen. Moet u toch eerst betalen? Maak dan nooit geld over naar een persoon, maar alleen naar de rekening van de winkel.",
-    "- Bewaar alle e-mails van de winkel en de bon. Die hebt u nodig als u het product wilt terugsturen of als het kapot is.",
+    "- Bewaar alle e-mails, de bon en de verpakking. Die hebt u nodig als u het product wilt terugsturen of als het kapot is.",
     "",
     "Is er toch iets fout gegaan? Bel of mail dan eerst de klantenservice van de winkel.",
     "Krijgt u binnen twee weken geen antwoord? Meld het dan bij de politie. Dat kan online."
    ],
    "vragen": [
     {
-     "sit": "Daan ziet een nieuwe telefoon op een website. De telefoon is veel goedkoper dan in andere winkels. Daan kent de winkel niet.",
+     "sit": "Daan ziet op een website een telefoon die heel goedkoop is. Hij kent de winkel niet.",
      "v": "Wat moet hij volgens de tips eerst doen?",
      "o": [
       "lezen wat andere klanten over de winkel schrijven",
-      "de telefoon snel kopen",
-      "de politie bellen",
-      "geld overmaken naar de eigenaar"
+      "de klantenservice mailen",
+      "het melden bij de politie",
+      "het geld overmaken"
      ],
      "b": "Zoek dan eerst op internet wat andere klanten over de winkel schrijven."
     },
     {
-     "sit": "Daan heeft betaald, maar hij krijgt de telefoon niet. Hij heeft drie weken geleden een e-mail gestuurd naar de klantenservice. Hij krijgt geen antwoord.",
+     "sit": "Daan heeft betaald, maar hij krijgt de telefoon niet. Drie weken geleden heeft hij de klantenservice gemaild. Hij heeft nog geen antwoord gekregen.",
      "v": "Wat moet hij nu doen?",
      "o": [
       "het melden bij de politie",
       "nog twee weken wachten",
-      "de klantenservice opnieuw een e-mail sturen"
+      "opnieuw een e-mail sturen"
      ],
      "b": "Krijgt u binnen twee weken geen antwoord? Meld het dan bij de politie."
     }
