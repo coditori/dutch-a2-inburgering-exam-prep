@@ -455,144 +455,9 @@ window.Schrijven = (() => {
     return { keuze: beste.keuze, tip };
   }
 
-  // ---------- tips: fouten die veel leerlingen op A2 maken (geel) ----------
-  // Een tip maakt niets rood en verandert de uitslag niet. Weinig regels, en alleen als de fout zeker is: liever een fout
-  // missen dan een goede zin een tip geven. De woorden komen uit de woordenlijst (window.WOORDEN): de of het bij een
-  // zelfstandig naamwoord, en welke vormen een werkwoord zijn. Test: node tools/test_schrijven_controle.js (geen tip bij de
-  // voorbeelden, de goede zinnen van de test en alle Nederlandse zinnen van de site).
-  // een tijd of plaats vooraan, in één woord ("Morgen ik kom")
-  const VOOR1 = /^(?:morgen|vandaag|gisteren|eergisteren|overmorgen|straks|daarna|dan|nu|later|eerst|vroeger|soms|vaak|meestal|altijd|nooit|daarom|misschien|helaas|toch|hier|daar|thuis|van(?:avond|middag|ochtend|morgen|nacht)|morgen(?:ochtend|middag|avond)|(?:maan|dins|woens|donder|vrij|zater|zon)dag(?:ochtend|middag|avond)?)$/;
-  // nu en daar zijn ook een voegwoord ("Nu ik hier woon, werk ik veel."): alleen in een zin zonder komma
-  const OOK_VOEGWOORD = /^(?:nu|daar)$/;
-  // of een groep woorden die zo begint ("Op maandag ik werk", "In het weekend wij gaan"): het woord en 1 tot 4 woorden erna
-  const VOOR_GROEP = /^(?:op|om|in|na|vanaf|rond|tijdens|bij|elke|elk|iedere|ieder|volgende|vorige|deze|dit|afgelopen|komende)$/;
-  // in die groep geen bijzin of vraagwoord ("In de stad waar ik woon is het druk.")
-  const BIJZIN_WOORD = /^(?:waar|die|dat|wat|wie|welke|welk|hoe|wanneer|als|omdat|want|toen|of|en|maar|dus|nadat|voordat|terwijl|zodat|hoeveel|ook)$/;
-  const PERSOON = /^(?:ik|je|jij|u|hij|zij|ze|wij|we|jullie)$/;
-  const MEERVOUD = /^(?:wij|we|jullie|zij|ze)$/;
-  const ZIJN = /^(?:is|was|wordt|werd|blijft|bleef|zijn|waren|worden|werden)$/;
-  const MODAAL = /^(?:kan|wil|mag|moet|zal|kon|wou|wilde|mocht|moest|zou)$/;
-  // woorden met de én het (het soort, de soort), of die met dit lidwoord ook iets anders zijn ("in de weer")
-  const TWEE_LIDWOORDEN = new Set(['idee', 'soort', 'punt', 'voetbal', 'cv', 'mobiel', 'rooster', 'kilo', 'cao', 'gym', 'set', 'weer', 'liefst', 'pak', 'lid']);
-  // mensen: "Ik collega kan werken." (bij kan, wil, moet ... alleen een mens: "Ik auto kan rijden" is een andere fout)
-  const MENS = new Set(['man', 'vrouw', 'kind', 'kinderen', 'vader', 'moeder', 'ouders', 'zoon', 'dochter', 'broer', 'zus', 'opa', 'oma', 'vriend', 'vriendin', 'buurman', 'buurvrouw', 'buren', 'familie', 'baby', 'collega', 'baas', 'chef', 'docent', 'juf', 'meester', 'dokter', 'huisarts', 'tandarts', 'leidinggevende', 'hond', 'kat']);
-  let lijstInfo = null;
-  function woordInfo() {
-    if (lijstInfo) return lijstInfo;
-    const W = window.WOORDEN;
-    lijstInfo = { lidwoord: new Map(), ww: new Set(), anders: new Set(), vd: new Set() };
-    if (!W || !W.lijst || !W.vormen) return lijstInfo;
-    const isWw = (r) => /^werkwoord/.test(r[3]);
-    const delen = (r) => r[1].split(/\s*[/,]\s*/).map((d) => d.trim());
-    W.lijst.forEach((r) => {
-      if (isWw(r)) return;
-      for (const d of delen(r)) {
-        const m = d.match(/^(de|het) ([a-zà-ÿ'-]+)$/);
-        if (m) lijstInfo.lidwoord.set(m[2], m[1]);
-      }
-    });
-    // ww: een vorm van een werkwoord. anders: de vorm is in een regel van de lijst geen zelfstandig naamwoord en geen werkwoord
-    // ("dag / doei", "weer", "pas"), of het losse deel van een werkwoord ("Ik gooi het weg.")
-    for (const [vorm, rijen] of Object.entries(W.vormen)) {
-      for (const x of rijen) {
-        const [nr, soort] = Array.isArray(x) ? x : [x, ''];
-        if (soort === 'd') continue; // een deel van een samengesteld woord
-        const r = W.lijst[nr];
-        if (soort === 'q') lijstInfo.anders.add(vorm);
-        else if (isWw(r)) lijstInfo.ww.add(vorm);
-        else if (!delen(r).some((d) => /^(?:de|het) /.test(d) && d.split(' ').pop() === vorm)) lijstInfo.anders.add(vorm);
-      }
-    }
-    for (const [vorm, v] of Object.entries(W.vorm || {})) if (v.some((x) => x[1] === 'vd')) lijstInfo.vd.add(vorm);
-    return lijstInfo;
-  }
-  const meervoudVorm = (w) => (/en$/.test(w) && w !== 'ben') || /^(?:zijn|gaan|staan|slaan)$/.test(w);
-  // een werkwoord na het onderwerp: een persoonsvorm die bij het onderwerp past
-  function persoonsvorm(w, onderwerp, info) {
-    if (!w || !info.ww.has(w) || info.vd.has(w)) return false;
-    if (meervoudVorm(w) && !MEERVOUD.test(onderwerp)) return false; // "Morgen ik werken": een andere fout
-    if (/^(?:je|jullie)$/.test(onderwerp) && info.lidwoord.has(w)) return false; // "Op je werk kun je ...": je is hier jouw
-    return true;
-  }
-  // de persoonsvorm vóór je / jij: zonder t ("Morgen kom jij")
-  function voorJij(w, info) {
-    if (!/t$/.test(w)) return w;
-    if (info.ww.has(w.slice(0, -1))) return w.slice(0, -1);
-    const kort = w.replace(/([aeou])\1t$/, '$1');
-    return kort !== w && info.ww.has(kort) ? kort : w;
-  }
-  // duidelijk hij of zij (geen ik-vorm): "is", "heeft", "komt" (kom is ook een vorm), "gaat"
-  const derdeVorm = (w, info) => /^(?:is|heeft|gaat|staat|slaat)$/.test(w) || (/t$/.test(w) && info.ww.has(w) && info.ww.has(w.slice(0, -1)));
-
-  // de tips bij de zinnen van de leerling: [{ soort, nl: [tekst of { b: tekst }], en, tekst }], hoogstens 3, in de volgorde van de tekst
-  function tipsVan(zinnen) {
-    const info = woordInfo();
-    if (!info.ww.size) return [];
-    const tips = [], gezien = new Set();
-    const voeg = (tip) => {
-      tip.tekst = tip.nl.map((x) => (typeof x === 'string' ? x : x.b)).join('');
-      if (gezien.has(tip.tekst) || tips.length >= 3) return;
-      gezien.add(tip.tekst);
-      tips.push(tip);
-    };
-    for (const z of zinnen) {
-      const ruw = z.split(/\s+/).filter(Boolean);
-      const w = ruw.map((x) => x.replace(/^["'‘“(]+|[.,!?;:"'’”)]+$/g, ''));
-      const laag = w.map((x) => x.toLowerCase());
-      const los = (i) => i < ruw.length && ruw[i] === w[i]; // geen leesteken eraan vast
-      // 1. de persoonsvorm na een tijd of plaats vooraan
-      const begin = [];
-      if (/^['’]s$/i.test(ruw[0]) && /^(?:morgens|ochtends|middags|avonds|nachts)$/.test(laag[1])) begin.push(2);
-      else if (!los(0)) { /* "Morgen, ik ...": een komma, dan niet */ }
-      else if (VOOR1.test(laag[0]) && !(OOK_VOEGWOORD.test(laag[0]) && z.includes(','))) begin.push(1);
-      else if (VOOR_GROEP.test(laag[0])) {
-        for (let g = 1; g <= 4 && g < w.length; g++) {
-          const x = laag[g];
-          const aanwijzend = g === 1 && /^(?:die|dat)$/.test(x) && info.lidwoord.has(laag[2]); // "Op die dag", "Op dat moment"
-          if (!los(g) || (BIJZIN_WOORD.test(x) && !aanwijzend) || (info.ww.has(x) && !info.lidwoord.has(x))) break;
-          if (!info.ww.has(x)) begin.push(g + 1); // "In het weekend fiets ik ...": fiets is hier het werkwoord
-        }
-      }
-      for (const b of begin) {
-        if (!los(b - 1) || !los(b) || b + 1 >= w.length) continue;
-        const ond = laag[b], ww = laag[b + 1];
-        if (!PERSOON.test(ond) || !persoonsvorm(ww, ond, info) || /,$/.test(ruw[b + 1])) continue;
-        const voor = ruw.slice(0, b).join(' ');
-        voeg({ soort: 'v2', en: 'If a sentence does not start with the subject, the verb comes first, then the subject.',
-          nl: ['Na ', { b: voor }, ' komt eerst het werkwoord: ', { b: `${voor} ${/^(?:je|jij)$/.test(ond) ? voorJij(ww, info) : ww} ${ond}` }, '.'] });
-        break;
-      }
-      // 2. "Ik collega kan werken.", "Ik collega Stephen kan ...": mijn
-      if (laag[0] === 'ik' && los(0) && los(1) && w.length > 2) {
-        const n = w[1];
-        const naam = MENS.has(n) && /^[A-ZÀ-Ý][a-zà-ÿ]+$/.test(w[2]) && !info.ww.has(laag[2]) && los(2) ? 1 : 0;
-        const ww = laag[2 + naam];
-        const ok = n === n.toLowerCase() && info.lidwoord.has(n) && !info.ww.has(n) && !info.anders.has(n) && info.ww.has(ww) && (
-          derdeVorm(ww, info) || (MENS.has(n) && (MODAAL.test(ww) || (meervoudVorm(ww) && /^(?:kinderen|ouders|buren)$/.test(n)))));
-        if (ok) voeg({ soort: 'mijn', en: 'my = mijn, I = ik.', nl: ['Schrijf ', { b: `mijn ${n}` }, ', niet ', { b: `ik ${n}` }, '.'] });
-      }
-      // 3. de of het
-      for (let i = 0; i + 1 < w.length; i++) {
-        const lw = laag[i];
-        if ((lw !== 'de' && lw !== 'het') || !los(i)) continue;
-        const n = w[i + 1];
-        const goed = info.lidwoord.get(n);
-        if (!goed || goed === lw || TWEE_LIDWOORDEN.has(n)) continue;
-        if (info.anders.has(n) || (lw === 'het' && info.ww.has(n))) continue; // "Het spijt me", "Ik doe het morgen"
-        // het als onderwerp bij een tijd: "Morgen is het vakantie.", "Ik denk dat het avond is." (niet "Het school is groot.")
-        if (lw === 'het' && (ZIJN.test(laag[i - 1] || '') || (i > 0 && !/^(?:en|maar|want|dus)$/.test(laag[i - 1]) && ZIJN.test(laag[i + 2] || '')))) continue;
-        // het als onderwerp in een bijzin: "omdat het tijd kost", "Ik denk niet dat het zin heeft."
-        if (lw === 'het' && i > 0 && BIJZIN_WOORD.test(laag[i - 1]) && /^(?:kost|kostte|geeft|gaf|vraagt|vroeg|heeft|had)$/.test(laag[i + 2] || '')) continue;
-        if (los(i + 1) && i + 2 < w.length && info.lidwoord.has(laag[i + 2])) continue; // een samengesteld woord in twee delen
-        voeg({ soort: 'lidwoord', en: 'This word takes the other article (de or het).', nl: ['Schrijf ', { b: `${goed} ${n}` }, ', niet ', { b: `${lw} ${n}` }, '.'] });
-      }
-    }
-    return tips;
-  }
-
   // tekst: wat de leerling schreef. opties.voorgedrukt: de aanhef en de afsluiting staan al op het papier (de oefenexamens):
   // de controle noemt ze niet, maar typt de leerling ze toch over, dan tellen ze niet als zin.
-  // Geeft de lijst van de controle [{ naam, ok, punt?, tip? }]; uit.tips zijn de gele tips (tipsVan), los van de lijst.
+  // Geeft de lijst van de controle [{ naam, ok, punt?, tip? }]; uit.tips zijn de gele tips over veelgemaakte fouten (schrijven/tips.js), los van de lijst.
   function controleer(tekst, t, opties) {
     const o = opties || {};
     const uit = [];
@@ -633,7 +498,7 @@ window.Schrijven = (() => {
     uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: telt >= (t.min || t.punten.length) });
     uit.push({ naam: 'elke zin begint met een hoofdletter', ok: echte.length > 0 && echte.every((z) => HOOFDLETTER.test(z)) });
     uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', ok: echte.length > 0 && echte.every((z) => /[.!?]["'’”)]*$/.test(z)) });
-    uit.tips = tipsVan(zinnen);
+    uit.tips = window.SchrijfTips ? window.SchrijfTips.van(zinnen) : [];
     return uit;
   }
 
@@ -681,6 +546,7 @@ window.Schrijven = (() => {
       r.forEach((x) => lijst.append(el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
       // de gele tips na de groene en rode regels: ze tellen niet mee voor goed
       r.tips.forEach((x) => lijst.append(el('li', { class: 'let', en: x.en }, '💡 ', x.nl.map((s) => (typeof s === 'string' ? s : el('b', {}, s.b))))));
+      if (r.tips.meer) lijst.append(el('li', { class: 'zacht klein', en: 'There are more tips. First correct these, then check again.' }, 'Er zijn nog meer tips. Verbeter eerst deze en controleer opnieuw.'));
       na.textContent = '';
       na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'All points are there.' : 'Look at the red lines, change your text and check again.' }, goed ? '✔ Alle punten staan erin.' : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
         el('p', { class: 'zacht klein', en: 'The computer does not check all grammar.' }, 'De computer controleert niet alle grammatica.'));
@@ -701,7 +567,10 @@ window.Schrijven = (() => {
     vak.addEventListener('input', () => { knop.disabled = !eigen(); zetKopie(); if (o.opInvoer) o.opInvoer(vak.value); });
     doel.append(vak, el('div', { class: 'knoppen' }, knop, kopie), lijst, na);
     groei();
-    if (o.nagekeken && eigen()) toon();
+    if (o.nagekeken && eigen()) {
+      toon();
+      if (!window.SchrijfTips) addEventListener('load', toon, { once: true }); // tips.js laadt op de achtergrond (defer)
+    } else setTimeout(() => window.SchrijfTips && window.SchrijfTips.warm(), 1500);
     return vak;
   }
 

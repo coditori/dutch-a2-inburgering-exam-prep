@@ -29,7 +29,7 @@ input.regel.goed { border-color: var(--goed); box-shadow: inset 0 0 0 1px var(--
 .taak .vertaal-rij .rond::after { content: "vertaal"; position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: calc(var(--t-12) / var(--schaal, 1)); font-weight: var(--w-600); line-height: 1.3; color: var(--zacht); }
 .taak.smal { padding-block: var(--s-4); }
 .deelkop { margin: var(--s-16) 0 0; }
-.taak ul { margin: .4em 0; padding-left: 1.2em; }
+.taak ul:not(.controle) { margin: .4em 0; padding-left: 1.2em; }
 .plaatjes { font-size: var(--t-45); display: flex; flex-wrap: wrap; gap: var(--s-16); margin: var(--s-8) 0; }
 .k1 { background: #ffe9a8; } .k2 { background: #c9ecd3; } .k3 { background: #cfe0fb; } .k4 { background: #f6d2e6; }
 .k1, .k2, .k3, .k4 { color: #1d2330; border-radius: var(--r-4); padding: 1px var(--s-4); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
