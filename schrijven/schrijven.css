@@ -65,6 +65,7 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
 .controle .tip { display: block; padding-left: 1.4em; font-size: var(--t-14); color: var(--tekst); }
 /* een gele tip over de grammatica (Schrijven.controleer, uit.tips): na de groene en rode regels, telt niet mee */
 .controle li.let { background: var(--geel); color: var(--tekst); border-radius: var(--r-8); padding: var(--s-8) var(--s-12); margin-top: var(--s-8); }
+body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-fa]::after { display: block; margin-left: 0; } /* Perzisch altijd rechts, ook als het kort is */
 .veld { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-8) var(--s-12); align-items: center; margin: var(--s-8) 0; }
 .veld .hint { grid-column: 2; font-size: var(--t-14); color: var(--fout); }
 .vinklijst label { display: block; padding: var(--s-4) 0; }
