@@ -49,7 +49,7 @@ window.SchrijfTips = (() => {
   // het lidwoord van woorden die niet in de woordenlijst staan
   const EXTRA_DE = set('sportschool bioscoop kapper bakker kok metro taxi laptop broek jurk oom tante bloem boom plant vogel sporthal buurt wedstrijd slaapkamer brievenbus week lamp stad straat zomer winter lente herfst flat fiets sofa jongen');
   // nog meer gewone woorden met hun lidwoord, die niet in de woordenlijst van de site staan
-  const NOG_DE = set(`rekening aarde stress methode planeet omzet toespraak manier wereld maatschappij liefde natuur vrijheid gezondheid mogelijkheid tand neus arm voet mond vinger knie lepel vork pan bril paraplu sjaal boter suiker koek saus peer sinaasappel tomaat ui wortel koe muis rivier brug kerk hoek vloer muur gang trap zolder lucht wolk maan
+  const NOG_DE = set(`kindertijd jeugd hoofdstad buurjongen buurtwinkel voetballer actrice acteur piloot loterij villa zee kust bewoner natuur vakantieganger rekening aarde stress methode planeet omzet toespraak manier wereld maatschappij liefde natuur vrijheid gezondheid mogelijkheid tand neus arm voet mond vinger knie lepel vork pan bril paraplu sjaal boter suiker koek saus peer sinaasappel tomaat ui wortel koe muis rivier brug kerk hoek vloer muur gang trap zolder lucht wolk maan
     wereld taal cultuur muziek gitaar piano bal envelop postzegel agenda ziekte hoest operatie pil ambulance uitgang ingang lift kraan verwarming klas les wijk buurt school huur post pauze fout oven ladder tegel boon
     presentatie stage begeleider bezorger postbode loodgieter elektricien timmerman agent paprika komkommer sla courgette aubergine knoflook peper citroen aardbei druif meloen pasta pizza worst ham chocola cola limonade wijn melk kaas
     waterkoker magnetron vaatwasser stofzuiger radio afstandsbediening oplader printer tablet app link deken handdoek spiegel klok wekker bel schuur oprit stoep heg schutting sok handschoen muts laars ketting ring armband portemonnee rugzak koffer
@@ -60,7 +60,7 @@ window.SchrijfTips = (() => {
     schaar naald draad verf kwast hamer spijker schroef boor zaag schop hark boomgaard moestuin plantenbak bank sofa stoelleuning kachel gordijnrail lade plank la kapstok mand doos krat zak verpakking bestelling levering bezorging folder reclame
     korting aanbieding uitverkoop kassabon pinpas bankpas rekening spaarrekening lening uitkering toeslag belasting boete verzekering vergunning inschrijving aanmelding toestemming handtekening kopie uitleg oplossing beslissing mening indruk ervaring
     sollicitatie vacature functie ploeg afdeling organisatie vereniging club bijeenkomst voorstelling tentoonstelling wandeling fietstocht zwemles taalles rijles proefles gymles muziekles bruiloft trouwerij begrafenis verhuizing verbouwing`);
-  const NOG_HET = set(`apparaat verslag doel verdrag artikel onderhoud resultaat gevolg verhaal balkon bos cafe dak dekbed ei fornuis gas geluid gevoel gezicht gras hek hotel ijs journaal konijn kussen laken lichaam lied mes ministerie oog oor plein plezier potlood schilderij schrift snoep speelgoed spel stuur tapijt theater
+  const NOG_HET = set(`voedsel dialect landschap uitzicht platteland karakter talent deel centrum apparaat verslag doel verdrag artikel onderhoud resultaat gevolg verhaal balkon bos cafe dak dekbed ei fornuis gas geluid gevoel gezicht gras hek hotel ijs journaal konijn kussen laken lichaam lied mes ministerie oog oor plein plezier potlood schilderij schrift snoep speelgoed spel stuur tapijt theater
     toilet touw uniform varken verhaal verlof vuur vliegtuig vliegveld voorjaar najaar zand zout been hart dorp meisje jongetje huisje boekje briefje broodje koekje biertje kopje appartement bad begin bezoek gebied land leven licht slot vak geld
     toetsenbord stoplicht zebrapad onweer eiland kleinkind gewicht moment seizoen rooster bureau concert festival toernooi spelletje liedje filmpje berichtje stukje gerecht recept hoofdgerecht nagerecht toetje drankje flesje pakje doosje zakje
     fietspad voetpad wandelpad schoolplein lokaal klaslokaal instituut buurthuis stadhuis gemeentehuis postkantoor politiebureau winkelcentrum pretpark dierenpark museum monument gebouw kasteel strandhuis vakantiehuis huisje terrein veld bos
@@ -74,7 +74,9 @@ window.SchrijfTips = (() => {
     druk/drukke rustig/rustige lang/lange kort/korte jong/jonge gezellig/gezellige lief/lieve aardig/aardige vriendelijk/vriendelijke moeilijk/moeilijke makkelijk/makkelijke
     belangrijk/belangrijke slecht/slechte schoon/schone vies/vieze snel/snelle zwaar/zware licht/lichte rood/rode wit/witte zwart/zwarte blauw/blauwe groen/groene geel/gele
     bruin/bruine zoet/zoete vers/verse gezond/gezonde ziek/zieke kapot/kapotte interessant/interessante hoog/hoge laag/lage breed/brede fijn/fijne vrij/vrije volgend/volgende
-    vorig/vorige ander/andere klassiek/klassieke modern/moderne favoriet/favoriete bijzonder/bijzondere donker/donkere grijs/grijze simpel/simpele streng/strenge eerlijk/eerlijke raar/rare`);
+    vorig/vorige ander/andere klassiek/klassieke modern/moderne favoriet/favoriete bijzonder/bijzondere donker/donkere grijs/grijze simpel/simpele exotisch/exotische fantastisch/fantastische traditioneel/traditionele prachtig/prachtige speciaal/speciale normaal/normale bekend/bekende beroemd/beroemde rijk/rijke arm/arme sterk/sterke heerlijk/heerlijke spannend/spannende
+    historisch/historische internationaal/internationale elektronisch/elektronische sociaal/sociale verschillend/verschillende leeg/lege vol/volle nat/natte droog/droge dik/dikke dun/dunne diep/diepe zacht/zachte hard/harde slim/slimme lelijk/lelijke populair/populaire perfect/perfecte
+    streng/strenge eerlijk/eerlijke raar/rare`);
   const MET_E = new Map([...BIJV].map(([a, b]) => [b, a]));
   // na een onderwerp met ben / is: "Ik ben ziek."
   const TOESTAND = set(`ziek blij moe boos bang klaar jarig zwanger verkouden getrouwd gescheiden werkloos gezond verdrietig zenuwachtig thuis kapot dicht open vrij weg tevreden
@@ -109,7 +111,7 @@ window.SchrijfTips = (() => {
     klussen timmeren plakken spoelen af-drogen roeren schillen kamperen schaatsen trainen joggen surfen zwaaien kussen over-geven hoesten niezen bloeden ondertekenen uit-printen pinnen af-rekenen uit-rusten op-warmen na-kijken
     terug-bellen terug-brengen terug-sturen terug-geven weg-gooien in-pakken uit-pakken dicht-doen uit-doen aan-zetten uit-zetten langs-komen mee-helpen samen-wonen voor-lezen af-zeggen uit-stellen verdwalen botsen breien fotograferen plukken planten
     graven zaaien voelen verzuimen ontslaan bestraffen begeleiden vertrekken behangen lijmen meten wegen rekenen raden gokken winnen verliezen sluiten vernieuwen verbeteren verminderen verslapen
-    informeren noteren betreuren verlangen genezen vergaderen spelen kletsen dweilen af-wassen boeken sparen lusten bezuinigen wensen schelden schrobben ontspannen verven tekenen`;
+    communiceren acteren investeren reserveren bereizen klimmen genieten vertonen kloppen informeren noteren betreuren verlangen genezen vergaderen spelen kletsen dweilen af-wassen boeken sparen lusten bezuinigen wensen schelden schrobben ontspannen verven tekenen`;
   const STERK_VD = { bespreken: 'besproken', bakken: 'gebakken', strijken: 'gestreken', geven: 'gegeven', brengen: 'gebracht', schrijven: 'geschreven', spreken: 'gesproken', duiken: 'gedoken', genezen: 'genezen', kijken: 'gekeken', doen: 'gedaan', komen: 'gekomen', lezen: 'gelezen', verliezen: 'verloren', winnen: 'gewonnen', sluiten: 'gesloten', wegen: 'gewogen', raden: 'geraden', graven: 'gegraven', schelden: 'gescholden', nemen: 'genomen', ontslaan: 'ontslagen', vertrekken: 'vertrokken', meten: 'gemeten', helpen: 'geholpen', behangen: 'behangen', verslapen: 'verslapen', ontspannen: 'ontspannen', wassen: 'gewassen', douchen: 'gedoucht', informeren: 'geïnformeerd' };
   const verledenSlot = (inf) => (/(?:[kfspt]|ch)en$/.test(inf) ? 'te' : 'de'); // werkte, leefde
   const MODAAL = set('kan kun kunt kunnen wil wilt willen mag mogen moet moeten zal zult zullen kon konden wilde wilden mocht mochten moest moesten zou zouden');
@@ -294,7 +296,7 @@ window.SchrijfTips = (() => {
   // fouten die niet uit fouteVormen() komen
   // zonder de puntjes of het streepje: de site kent deze woorden, dus eerst hier kijken
   const PUNTJES = Object.assign(Object.create(null), { geinteresseerd: 'geïnteresseerd', geinformeerd: 'geïnformeerd', ideeen: 'ideeën', ideen: 'ideeën', financien: 'financiën', belgie: 'België', italie: 'Italië', syrie: 'Syrië', oekraine: 'Oekraïne', brazilie: 'Brazilië', indonesie: 'Indonesië', ethiopie: 'Ethiopië', roemenie: 'Roemenië', australie: 'Australië', azie: 'Azië', cafe: 'café', efficient: 'efficiënt', coordinatie: 'coördinatie', geeindigd: 'geëindigd', kopieren: 'kopiëren', beinvloeden: 'beïnvloeden' });
-  const VAAK_FOUT = Object.assign(Object.create(null), { adress: 'adres', addres: 'adres', cado: 'cadeau', apartement: 'appartement', appartament: 'appartement', sinasappel: 'sinaasappel', restorant: 'restaurant', interresant: 'interessant', intresant: 'interessant', verassing: 'verrassing', alstublief: 'alstublieft', alsjeblief: 'alsjeblieft', twe: 'twee', dri: 'drie', vacantie: 'vakantie', gehat: 'gehad', bestaad: 'bestaat', kinder: 'kinderen', heef: 'heeft', sorten: 'soorten', sort: 'soort', uwe: 'uw', weiniger: 'minder', veele: 'vele', metode: 'methode', aparaat: 'apparaat', neveau: 'niveau', nivo: 'niveau', hoogtijd: 'hoog tijd', vriendelijken: 'vriendelijke', will: 'wil', gedan: 'gedaan', erste: 'eerste', gelt: 'geldt', antwoorde: 'antwoordde', zoekte: 'zocht', lerars: 'leraars' });
+  const VAAK_FOUT = Object.assign(Object.create(null), { adress: 'adres', addres: 'adres', cado: 'cadeau', apartement: 'appartement', appartament: 'appartement', sinasappel: 'sinaasappel', restorant: 'restaurant', interresant: 'interessant', intresant: 'interessant', verassing: 'verrassing', alstublief: 'alstublieft', alsjeblief: 'alsjeblieft', twe: 'twee', dri: 'drie', vacantie: 'vakantie', eigene: 'eigen', center: 'centrum', museen: 'musea', kledingen: 'kleding', karten: 'kaarten', spelde: 'speelde', spelden: 'speelden', second: 'seconde', religion: 'religie', classgenoten: 'klasgenoten', verweg: 'ver weg', dink: 'denk', gehat: 'gehad', bestaad: 'bestaat', kinder: 'kinderen', heef: 'heeft', sorten: 'soorten', sort: 'soort', uwe: 'uw', weiniger: 'minder', veele: 'vele', metode: 'methode', aparaat: 'apparaat', neveau: 'niveau', nivo: 'niveau', hoogtijd: 'hoog tijd', vriendelijken: 'vriendelijke', will: 'wil', gedan: 'gedaan', erste: 'eerste', gelt: 'geldt', antwoorde: 'antwoordde', ontmoete: 'ontmoette', zoekte: 'zocht', lerars: 'leraars' });
   // de goede vorm van een onbekend woord, of ''. Bij twee mogelijke woorden: geen tip.
   function goedGespeld(x, I) {
     if (x.length < 3 || !/^[a-zà-ÿ]+$/.test(x) || ECHT.has(x)) return '';
@@ -312,8 +314,11 @@ window.SchrijfTips = (() => {
 
   // ---------- een zin in woorden ----------
   // een woord: ruw (zoals getypt), w (zonder leestekens), l (kleine letters, na de spelling), vast (geen leesteken erachter)
+  // staat er een hulpwerkwoord bij? ervoor, of er meteen achter: "gewerkt heb"
+  const HULP = set('heb hebt heeft hebben had hadden ben bent is zijn was waren word wordt worden werd werden');
+  const hulpBij = (delen, i) => delen.slice(0, i).some((x) => HULP.has(kaal(x))) || (!/[.,!?;:]$/.test(delen[i]) && HULP.has(kaal((delen[i + 1] || '').replace(/[.,!?;:]+$/, ''))));
   function ontleed(zin, I) {
-    const delen = zin.split(/\s+/).filter(Boolean);
+    const delen = zin.replace(/[`´]/g, "'").split(/\s+/).filter(Boolean);
     return delen.map((ruw, i) => {
       let w = ruw.replace(/^["'‘“(]+|[.,!?;:"'’”)]+$/g, ''), fout = '';
       // een fout gespeld woord: de andere regels lezen het goede woord
@@ -322,7 +327,11 @@ window.SchrijfTips = (() => {
       // "hij verteldt": vertelt, "ik zegd": zeg
       if (/dt$/.test(w) && PERSOON.test(vorig) && I.vorm.has(w.slice(0, -2) + 't')) goed = w.slice(0, -2) + 't';
       if (/d$/.test(w) && vorig === 'ik' && goed && (I.vorm.get(w.slice(0, -1)) || []).some((x) => x.p === 'ik')) goed = w.slice(0, -1);
+      if (goed && I.fout.get(w) === goed && I.vd.has(goed) && /^ge/.test(w) && !hulpBij(delen, i)) goed = '';
+      // "heb ... studeerd": gestudeerd
+      if (goed && /d$/.test(w) && !/^(?:ge|be|ver|ont|her)/.test(w) && I.vd.has('ge' + w) && /(?:^|\s)(?:heb|hebt|heeft|hebben|had|hadden)\s/i.test(zin)) goed = 'ge' + w;
       if (w === 'tee' && (I.vorm.get(volgend) || []).some((x) => x.p === 'mv')) goed = 'te';
+      if (w === 'the') goed = BIJV.has(volgend) || TOESTAND.has(volgend) || volgend === 'heet' ? 'te' : 'de';
       // na een, de of een woord op -e past geen werkwoord: "een boeiende find" is niet vind
       if (goed && BEPALER.has(vorig) && /en$/.test(w) && I.vd.has(goed) && !I.lidwoord.has(goed)) goed = '';
       if (goed && (BEPALER.has(vorig) || MET_E.has(vorig)) && !I.lidwoord.has(goed) && !I.meer.has(goed) && (I.vorm.get(goed) || []).some((x) => x.p === 'ik') && !(goed in BIJV)) goed = '';
@@ -494,6 +503,18 @@ window.SchrijfTips = (() => {
     bezits: { en: 'the birthday of my daughter = de verjaardag van mijn dochter.' },
     sAvonds: { en: 'in the evening = \'s avonds, with \'s in front.' },
     los: { en: 'In a main sentence the small part goes to the end: ik sta om zeven uur op.' },
+    iets: { en: 'After iets and niets the adjective gets -s: iets nieuws.' },
+    en: { en: 'and = en, a = een.' },
+    toen: { en: 'Something in the past, one time: toen ik klein was.' },
+    lijdend: { en: 'him = hem, her = haar, me = mij, us = ons.' },
+    herinner: { en: 'to remember = zich herinneren: ik herinner me.' },
+    zich2: { en: 'myself = me, yourself = je, ourselves = ons.' },
+    stof: { en: 'You cannot count this word: er is veel werk.' },
+    lerenkennen: { en: 'to get to know = leren kennen.' },
+    teplek: { en: 'te stands right before the verb: om beter te worden.' },
+    bijvde: { en: 'This adjective needs -e here.' },
+    zonderN: { en: 'Before a noun: andere, without -n.' },
+    worden: { en: 'to become = worden. werden is the past.' },
     al2: { en: 'all my things = al mijn dingen (al, not alle).' },
     kleineletter: { en: 'Days and months have a small letter in Dutch.' },
     hen: { en: 'for them = voor hen.' },
@@ -603,7 +624,7 @@ window.SchrijfTips = (() => {
       const sub = z.l(i);
       // ook toen, wanneer en waar met het onderwerp erachter, en een vraagwoord na weten, leren ... ("hoe je maakt rijst")
       const vraagw = /^(?:hoe|waar|wat|waarom|wanneer)$/.test(sub) && tel(Math.max(0, i - 3), i - 1).some((k) => KAN_BIJZIN.test(z.l(k)));
-      if (!(BIJZIN.has(sub) || sub === 'toen' || (sub === 'wanneer' && i > 0 && !z.vraag) || vraagw) || !z.vast(i)) continue;
+      if (!(BIJZIN.has(sub) || sub === 'toen' || (sub === 'sinds' && PERSOON.test(z.l(i + 1))) || (sub === 'wanneer' && i > 0 && !z.vraag) || vraagw) || !z.vast(i)) continue;
       if (sub === 'als' && (/^(?:net|zo|zelfde|hetzelfde|zoals)$/.test(z.l(i - 1)) || tel(0, i - 1).some((k) => z.l(k) === 'zowel'))) continue;
       let o = z.onderwerp(i + 1, true);
       if (z.l(i + 1) === 'er' && /^(?:zijn|waren)$/.test(z.l(i + 2))) o = { n: 1, soort: 'mv' };
@@ -703,6 +724,7 @@ window.SchrijfTips = (() => {
       const voor = z.stuk(0, b - 1);
       const tip = (goed) => ({ soort: 'v2', ...HELP.v2, nl: [...(/^(?:na|eerst)\b/i.test(voor) ? ['Eerst het werkwoord, dan de persoon: '] : ['Na ', { b: voor }, ' komt eerst het werkwoord: ']), { b: `${voor} ${goed}` }, '.'], plek: [0, b + 1] });
       const ond = z.l(b), ww = z.l(b + 1);
+      if (ond === 'er' && /^(?:is|was|zijn|waren)$/.test(ww) && los(b + 1)) return tip(`${ww} er`);
       if (ond === 'het' && /^(?:is|was|wordt|regent|begint|duurt|kost|gaat)$/.test(ww) && los(b + 1)) return tip(`${ww} het`);
       if (PERSOON.test(ond)) {
         if (!persoonsvorm(ww, ond, I) || /,$/.test(t[b + 1].ruw)) continue;
@@ -717,6 +739,8 @@ window.SchrijfTips = (() => {
     }
     if (/^(?:als|omdat|toen|wanneer|voordat|nadat|zodra)$/.test(z.l(0)) && !t.some((x) => x.komma)) {
       const o1 = z.onderwerp(1);
+      for (let k = o1 ? 3 + o1.n : z.n; k + 2 < z.n; k++) if (z.vormVan(k, 'mv') && !z.zn(k) && tel(1 + o1.n, k - 1).filter((q) => !z.geenWw(q) && !z.zn(q)).length === 1 && tel(1 + o1.n, k - 1).some((q) => MODAAL.has(z.l(q))) && /^(?:ik|hij|wij|we|u)$/.test(z.l(k + 1)) && MODAAL.has(z.l(k + 2)) && z.past(k + 2, z.onderwerp(k + 1).soort))
+        return { soort: 'v2', ...HELP.v2, plek: [k, k + 2], nl: ['Schrijf een komma en dan eerst het werkwoord: ', { b: `${z.w(k)}, ${z.w(k + 2)} ${z.w(k + 1)}` }, '.'] };
       for (let k = o1 ? 2 + o1.n : z.n; k + 2 < z.n; k++) if (z.past(k, o1.soort) && !z.geenWw(k) && !z.heeftWw(1 + o1.n, k - 1) && /^(?:ik|hij|wij|we|u)$/.test(z.l(k + 1)) && z.past(k + 2, z.onderwerp(k + 1).soort) && !(z.l(k + 1) === 'ik' && z.vormVan(k + 2, 'mv')) && !z.vormVan(k + 2, 'vd') && !z.zn(k + 2) && !BIJWOORD.has(z.l(k + 2)) && !TOESTAND.has(z.l(k + 2)))
         return { soort: 'v2', ...HELP.v2, plek: [k, k + 2], nl: ['Schrijf een komma en dan eerst het werkwoord: ', { b: `${z.w(k)}, ${z.w(k + 2)} ${z.w(k + 1)}` }, '.'] };
     }
@@ -724,17 +748,17 @@ window.SchrijfTips = (() => {
     if (z.l(0) === 'om' && los(0)) {
       const k = t.findIndex((x) => /,$/.test(x.ruw));
       if (k > 1 && k + 3 < z.n && z.l(k - 1) === 'te' && z.vormVan(k, 'mv')) {
-        const o = z.onderwerp(k + 1, true), v = o && k + 1 + o.n;
+        const o = z.onderwerp(k + 1, true) || (z.mv(k + 1) && !z.isWw(k + 1) && z.vast(k + 1) ? { n: 1, soort: 'mv' } : null), v = o && k + 1 + o.n;
         if (o && v < z.n && z.l(k + 1) !== 'je' && z.past(v, o.soort) && !z.vormVan(v, 'vd') && !(o.n > 1 && I.lidwoord.has(z.l(v)))) return { soort: 'v2', ...HELP.v2, plek: [k + 1, v], nl: ['De zin begint met ', { b: z.w(0) }, '. Dan komt na de komma meteen het werkwoord: ', { b: `${z.w(v)} ${z.stuk(k + 1, v - 1)}` }, '.'] };
       }
     }
     // "Als ik klaar ben, ik bel u."
-    if (/^(?:als|omdat|toen|wanneer|voordat|nadat|terwijl|zodra|doordat)$/.test(z.l(0))) {
+    if (/^(?:als|omdat|toen|wanneer|voordat|nadat|terwijl|zodra|doordat|sinds)$/.test(z.l(0))) {
       const k = t.findIndex((x) => x.komma);
       if (k >= 0 && !/,$/.test(t[k].ruw)) return null; // een dubbele punt
       if (k > 1 && k + 3 < z.n && z.l(0) === 'omdat' && z.l(k + 1) === 'daarom' && z.isWw(k + 2)) return { ...schrijf('dubbel', z.stuk(k + 2, k + 3), z.stuk(k + 1, k + 3), HELP.dubbel), plek: [k + 1, k + 3] };
       if (k > 1 && k + 2 < z.n && z.isWw(k) && t.filter((x) => x.komma).length === 1) {
-        const o = z.onderwerp(k + 1, true), v = o && k + 1 + o.n;
+        const o = z.onderwerp(k + 1, true) || (z.mv(k + 1) && !z.isWw(k + 1) && z.vast(k + 1) ? { n: 1, soort: 'mv' } : null), v = o && k + 1 + o.n;
         if (o && v < z.n && z.l(k + 1) !== 'je' && z.past(v, o.soort) && !z.vormVan(v, 'vd') && !(o.n > 1 && I.lidwoord.has(z.l(v))) && !(z.l(k + 1) === 'jullie'))
           return { soort: 'v2', ...HELP.v2, plek: [k + 1, v], nl: ['De zin begint met ', { b: z.w(0) }, '. Dan komt na de komma meteen het werkwoord: ', { b: `${z.l(k + 1) === 'jij' ? voorJij(z.l(v), I) : z.w(v)} ${z.stuk(k + 1, v - 1)}` }, '.'] };
       }
@@ -758,22 +782,28 @@ window.SchrijfTips = (() => {
     for (const i of starts(z)) {
       const o = z.onderwerp(i);
       if (!o || o.vreemd || /^(?:je|jullie)$/.test(z.l(i))) continue;
+      if (i > 0 && o.n > 1 && z.l(i - 1) === 'en' && tel(0, i - 1).some((k) => MODAAL.has(z.l(k)))) continue; // "kan lezen en mijn gezin hebben"
       const r = i + o.n;
       if (r >= z.n || z.past(r, o.soort) || z.vormVan(r, 'vd', 'vt', 'vtm')) continue;
       const x = z.vormVan(r, 'ik', 'hij', 'mv', 'jij');
-      if (!x || x.los || (o.n === 1 && /^(?:ik|jij|hij|wij|we)$/.test(z.l(r + 1))) || (o.n > 1 && (PERSOON.test(z.l(r + 1)) || z.onderwerp(r + 1) || (z.t[r + 1] && z.t[r + 1].naam)))) continue;
+      if (!x || x.los || (o.n === 1 && /^(?:ik|jij|hij|wij|we)$/.test(z.l(r + 1))) || (o.n > 1 && (PERSOON.test(z.l(r + 1)) || z.onderwerp(r + 1, true, true) || (z.t[r + 1] && z.t[r + 1].naam)))) continue;
       const j = z.einde(i);
       // een tweede persoonsvorm verderop: dan is dit woord iets anders ("Hij werk zoekt")
       if (tel(r + 1, j).some((k) => !z.geenWw(k) && z.past(k, o.soort) && !z.vormVan(k, 'mv'))) continue;
       if (o.n > 1) {
         // "Mijn man werk in een winkel": alleen bij een mens, en niet "mijn huis werk" (huiswerk)
-        if (!MENS.has(z.l(r - 1)) && !(z.t[r - 1].naam && MENS.has(z.l(r - 2))) && !(o.soort === 'mv' ? /^(?:heb|heeft|is|ben|ga|gaat|komt|kom|kan|wil|moet|mag)$/ : /^(?:heb|ben|ga|hebben|bent|word)$/).test(z.l(r))) continue;
+        if (!MENS.has(z.l(r - 1)) && !(z.t[r - 1].naam && MENS.has(z.l(r - 2))) && !(o.soort === 'mv' ? (z.vormVan(r, 'hij') && !z.zn(r) ? /./ : /^(?:heb|heeft|is|ben|ga|gaat|komt|kom|kan|wil|moet|mag)$/) : /^(?:heb|ben|ga|hebben|bent|word)$/).test(z.l(r))) continue;
         if (z.l(r) === 'zijn' && !(GETAL.has(z.l(r + 1)) || /^\d/.test(z.l(r + 1)) || TOESTAND.has(z.l(r + 1)) || /^(?:niet|heel|erg|in|op|al)$/.test(z.l(r + 1)))) continue; // "mijn zoon zijn fiets"
         if (o.soort === 'hij' && x.p === 'mv' && !/^(?:zijn|hebben|gaan|komen|werken|willen|kunnen|moeten|wonen)$/.test(z.l(r))) continue;
         if (o.soort === 'mv' && z.l(r) === 'eten') continue;
       }
       if (z.zn(r) && z.vast(r) && z.zn(r + 1)) continue;
       return tip(i, r, x.inf, o.soort === 'zij' ? 'hij' : o.soort);
+    }
+    // "Dat hang ervan af.": hangt
+    if (/^(?:dat|dit|het)$/.test(z.l(0)) && z.vast(0) && z.n > 2) {
+      const x = z.vormVan(1, 'ik');
+      if (x && !x.los && !z.past(1, 'hij') && !z.zn(1) && !OOK_ZN.has(z.l(1)) && !z.vormVan(1, 'vd', 'mv') && !BIJV.has(z.l(1)) && !TOESTAND.has(z.l(1)) && /^[A-Za-zÀ-ÿ']/.test(z.t[2].ruw) && !PERSOON.test(z.l(2)) && !z.onderwerp(2, true, true) && !tel(2, z.einde(1)).some((k) => z.past(k, 'hij') && !z.geenWw(k))) return tip(0, 1, x.inf, 'hij');
     }
     return omgekeerd(z);
   }
@@ -892,6 +922,7 @@ window.SchrijfTips = (() => {
       const lw = laag(i);
       if (!z.vast(i)) continue;
       const n = z.w(i + 1), goed = I.lidwoord.get(n);
+      if (lw === 'de' && n === 'weer' && /^(?:is|was|wordt)$/.test(laag(i + 2))) { uit.push({ ...schrijf('lidwoord', 'het weer', 'de weer', HELP.lidwoord), plek: [i, i + 1], zet: [[i, 'het']] }); continue; }
       if (!goed || TWEE_LIDWOORDEN.has(n)) continue;
       if (z.vast(i + 1) && i + 2 < z.n && I.lidwoord.has(laag(i + 2))) continue; // een samengesteld woord in twee delen
       if (lw === 'de' && n === 'huis' && laag(i - 1) === 'naar' && z.vast(i - 1)) { uit.push({ ...schrijf('huis', 'naar huis', 'naar de huis', HELP.huis), plek: [i - 1, i + 1] }); continue; }
@@ -899,7 +930,8 @@ window.SchrijfTips = (() => {
         if (goed === lw) continue;
         if (I.anders.has(n) || (lw === 'het' && I.ww.has(n))) continue; // "Het spijt me", "Ik doe het morgen"
         // het als onderwerp bij een tijd: "Morgen is het vakantie.", "Ik denk dat het avond is." (niet "Het school is groot.")
-        if (lw === 'het' && (ZIJN.test(laag(i - 1)) || (i > 0 && !/^(?:en|maar|want|dus)$/.test(laag(i - 1)) && ZIJN.test(laag(i + 2))))) continue;
+        const naamIs = /^(?:is|was)$/.test(laag(i - 1)) && !z.mv(i + 1) && !/lijk$/.test(z.w(0)) && i > 1 && (z.t[i - 2].naam || (i === 2 && /^[A-Z]/.test(z.w(0)) && !VOOR1.test(z.l(0)) && !WEEKDAG.has(z.l(0)) && !MAAND.has(z.l(0)))) && !/^(?:dag|nacht|avond|ochtend|middag|vakantie|tijd|zomer|winter|lente|herfst|oorlog|markt|pauze|kerst|verjaardag)$/.test(n); // "Utrecht is het stad waar ..."
+        if (lw === 'het' && !naamIs && (ZIJN.test(laag(i - 1)) || (i > 0 && !/^(?:en|maar|want|dus)$/.test(laag(i - 1)) && ZIJN.test(laag(i + 2))))) continue;
         // het als onderwerp in een bijzin: "omdat het tijd kost", "Ik denk niet dat het zin heeft."
         if (lw === 'het' && i > 0 && BIJZIN_WOORD.test(laag(i - 1)) && /^(?:kost|kostte|geeft|gaf|vraagt|vroeg|heeft|had)$/.test(laag(i + 2))) continue;
         uit.push({ ...schrijf('lidwoord', `${goed} ${n}`, `${lw} ${n}`, HELP.lidwoord), plek: [i, i + 1], zet: [[i, goed]] });
@@ -935,7 +967,7 @@ window.SchrijfTips = (() => {
     const I = z.I;
     for (let i = 1; i + 1 < z.n; i++) {
       const a = z.l(i), n = z.l(i + 1), lw = I.lidwoord.get(n);
-      if (!z.vast(i) || !z.vast(i - 1) || !lw || TWEE_LIDWOORDEN.has(n) || n === 'eten' || z.t[i].naam || (z.vast(i + 1) && z.zn(i + 2)) || (I.anders.has(n) && !I.enkel.has(n)) || z.mv(i + 1)) continue;
+      if (!z.vast(i) || !z.vast(i - 1) || !lw || TWEE_LIDWOORDEN.has(n) || n === 'eten' || (/^(?:muziek|informatie|hulp|natuur|ruimte)$/.test(n) && z.l(i - 1) === 'een') || z.t[i].naam || (z.vast(i + 1) && z.zn(i + 2)) || (I.anders.has(n) && !I.enkel.has(n)) || z.mv(i + 1)) continue;
       let d = i - 1;
       while (d > 0 && /^(?:heel|erg|te|zeer)$/.test(z.l(d))) d--;
       const bep = z.l(d);
@@ -974,7 +1006,7 @@ window.SchrijfTips = (() => {
       if (!lw || z.t[i].naam || !z.vast(i - 1)) continue;
       // "Ik heb nieuwe baan.", "Het is mooie stad.", "in klein dorp"
       const a = z.l(i - 1), kern = I.enkel.has(n) || n === 'idee';
-      if (kern && i > 1 && !/^(?:vorige?|volgende?|ander|vrije?)$/.test(a) && !(a === 'andere' && !(PERSOON.test(z.l(i - 3)) || /^(?:graag|naar)$/.test(z.l(i - 2)))) && (BIJV.has(a) || MET_E.has(a)) && z.vast(i - 2) && (i === z.n - 1 || !z.vast(i) || VOORZETSEL.has(z.l(i + 1)) || /^(?:en|want|maar|omdat)$/.test(z.l(i + 1)) || (z.vormVan(i + 1, 'mv') && !z.zn(i + 1)))) {
+      if (kern && i > 1 && !/^(?:vorige?|volgende?|ander|vrije?|verschillende|sommige)$/.test(a) && !(a === 'andere' && !(PERSOON.test(z.l(i - 3)) || /^(?:graag|naar)$/.test(z.l(i - 2)))) && (BIJV.has(a) || MET_E.has(a)) && z.vast(i - 2) && (i === z.n - 1 || !z.vast(i) || VOORZETSEL.has(z.l(i + 1)) || /^(?:en|want|maar|omdat)$/.test(z.l(i + 1)) || (z.vormVan(i + 1, 'mv') && !z.zn(i + 1)))) {
         let v = i - 2;
         while (v > 0 && /^(?:heel|erg|nu|ook|nog|graag)$/.test(z.l(v))) v--;
         const zijn = /^(?:is|was)$/.test(z.l(v)) && (/^(?:het|dit|dat|er|hij|zij)$/.test(z.l(v - 1)) || z.zn(v - 1) || /^[A-Z]/.test(z.w(v - 1)));
@@ -997,7 +1029,7 @@ window.SchrijfTips = (() => {
         uit.push({ ...schrijf('mist', goed, `${vz} ${n}`, HELP.mist), plek: [i - 1, i], zet: goed.startsWith(vz) ? [[i, goed.slice(vz.length + 1)]] : [[i - 1, 'op']] });
         continue;
       }
-      if (!I.enkel.has(n) || LOS_GOED.has(n) || (BEROEP.has(n) && /^(?:worden|zijn)$/.test(na))) continue;
+      if (!I.enkel.has(n) || LOS_GOED.has(n) || (BEROEP.has(n) && /^(?:worden|werden|zijn)$/.test(na))) continue;
       let v = i - 1;
       while (v > 0 && z.vast(v - 1) && (/^(?:nu|vandaag|morgen|ook|graag|nog|al|om|uur|half|(?:maan|dins|woens|donder|vrij|zater|zon)dag|vanavond|vanmiddag|\d+)$/.test(z.l(v)) || GETAL.has(z.l(v)))) v--;
       const er = /^(?:is|staat|ligt|hangt)$/.test(z.l(v)) && /^(?:er|dit|hier|daar)$/.test(z.l(v - 1)) && !BEROEP.has(n);
@@ -1047,7 +1079,7 @@ window.SchrijfTips = (() => {
   }
 
   // "Ik heb naar huis gegaan": zijn. "Ik ben gewerkt": hebben.
-  const MET_ZIJN = set('gegaan gekomen gebleven geweest geworden gebeurd opgestaan aangekomen teruggekomen gevallen meegegaan weggegaan thuisgekomen verhuisd vertrokken geboren getrouwd');
+  const MET_ZIJN = set('gegaan gekomen gebleven geweest geworden gebeurd opgestaan aangekomen teruggekomen gevallen meegegaan weggegaan thuisgekomen opgegroeid gegroeid gevlucht verhuisd vertrokken geboren getrouwd');
   const MET_HEBBEN = set('gewerkt geslapen gehad gewoond gegeten gewacht gespeeld gestudeerd gepraat gesproken gedronken gelezen gekookt gezegd gedacht gekeken geluisterd gebeld gedaan');
   const NAAR_ZIJN = { heb: 'ben', hebt: 'bent', heeft: 'is', hebben: 'zijn', had: 'was', hadden: 'waren' };
   function hulpwerkwoord(z) {
@@ -1055,6 +1087,7 @@ window.SchrijfTips = (() => {
       const naar = NAAR_ZIJN[z.l(i)], terug = /^(?:ik|wij|we)$/.test(z.l(i - 1)) && { ben: 'heb', zijn: 'hebben' }[z.l(i)];
       if (!(naar || terug) || !z.vast(i)) continue;
       const j = z.einde(i), v = tel(i + 1, j).find((k) => (naar ? MET_ZIJN : MET_HEBBEN).has(z.l(k)));
+      if (v && /^(?:word|wordt|worden|werd|werden)$/.test(z.l(v + 1))) continue; // "geboren worden"
       if (!v || tel(i + 1, v - 1).some((k) => z.vormVan(k, 'vd') && !z.geenWw(k))) continue;
       return { soort: naar ? 'hulp' : 'werk', ...(naar ? HELP.hulp : HELP.werk), plek: [i, v], nl: ['Bij ', { b: z.w(v) }, ' hoort ', { b: naar || terug }, ', niet ', { b: z.l(i) }, '.'] };
     }
@@ -1237,7 +1270,7 @@ window.SchrijfTips = (() => {
         zeg('kleur', `${z.w(i - 1)} ${e} ${z.w(i)}`, i - 1, i + 1);
       }
       // "Ik ken goed zwemmen": kan
-      if (/^(?:ken|kent|kennen)$/.test(a)) {
+      if (/^(?:ken|kent|kennen)$/.test(a) && b !== 'leren' && !tel(0, i - 1).some((k) => MODAAL.has(z.l(k)))) {
         const j = z.einde(i);
         if (j > i && z.vormVan(j, 'mv') && !z.zn(j) && tel(i + 1, j - 1).every((k) => PERSOON.test(z.l(k)) || /^(?:goed|niet|heel|al|ook|een|beetje|nog)$/.test(z.l(k)) || (k > i + 1 && b === 'niet' && (VOORZETSEL.has(z.l(k)) || VOORZETSEL.has(z.l(k - 1)))))) zeg('kennen', { ken: 'kan', kent: 'kan', kennen: 'kunnen' }[a], i, i);
       }
@@ -1270,6 +1303,19 @@ window.SchrijfTips = (() => {
     }
     return null;
   }
+
+  // "wat je belangrijk vind", "als je tijd heb": bij je hoort vindt, hebt
+  function jeAchteraan(z) {
+    for (let i = 0; i + 2 < z.n; i++) {
+      if (!/^(?:als|dat|omdat|wat|waar|wanneer|zodat)$/.test(z.l(i)) || z.l(i + 1) !== 'je' || !z.vast(i) || !z.vast(i + 1)) continue;
+      const j = z.einde(i + 2), x = z.vormVan(j, 'ik');
+      if (j < i + 2 || !x || x.los || z.past(j, 'jij') || z.zn(j) || OOK_ZN.has(z.l(j)) || BIJWOORD.has(z.l(j)) || TOESTAND.has(z.l(j)) || BIJV.has(z.l(j)) || VOORZETSEL.has(z.l(j)) || z.vormVan(j, 'vt', 'vd', 'mv') || (j === i + 2 && !slot2(z, j)) || tel(i + 2, j - 1).some((k) => !z.geenWw(k))) continue;
+      const g = goedeVorm(z.I, x.inf, 'jij');
+      if (g && g !== z.l(j)) return { ...schrijf('vorm', g, z.w(j), HELP.vorm), plek: [j, j] };
+    }
+    return null;
+  }
+  const slot2 = (z, k) => k === z.n - 1 || !z.vast(k);
 
   // "Ik woon in Utrecht en werkt in een winkel."
   function vormNaEn(z) {
@@ -1319,7 +1365,7 @@ window.SchrijfTips = (() => {
       if (z.t.some((x) => x.l === 'nodig')) continue;
       // "heeft zij mij helpen met de verhuizing": het hele werkwoord aan het einde of voor een voorzetsel
       const e = z.einde(i), h = tel(i + 1, e).filter((k) => !z.geenWw(k));
-      if (h.length === 1 && h[0] > i + 1 && z.vormVan(h[0], 'mv') && !z.zn(h[0]) && !z.vormVan(h[0], 'ik', 'vd') && (h[0] === e || VOORZETSEL.has(z.l(h[0] + 1))) && !tel(i, h[0]).some((k) => /^(?:te|aan)$/.test(z.l(k))) && !(VOORZETSEL.has(z.l(h[0] - 1)) || GETAL.has(z.l(h[0] - 1)) || /^(?:\d+|het)$/.test(z.l(h[0] - 1)))
+      if (h.length === 1 && h[0] > i + 1 && z.l(h[0]) !== 'worden' && z.vormVan(h[0], 'mv') && !z.zn(h[0]) && !z.vormVan(h[0], 'ik', 'vd') && (h[0] === e || VOORZETSEL.has(z.l(h[0] + 1))) && !tel(i, h[0]).some((k) => /^(?:te|aan)$/.test(z.l(k))) && !(VOORZETSEL.has(z.l(h[0] - 1)) || GETAL.has(z.l(h[0] - 1)) || /^(?:\d+|het)$/.test(z.l(h[0] - 1)))
         && !/^(?:liggen|staan|hangen|zitten|wonen|lopen|zijn|eten|leven|drinken|vragen|zorgen|kosten|plannen|boeken|reizen|regels)$/.test(z.l(h[0])) && !/^(?:veel|dezelfde|jullie|u|hun|haar|andere|goede|nieuwe|in)$/.test(z.l(h[0] - 1)) && !/^(?:wensen|smaken|dromen|feesten|opstellen|delen|verschillen)$/.test(z.l(h[0])) && !(/e$/.test(z.l(h[0] - 1)) && !PERSOON.test(z.l(h[0] - 1))) && z.l(i + 2) !== 'zin' && z.l(i + 3) !== 'zin' && !BEPALER.has(z.l(h[0] - 1)) && !tel(0, i - 1).some((k) => /^(?:die|dat|als|omdat|waar|wat|toen|of)$/.test(z.l(k))) && z.I.deel.has(z.l(h[0]))) return { ...schrijf('deelwoord', z.I.deel.get(z.l(h[0])), z.l(h[0]), HELP.deelwoord), plek: [h[0], h[0]] };
       const j = z.einde(i), hij = z.vormVan(j, 'hij');
       if (j < i + 2 || z.geenWw(j) || z.zn(j) || OOK_ZN.has(z.l(j)) || z.vormVan(j, 'vd') || BIJWOORD.has(z.l(j)) || TOESTAND.has(z.l(j)) || z.t[j].naam) continue;
@@ -1416,9 +1462,9 @@ window.SchrijfTips = (() => {
       if (/^(?:doe|doet|doen)$/.test(a) && ((b === 'een' && /^(?:afspraak|foto)$/.test(c)) || b === "foto's")) zeg('maken', `${{ doe: 'maak', doet: 'maakt', doen: 'maken' }[a]} ${z.stuk(i + 1, b === 'een' ? i + 2 : i + 1)}`, i, b === 'een' ? i + 2 : i + 1);
       if (/^(?:zie|ziet|zien)$/.test(a) && /^(?:tv|televisie)$/.test(b)) zeg('maken', `${{ zie: 'kijk', ziet: 'kijkt', zien: 'kijken' }[a]} ${b}`, i, i + 1, 'kijken');
       // "om Nederlands leren": om ... te
-      if (a === 'om' && i > 1 && !/^(?:\d.*|half|kwart|deze|die)$/.test(b) && c !== 'hoek' && !GETAL.has(b) && !z.omTe(i) && !tel(0, i - 1).some((k) => MODAAL.has(z.l(k)))) {
-        const j = z.einde(i);
-        if (j > i + 1 && j < i + 6 && z.vormVan(j, 'mv') && !z.zn(j) && !z.geenWw(j) && !tel(i + 1, j - 1).some((k) => !z.geenWw(k) || PERSOON.test(z.l(k)) || z.l(k) === 'uur') && tel(0, i - 1).some((k) => z.isWw(k))) zeg('omte', `${z.stuk(i, j - 1)} te ${z.w(j)}`, i, j);
+      if (a === 'om' && i > 1 && !/^(?:\d.*|half|kwart|deze|die)$/.test(b) && c !== 'hoek' && !GETAL.has(b) && !z.omTe(i) && (!tel(0, i - 1).some((k) => MODAAL.has(z.l(k))) || tel(1, i - 1).some((k) => z.vormVan(k, 'mv') && !z.geenWw(k) && !MODAAL.has(z.l(k))))) {
+        let j = z.einde(i); const h = tel(i + 2, j).find((k) => z.vormVan(k, 'mv') && !z.zn(k) && !z.geenWw(k) && !z.vormVan(k, 'ik')); if (h && (h === j || VOORZETSEL.has(z.l(h + 1)))) j = h;
+        if (j > i + 1 && j < i + 7 && z.vormVan(j, 'mv') && !z.zn(j) && !z.geenWw(j) && !tel(i + 1, j - 1).some((k) => !z.geenWw(k) || PERSOON.test(z.l(k)) || z.l(k) === 'uur') && tel(0, i - 1).some((k) => z.isWw(k))) { const x = (I.vorm.get(z.l(j)) || []).find((v) => v.p === 'mv'); zeg('omte', `${z.stuk(i, j - 1)} ${x && x.los ? `${x.los} te ${x.kern}` : `te ${z.w(j)}`}`, i, j); } // voor te bereiden
       }
       // "Zijn veel winkels in mijn buurt."
       if (i === 0 && a === 'zijn' && !z.vraag && /^(?:veel|geen|twee|drie)$/.test(b) && z.eind) zeg('er', `Er zijn ${z.w(1)}`, 0, 1);
@@ -1496,6 +1542,7 @@ window.SchrijfTips = (() => {
   }
 
   // woorden die aan elkaar horen: "hoofd pijn", "telefoon nummer", "zondag ochtend", "op halen"
+  const slotVd = (z, k) => (k === z.n - 1 || !z.vast(k)) && !!z.vormVan(k, 'vd');
   const LOS_MAG = set('halfuur thuiswerken goednieuws opnieuw zoveel hoeveel inkomen');
   const VOOR_WINKEL = set('bloemen boeken kleding schoenen groente fietsen fiets speelgoed kleren meubel');
   function aanElkaar(z) {
@@ -1511,9 +1558,11 @@ window.SchrijfTips = (() => {
       if (/^(?:hoofd|buik|keel|rug|tand|oor)$/.test(a) && b === 'pijn') { zeg(heel); continue; }
       if (b === 'winkel' && VOOR_WINKEL.has(a) && !z.isWw(i - 1)) { zeg(heel); continue; }
       if (a === 's' && /^(?:avonds|ochtends|middags|nachts|morgens)$/.test(b)) { uit.push({ ...schrijf('een', `'${z.w(i)} ${b}`, z.stuk(i, i + 1), HELP.sAvonds), plek: [i, i + 1] }); continue; }
+      if (DEEL.has(a) && /^(?:terug|op|mee|af|uit|aan|in|weg|thuis|schoon|klaar)$/.test(a) && !daar && z.vormVan(i + 1, 'vd') && (I.vorm.get(heel) || []).some((x) => x.p === 'vd') && !(a === 'in' || a === 'op' || a === 'aan') | (slotVd(z, i + 1) && !VOORZETSEL.has(z.l(i - 1)))) { if ((I.vorm.get(heel) || []).some((x) => x.p === 'vd') && !daar) { zeg(heel); continue; } }
+      if ((a === 'hoofd' && b === 'stad') || (a === 'ander' && b === 'half') || (a === 'zo' && b === 'wel' && !z.isWw(i + 2) && tel(i + 2, z.n - 1).some((k) => z.l(k) === 'als'))) { zeg(groot(heel)); continue; }
       if (a.length < 2 || b.length < 3 || LOS_MAG.has(heel) || !(heel in I.W.vormen)) continue;
       const deel = I.W.delen[heel];
-      if (deel && deel.length === 1 && deel[0] === a.length && a.length > 2 && I.lidwoord.has(a) && I.lidwoord.get(heel) && I.lidwoord.has(b) && !DEEL.has(a) && !z.isWw(i) && !(z.isWw(i + 1) && z.onderwerp(i + 2, true, true))) zeg(groot(heel));
+      if (deel && deel.length === 1 && deel[0] === a.length && a.length > 2 && I.lidwoord.get(heel) && I.lidwoord.has(b) && !DEEL.has(a) && !VOORZETSEL.has(a) && !BIJV.has(a) && !MET_E.has(a) && !BIJWOORD.has(a) && !z.isWw(i) && !(z.isWw(i + 1) && z.onderwerp(i + 2, true, true))) zeg(groot(heel));
       // "op halen", "schoon maken" aan het einde van de zin, niet na er, daar, waar ("ik kan er niet op komen")
       else if (/^(?:af|op|mee|terug|uit|schoon)$/.test(a) && !daar && z.vormVan(i + 1, 'mv') && (I.vorm.get(heel) || []).some((x) => x.p === 'mv' && x.los === a) && (i + 1 === z.n - 1 || !z.vast(i + 1)) && tel(0, i - 1).some((k) => MODAAL.has(z.l(k)))) zeg(heel);
     }
@@ -1538,7 +1587,7 @@ window.SchrijfTips = (() => {
       if ((/^\d{1,2}$/.test(a) || /^(?:op|in|van|vanaf|tot|elke|volgende|vorige)$/.test(a)) && (MAAND.has(b) || (WEEKDAG.has(b) && !/^\d/.test(a))) && /^[A-Z][a-z]+$/.test(z.w(i + 1))) uit.push({ soort: 'kleineletter', ...HELP.kleineletter, plek: [i + 1, i + 1], zet: [[i + 1, b]], nl: ['Schrijf ', { b: b }, ' met een kleine letter.'] });
       if (a === 'in' && /^(?:welke|deze|die)$/.test(b) && c === 'manier') zeg('voorzetsel', `op ${b} manier`, i, i + 2);
       if (a === 'invloed' && b === 'aan') zeg('voorzetsel', 'invloed op', i, i + 1);
-      if (a === 'tegenstelling' && b === 'met') zeg('voorzetsel', 'tegenstelling tot', i, i + 1);
+      if (a === 'tegenstelling' && b === 'met' && z.l(i - 1) === 'in') zeg('voorzetsel', 'tegenstelling tot', i, i + 1);
       if (a === 'interesse' && b === 'op') zeg('voorzetsel', 'interesse in', i, i + 1);
       if (a === 'er' && b === 'is' && /^(?:mogelijk|belangrijk|moeilijk|makkelijk|goed|leuk)$/.test(c) && /^(?:om|dat)$/.test(z.l(i + 3))) zeg('het', `${/^E/.test(z.w(i)) ? 'Het' : 'het'} is`, i, i + 1);
       if (VOORZETSEL.has(a) && b === 'hun' && (i + 1 === z.n - 1 || /[.,;!?]$/.test(z.t[i + 1].ruw))) zeg('mijn', `${z.w(i)} hen`, i, i + 1, 'hen');
@@ -1622,11 +1671,67 @@ window.SchrijfTips = (() => {
     return uit;
   }
 
+  // ---------- uit teksten van echte beginners (1.56.2) ----------
+  const LANGNAAM = Object.assign(Object.create(null), { syria: 'Syrië', america: 'Amerika', brazil: 'Brazilië', brasil: 'Brazilië', germany: 'Duitsland', turkey: 'Turkije', poland: 'Polen', ukraine: 'Oekraïne', spain: 'Spanje', italy: 'Italië', france: 'Frankrijk', greece: 'Griekenland', europe: 'Europa', africa: 'Afrika', asia: 'Azië', belgium: 'België', england: 'Engeland', morocco: 'Marokko', egypt: 'Egypte', ethiopia: 'Ethiopië', netherlands: 'Nederland', mongolie: 'Mongolië', tunesie: 'Tunesië', algerije: '', somalie: 'Somalië', india: '', romania: 'Roemenië', bulgaria: 'Bulgarije' });
+  const LIJDEND = { ik: 'mij', hij: 'hem', zij: 'haar', wij: 'ons' };
+  const STOF = set('lawaai werk verkeer tijd geld water plezier eten afval nieuws regen sneeuw informatie hulp muziek fruit groente ruimte natuur');
+  function beginners(z) {
+    const I = z.I, uit = [];
+    const zeg = (soort, goed, i, j, help, zet) => uit.push({ ...schrijf(soort, goed, z.stuk(i, j), HELP[help || soort]), plek: [i, j], zet });
+    const slot = (i) => i >= z.n - 1 || !z.vast(i);
+    for (let i = 0; i < z.n; i++) {
+      const a = z.l(i), b = z.l(i + 1), c = z.l(i + 2), vz = z.l(i - 1);
+      if (/^[A-Z]/.test(z.w(i)) && LANGNAAM[a]) zeg('spelling', LANGNAAM[a], i, i, 'spelling', [[i, LANGNAAM[a]]]);
+      // iets nieuwe: iets nieuws
+      if (/^(?:iets|niets)$/.test(vz) && MET_E.has(a) && z.vast(i - 1) && !z.zn(i + 1)) zeg('bijv', `${vz} ${MET_E.get(a)}s`, i - 1, i, 'iets');
+      if (LIJDEND[a] && !/^["'“‘]/.test(z.t[i].ruw) && z.l(i - 2) !== a && i === z.n - 1 && /^(?:met|van|aan|bij|naar|voor)$/.test(vz)) zeg('mijn', LIJDEND[a], i, i, 'lijdend');
+      if (!z.vast(i)) continue;
+      // een mijn vriend, een wij gaan: en
+      if (a === 'een' && i > 0 && (/^(?:mijn|jouw|onze|hun)$/.test(b) || (/^(?:ik|wij|we|hij|zij|jij)$/.test(b) && z.isWw(i + 2)))) zeg('spelling', 'en', i, i, 'en', [[i, 'en']]);
+      // Als ik klein was: toen
+      if (a === 'als' && /^(?:ik|wij|we|hij|zij)$/.test(b)) {
+        const k = z.einde(i + 1), w = tel(i + 2, k).map((q) => z.l(q)).join(' ');
+        if (/^(?:nog )?(?:een )?(?:klein|jong|kind|kinderen|baby|(?:\w+|\d+) jaar(?: oud)?) (?:was|waren)$/.test(w)) zeg('toen', /^A/.test(z.w(i)) ? 'Toen' : 'toen', i, i);
+      }
+      // Ik vind zij aardig, met hij
+      if (LIJDEND[a] && !/^["'“‘]/.test(z.t[i].ruw) && !z.isWw(i + 1) && z.l(i - 2) !== a && ((/^(?:vind|vinden|ken|kennen|zie|zien|help|helpen|bel|bellen|mis|missen|ontmoette|bezoek|bezoeken)$/.test(vz) && /^(?:ik|wij|we|jij|u)$/.test(z.l(i - 2)) && z.l(i - 2) !== a)
+        || (/^(?:met|van|aan|bij|naar)$/.test(vz) && !/^(?:en|of)$/.test(b) && !z.zn(i + 1) && !MET_E.has(b) && !BIJV.has(b)))) zeg('mijn', LIJDEND[a], i, i, 'lijdend');
+      // van mijn is: van mij
+      if (/^(?:van|voor|met|bij|aan)$/.test(a) && b === 'mijn' && /^(?:is|was|heeft|zijn)$/.test(c) && !z.zn(i + 3)) zeg('mijn', `${z.w(i)} mij`, i, i + 1, 'bezit');
+      // ik herinner dat: herinner me
+      if (/^(?:herinner|herinneren)$/.test(a) && /^(?:ik|wij|we)$/.test(vz) && /^(?:dat|nog|niet|goed|het|de|mijn|alles)$/.test(b) && !(b === 'nog' && /^(?:me|mij|ons)$/.test(c))) zeg('me', `${z.w(i)} ${vz === 'ik' ? 'me' : 'ons'}`, i, i, 'herinner');
+      // wij zich, ik zich
+      if (b === 'zich' && /^(?:ik|wij|we|jij|jullie)$/.test(a)) zeg('me', `${z.w(i)} ${{ ik: 'me', jij: 'je', jullie: 'je' }[a] || 'ons'}`, i, i + 1, 'zich2');
+      if (/^(?:ben|is|zijn|was|bent)$/.test(a) && b === 'geboorte') zeg('deelwoord', 'geboren', i + 1, i + 1);
+      // kan jullie: kunnen jullie
+      if (b === 'jullie' && /^(?:kan|wil|ga|gaat|moet|mag)$/.test(a) && (i === 0 || VOOR1.test(vz) || /^(?:wat|waar|wanneer|hoe|waarom)$/.test(vz)) && !(PERSOON.test(vz) || z.zn(i - 1) || (z.t[i - 1] && z.t[i - 1].naam)) && !(z.zn(i + 2) && !I.vorm.has(c)) && !MET_E.has(c)) zeg('vorm', `${{ kan: 'kunnen', wil: 'willen', heb: 'hebben', heeft: 'hebben', is: 'zijn', ben: 'zijn', ga: 'gaan', gaat: 'gaan', moet: 'moeten', mag: 'mogen' }[a]} jullie`, i, i + 1);
+      // er zijn veel lawaai: er is
+      if (a === 'er' && b === 'zijn' && /^(?:veel|weinig|geen|te)$/.test(c) && STOF.has(z.l(c === 'te' ? i + 4 : i + 3)) && (slot(c === 'te' ? i + 4 : i + 3) || !z.zn(c === 'te' ? i + 5 : i + 4))) zeg('vorm', `${z.w(i)} is`, i, i + 1, 'stof');
+      // kennen te leren, kennen leren: leren kennen
+      if (a === 'kennen' && b === 'te' && c === 'leren') zeg('laatste', 'te leren kennen', i, i + 2, 'lerenkennen');
+      if (a === 'kennen' && b === 'leren') zeg('laatste', 'leren kennen', i, i + 1, 'lerenkennen');
+      // om te beter worden: om beter te worden
+      if (a === 'te' && z.vast(i + 1) && /^(?:beter|niet|meer|minder|sneller)$/.test(b) && tel(Math.max(0, i - 6), i - 1).some((k) => z.l(k) === 'om') && z.vormVan(i + 2, 'mv') && !z.zn(i + 2)) zeg('omte', `${z.w(i + 1)} te ${z.w(i + 2)}`, i, i + 2, 'teplek');
+      // lang tijd, vrij tijd, middelbaar school
+      if (/^(?:lang|vrij)$/.test(a) && b === 'tijd') zeg('bijv', `${a}e tijd`, i, i + 1, 'bijvde');
+      if (a === 'middelbaar' && b === 'school') zeg('bijv', 'middelbare school', i, i + 1, 'bijvde');
+      if (/^(?:anderen|sommigen|velen)$/.test(a) && z.mv(i + 1)) zeg('bijvmv', `${a.slice(0, -1)} ${z.w(i + 1)}`, i, i + 1, 'zonderN');
+      // contact elkaar, in een leuke plek, studeren in de universiteit
+      if (a === 'contact' && b === 'elkaar') zeg('voorzetsel', 'contact met elkaar', i, i + 1);
+      if (a === 'in' && (c === 'plek' || (MET_E.has(c) && z.l(i + 3) === 'plek')) && /^(?:een|deze|die|de)$/.test(b)) zeg('voorzetsel', `${/^I/.test(z.w(i)) ? 'Op' : 'op'} ${z.stuk(i + 1, c === 'plek' ? i + 2 : i + 3)}`, i, c === 'plek' ? i + 2 : i + 3);
+      if (a === 'in' && b === 'de' && c === 'universiteit' && z.t.some((x) => /^(?:studeer|studeert|studeren|gestudeerd|geschiedenis)$/.test(x.l))) zeg('voorzetsel', 'aan de universiteit', i, i + 2);
+      if (a === 'dan' && b === 'mij' && /^(?:was|waren|is|zijn)$/.test(c)) zeg('danik', 'dan ik', i, i + 1, 'danik');
+      // wil ... werden: worden
+      if (a !== 'werden' && MODAAL.has(a) && z.l(z.einde(i)) === 'werden') { const j = z.einde(i); zeg('heel', 'worden', j, j, 'worden'); }
+    }
+    return uit;
+  }
+
   // ---------- alle tips ----------
   const spelling = (z) => z.t.map((x, i) => (x.fout ? { ...schrijf('spelling', x.w, x.fout, HELP.spelling), plek: [i, i] } : null)).filter(Boolean);
   // regels over de bouw van de zin: hoogstens één per zin (een fout geeft anders twee tips)
-  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, plek, bijzin, dieZin, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij];
-  const WOORD = [spelling, aanElkaar, lidwoord, lidwoordVer, bijvoeglijk, mist, getal, dubbelNee, geenOfNiet, klein, kleineWoorden, vasteWoorden, verder, nogMeer];
+  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, plek, bijzin, dieZin, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, jeAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij];
+  const WOORD = [spelling, aanElkaar, lidwoord, lidwoordVer, bijvoeglijk, mist, getal, dubbelNee, geenOfNiet, klein, kleineWoorden, vasteWoorden, verder, nogMeer, beginners];
 
   // Staat het stuk vooraan in de zin, dan heeft de goede vorm ook een hoofdletter, en anders niet. Een vraag houdt zijn vraagteken.
   function netjes(t, z) {
