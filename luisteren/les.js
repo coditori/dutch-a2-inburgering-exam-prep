@@ -30,7 +30,9 @@
   // Een stap met een foute vraag is rood: een klik brengt u terug, en met "Probeer opnieuw" maakt u de vraag nog een keer.
   const foutInItem = (ii) => vragen.some((q, nr) => q.ii === ii && stand.antwoorden[nr] != null && stand.antwoorden[nr] !== 0);
   const ga = (i) => { Luister.stop(); App.sprong(stand, i); stand.stap = i; bewaar(); toon(); };
-  const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, ga, staat: (i) => (stappen[i].soort === 'item' && foutInItem(stappen[i].ii) ? 'fout' : null) });
+  const NAAM = { woorden: ['Woorden', 'words'], dictee: ['Dictee', 'dictation'], zegna: ['Zeg na', 'repeat aloud'], klaar: ['Uitslag', 'result'] };
+  const namen = stappen.map((s) => (s.soort === 'item' ? [items.length > 1 ? `Luister en kies ${s.ii + 1}` : 'Luister en kies', 'listen, then choose'] : NAAM[s.soort]));
+  const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, open: stappen.length - 2, namen, ga, staat: (i) => (stappen[i].soort === 'item' && foutInItem(stappen[i].ii) ? 'fout' : null) });
   // Een knop "Fragment 2" op de uitslag opent de foute vragen van dat fragment opnieuw, zonder het goede antwoord en de tekst: dit zijn hun nummers.
   // Alleen in het geheugen: wie weggaat zonder te antwoorden, houdt zijn oude antwoord (en de stap blijft rood).
   let vers = null;
@@ -133,12 +135,13 @@
   // ---------- dictee ----------
   function toonDictee() {
     pagina.append(el('h2', { en: 'dictation' }, 'Dictee'),
-      el('p', { class: 'zacht', en: 'Listen and type what you hear. Capital letters and full stops do not count.' }, 'Luister en typ wat u hoort. Hoofdletters en punten tellen niet.'));
+      el('p', { class: 'zacht', en: 'Listen and type what you hear. Capital letters and full stops do not count. You may write a number in digits.' }, 'Luister en typ wat u hoort. Hoofdletters en punten tellen niet. Een getal mag in cijfers.'));
     dictee.forEach((zin, i) => {
       const regels = [{ s: 'A', v: 1, t: zin }];
       const invoer = el('input', { class: 'dictee', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       const uit = el('div');
-      const toonUitslag = (r) => { uit.textContent = ''; uit.append(Luister.dicteeRegel(r)); };
+      // niet alles goed? Dan mag het nog een keer: de tekst blijft staan, de leerling verbetert hem
+      const toonUitslag = (r) => { uit.textContent = ''; uit.append(Luister.dicteeRegel(r)); if (r.procent < 100) uit.append(el('div', { class: 'knoppen' }, App.opnieuwKnop(() => { uit.textContent = ''; invoer.disabled = false; zetKnop(); invoer.focus(); }))); };
       const knop = el('button', { class: 'knop licht', en: 'check', disabled: true, onclick: () => controleer() }, 'Controleer');
       const zetKnop = () => { knop.disabled = invoer.disabled || !invoer.value.trim(); }; // Controleer pas als er iets staat
       const controleer = () => { if (invoer.disabled || !invoer.value.trim()) return; const r = Luister.vergelijk(zin, invoer.value); invoer.disabled = true; zetKnop(); stand.dictee[i] = { tekst: invoer.value, procent: r.procent }; bewaar(); toonUitslag(r); };
@@ -197,6 +200,9 @@
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
       el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
+    // stappen overgeslagen: eerst de open vragen
+    const open = vragen.findIndex((_, i) => stand.antwoorden[i] == null);
+    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(vragen.filter((_, i) => stand.antwoorden[i] != null).length, totaal, () => ga(stappen.findIndex((s) => s.soort === 'item' && s.ii === vragen[open].ii)), () => { stand.toch = true; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Luister.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, dictee: dictProcent, datum: new Date().toISOString().slice(0, 10), sec: Math.round((Date.now() - stand.start) / 1000) };

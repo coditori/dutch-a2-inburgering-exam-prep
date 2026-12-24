@@ -276,25 +276,29 @@ window.Woordspel = (() => {
 
   // ---------- het spel in een venster (stap 1 van een les, Mijn woorden) ----------
   // nrs: de woorden; titel: boven het spel. Speelt vijf vragen per keer; daarna de chips en Nog 5 / Klaar.
-  function venster(nrs, titel, en) {
+  // langs (mag weg) = { gedaan: Set van nummers, op(nummers) }: elk woord komt één keer langs, vijf per ronde (Leer de woorden, na een
+  // oefenexamen). op krijgt na elke ronde de woorden die erbij kwamen. Alles gedaan: klaar, ook als een woord nog niet gekend is.
+  function venster(nrs, titel, en, langs) {
     const d = el('dialog', { class: 'vraagvenster spelvenster', 'aria-label': titel });
     const doel = el('div');
     const sluit = () => { d.close(); d.remove(); document.dispatchEvent(new CustomEvent('woordspel')); };
     const kop = () => el('div', { class: 'spel-kop' }, el('b', { en }, titel), el('button', { type: 'button', class: 'knop tekst klein', en: 'stop this game', onclick: sluit }, 'Stop'));
     // Eén ronde: de woorden die nog niet gekend zijn (hoogstens 5); kent u ze allemaal, dan gekende woorden om te oefenen.
     // De streepjes boven de vraag, "Nog 3 woorden te gaan" en de knop "Nog 3 woorden" tellen zo allemaal dezelfde woorden.
-    const rondeRij = (st = App.woordStand()) => { const rij = kies(nrs, st); return rij.length ? { rij } : { rij: kiesGekend(nrs, st), soort: 'C' }; };
+    const rondeRij = (st = App.woordStand()) => { if (langs) return { rij: nrs.filter((nr) => !langs.gedaan.has(nr)).slice(0, 5) }; const rij = kies(nrs, st); return rij.length ? { rij } : { rij: kiesGekend(nrs, st), soort: 'C' }; };
     function ronde() {
       const r = rondeRij();
       if (!r.rij.length) return klaar([]);
       spel(doel, { rij: r.rij, soort: r.soort, kop, eind: klaar });
     }
     function klaar(uitslag) {
-      const st = App.woordStand(), open = nrs.filter((nr) => App.punten(nr, st) < 2).length, n = open ? rondeRij(st).rij.length : 0;
+      if (langs) { uitslag.forEach((u) => langs.gedaan.add(u.nr)); langs.op(uitslag.map((u) => u.nr)); }
+      const st = App.woordStand(), open = nrs.filter((nr) => (langs ? !langs.gedaan.has(nr) : App.punten(nr, st) < 2)).length, n = open ? rondeRij(st).rij.length : 0;
       doel.textContent = '';
       doel.append(kop(),
         uitslag.length ? chips(uitslag.map((u) => u.nr), st) : '',
-        el('p', { class: 'midden', en: open ? 'words to go' : 'You know all these words.' }, open ? `Nog ${open} ${open === 1 ? 'woord' : 'woorden'} te gaan.` : 'U kent al deze woorden.'),
+        langs && !open ? el('p', { class: 'midden uitslag goed', en: 'You practised all these words once. They stay in My words.' }, '✔ U oefende al deze woorden één keer. Ze staan in Mijn woorden.')
+          : el('p', { class: 'midden', en: open ? 'words to go' : 'You know all these words.' }, open ? `Nog ${open} ${open === 1 ? 'woord' : 'woorden'} te gaan.` : 'U kent al deze woorden.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           n ? el('button', { type: 'button', class: 'knop', en: 'more words', onclick: ronde }, `Nog ${n} ${n === 1 ? 'woord' : 'woorden'}`) : null,
           el('button', { type: 'button', class: open ? 'knop rand' : 'knop', en: 'done', onclick: sluit }, 'Klaar')));

@@ -1,6 +1,6 @@
 // Spraak: een mp3 per tekst (shared/audio/<stem>/, gemaakt door tools/tts_stemmen.py). Elk woord en elke zin van de site heeft er een.
 // De stem van de browser (speechSynthesis) gebruiken we NOOIT: op veel computers leest die het Nederlands met een Engelse stem voor.
-// Is er geen mp3, of wil hij niet spelen, dan blijft het stil.
+// Is er geen mp3, dan blijft het stil. Kan een mp3 niet laden (geen internet), dan zegt een melding dat (geenGeluid).
 window.Spraak = (() => {
   const basis = new URL('audio/', document.currentScript.src).href;
   // UITGAVE staat achter het adres van elke mp3 (?v=3). Een browser mag een mp3 lang bewaren; de naam van een mp3 hangt alleen van de
@@ -29,11 +29,12 @@ window.Spraak = (() => {
   const leesTempo = () => {
     try { const s = JSON.parse(localStorage.getItem('dutch-exam:tempo')); return s && s.id in TEMPOS ? s.id : STANDAARD_TEMPO; } catch (e) { return STANDAARD_TEMPO; }
   };
-  const haal = (url) => fetch(url + 'index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const haal = (url) => fetch(url + 'index.json').then((r) => (r.ok ? r.json() : {}));
   // een map met opnamen: per stem een lijst (pas opgehaald als die stem nodig is). '' = de map zelf: de vaste stemmen.
   const maakMap = (url, vast) => {
     const lijsten = vast ? {} : { '': Promise.resolve({}) };
-    const m = { url, van: (id) => (lijsten[id] = lijsten[id] || haal(id ? url + id + '/' : url)) };
+    // lukt het ophalen niet (geen internet), dan niet onthouden: de volgende tik probeert het opnieuw
+    const m = { url, van: (id) => (lijsten[id] = lijsten[id] || haal(id ? url + id + '/' : url).catch(() => { delete lijsten[id]; return {}; })) };
     m.van(''); m.van(stem);
     return m;
   };
@@ -89,6 +90,15 @@ window.Spraak = (() => {
       x.p.then(() => op(1), () => {}).finally(() => x.op.delete(op));
     }
     return x.p;
+  }
+
+  // Het geluid kwam niet binnen: zeg het. Een knop die niets doet en niets zegt, lijkt kapot. Niet twee keer achter elkaar.
+  let gemeld = 0;
+  function geenGeluid() {
+    if (Date.now() - gemeld < 1500 || !window.App || !window.App.toast) return;
+    gemeld = Date.now();
+    window.App.toast('Het geluid laadt niet. Hebt u internet? Tik nog een keer.', 'The sound does not load. Are you online? Tap again.', null, 6000, true);
+    if (window.App.tel) window.App.tel('geluid.fout');
   }
 
   // ---------- de ring om de knop ----------
@@ -203,9 +213,10 @@ window.Spraak = (() => {
       r.laadt(null);
       const url = await this.adres(o.sleutel || tekst, o);
       if (nr !== zegNr) return null;
-      if (!url) { klaarMet(r); return null; } // geen opname: stil
-      const bron = await laad(url, (d) => { if (nr === zegNr) r.laadt(d); }).catch(() => url);
+      if (!url) { klaarMet(r); if (navigator.onLine === false) geenGeluid(); return null; } // geen opname: stil
+      const bron = await laad(url, (d) => { if (nr === zegNr) r.laadt(d); }).catch(() => null);
       if (nr !== zegNr) return null;
+      if (!bron) { klaarMet(r); if (knop) geenGeluid(); return null; }
       const a = speler = new Audio(bron);
       a.playbackRate = o.snelheid || this.tempo();
       const laatste = i >= n - 1;
@@ -219,7 +230,7 @@ window.Spraak = (() => {
     },
     stop() { stopIntern(); },
     // voor een reeks met één ring: Spraak.ring(knop), Spraak.knopNu() (de knop van de klik die nu loopt)
-    ring, laad, knopNu: () => knopNu,
+    ring, laad, geenGeluid, knopNu: () => knopNu,
     speeltOp: (knop) => !!knop && !!actief && actief.knop === knop,
     stopNr: () => stopNr,
     // haalt de mp3 van een tekst alvast op (de volgende zin van een reeks), zonder ring

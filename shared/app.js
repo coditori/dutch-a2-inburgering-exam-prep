@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.57.0';
+  const VERSIE = '1.58.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -795,18 +795,19 @@ window.App = (() => {
         el('button', { type: 'button', class: 'knop licht', onclick: () => klaar('uit') }, 'Geen hulp')),
       // grotere letters: vier keer "Aa", meteen te zien, zonder te lezen. Het blad blijft staan tot u een taal kiest.
       tekstKeuze(),
-      el('p', { class: 'klein zacht hulpvraag-later' }, el('span', {}, 'Later veranderen: de knop EN bovenaan.'), el('span', { lang: 'en' }, 'Change it later: the EN button at the top.'),
-        el('span', { lang: 'fa', dir: 'rtl' }, 'بعداً با دکمه EN در بالا عوضش کنید.')));
+      el('p', { class: 'klein zacht hulpvraag-later' }, el('span', {}, 'Later veranderen: de knop Hulp bovenaan.'), el('span', { lang: 'en' }, 'Change it later: the Hulp button at the top.'),
+        el('span', { lang: 'fa', dir: 'rtl' }, 'بعداً با دکمه Hulp در بالا عوضش کنید.')));
     document.body.append(kaart);
   }
   const sluitTaalMenu = () => { if (taalMenu) { weg(taalMenu); taalMenu = null; } };
-  // de knop in de kop: EN of FA. Hulp uit (Geen hulp): dezelfde letters, grijs en doorgestreept (shared/app.css, .taal.uit)
+  // de knop in de kop: Hulp, met EN of FA eronder als de hulp aan staat (shared/app.css, .taal)
   function zetTaalKnop() {
     if (!taalKnopEl) return;
     const aan = hulpAan();
-    taalKnopEl.textContent = hulptaal() === 'fa' ? 'FA' : 'EN';
     taalKnopEl.classList.toggle('uit', !aan);
-    taalKnopEl.textContent = !aan ? 'Hulp' : hulptaal() === 'fa' ? 'FA' : 'EN'; // uit: het woord Hulp met een rand; aan: de taal, gevuld
+    // Het woord Hulp staat er altijd: zo heet de knop in elke uitleg. Uit: alleen een rand. Aan: gevuld, met de taal eronder.
+    taalKnopEl.textContent = '';
+    taalKnopEl.append(el('span', {}, 'Hulp'), aan ? el('b', {}, hulptaal() === 'fa' ? 'FA' : 'EN') : '');
     taalKnopEl.setAttribute('aria-label', 'taal van de hulp: ' + (!aan ? 'uit' : hulptaal() === 'fa' ? 'Perzisch' : 'Engels') + '. Kies uit, Engels of Perzisch.');
     taalKnopEl.title = aan ? 'taal van de hulp' : 'hulp staat uit';
   }
@@ -819,7 +820,8 @@ window.App = (() => {
       taalMenu = el('div', { class: 'taalmenu', role: 'menu' }, [['uit', 'Geen hulp'], ['en', 'English'], ['fa', 'فارسی']].map(([k, naam]) =>
         el('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(k === nu), class: k === nu ? 'nu' : '', onclick: () => { sluitTaalMenu(); kiesHulp(k); } }, naam)));
       toonMenu(taalMenu, taalKnopEl, sluitTaalMenu);
-    } }, hulptaal() === 'fa' ? 'FA' : 'EN');
+    } });
+    zetTaalKnop();
     document.addEventListener('click', sluitTaalMenu);
     return taalKnopEl;
   }
@@ -830,7 +832,8 @@ window.App = (() => {
   // Waar: zonder knop staat de melding op een telefoon bovenaan, over de kop (shared/app.css): niet over de knop Verder of de speler
   // onderaan, en niet over de vraag. Is er een venster open (het woordspel), dan in dat venster: anders ligt het venster eroverheen.
   let toastEl = null, toastTik = 0;
-  function toast(tekst, en, actie, ms) {
+  // mis: er ging iets fout (geen geluid): donker, niet groen. Groen is goed nieuws.
+  function toast(tekst, en, actie, ms, mis) {
     if (!toastEl) toastEl = el('div', { id: 'toast', role: 'status', 'aria-live': 'polite' });
     const plek = document.querySelector('dialog[open]') || document.body;
     if (toastEl.parentNode !== plek) plek.append(toastEl);
@@ -845,6 +848,7 @@ window.App = (() => {
     toastEl.classList.toggle('met-knop', !!actie);
     toastEl.classList.toggle('boven', !!(actie && actie.boven));
     toastEl.classList.remove('pop', 'vuur');
+    toastEl.classList.toggle('mis', !!mis);
     toastEl.classList.add('aan');
     clearTimeout(toastTik);
     toastTik = setTimeout(weg, ms || (actie ? 5000 : 1400));
@@ -855,6 +859,21 @@ window.App = (() => {
   // Een fout antwoord heeft geen eigen functie: de pagina's zetten de klasse "fout" op het antwoord of op de uitslag. Daar kijken we naar.
   // Bij een fout antwoord gaat ook de melding "Goed antwoord!" weg: ze staat 1,4 s, de pagina gaat na 1,1 s al verder,
   // dus anders stond "Goed" nog boven een snel fout antwoord in de volgende vraag. Alleen die melding: de klasse "pop" zet alleen goed().
+  // ---------- een dubbele tik telt één keer ----------
+  // Verder of Volgende zet een nieuwe vraag op dezelfde plek. De tweede tik van een dubbele tik viel dan op een antwoord dat de leerling
+  // nog niet gelezen had, en in een oefenexamen sloeg hij een vraag over. Daarom: is de knop van de vorige tik weg, dan doet een tik
+  // op die plek een halve seconde niets. Zo ook als de pagina zelf doorging (goed() hieronder) terwijl de leerling net tikte.
+  const TIK_RUST = 500;
+  let vorigeTik = null; // { e, r (waar hij stond), t }
+  window.addEventListener('click', (e) => {
+    const nu = performance.now(), v = vorigeTik, doel = e.target && e.target.closest ? e.target.closest('button, a, label, .w, .wkaart') : null;
+    if (v && e.isTrusted && e.detail && !v.e.isConnected && !v.e.matches('.woordtegel') /* tegels snel weghalen mag */ && nu - v.t < TIK_RUST && e.clientX >= v.r.left - 12 && e.clientX <= v.r.right + 12 && e.clientY >= v.r.top - 12 && e.clientY <= v.r.bottom + 12) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      return;
+    }
+    vorigeTik = doel ? { e: doel, r: doel.getBoundingClientRect(), t: nu } : null;
+  }, true);
+
   let reeks = 0;
   const FOUT = '.optie.fout, .uitslag.fout, input.fout';
   if (window.MutationObserver) new MutationObserver((lijst) => {
@@ -871,7 +890,9 @@ window.App = (() => {
   }
 
   // ---------- de balk met stappen boven een les ----------
-  // o = { n, nu, max, min, ga(i), staat(i), opnieuw() }  max = verste stap waar de leerling al was. Klik op een stap t/m max, of Vorige / Volgende.
+  // o = { n, nu, max, min, open, namen, ga(i), staat(i), opnieuw() }  max = verste stap waar de leerling al was (zo ver is de balk gekleurd).
+  // open (mag weg, anders max) = de verste stap waar u naartoe kunt. Niets staat op slot: een les geeft elke stap, behalve de uitslag.
+  // namen (mag weg) = [[nl, en], ...]: hoe elke stap heet, voor het blad met de stappen.
   // staat(i) (mag weg) = 'fout' als de leerling in die stap een vraag fout had: de stap is dan rood en dikker. Een klik brengt de leerling terug.
   // De les tekent de balk opnieuw na een antwoord (balk()): zo wordt een stap rood of weer blauw meteen.
   // opnieuw() (mag weg) = een rond teken "Begin opnieuw" tussen "n / N" en Volgende: de les opnieuw beginnen. Alleen Schrijven geeft het mee.
@@ -883,36 +904,48 @@ window.App = (() => {
     if (!doel) return;
     stapTal = Math.max(stapTal, o.n); // de hele les (een ronde "Oefen de foute" in Schrijven heeft minder stappen)
     balkNu = o; balkBreed = innerWidth;
-    const min = o.min || 0, nu = Math.min(o.nu, o.n - 1), max = Math.min(Math.max(o.max == null ? nu : o.max, nu), o.n - 1);
+    // dezelfde naam vaker (negen keer "Typ de zin")? Dan met een nummer erachter: "Typ de zin 3"
+    if (o.namen && !o.genummerd) {
+      const keer = {}, nr = {};
+      o.namen.forEach(([nl]) => { keer[nl] = (keer[nl] || 0) + 1; });
+      o.namen = o.namen.map(([nl, en]) => { if (keer[nl] < 2) return [nl, en]; nr[nl] = (nr[nl] || 0) + 1; return [`${nl} ${nr[nl]}`, en]; });
+      o.genummerd = true;
+    }
+    const min = o.min || 0, nu = Math.min(o.nu, o.n - 1), max = Math.min(Math.max(o.max == null ? nu : o.max, nu), o.n - 1), open = Math.min(Math.max(max, o.open || 0), o.n - 1);
+    const naam = (i) => (o.namen && o.namen[i] ? `: ${o.namen[i][0]}` : '');
     doel.textContent = '';
     const rij = el('div', { class: 'stappen-rij' });
     for (let i = 0; i < o.n; i++) {
-      const kan = !!o.ga && i >= min && i <= max && i !== nu;
+      const kan = !!o.ga && i >= min && i <= open && i !== nu;
       const fout = !!o.staat && i <= max && o.staat(i) === 'fout';
       rij.append(el('button', { type: 'button', class: 'stap' + (i === nu ? ' nu' : i < nu ? ' aan' : i <= max ? ' geweest' : '') + (fout ? ' fout' : ''), disabled: !kan,
-        title: fout ? `stap ${i + 1}: fout, probeer opnieuw` : `stap ${i + 1}`, 'aria-label': `stap ${i + 1} van ${o.n}` + (fout ? ': fout, probeer opnieuw' : ''), 'aria-current': i === nu ? 'step' : null, onclick: () => o.ga(i) }));
+        title: `stap ${i + 1}${naam(i)}` + (fout ? ': fout, probeer opnieuw' : ''), 'aria-label': `stap ${i + 1} van ${o.n}${naam(i)}` + (fout ? ': fout, probeer opnieuw' : ''), 'aria-current': i === nu ? 'step' : null, onclick: () => o.ga(i) }));
     }
     doel.append(rij);
     if (o.ga && o.n > 1 && window.HTMLDialogElement && matchMedia('(max-width: 600px)').matches && rij.getBoundingClientRect().width / o.n < 44) {
-      rij.replaceWith(el('button', { type: 'button', class: 'stappen-rij smal', 'aria-haspopup': 'dialog', 'aria-label': `stap ${nu + 1} van ${o.n}: kies een stap`, onclick: () => stappenBlad(o, nu, max, min) },
+      rij.replaceWith(el('button', { type: 'button', class: 'stappen-rij smal', 'aria-haspopup': 'dialog', 'aria-label': `stap ${nu + 1} van ${o.n}: kies een stap`, onclick: () => stappenBlad(o, nu, max, min, open) },
         [...rij.children].map((b) => el('span', { class: b.className, 'aria-hidden': 'true' }))));
     }
     if (o.ga && o.n > 1) doel.append(el('div', { class: 'stappen-nav' },
       el('button', { type: 'button', class: 'knop licht klein', en: 'previous', disabled: nu <= min, onclick: () => o.ga(nu - 1) }, 'Vorige'),
       el('span', { class: 'zacht klein' }, `${nu + 1} / ${o.n}`),
       o.opnieuw ? el('button', { type: 'button', class: 'rond opnieuw', title: 'Begin opnieuw', 'aria-label': 'Begin opnieuw', en: 'start over', onclick: o.opnieuw }, teken('opnieuw')) : null,
-      el('button', { type: 'button', class: 'knop licht klein', en: 'next', disabled: nu >= max, onclick: () => o.ga(nu + 1) }, 'Volgende')));
+      el('button', { type: 'button', class: 'knop licht klein', en: 'next', disabled: nu >= open, onclick: () => o.ga(nu + 1) }, 'Volgende')));
   }
-  // het blad met de stappen (telefoon, een les met veel stappen): elk nummer is een knop van 48 px. Rood = een stap met een foute vraag.
-  // Grijs = nog niet bereikt. Tik op een nummer: naar die stap. Sluiten: de knop, Escape, de terugknop van het toestel of tik ernaast.
-  function stappenBlad(o, nu, max, min) {
+  // het blad met de stappen (telefoon, een les met veel stappen): elke stap een rij met zijn naam ("2 Lees en kies"), of zonder namen
+  // (de kaarten van KNM) een nummer van 48 px. Rood = een stap met een foute vraag. Een vinkje = daar was u al.
+  // Tik op een rij: naar die stap. Sluiten: de knop, Escape, de terugknop van het toestel of tik ernaast.
+  function stappenBlad(o, nu, max, min, open) {
+    const knop = (i) => {
+      const fout = !!o.staat && i <= max && o.staat(i) === 'fout', kan = i >= min && i <= open, naam = o.namen && o.namen[i];
+      return el('button', { type: 'button', class: ((fout ? 'fout' : i <= max ? 'af' : '') + (i === nu ? ' nu' : '')).trim(), disabled: !kan,
+        'aria-current': i === nu ? 'step' : null, 'aria-label': `stap ${i + 1}` + (naam ? `: ${naam[0]}` : '') + (fout ? ': fout, probeer opnieuw' : ''), onclick: () => { d.close(); if (i !== nu) o.ga(i); } },
+      naam ? [el('b', {}, String(i + 1)), el('span', { en: naam[1] }, naam[0]), fout ? teken('kruis') : i < max && i !== nu ? teken('vink') : null] : String(i + 1));
+    };
     const d = el('dialog', { class: 'vraagvenster stappen-blad', 'aria-labelledby': 'stappen-kop' },
       el('h3', { id: 'stappen-kop', en: 'steps' }, 'Stappen'),
-      el('div', { class: 'raster' }, Array.from({ length: o.n }, (_, i) => {
-        const fout = !!o.staat && i <= max && o.staat(i) === 'fout', kan = i >= min && i <= max;
-        return el('button', { type: 'button', class: ((fout ? 'fout' : kan ? 'af' : '') + (i === nu ? ' nu' : '')).trim(), disabled: !kan,
-          'aria-current': i === nu ? 'step' : null, 'aria-label': `stap ${i + 1}` + (fout ? ': fout, probeer opnieuw' : ''), onclick: () => { d.close(); if (i !== nu) o.ga(i); } }, String(i + 1));
-      })),
+      el('div', { class: o.namen ? 'stappen-lijst' : 'raster' }, Array.from({ length: o.n }, (_, i) => knop(i))),
+      open < o.n - 1 && o.namen ? el('p', { class: 'zacht klein', en: 'You see the result after the last step.' }, 'De uitslag ziet u na de laatste stap.') : null,
       el('div', { class: 'knoppen' }, el('button', { type: 'button', class: 'knop licht', en: 'close', onclick: () => d.close() }, 'Sluiten')));
     const ernaast = (e) => { const r = d.getBoundingClientRect(); return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
     let begonErnaast = false;
@@ -954,6 +987,13 @@ window.App = (() => {
     el('p', { class: 'uitslag goed', en: 'You passed this lesson before. This is your best score.' }, '✔ Deze les haalde u al. Dit is uw beste score.'),
     el('p', { class: 'zacht klein', en: 'You looked around without doing every step, so this time is not counted.' }, 'U keek rond zonder elke stap te doen. Daarom telt deze keer niet mee.'),
     el('div', { class: 'knoppen', style: 'justify-content:center' }, knoppen));
+  // Bij de uitslag, maar er zijn stappen overgeslagen in een les die nog niet gehaald is: eerst de open vragen, dan pas de uitslag.
+  // gemaakt van n; naar() = naar de eerste open vraag; toch() = de uitslag zoals hij nu is (een open vraag telt als niet goed).
+  const nogOpen = (gemaakt, n, naar, toch) => el('div', { class: 'kaart midden' },
+    el('div', { class: 'groot' }, `${gemaakt} / ${n}`),
+    el('p', { en: 'You skipped some questions. Do them now, then you see your result.' }, `U sloeg ${n - gemaakt} ${n - gemaakt === 1 ? 'vraag' : 'vragen'} over. Maak ${n - gemaakt === 1 ? 'die' : 'ze'} nu. Daarna ziet u de uitslag.`),
+    el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { type: 'button', class: 'knop', en: 'to the open questions', onclick: naar }, 'Naar de open vragen'),
+      el('button', { type: 'button', class: 'knop licht', en: 'show the result anyway', onclick: toch }, 'Toch de uitslag')));
   // knoppen 1 2 3 voor de vragen bij één tekst. staat(i) = 'goed' | 'fout' | null (nog niet gedaan). Klik: terugkijken.
   function vraagKnoppen(n, nu, staat, ga) {
     let eerste = 0;
@@ -1024,6 +1064,24 @@ window.App = (() => {
     const af = s.antwoorden && typeof s.antwoorden === 'object' ? Object.keys(s.antwoorden).length : 0;
     return n ? Math.min(1, af / n) : 0;
   }
+  // Het oefenexamen dat nog loopt, voor "Ga verder": { map, toets (uit toets/index.json), stap, n, t, nakijken } of null.
+  // Alleen zolang er tijd is: daarna levert de klok het vanzelf in. Schrijven en Spreken kijkt de leerling zelf na: dat kan altijd nog.
+  const TOETS_TIJD = { lezen: 65, luisteren: 45, schrijven: 40, spreken: 35, knm: 45 }; // minuten, zoals MINUTEN in <map>/toets/toets.html
+  function halfToets(map, toetsen) {
+    let uit = null;
+    for (const toets of toetsen || []) {
+      const s = toetsStanden(map)[toets.id];
+      if (!s || typeof s !== 'object' || !s.start) continue;
+      const nakijken = !!s.klaar && (map === 'schrijven' ? !s.bewaard : map === 'spreken' ? !s.geteld : false);
+      if (s.klaar ? !nakijken : Date.now() - s.start > TOETS_TIJD[map] * 60000) continue;
+      const n = Array.isArray(s.volgorde) ? s.volgorde.length : 0, t = tVan(s) || s.start;
+      if (!uit || t > uit.t) uit = { map, toets, stap: n ? (s.nu || 0) + 1 : 0, n, t, nakijken };
+    }
+    return uit;
+  }
+  // de knop daarbij: "Lezen: oefenexamen B" met 2 / 25. naam (mag weg) = het examen ervoor (de startpagina); pad = waar de map staat
+  const halfToetsKnop = (h, pad, naam, extra) => el('a', Object.assign({ class: 'knop', href: `${pad}toets/toets.html?t=${h.toets.id}`, en: h.nakijken ? 'check your practice exam' : 'back to your practice exam' }, extra),
+    naam ? `${naam}: o` : 'O', `efenexamen ${h.toets.id}` + (h.nakijken ? ' nakijken' : ''), stapTeken(h));
   // Een knop A, B, C, D van een toets die half af is: een ring in de hoek, die volloopt met de vragen die al een antwoord hebben. Geen tekst.
   function bezigTeken(knop, map, id) {
     const d = toetsBezig(map, id);
@@ -1036,14 +1094,14 @@ window.App = (() => {
   }
 
   // ---------- venster "Weet u het zeker?"  o = { titel, tekst, en, ja, titelEn, jaEn } -> Promise<boolean> ----------
-  // titelEn en jaEn (mogen weg): de hulp bij de titel en bij de knop ja
+  // titelEn en jaEn (mogen weg): de hulp bij de titel en bij de knop ja. rustig: ja is geen rode knop. nee, neeEn: wat er op de andere knop staat
   function bevestig(o) {
     return new Promise((af) => {
       if (!window.HTMLDialogElement) return af(window.confirm(o.titel + '\n\n' + o.tekst));
       const d = el('dialog', { class: 'vraagvenster' }, el('h3', { en: o.titelEn || null }, o.titel), el('p', { en: o.en || '' }, o.tekst),
         el('div', { class: 'knoppen' },
-          el('button', { type: 'button', class: 'knop licht', en: 'cancel', onclick: () => d.close('nee') }, 'Annuleer'),
-          el('button', { type: 'button', class: 'knop rood', en: o.jaEn || null, onclick: () => d.close('ja') }, o.ja || 'Ja')));
+          el('button', { type: 'button', class: 'knop licht', en: o.neeEn || 'cancel', onclick: () => d.close('nee') }, o.nee || 'Annuleer'),
+          el('button', { type: 'button', class: o.rustig ? 'knop' : 'knop rood', en: o.jaEn || null, onclick: () => d.close('ja') }, o.ja || 'Ja')));
       d.addEventListener('close', () => { d.remove(); af(d.returnValue === 'ja'); });
       document.body.append(d);
       d.showModal();
@@ -1586,12 +1644,13 @@ window.App = (() => {
   }
   // Na een les: het teken van het examen met een balk "13 van 38 lessen". Haalde u net een nieuwe les? Dan loopt de balk een stukje vol
   // en valt er een beetje confetti (minder dan bij een oefenexamen). Wat al gevierd is staat in 'feest': opnieuw laden viert niet nog een keer.
-  function lesVoortgang(map, n, gehaald) {
+  // stil: de balk loopt wel vol, maar zonder confetti (KNM: weetjes die nieuw voor u waren)
+  function lesVoortgang(map, n, gehaald, stil) {
     const gedaan = Math.min(n, Object.values(lees(map, {}).lessen || {}).filter(lesGehaald).length);
     const oud = ruw('feest', {}) || {}, was = oud[map] == null ? gedaan - 1 : oud[map], nieuw = !!gehaald && gedaan > was;
     const pct = (g) => (n ? Math.round(100 * Math.max(0, g) / n) : 0);
     const vul = el('i', { style: `width:${pct(nieuw ? gedaan - 1 : gedaan)}%` });
-    if (nieuw) { oud[map] = gedaan; schrijf('feest', oud); setTimeout(() => { vul.style.width = pct(gedaan) + '%'; confetti(18); }, 300); }
+    if (nieuw) { oud[map] = gedaan; schrijf('feest', oud); setTimeout(() => { vul.style.width = pct(gedaan) + '%'; if (!stil) confetti(18); }, 300); }
     return el('div', { class: 'les-voortgang' + (nieuw ? ' nieuw' : ''), style: `--k:var(--k-${map})` },
       el('span', { class: 'ex-icoon', 'aria-hidden': 'true' }, teken(map)),
       el('div', {}, el('div', { class: 'balk' }, vul), el('span', { class: 'klein zacht', en: 'lessons passed' }, `${gedaan} van ${n} lessen gehaald`),
@@ -2231,9 +2290,10 @@ window.App = (() => {
       toon(i, vak, kop);
       inBeeld(vak);
     }
-    const open = knoppen.some((_, i) => staat(i) === 'open');
+    // wat de tekens in de vakjes zeggen: alleen wat er staat. Nooit alleen een kleur: rood en groen zijn voor sommige mensen hetzelfde.
+    const EN = { goed: 'right', fout: 'wrong', open: 'no answer' }, staten = ['goed', 'fout', 'open'].filter((x) => knoppen.some((_, i) => staat(i) === x));
     return { raster: el('div', { class: 'raster uitslag-raster' }, knoppen), vak, kijk,
-      legenda: open ? el('p', { class: 'raster-legenda klein zacht' }, el('i', { class: 'open', 'aria-hidden': 'true' }), el('span', { en: 'no answer' }, 'geen antwoord')) : null };
+      legenda: el('p', { class: 'raster-legenda klein zacht' }, staten.map((x) => el('span', {}, el('i', { class: x, 'aria-hidden': 'true' }), el('span', { en: EN[x] }, NAAM[x])))) };
   }
   // zet vak in beeld, net onder de kop bovenaan (die blijft staan bij het rollen)
   function inBeeld(vak) {
@@ -2293,8 +2353,9 @@ window.App = (() => {
         const bronnen = await Promise.all(uit.map((x, k) => window.Spraak.laad(x.url, (d) => {
           deel[k] = d == null ? 0 : d;
           laadStand(deel.every((y) => !y) && d == null ? null : deel.reduce((t, y) => t + y, 0) / uit.length);
-        }).catch(() => x.url)));
+        }).catch(() => null)));
         laadStand(false);
+        if (bronnen.some((b) => !b) || (delen.length && !uit.length && navigator.onLine === false)) { laden = null; window.Spraak.geenGeluid(); toon(); return null; } // de volgende tik probeert het opnieuw
         return maak(uit, bronnen);
       })());
     }
@@ -2327,13 +2388,13 @@ window.App = (() => {
       const mijn = reeksStop;
       huidigeReeks = api;
       await laad();
-      if (!lijst.length || huidigeReeks !== api || mijn !== reeksStop) return;
+      if (!lijst || !lijst.length || huidigeReeks !== api || mijn !== reeksStop) return;
       start();
     }
     function pauze() { speelt = false; if (lijst && lijst[nu]) lijst[nu].a.pause(); toon(); }
     async function spring(sec) {
       await laad();
-      if (!lijst.length) return;
+      if (!lijst || !lijst.length) return;
       const was = speelt;
       if (lijst[nu]) lijst[nu].a.pause();
       let doel = Math.max(0, Math.min(totaal() - 0.1, plek() + sec));
@@ -2500,7 +2561,7 @@ window.App = (() => {
     const nu = {};
     for (const k of ['a', 'b']) if (!af[k] && taken[k] && taken[k].sleutel && h[k + 'v'] != null && keerVan(taken[k].sleutel) > h[k + 'v']) { af[k] = true; nu[k] = 1; }
     if (Object.keys(nu).length) herstelZet(map, toets, p, (x) => Object.assign(x, nu), P);
-    return Object.assign(af, { cn: h.cn || 0, n: (af.a ? 1 : 0) + (af.b ? 1 : 0) + (af.c ? 1 : 0) });
+    return Object.assign(af, { cn: h.cn || 0, cw: Array.isArray(h.cw) ? h.cw : null, cg: Array.isArray(h.cg) ? h.cg.length : 0, n: (af.a ? 1 : 0) + (af.b ? 1 : 0) + (af.c ? 1 : 0) });
   }
   // Is het herstel van de laatste poging van deze toets helemaal klaar? Dan een klein teken op de knop van de toets.
   function hersteld(map, id, P) {
@@ -2543,7 +2604,7 @@ window.App = (() => {
   //   a: { naam, en, klein, href, sleutel? }   1. Verbeter uw fouten: Mijn vragen met de foute vragen van deze toets (klaar als ze alle
   //        gedaan zijn: mijn-vragen.html zet a), of bij Schrijven en Spreken de les voor het punt dat het laagst scoorde (sleutel)
   //   b: { naam, en, klein, href, sleutel }      2. Oefen uw zwakste soort: de trainer of les (oefenDoel)
-  //   woorden: [nummers in de woordenlijst]       3. Leer de woorden: één tik zet ze in Mijn woorden
+  //   woorden: [nummers in de woordenlijst]       3. Leer de woorden: ze komen in Mijn woorden en u oefent ze daar meteen; dan pas is de taak af
   // }  Alle drie klaar: een vinkje in de ring, en rustig dat er een andere toets is, als de leerling wil. Geen knop, geen klok.
   function herstelKaart(o) {
     const taken = { a: o.a, b: o.b };
@@ -2562,12 +2623,15 @@ window.App = (() => {
     };
     function bewaarWoorden() {
       const bron = { b: hierPagina() };
+      if (herstelStand(o.map, o.toets, o.poging, taken, o.P).cw) { naarWoorden(); return; } // al begonnen: met dezelfde woorden verder
       for (const nr of o.woorden) Mijn.zet(W.lijst[nr][1], true, bron);
-      herstelZet(o.map, o.toets, o.poging, (h) => { h.c = 1; h.cn = o.woorden.length; }, o.P);
+      // bewaren is nog niet leren: de taak is af als u met deze woorden een ronde deed (mijn-woorden.html zet c). Geen woorden: meteen af.
+      if (!o.woorden.length) { herstelZet(o.map, o.toets, o.poging, (h) => { h.c = 1; h.cn = 0; }, o.P); teken3(); return; }
+      herstelZet(o.map, o.toets, o.poging, (h) => { h.cw = o.woorden.map((nr) => W.lijst[nr][1]); }, o.P);
       tel('herstel.woorden');
-      teken3();
-      if (o.woorden.length) toast(`${o.woorden.length} ${o.woorden.length === 1 ? 'woord' : 'woorden'} bewaard in Mijn woorden`, 'saved in My words', { naam: 'Bekijk', en: 'view', href: WORTEL + 'mijn-woorden.html' });
+      naarWoorden();
     }
+    const naarWoorden = () => { location.href = WORTEL + `mijn-woorden.html?herstel=${o.map}&t=${encodeURIComponent(o.toets)}&p=${encodeURIComponent(o.poging)}`; };
     function rij(nr, af, inhoud, props) {
       const stip = el('span', { class: 'herstel-nr', 'aria-hidden': 'true' }, af ? teken('vink') : String(nr));
       return el(props.href ? 'a' : 'button', Object.assign({ class: 'herstel-rij' + (af ? ' af' : '') }, props.href ? {} : { type: 'button' }, props), stip, inhoud, teken('pijl'));
@@ -2588,9 +2652,9 @@ window.App = (() => {
           o.b ? rij(2, s.b, el('span', { class: 'herstel-tekst' }, el('b', { en: o.b.en }, o.b.naam), el('small', {}, o.b.klein)),
             { href: o.b.href, 'data-tel': 'herstel.zwak', onclick: tik('b') }) : null,
           s.c ? rij(3, true, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words' }, 'Leer de woorden'),
-            el('small', { en: s.cn ? 'words saved in My words' : 'you know these words already' }, s.cn ? `${s.cn} ${s.cn === 1 ? 'woord' : 'woorden'} bewaard` : 'U kent ze al')), { href: WORTEL + 'mijn-woorden.html' })
-            : rij(3, false, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words: one tap saves them in My words' }, 'Leer de woorden'),
-              el('small', {}, nW ? `${nW} ${nW === 1 ? 'woord' : 'woorden'}: tik om te bewaren` : 'Geen nieuwe woorden')), { onclick: bewaarWoorden })),
+            el('small', { en: s.cn ? 'practised, and saved in My words' : 'you know these words already' }, s.cn ? `${s.cn} ${s.cn === 1 ? 'woord' : 'woorden'} geoefend` : 'U kent ze al')), { href: WORTEL + 'mijn-woorden.html' })
+            : rij(3, false, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words: practise them with a short game' }, 'Leer de woorden'),
+              el('small', {}, s.cw ? `${s.cg} van ${s.cw.length} woorden geoefend` : nW ? `${nW} ${nW === 1 ? 'woord' : 'woorden'}: oefen met kaarten` : 'Geen nieuwe woorden')), { onclick: bewaarWoorden })),
         klaar ? el('p', { class: 'herstel-klaar' }, el('span', { en: 'Done. Well done!' }, '✔ Hersteld. Goed gedaan!'),
           ander ? [' ', el('span', { en: 'Another practice exam is there when you want it.' }, 'Een andere toets is er, als u wilt: ', el('a', { href: WORTEL + `${o.map}/toets/toets.html?t=${ander.id}` }, ander.titel), '.')] : null) : null].filter(Boolean));
     }
@@ -2639,5 +2703,5 @@ window.App = (() => {
   }
 
   return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, examenKlok, toetsStand, toetsBezig, bezigTeken, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, hersteld, herstelTeken, leerWoorden, klaarStand, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

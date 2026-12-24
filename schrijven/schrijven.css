@@ -4,6 +4,7 @@
 .woordtegel { font: inherit; min-height: 44px; padding: var(--s-8) var(--s-16); border-radius: var(--r-12); border: 1px solid var(--omtrek); background: var(--vlak); color: var(--tekst); cursor: pointer; transition: background .15s; }
 @media (hover: hover) { .woordtegel:hover { background: var(--vlak2); } }
 .woordtegel.weg { visibility: hidden; }
+.woordtegel.fout { border-color: var(--fout); background: var(--fout-zacht); box-shadow: inset 0 0 0 1px var(--fout); } /* hier begint de fout in de zin */
 /* minstens 8 regels; Schrijven.schrijfvak maakt het vak zo hoog als de tekst, dus het schuift niet zelf */
 .schrijfvak { width: 100%; min-height: calc(8 * 1.9em + 26px); font: inherit; line-height: 1.9; padding: var(--s-12) var(--s-16); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); resize: none; overflow-y: hidden; }
 input.regel { font: inherit; width: 100%; min-height: var(--m-veld); padding: var(--s-8) var(--s-16); border: 1px solid var(--omtrek); border-radius: var(--r-4); background: var(--vlak); color: var(--tekst); }

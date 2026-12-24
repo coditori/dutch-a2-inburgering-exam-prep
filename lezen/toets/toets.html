@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=6ccd09c0">
-<script src="../../shared/thema.js?v=6ccd09c0"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=dbb041ab">
+<script src="../../shared/thema.js?v=dbb041ab"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=6ccd09c0"></script>
-<script src="../../shared/srs.js?v=6ccd09c0"></script>
-<script src="../../shared/audio.js?v=6ccd09c0"></script>
-<script src="../../shared/app.js?v=6ccd09c0"></script>
-<script src="../lezen.js?v=6ccd09c0"></script>
+<script src="../../shared/woorden.js?v=dbb041ab"></script>
+<script src="../../shared/srs.js?v=dbb041ab"></script>
+<script src="../../shared/audio.js?v=dbb041ab"></script>
+<script src="../../shared/app.js?v=dbb041ab"></script>
+<script src="../lezen.js?v=dbb041ab"></script>
 <script>
 // Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
 // De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
@@ -76,12 +76,35 @@
     if (stand && !stand.klaar) tekenVraag();
   }
 
+  // ---------- telefoon: de tekst boven, de vraag onder ----------
+  // Tussen de twee vakken staat een greep: sleep hem omhoog of omlaag, dan krijgt de tekst of de vraag meer plaats. Een tik: de tekst
+  // groot, nog een tik: weer gewoon. De keuze blijft bij de volgende vragen. Dezelfde tekst bij de volgende vraag? Dan blijft hij staan
+  // waar de leerling las (plekken: per tekst hoe ver gerold).
+  const plekken = {};
+  let tekstNu = null, vraagHoog = null; // vraagHoog: de hoogte van de vraag in px, null = zoveel als de vraag nodig heeft
+  const onthoudPlek = () => { if (tekstNu && tekstNu.vak.isConnected) plekken[tekstNu.ti] = tekstNu.vak.scrollTop; };
+  function greepVoor(twee, rechts) {
+    const zet = (h) => { vraagHoog = h; if (h == null) twee.style.removeProperty('--vraag-hoog'); else twee.style.setProperty('--vraag-hoog', h + 'px'); twee.classList.toggle('zelf', h != null); greep.setAttribute('aria-expanded', String(h != null)); };
+    const klein = 96, grens = (h) => Math.round(Math.max(klein, Math.min(twee.clientHeight - klein - 24, h)));
+    let begin = null, versleept = false;
+    const greep = el('button', { type: 'button', class: 'greep', title: 'Tik of sleep: meer plaats voor de tekst', 'aria-label': 'meer plaats voor de tekst', onclick: () => { if (versleept) { versleept = false; return; } zet(vraagHoog == null ? klein : null); } });
+    greep.addEventListener('pointerdown', (e) => { begin = { y: e.clientY, h: rechts.getBoundingClientRect().height }; versleept = false; greep.setPointerCapture(e.pointerId); });
+    greep.addEventListener('pointermove', (e) => { if (!begin) return; const dy = e.clientY - begin.y; if (!versleept && Math.abs(dy) < 6) return; versleept = true; zet(grens(begin.h - dy)); });
+    for (const x of ['pointerup', 'pointercancel']) greep.addEventListener(x, () => { begin = null; });
+    greep.addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); zet(grens(rechts.getBoundingClientRect().height + (e.key === 'ArrowUp' ? 40 : -40))); });
+    if (vraagHoog != null) requestAnimationFrame(() => zet(grens(vraagHoog)));
+    return greep;
+  }
+
   function tekenVraag() {
+    onthoudPlek();
     const q = vragen[stand.nu];
     const links = el('section'), rechts = el('section');
+    const twee = el('div', { class: 'examen twee lees' }, links), greep = greepVoor(twee, rechts);
+    twee.append(greep, rechts);
     const vraagDoel = el('div');
     pagina.textContent = '';
-    pagina.append(el('div', { class: 'examen twee' }, links, rechts),
+    pagina.append(twee,
       el('div', { class: 'voet' },
         el('button', { class: 'knop licht', disabled: stand.nu === 0, onclick: () => ga(stand.nu - 1) }, 'Vorige'),
         el('span', {}, el('b', {}, `${stand.nu + 1} / ${vragen.length}`), ' ',
@@ -90,6 +113,7 @@
           ? el('button', { class: 'knop' + (stand.antwoorden[stand.nu] == null ? ' licht' : ''), onclick: () => ga(stand.nu + 1) }, 'Volgende')
           : el('button', { class: 'knop', en: 'hand in', onclick: overzicht }, 'Inleveren')));
     Lezen.tekst(links, toets.teksten[q.ti], { leesEerst: true });
+    links.classList.toggle('bekend', stand.nu > 0 && vragen[stand.nu - 1].ti === q.ti); // dezelfde tekst als bij de vorige vraag
     rechts.append(vraagDoel);
     const blok = Lezen.vraag(vraagDoel, q.v, {
       volgorde: stand.volgorde[stand.nu],
@@ -97,10 +121,13 @@
       op: (keuze) => { stand.antwoorden[stand.nu] = keuze; bewaar(); blok.teken(keuze, false); App.volgendeOranje(); },
     });
     window.scrollTo(0, 0);
+    links.scrollTop = plekken[q.ti] || 0;
+    tekstNu = { ti: q.ti, vak: links };
   }
   function ga(n) { stand.nu = n; bewaar(); tekenVraag(); }
 
   function overzicht() {
+    onthoudPlek();
     const open = vragen.filter((_, i) => stand.antwoorden[i] == null).length;
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart' },

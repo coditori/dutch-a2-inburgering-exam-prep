@@ -30,7 +30,9 @@
   const bewaar = () => { if (!terugModus) App.schrijf('spreken-bezig', stand); };
 
   // de balk is klikbaar: terug naar elke stap waar u al was (stand.max). Bij "vragen van eerder" is er geen stap 0 (uitleg).
-  const balk = () => App.balk({ n: items.length + 2, nu: stand.stap, max: stand.max, min: terugModus ? 1 : 0, ga: (i) => { App.sprong(stand, i); stand.stap = i; bewaar(); toon(); } });
+  const NAAM = { zegna: ['Zeg na', 'repeat aloud'], kaart: ['Begin van uw antwoord', 'start of your answer'], vraag: ['Vraag', 'question'] };
+  const namen = [['Uitleg en woorden', 'what you practise'], ...items.map((it) => NAAM[it.soort] || NAAM.vraag), ['Uitslag', 'result']];
+  const balk = () => App.balk({ n: items.length + 2, nu: stand.stap, max: stand.max, open: items.length, namen, min: terugModus ? 1 : 0, ga: (i) => { App.sprong(stand, i); stand.stap = i; bewaar(); toon(); } });
   const verder = () => { stand.stap++; bewaar(); toon(); };
 
   function toonUitleg() {
@@ -146,6 +148,9 @@
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
       el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
+    // stappen overgeslagen: eerst de open vragen
+    const open = items.findIndex((_, i) => stand.goed[i] == null);
+    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(items.filter((_, i) => stand.goed[i] != null).length, totaal, () => { stand.stap = open + 1; bewaar(); toon(); }, () => { stand.toch = true; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Spreken.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };

@@ -45,9 +45,11 @@
   const opnieuwKnop = () => el('button', { class: 'knop licht', en: 'again', onclick: () => toon(true) }, App.teken('opnieuw'), 'Opnieuw');
 
   // de balk is klikbaar: terug naar elke stap waar u al was (stand.max)
+  const NAAM = { begin: [(les.woorden || []).length ? 'Woorden' : 'De regel', (les.woorden || []).length ? 'words' : 'the rule'], typ: ['Typ de zin', 'type the sentence'], tegels: ['Maak de zin', 'make the sentence'], gat: ['Kies het woord', 'choose the word'],
+    formulier: ['Vul het formulier in', 'fill in the form'], voorbeeld: ['Voorbeeld', 'example'], bouw: ['Maak de zinnen', 'make the sentences'], schrijf: ['Schrijf', 'write your own text'], papier: ['Papier', 'write it by hand'], set: ['Oefenexamen', 'practice exam'], klaar: ['Uitslag', 'result'] };
   const balk = () => {
     const lijst = actief(), p = plek();
-    App.balk({ n: lijst.length, nu: p.stap, max: p.max, ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
+    App.balk({ n: lijst.length, nu: p.stap, max: p.max, open: lijst.length - (lijst[lijst.length - 1].soort === 'klaar' ? 2 : 1), namen: lijst.map((s) => NAAM[s.soort]), ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
       opnieuw: telt.length && lijst[p.stap].soort !== 'klaar' ? opnieuw : null });
   };
   // het teken "Begin opnieuw" in de balk: een schone poging vanaf de eerste oefening. Al iets gedaan? Dan eerst één vraag.
@@ -214,6 +216,9 @@
       el('button', { class: 'knop licht', en: 'do the lesson again', onclick: () => { weg(); location.reload(); } }, 'Doe de les opnieuw'),
       el('a', { class: 'knop licht', href: 'index.html', en: 'all lessons', onclick: weg }, 'Alle lessen')]));
     }
+    // stappen overgeslagen: eerst de open oefeningen
+    const open = telt.filter((nr) => stand.uitslag[nr] == null);
+    if (open.length && !stand.ronde && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(totaal - open.length, totaal, () => { stand.stap = stappen.findIndex((s) => s.nr === open[0]); bewaar(); toon(); }, () => { stand.toch = true; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Schrijven.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=6ccd09c0">
-<script src="shared/thema.js?v=6ccd09c0"></script>
+<link rel="stylesheet" href="shared/app.css?v=dbb041ab">
+<script src="shared/thema.js?v=dbb041ab"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=6ccd09c0"></script>
-<script src="shared/srs.js?v=6ccd09c0"></script>
-<script src="shared/audio.js?v=6ccd09c0"></script>
-<script src="shared/app.js?v=6ccd09c0"></script>
-<script src="shared/woordspel.js?v=6ccd09c0"></script>
+<script src="shared/woorden.js?v=dbb041ab"></script>
+<script src="shared/srs.js?v=dbb041ab"></script>
+<script src="shared/audio.js?v=dbb041ab"></script>
+<script src="shared/app.js?v=dbb041ab"></script>
+<script src="shared/woordspel.js?v=dbb041ab"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -33,7 +33,11 @@
 // De lijst staat in deze browser (App.Mijn in shared/app.js). Ingelogd met Google: ook bij het account (shared/account.js).
 (() => {
   const { el, teken, Mijn, kaal } = App;
-  App.kop('Mijn woorden', 'index.html');
+  // Vanuit de uitslag van een oefenexamen (mijn-woorden.html?herstel=lezen&t=A&p=<poging>, "Leer de woorden"): het spel met de woorden van
+  // die uitslag begint meteen, vijf per ronde. Elk woord één keer gedaan: de taak is af. Klaar of Stop: terug naar de uitslag.
+  const zoekt = new URLSearchParams(location.search), herstelMap = App.EXAMENS.includes(zoekt.get('herstel')) ? zoekt.get('herstel') : null, herstelToets = /^[A-Z]$/.test(zoekt.get('t') || '') ? zoekt.get('t') : null;
+  const uitslagAdres = herstelMap && herstelToets ? `${herstelMap}/toets/toets.html?t=${herstelToets}` : null;
+  App.kop('Mijn woorden', uitslagAdres || 'index.html');
   const pagina = document.getElementById('pagina');
 
   // wat de leerling koos op deze pagina: zoektekst, filter (alle / de / het / notitie), volgorde, of de vertalingen open staan,
@@ -226,6 +230,17 @@
 
   pagina.append(kop, balk, lijstDoel, accountDoel);
   toon();
+  if (uitslagAdres) {
+    const poging = zoekt.get('p') || '', h = ((App.lees(herstelMap, {}).herstel || {})[herstelToets]) || {};
+    const nrs = h.p === poging && Array.isArray(h.cw) ? h.cw.map((nl) => App.lemmaNr(nl)).filter((nr) => nr >= 0) : [];
+    if (nrs.length && !h.c) {
+      Woordspel.venster(nrs, 'Leer de woorden', 'learn the words', { gedaan: new Set(h.cg || []), op: (gedaan) => App.herstelZet(herstelMap, herstelToets, poging, (x) => {
+        x.cg = [...new Set([...(x.cg || []), ...gedaan])];
+        if (nrs.every((nr) => x.cg.includes(nr))) { x.c = 1; x.cn = nrs.length; }
+      }) });
+      document.addEventListener('woordspel', () => location.replace(uitslagAdres));
+    }
+  }
 })();
 </script>
 </body>

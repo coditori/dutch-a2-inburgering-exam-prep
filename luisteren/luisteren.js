@@ -53,8 +53,9 @@ window.Luister = (() => {
     for (let i = 0; i < n; i++) {
       if (mijn !== loopNr) return;
       const { url, tempo } = delen[i];
-      const bron = url ? await Spraak.laad(url, (d) => { if (mijn === loopNr) ring.laadt(d); }).catch(() => url) : null;
+      const bron = url ? await Spraak.laad(url, (d) => { if (mijn === loopNr) ring.laadt(d); }).catch(() => null) : null;
       if (mijn !== loopNr) return;
+      if (!bron && (url || navigator.onLine === false)) { ring.klaar(); nuRing = null; nuKnop = null; Spraak.geenGeluid(); if (o.opRegel) o.opRegel(-1); if (o.opEinde) o.opEinde(); return; } // geen internet: zeg het, de volgende tik probeert het opnieuw
       if (o.opRegel) o.opRegel(i);
       ring.speelt(i / n);
       await new Promise((af) => {
@@ -119,7 +120,9 @@ window.Luister = (() => {
 
   // woorden vergelijken voor het dictee: geeft [{ w, goed, getypt }] voor de goede zin en het percentage
   // getypt (bij een fout woord): wat de leerling op die plek typte, als dat te vinden is: het getypte woord tussen de goede woorden ervoor en erna
-  const kaalWoorden = (s) => App.kaal(s).replace(/[^a-z0-9' -]/g, ' ').split(/\s+/).filter(Boolean);
+  // Een getal mag in letters en in cijfers: "vier euro tien" = "4 euro 10" = "€ 4,10" = "4,10 euro". Beide worden cijfers.
+  const inCijfers = (s) => s.replace(/€\s*(\d+)[.,](\d\d)\b(?:\s*euro\b)?/gi, '$1 euro $2').replace(/\b(\d+)[.,](\d\d)\s*euro\b/gi, '$1 euro $2').replace(/€\s*(\d+)/g, '$1 euro');
+  const kaalWoorden = (s) => App.kaal(inCijfers(s)).replace(/[^a-z0-9' -]/g, ' ').split(/\s+/).filter(Boolean).map((w) => { const n = w === 'een' ? 1 : App.telwoord(w); return n == null ? w : String(n); });
   function vergelijk(goedeZin, getypt) {
     const typ = kaalWoorden(getypt);
     const vrij = typ.map(() => true);

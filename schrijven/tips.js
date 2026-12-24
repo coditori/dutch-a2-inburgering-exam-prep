@@ -2525,10 +2525,25 @@ window.SchrijfTips = (() => {
     return null;
   }
 
+  // "Ik schoonmaken.", "Ik opruimen de keuken.": een werkwoord met een los deel, nog heel, meteen na het onderwerp
+  function losNaIk(z) {
+    if (z.vraag) return null;
+    for (const i of starts(z)) {
+      const o = z.onderwerp(i);
+      if (!o || o.vreemd || !/^(?:ik|hij|mv)$/.test(o.soort)) continue;
+      const v = i + o.n, x = z.vormVan(v, 'mv'), j = z.einde(v);
+      if (!x || !x.los || o.n > 1 /* "de keuken schoonmaken" op een lijstje is goed */ || !z.vast(v - 1) || z.zn(v) || z.isBijzin(v) || j - v > 5 || tel(v + 1, j).some((k) => !z.geenWw(k)) || !z.alleBekend(v, j)) continue;
+      const vorm = o.soort === 'mv' ? x.kern : o.soort === 'ik' ? z.I.ik.get(x.kern) : z.I.hij.get(x.kern);
+      if (!vorm) continue;
+      return { soort: 'los', ...HELP.los, plek: [i, j], nl: ['Zet ', { b: x.los }, ' aan het einde: ', { b: `${z.stuk(i, v - 1)} ${vorm} ${j > v ? z.stuk(v + 1, j) + ' ' : ''}${x.los}` }, '.'] };
+    }
+    return null;
+  }
+
   // ---------- alle tips ----------
   const spelling = (z) => z.t.map((x, i) => (x.fout ? { ...schrijf('spelling', x.w, x.fout, HELP.spelling), plek: [i, i] } : null)).filter(Boolean);
   // regels over de bouw van de zin: hoogstens één per zin (een fout geeft anders twee tips)
-  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, kommaVooraan, anderBegin, plek, bijzin, dieZin, dieKort, wantGewoon, naEn, tijdErtussen, wordenDoen, vraagJullie, dieKan, deelwoordVoor, tijdVooraan, datKan, opElkeDag, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, jeAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij, achterin];
+  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, kommaVooraan, anderBegin, plek, bijzin, dieZin, dieKort, wantGewoon, naEn, tijdErtussen, wordenDoen, vraagJullie, dieKan, deelwoordVoor, tijdVooraan, datKan, opElkeDag, losNaIk, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, jeAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij, achterin];
   const WOORD = [spelling, aanElkaar, lidwoord, lidwoordVer, bijvoeglijk, voorzetsels, voorzetsels2, mist, mistMeer, mistDeel2, ronde3, ronde4, getal, dubbelNee, geenOfNiet, klein, kleineWoorden, vasteWoorden, verder, nogMeer, beginners];
 
   // Staat het stuk vooraan in de zin, dan heeft de goede vorm ook een hoofdletter, en anders niet. Een vraag houdt zijn vraagteken.
@@ -2568,8 +2583,25 @@ window.SchrijfTips = (() => {
     return tips;
   }
 
+  // Is dit een zin met een werkwoord? 'ja', 'geen' ("Ik brood.": er is iemand, maar niet wat die doet) of 'vreemd' (de helft of meer van de
+  // woorden bestaat niet: "bla bla bla"). Bij twijfel 'ja': een verkeerd rood punt is erger dan een gemiste fout. Zegt een gele tip al hoe
+  // het moet ("Mijn zoon ziek": Mijn zoon is ziek), dan is de zin te begrijpen: ook 'ja'.
+  function werkwoord(tekst) {
+    const I = info(), zin = String(tekst).trim();
+    if (!I.ww.size) return 'ja';
+    const z = new Zin(zin, I);
+    const alle = tel(0, z.n - 1).filter((k) => /[a-z]/.test(z.l(k)));
+    if (!alle.length) return 'ja';
+    const vreemd = alle.filter((k) => !(z.kent(k) || z.isWw(k) || z.t[k].fout || ECHT.has(z.l(k))));
+    // staat er een persoonsvorm die we kennen ("We hadden pech onderweg."), dan is het een zin, ook met onbekende woorden
+    if (vreemd.length * 2 >= alle.length && alle.length >= 2 && !alle.some((k) => z.vormVan(k, 'ik', 'hij', 'jij', 'vt', 'vtm'))) return 'vreemd';
+    if (vreemd.length || alle.some((k) => z.isWw(k))) return 'ja';
+    const i = /^(?:want|omdat|maar|en|dus)$/.test(z.l(0)) ? 1 : 0;
+    return z.onderwerp(i) && !van([zin]).length ? 'geen' : 'ja';
+  }
+
   // de lijsten vast maken als de pagina niets te doen heeft: dan is de eerste Controleer ook op een oude telefoon snel
   const warm = () => spelkaart(info());
 
-  return { van, info, warm };
+  return { van, info, warm, werkwoord };
 })();
