@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=dbb041ab">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=dbb041ab">
-<link rel="stylesheet" href="knm/knm.css?v=dbb041ab">
-<script src="shared/thema.js?v=dbb041ab"></script>
+<link rel="stylesheet" href="shared/app.css?v=eae6774c">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=eae6774c">
+<link rel="stylesheet" href="knm/knm.css?v=eae6774c">
+<script src="shared/thema.js?v=eae6774c"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=dbb041ab"></script>
-<script src="shared/srs.js?v=dbb041ab"></script>
-<script src="shared/audio.js?v=dbb041ab"></script>
-<script src="shared/app.js?v=dbb041ab"></script>
-<script src="lezen/lezen.js?v=dbb041ab"></script>
-<script src="luisteren/luisteren.js?v=dbb041ab"></script>
+<script src="shared/woorden.js?v=eae6774c"></script>
+<script src="shared/srs.js?v=eae6774c"></script>
+<script src="shared/audio.js?v=eae6774c"></script>
+<script src="shared/app.js?v=eae6774c"></script>
+<script src="lezen/lezen.js?v=eae6774c"></script>
+<script src="luisteren/luisteren.js?v=eae6774c"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -108,7 +108,7 @@
       const veranderd = !q || q.v.v !== x.v;
       kaart.append(
         el('div', { class: 'mv-kaart-kop' }, el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(x.map)),
-          el('span', { class: 'klein zacht' }, `${NAAM[x.map]}, toets ${x.toets}, vraag ${nrVan(x, q) + 1}` + (x.map === 'knm' && q ? `, ${THEMA[q.v.thema] || q.v.thema}` : ''))),
+          el('span', { class: 'klein zacht' }, `${NAAM[x.map]}, oefenexamen ${x.toets}, vraag ${nrVan(x, q) + 1}` + (x.map === 'knm' && q ? `, ${THEMA[q.v.thema] || q.v.thema}` : ''))),
         el('p', { class: 'mv-vraag' }, veranderd ? el('span', { class: 'zacht', en: 'this question was changed or removed' }, 'Deze vraag is veranderd of bestaat niet meer.') : [q.v.sit ? q.v.sit + ' ' : '', el('b', {}, q.v.v)]),
         el('div', { class: 'knoppen' },
           veranderd ? null : el('button', { class: 'knop licht klein', 'data-tel': 'vragen.oefen', 'data-tel-code': 'een', en: 'practise this question', onclick: () => oefen([x], 0, []) }, 'Oefen'),
@@ -127,7 +127,7 @@
     if (!q || q.v.v !== x.v) return oefen(rij, i + 1, uitslag);
     const links = el('section'), rechts = el('section'), vraagDoel = el('div'), na = el('div');
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => oefen(rij, i + 1, uitslag) }, i < rij.length - 1 ? 'Volgende vraag' : 'Klaar');
-    const kop = el('p', { class: 'zacht klein' }, `${i + 1} / ${rij.length}: ${NAAM[x.map]}, toets ${x.toets}, vraag ${nrVan(x, q) + 1}`);
+    const kop = el('p', { class: 'zacht klein' }, `${i + 1} / ${rij.length}: ${NAAM[x.map]}, oefenexamen ${x.toets}, vraag ${nrVan(x, q) + 1}`);
     const volgorde = App.volgorde(q.v.o, { alfabet: x.map === 'knm' });
     let blok = null;
     const op = (keuze) => {
@@ -158,19 +158,22 @@
     blok = Lezen.vraag(vraagDoel, q.v, { volgorde, op });
     rechts.append(kop, vraagDoel, na, el('div', { class: 'knoppen' }, verder, herstel ? el('a', { class: 'knop tekst klein', href: uitslagAdres }, 'Stop')
       : el('button', { class: 'knop tekst klein', onclick: toonLijst }, 'Stop')));
-    pagina.append(el('div', { class: 'examen' + (x.map === 'knm' ? ' knm-examen' : '') }, links, rechts));
+    pagina.append(el('div', { class: 'examen' + (x.map === 'knm' ? ' knm-examen' : x.map === 'lezen' ? ' vraag-eerst' : '') }, links, rechts));
   }
 
   function einde(rij, uitslag) {
     const goed = uitslag.filter(Boolean).length;
     if (herstel) { // alle foute vragen nog een keer gedaan: taak 1 van het herstel is klaar
-      App.herstelZet(herstel.map, herstel.toets, herstel.poging, (h) => { h.a = 1; });
-      App.tel('herstel.fouten-klaar');
+      // de taak is af als elke vraag een keer goed was; anders blijven de andere open (h.ag = de nummers die nu goed zijn)
+      let nog = 0;
+      App.herstelZet(herstel.map, herstel.toets, herstel.poging, (h) => { h.ag = [...new Set([...(h.ag || []), ...rij.filter((x, i) => uitslag[i]).map((x) => x.nr)])]; nog = herstel.alle.filter((nr) => !h.ag.includes(nr)).length; if (!nog) h.a = 1; });
+      if (!nog) App.tel('herstel.fouten-klaar');
       pagina.append(el('main', {}, el('div', { class: 'kaart midden' },
         el('div', { class: 'groot' }, `${goed} / ${uitslag.length}`),
-        el('p', { class: 'uitslag goed', en: 'Done: you did every question you got wrong again.' }, '✔ Klaar: u deed elke foute vraag nog een keer.'),
+        nog ? el('p', { class: 'uitslag', en: 'These are still wrong. Do them once more.' }, `Nog ${nog} ${nog === 1 ? 'vraag is' : 'vragen zijn'} niet goed.`) : el('p', { class: 'uitslag goed', en: 'Done: you now have every question right.' }, '✔ Klaar: u hebt nu elke vraag een keer goed.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
-          el('a', { class: 'knop', href: uitslagAdres, en: 'back to the result' }, 'Terug naar de uitslag')))));
+          nog ? el('button', { class: 'knop', en: 'do these again', onclick: begin }, nog === 1 ? 'Doe deze vraag opnieuw' : `Doe deze ${nog} opnieuw`) : null,
+          el('a', { class: 'knop' + (nog ? ' licht' : ''), href: uitslagAdres, en: 'back to the result' }, 'Terug naar de uitslag')))));
       return;
     }
     pagina.append(el('main', {}, el('div', { class: 'kaart midden' },
@@ -189,7 +192,9 @@
     const alle = herstel.map === 'knm' ? d.vragen : herstel.map === 'lezen' ? d.teksten.flatMap((x) => x.vragen) : d.items.flatMap((x) => x.vragen);
     const rij = alle.map((v, nr) => Object.assign({ map: herstel.map, toets: herstel.toets, nr, v: v.v }, herstel.map === 'knm' ? { sit: v.sit || '' } : {}))
       .filter((x) => stand.antwoorden[x.nr] !== 0);
-    oefen(rij, 0, []);
+    herstel.alle = rij.map((x) => x.nr);
+    const h = ((App.lees(herstel.map, {}).herstel || {})[herstel.toets]) || {}, al = h.p === herstel.poging ? h.ag || [] : [], nu = rij.filter((x) => !al.includes(x.nr));
+    oefen(nu.length ? nu : rij, 0, []);
   }
 
   document.addEventListener('mijn-vragen', () => {});

@@ -267,10 +267,7 @@
    "vraag_en": "Tap the province Flevoland.",
    "hoofdstad_vraag_en": "Tap the capital of Flevoland.",
    "hoofdstad_en": "Lelystad is the capital of Flevoland.",
-   "label": [
-    5.602,
-    52.697
-   ],
+   "label": [5.535, 52.405],
    "punten": [
     [
      5.25,
@@ -579,10 +576,7 @@
    "vraag_en": "Tap the province Noord-Brabant.",
    "hoofdstad_vraag_en": "Tap the capital of Noord-Brabant.",
    "hoofdstad_en": "'s-Hertogenbosch (Den Bosch) is the capital of Noord-Brabant.",
-   "label": [
-    4.775,
-    51.457
-   ],
+   "label": [4.7, 51.455],
    "punten": [
     [
      4.2,
@@ -697,10 +691,7 @@
     4.9,
     52.37
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [0, -7],
    "vraag_en": "Tap the city Amsterdam."
   },
   {
@@ -736,10 +727,7 @@
     5.12,
     52.09
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [0, 14],
    "vraag_en": "Tap the city Utrecht."
   },
   {
@@ -749,8 +737,7 @@
     6.57,
     53.22
    ],
-   "vraag_en": "Tap the city Groningen."
-  },
+   "vraag_en": "Tap the city Groningen.", "label": [0, -8]},
   {
    "id": "eindhoven",
    "naam": "Eindhoven",
@@ -758,10 +745,7 @@
     5.47,
     51.44
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [0, -7],
    "vraag_en": "Tap the city Eindhoven."
   },
   {
@@ -793,10 +777,7 @@
     6.56,
     52.99
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [4, 14],
    "vraag_en": "Tap the city Assen."
   },
   {
@@ -819,10 +800,7 @@
     5.47,
     52.52
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [0, -7],
    "vraag_en": "Tap the city Lelystad."
   },
   {
@@ -858,10 +836,7 @@
     3.61,
     51.5
    ],
-   "label": [
-    6,
-    4
-   ],
+   "label": [0, -7],
    "vraag_en": "Tap the city Middelburg."
   },
   {
@@ -872,10 +847,7 @@
     51.69
    ],
    "ook": "Den Bosch",
-   "label": [
-    4,
-    16
-   ],
+   "label": [0, 16],
    "vraag_en": "Tap the city 's-Hertogenbosch (Den Bosch)."
   }
  ],
@@ -1080,10 +1052,7 @@
     3.69,
     51.65
    ],
-   "label": [
-    7,
-    4
-   ],
+   "label": [-7, 4],
    "vraag_en": "Tap the Deltawerken."
   }
  ]

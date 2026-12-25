@@ -158,6 +158,118 @@
    ],
    "v": "Op welke dag is de volgende les?",
    "goed": 1
+  },
+  {
+   "kop": "Zwemles voor kinderen",
+   "tekst": [
+    "Elke woensdag van 15.00 tot 16.00 uur in het zwembad.",
+    "Prijs: € 6 per les."
+   ],
+   "v": "Uw dochter gaat naar drie lessen. Hoeveel betaalt u?",
+   "o": [
+    "€ 18",
+    "€ 6",
+    "€ 12"
+   ],
+   "som": "3 x € 6 = € 18"
+  },
+  {
+   "kop": "Feest in de buurt",
+   "tekst": [
+    "Zaterdag vanaf 14.00 uur in het park.",
+    "Volwassenen betalen € 5. Kinderen betalen niets."
+   ],
+   "v": "Tom komt met zijn vrouw en twee kinderen. Hoeveel betalen zij samen?",
+   "o": [
+    "€ 10",
+    "€ 5",
+    "€ 20"
+   ],
+   "som": "2 x € 5 = € 10. De kinderen betalen niets."
+  },
+  {
+   "kop": "Computer in de bibliotheek",
+   "tekst": [
+    "Het eerste uur is gratis.",
+    "Daarna betaalt u € 2 per uur."
+   ],
+   "v": "U zit drie uur achter de computer. Hoeveel betaalt u?",
+   "o": [
+    "€ 4",
+    "€ 6",
+    "€ 2"
+   ],
+   "som": "Het eerste uur is gratis. Dan 2 x € 2 = € 4."
+  },
+  {
+   "kop": "Te koop",
+   "tekst": [
+    "Stoelen, nog goed: € 15 per stoel.",
+    "Thuis brengen kost € 10 extra."
+   ],
+   "v": "Sara koopt twee stoelen. Zij komt ze halen. Hoeveel betaalt zij?",
+   "o": [
+    "€ 30",
+    "€ 40",
+    "€ 15"
+   ],
+   "som": "2 x € 15 = € 30. Zij komt ze halen: dus geen € 10 extra."
+  },
+  {
+   "kop": "Bibliotheek",
+   "tekst": [
+    "Is uw boek te laat?",
+    "Dan betaalt u € 0,20 per dag."
+   ],
+   "v": "Uw boek is vijf dagen te laat. Hoeveel betaalt u?",
+   "o": [
+    "€ 1",
+    "€ 0,20",
+    "€ 5"
+   ],
+   "som": "5 x € 0,20 = € 1"
+  },
+  {
+   "kop": "Zwembad",
+   "tekst": [
+    "Volwassenen: € 12.",
+    "Kinderen tot 12 jaar: € 4."
+   ],
+   "v": "Anna gaat met twee kinderen van 8 en 10 jaar. Hoeveel betalen zij samen?",
+   "o": [
+    "€ 20",
+    "€ 16",
+    "€ 36"
+   ],
+   "som": "€ 12 + 2 x € 4 = € 20"
+  },
+  {
+   "kop": "Cursus Nederlands",
+   "tekst": [
+    "De cursus kost € 40 per maand.",
+    "Het boek kost € 25."
+   ],
+   "v": "U gaat twee maanden naar de cursus en u koopt het boek. Hoeveel betaalt u?",
+   "o": [
+    "€ 105",
+    "€ 80",
+    "€ 65"
+   ],
+   "som": "2 x € 40 + € 25 = € 105"
+  },
+  {
+   "kop": "Fietsen huren",
+   "tekst": [
+    "Een halve dag: € 8 per fiets.",
+    "Een hele dag: € 12 per fiets."
+   ],
+   "v": "Marco huurt twee fietsen voor een hele dag. Hoeveel betaalt hij?",
+   "o": [
+    "€ 24",
+    "€ 16",
+    "€ 12"
+   ],
+   "som": "2 x € 12 = € 24"
   }
  ]
 }

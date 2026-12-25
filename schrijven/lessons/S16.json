@@ -110,6 +110,9 @@
       "p": "Stel een nieuwe dag en tijd voor.",
       "p_en": "Propose a new day and time.",
       "model": "Kan ik op donderdag om tien uur komen?",
+      "ook": [
+       "Kan ik om tien uur op donderdag komen?"
+      ],
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
       ]
@@ -178,6 +181,9 @@
       "p": "Schrijf dat u de afspraak wilt verzetten.",
       "p_en": "Write that you want to move the appointment.",
       "model": "Ik wil mijn afspraak van maandag graag verzetten.",
+      "ook": [
+       "Ik wil graag mijn afspraak van maandag verzetten."
+      ],
       "val": [
        "verzet|verander|verplaats|wijzig|andere (?:dag|datum|tijd|afspraak)|nieuwe (?:afspraak|datum|dag)|niet\\b.*\\bkom|\\b(?:kom|ben|kan|kun|kunt)\\b.*\\bniet\\b|afzeg|zeg .*\\baf\\b|annuleer"
       ]
@@ -192,6 +198,9 @@
       "p": "Stel een nieuwe datum voor.",
       "p_en": "Propose a new date.",
       "model": "Kan ik op woensdag om 14.00 uur komen?",
+      "ook": [
+       "Kan ik om 14.00 uur op woensdag komen?"
+      ],
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|overmorgen|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\d|\\buur\\b|ochtend|middag|avond|morgen))(?=.*(?:\\bkan ik\\b|\\bkun ik\\b|\\bik kan\\b|\\bkom\\b|\\bkomen\\b|\\?|\\bgoed\\b|\\bpast\\b|\\btijd\\b|\\bliever\\b))"
       ]

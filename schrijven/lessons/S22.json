@@ -58,7 +58,7 @@
       "p_en": "Who do you go on holiday with?",
       "model": "Ik ga met mijn vrouw en mijn twee dochters.",
       "val": [
-       "\\bmet\\b|alleen|samen"
+       "\\bmet\\b|alleen|samen|\\bmee\\b"
       ]
      },
      {
@@ -208,7 +208,7 @@
       "p_en": "What do you like to eat most?",
       "model": "Ik eet het liefst rijst met kip en groente.",
       "val": [
-       "^(?!.*\\bdit\\b)(?=.*(?:\\beet\\b|\\beten\\b|liefst|lekker|favoriet|lievelings))"
+       "^(?!.*\\bdit\\b)(?=.*(?:\\beet\\b|\\beten\\b|liefst|lekker|favoriet|lievelings|\\bhou(?:d|den)? (?:\\w+ ){0,3}van\\b|\\bvind\\b))"
       ]
      },
      {
@@ -224,7 +224,7 @@
       "p_en": "When do you eat this?",
       "model": "Wij eten dit vaak op zondag.",
       "val": [
-       "elke|vaak|soms|altijd|\\bavond|middag|ochtend|weekend|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|feest|verjaardag|\\bdagen\\b|week|\\bkeer\\b"
+       "elke|vaak|soms|altijd|meestal|\\bavond|middag|ochtend|weekend|zomer|winter|lente|herfst|ontbijt|lunch|vakantie|\\bkerst\\b|\\bals\\b|\\bwanneer\\b|\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|feest|verjaardag|\\bdagen\\b|week|\\bkeer\\b"
       ]
      }
     ],

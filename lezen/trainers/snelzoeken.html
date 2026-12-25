@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: snel zoeken | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=dbb041ab">
-<script src="../../shared/thema.js?v=dbb041ab"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=eae6774c">
+<script src="../../shared/thema.js?v=eae6774c"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,22 +21,33 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=dbb041ab"></script>
-<script src="../../shared/srs.js?v=dbb041ab"></script>
-<script src="../../shared/audio.js?v=dbb041ab"></script>
-<script src="../../shared/app.js?v=dbb041ab"></script>
-<script src="../lezen.js?v=dbb041ab"></script>
+<script src="../../shared/woorden.js?v=eae6774c"></script>
+<script src="../../shared/srs.js?v=eae6774c"></script>
+<script src="../../shared/audio.js?v=eae6774c"></script>
+<script src="../../shared/app.js?v=eae6774c"></script>
+<script src="../lezen.js?v=eae6774c"></script>
 <script>
 // Snel zoeken: vind de prijs / datum / tijd in de tekst binnen 20 seconden. Tik op het antwoord. Inhoud: snelzoeken.json
 // In de tekst staan de stukjes om op te tikken tussen [haken]; "goed" is het nummer van het goede stukje (0 = eerste).
+// Een vraag met "o" (het eerste is goed) en "som": het antwoord staat er niet letterlijk, u moet rekenen (3 x € 6), zoals in het examen.
+// Daar loopt geen tijd. ?soort=getal (vanuit een uitslag, een getal of prijs): alleen prijzen, vijf keer rekenen en drie keer zoeken.
 (async () => {
   const { el } = App;
   const SECONDEN = 20;
   const data = await Lezen.json('snelzoeken.json');
+  const prijs = new URLSearchParams(location.search).get('soort') === 'getal', som = data.items.filter((x) => x.o);
+  const items = prijs ? [...App.schud(som).slice(0, 5), ...App.schud(data.items.filter((x) => !x.o && /^Hoeveel/.test(x.v))).slice(0, 3)] : data.items;
   Lezen.ronde({
-    id: 'snelzoeken', titel: 'Snel zoeken', na: data.na, items: data.items, n: 8,
+    id: 'snelzoeken', titel: 'Snel zoeken', na: data.na, items, n: 8,
     uitleg: `Lees eerst de vraag. Zoek het antwoord in de tekst en tik erop. U hebt ${SECONDEN} seconden.`, uitlegEn: 'Read the question first. Find the answer in the text and tap it. You have 20 seconds.', groen: true,
     teken(doel, item, klaar) {
+      if (item.o) {
+        const vraagDoel = el('div');
+        doel.append(el('p', { class: 'zacht', en: 'Read the text. You have to calculate. Take your time.' }, 'Lees de tekst. U moet rekenen. Neem de tijd.'),
+          el('div', { class: 'tekstvak soort-bordje' }, el('h3', {}, item.kop), item.tekst.map((r) => el('p', {}, App.woorden(r)))), vraagDoel);
+        const blok = Lezen.vraag(vraagDoel, item, { volgorde: App.volgorde(item.o), op: (keuze) => { blok.teken(keuze, true); klaar(keuze === 0, el('p', { class: 'waarom' }, el('b', { en: 'the sum' }, 'De som:'), ' ', item.som), [item.v, item.o[0]]); } });
+        return;
+      }
       let nr = 0, af = false;
       const stukjes = [];
       const balk = el('i', { style: 'width:100%;background:var(--accent)' }), teller = el('b', {}, String(SECONDEN));

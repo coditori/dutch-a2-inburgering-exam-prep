@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema's en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=dbb041ab">
-<script src="../shared/thema.js?v=dbb041ab"></script>
-<link rel="stylesheet" href="knm.css?v=dbb041ab">
+<link rel="stylesheet" href="../shared/app.css?v=eae6774c">
+<script src="../shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="knm.css?v=eae6774c">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -29,15 +29,15 @@
   <h2 data-en="practice exams: 40 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
   <p class="zacht klein toets-info">40 vragen | 45 min</p>
   <div id="toetsen"></div>
-  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word. Ready when: 32 of 40 or better on all four tests and on both DUO practice exams.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord. Klaar voor het examen: 32 van de 40 of meer op de vier toetsen hier én op de twee oefenexamens van DUO.</p>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="knm"><span data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord.</span></p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="bronnen.html">Bronnen van de feiten</a></p>
 </main>
-<script src="../shared/woorden.js?v=dbb041ab"></script>
-<script src="../shared/srs.js?v=dbb041ab"></script>
-<script src="../shared/audio.js?v=dbb041ab"></script>
-<script src="../shared/app.js?v=dbb041ab"></script>
-<script src="../lezen/lezen.js?v=dbb041ab"></script>
-<script src="knm.js?v=dbb041ab"></script>
+<script src="../shared/woorden.js?v=eae6774c"></script>
+<script src="../shared/srs.js?v=eae6774c"></script>
+<script src="../shared/audio.js?v=eae6774c"></script>
+<script src="../shared/app.js?v=eae6774c"></script>
+<script src="../lezen/lezen.js?v=eae6774c"></script>
+<script src="knm.js?v=eae6774c"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -73,7 +73,7 @@
   const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Extra oefening', titel: t.titel, en: t.en, href: `trainers/${t.pagina || t.id + '.html'}`, score: r ? `${r.beste}/${r.totaal}` : null }; };
   document.getElementById('themas').append(App.lesPlan(themas.map((t, i) => ({ nr: i + 1, naam: t.titel, en: t.titel_en,
     items: [...KNM.STAPPEN.flatMap(([s, label, en]) => { const id = `${t.id}-${s}`, r = P.lessen[id];
-      return [{ titel: label, en, href: `thema.html?t=${t.id}&stap=${s}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: KNM.gehaald(id), nu: id === eerste },
+      return [{ titel: label, en, href: `thema.html?t=${t.id}&stap=${s}`, score: !r ? null : s === 'b' ? 'gelezen' : `${r.beste}/${r.totaal}`, klaar: KNM.gehaald(id), nu: id === eerste },
         ...TRAINERS.filter((x) => x.na === id).map(trainer)]; }),
       ...(i === 0 ? TRAINERS.filter((x) => !x.na).map(trainer) : [])] }))));
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));

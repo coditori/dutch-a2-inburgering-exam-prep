@@ -19,7 +19,9 @@
 .kaartvak .goed { fill: #8fd6a6 !important; } .kaartvak .fout { fill: #f2a39c !important; }
 .kaartvak .stad { fill: #1f5fa8; stroke: #fff; stroke-width: 1.5; cursor: pointer; }
 .kaartvak .stad.goed { fill: #1d7a46 !important; } .kaartvak .stad.fout { fill: #b3261e !important; }
-.kaartvak text { font: 11px system-ui, sans-serif; fill: #333; pointer-events: none; }
+.kaartvak text { font: 11px system-ui, sans-serif; fill: #333; pointer-events: none; paint-order: stroke; stroke: rgba(255, 255, 255, .8); stroke-width: 3px; stroke-linejoin: round; } /* een lichte rand: een naam blijft te lezen over een grens */
+/* de kaart met namen op een telefoon: minstens zo breed dat de namen 12 px zijn; dan schuift hij opzij in zijn eigen vak. Grote letters: een grotere kaart. */
+.kaartvak.namenkaart { overflow-x: auto; overscroll-behavior-x: contain; } .kaartvak.namenkaart svg { width: max(min(100%, calc(70vh * .93)), calc(450px * var(--schaal, 1))); max-width: none; }
 .toetsvak { max-width: 760px; margin: 0 auto; padding: var(--s-16) var(--s-16) 100px; }
 @media (max-width: 560px) { .kplaat { font-size: var(--t-45); } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
 /* kleine telefoon: de vier stappen van een thema in twee rijen van twee */
@@ -51,3 +53,6 @@
 /* de test van stap a, na het antwoord: de drie woorden met hun betekenis, de knop Vertaling ernaast (bovenaan) */
 .vertaal-rij:has(> .betekenissen) { align-items: flex-start; }
 .betekenissen p { margin: var(--s-4) 0; }
+
+/* weetjes: de knop Vertaling raakt het vak met het antwoord niet */
+.weetje .antwoord + p { margin-top: var(--s-12); }

@@ -32,7 +32,9 @@
   const ga = (i) => { Luister.stop(); App.sprong(stand, i); stand.stap = i; bewaar(); toon(); };
   const NAAM = { woorden: ['Woorden', 'words'], dictee: ['Dictee', 'dictation'], zegna: ['Zeg na', 'repeat aloud'], klaar: ['Uitslag', 'result'] };
   const namen = stappen.map((s) => (s.soort === 'item' ? [items.length > 1 ? `Luister en kies ${s.ii + 1}` : 'Luister en kies', 'listen, then choose'] : NAAM[s.soort]));
-  const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, open: stappen.length - 2, namen, ga, staat: (i) => (stappen[i].soort === 'item' && foutInItem(stappen[i].ii) ? 'fout' : null) });
+  const bezocht = (i) => (stand.was ? !!stand.was[i] : i <= (stand.ver || 0));
+  const gedaan = (i) => (stappen[i].soort === 'item' ? vragen.every((q, nr) => q.ii !== stappen[i].ii || stand.antwoorden[nr] != null) : bezocht(i));
+  const balk = () => App.balk({ gedaan, n: stappen.length, nu: stand.stap, max: stand.max, open: stappen.length - 2, namen, ga, staat: (i) => (stappen[i].soort === 'item' && foutInItem(stappen[i].ii) ? 'fout' : null) });
   // Een knop "Fragment 2" op de uitslag opent de foute vragen van dat fragment opnieuw, zonder het goede antwoord en de tekst: dit zijn hun nummers.
   // Alleen in het geheugen: wie weggaat zonder te antwoorden, houdt zijn oude antwoord (en de stap blijft rood).
   let vers = null;
@@ -102,7 +104,14 @@
         const opnieuw = goed ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); });
         onder.textContent = '';
         onder.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'right' : v.typ ? 'not right' : 'Not right. The right answer is green.' }, goed ? '✔ Goed!' : '✘ Niet goed. ' + (v.typ ? 'Het goede antwoord: ' + v.typ : 'Het goede antwoord is groen.')));
-        if (!nieuwAntwoord && laatste) { if (opnieuw) onder.append(el('div', { class: 'knoppen' }, opnieuw)); return toonKijk(); } // terugkijken: de tekst staat er meteen onder
+        // na de laatste vraag staat de tekst er meteen onder, met één knop Verder die echt verder gaat (en Probeer opnieuw blijft staan).
+        // Vroeger bracht de eerste Verder alleen de tekst, op dezelfde vraag, en was "Niet goed" weg (Selam, 24 december 2026).
+        if (laatste && !(stand.geteld && volg >= it.vragen.length)) {
+          if (opnieuw) onder.append(el('div', { class: 'knoppen' }, opnieuw));
+          toonKijk();
+          if (nieuwAntwoord) { Lezen.inBeeld(onder); if (goed) App.goed(); }
+          return;
+        }
         // was de les al klaar, dan verbeterde u een vraag: na de laatste vraag terug naar de uitslag
         const knop = stand.geteld && volg >= it.vragen.length ? el('button', { class: 'knop', en: 'back to the result', onclick: () => ga(stappen.length - 1) }, 'Naar de uitslag')
           : el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(volg) }, 'Verder');
@@ -150,7 +159,7 @@
       pagina.append(el('div', { class: 'kaart' }, el('b', {}, `Zin ${i + 1}`), Luister.speler(regels), invoer, el('div', { class: 'knoppen' }, knop), uit));
       if (stand.dictee[i]) { invoer.value = stand.dictee[i].tekst; invoer.disabled = true; toonUitslag(Luister.vergelijk(zin, invoer.value)); }
     });
-    pagina.append(el('div', { class: 'knoppen' }, knopVerder()));
+    pagina.append(el('div', { class: 'knoppen los' }, knopVerder())); // los: niet vast onder in beeld, daar lag hij over Controleer
   }
 
   // ---------- zeg na ----------
@@ -177,7 +186,7 @@
       pagina.append(el('div', { class: 'kaart' }, el('p', { style: 'font-size:var(--t-22);margin:0' }, App.woorden(zin, nieuw)), Luister.speler(regels), el('div', { class: 'knoppen' }, knop, terug)));
       SRS.voegToe(`z:${les.id}:${zin}`, { soort: 'z', zin: gatZin(zin), les: les.id });
     });
-    pagina.append(el('div', { class: 'knoppen' }, knopVerder('Klaar', 'done')));
+    pagina.append(el('div', { class: 'knoppen los' }, knopVerder('Klaar', 'done')));
   }
   // zin met een gat voor de herhaal-pagina van Lezen: het langste woord wordt het gat
   function gatZin(zin) {
@@ -202,7 +211,8 @@
     }
     // stappen overgeslagen: eerst de open vragen
     const open = vragen.findIndex((_, i) => stand.antwoorden[i] == null);
-    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(vragen.filter((_, i) => stand.antwoorden[i] != null).length, totaal, () => ga(stappen.findIndex((s) => s.soort === 'item' && s.ii === vragen[open].ii)), () => { stand.toch = true; bewaar(); toon(); }));
+    if (open >= 0 && !stand.geteld && !stand.toch) stand.stap = stappen.findIndex((s) => s.soort === 'item' && s.ii === vragen[open].ii), bewaar(); // "Ga verder" gaat dan naar de eerste open vraag
+    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(vragen.filter((_, i) => stand.antwoorden[i] != null).length, totaal, () => ga(stappen.findIndex((s) => s.soort === 'item' && s.ii === vragen[open].ii)), () => { stand.toch = true; stand.stap = stappen.length - 1; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Luister.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, dictee: dictProcent, datum: new Date().toISOString().slice(0, 10), sec: Math.round((Date.now() - stand.start) / 1000) };
@@ -223,7 +233,7 @@
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
-      gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+      gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
         : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
           fout.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
@@ -242,6 +252,7 @@
     stand.stap = Math.max(0, Math.min(stand.stap, stappen.length - 1));
     stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Luister.P.lessen[les.id], stappen.length)); // een les die u al haalde is helemaal open
     stand.ver = Math.max(stand.ver || 0, stand.stap);
+    (stand.was = stand.was || Object.fromEntries(Array.from({ length: stand.ver }, (_, i) => [i, 1])))[stand.stap] = 1;
     balk();
     const s = stappen[stand.stap];
     if (s.soort === 'woorden') toonWoorden(); else if (s.soort === 'item') toonItem(s.ii);

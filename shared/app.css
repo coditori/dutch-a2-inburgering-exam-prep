@@ -455,7 +455,7 @@ main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg
 /* het blad met de stappen van een les: elke stap een rij met zijn nummer, zijn naam, en een vinkje als u er al was */
 .stappen-lijst { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
 .stappen-lijst button { display: grid; grid-template-columns: 28px minmax(0, 1fr) 24px; align-items: center; gap: var(--s-12); min-height: 48px; padding: var(--s-4) var(--s-12); border: 0; border-radius: var(--r-12); background: transparent; color: var(--tekst); font: inherit; font-size: var(--t-16); text-align: start; cursor: pointer; }
-.stappen-lijst button > b { text-align: center; font-variant-numeric: tabular-nums; }
+.stappen-lijst button > b { text-align: center; font-variant-numeric: tabular-nums; align-self: start; } .stappen-lijst button > span { grid-column: 2; } .stappen-lijst button { padding-block: var(--s-12); line-height: 1.5; } body.en .stappen-lijst button > span[data-en]::after { display: block; margin: 0; }
 .stappen-lijst button.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); font-weight: var(--w-600); }
 .stappen-lijst button.af .icoon { color: var(--goed); } .stappen-lijst button.fout .icoon { color: var(--fout); }
 .stappen-lijst button:disabled { color: var(--zacht); cursor: default; }
@@ -478,6 +478,8 @@ main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg
 }
 /* leesexamen op een telefoon: de greep tussen de tekst en de vraag (lezen/toets/toets.html). Op een groot scherm staan ze naast elkaar. */
 .greep { display: none; }
+/* Mijn vragen op een telefoon: eerst de vraag, dan de tekst, zoals de regel erboven zegt. Anders stond het eerste antwoord twee schermen lager. */
+@media (max-width: 800px) { .examen.vraag-eerst > section:last-child { order: -1; } }
 @media (max-width: 800px) {
   body.geen-woorden .examen.twee.lees { gap: 0; grid-template-rows: minmax(0, 1fr) auto fit-content(56%) !important; }
   body.geen-woorden .examen.twee.lees.zelf { grid-template-rows: minmax(0, 1fr) auto var(--vraag-hoog) !important; }
@@ -814,7 +816,8 @@ main .rond .icoon, #wpop .rond .icoon { width: calc(20px * var(--schaal, 1)); he
 /* de of het in een eigen kleur: de = blauw, het = oranje */
 .lw { font-weight: var(--w-700); } .lw-de { color: var(--de); } .lw-het { color: var(--het); }
 /* een woord in een tekst dat op uw lijst staat, en het woord waarvan het kaartje open is */
-.w.bewaard { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.geen-woorden .w { cursor: inherit; }
+body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .w.open { background: var(--accent-zacht); color: var(--op-accent-zacht); }
 
 /* een samengesteld woord in losse delen: zieken + huis (App.delenRegel). In het kaartje bij een woord en in Mijn woorden. */
@@ -1131,7 +1134,7 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .raster button.vlag::after { content: ""; position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--nieuw); border: 2px solid var(--vlak); }
 .raster .raster-kop { grid-column: 1 / -1; margin: var(--s-8) 0 0; font-size: var(--t-14); color: var(--zacht); }
 .kans { max-width: 460px; margin: var(--s-16) auto; }
-.kans-balk { display: flex; gap: var(--s-4); margin-top: var(--s-8); }
+.kans-balk { display: flex; gap: var(--s-4); margin-top: var(--s-8); } .kans-balk > span { flex: 1 1 0; } /* vier gelijke vakken: het is geen lijn zoals die van het cijfer erboven */
 .kans-kop { margin: var(--s-12) 0 0; text-wrap: balance; } .kans-balk b { font-size: calc(var(--t-14) / var(--schaal, 1)); } body.en .kans-balk b[data-en]::after { display: block; margin: 0; font-size: var(--t-12); }
 .kans-balk > span { min-width: 62px; padding: var(--s-4) 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: var(--r-8); opacity: .7; font-variant-numeric: tabular-nums; }
 .kans-balk > span small { font-size: var(--t-12); color: var(--tekst); }
@@ -1292,6 +1295,7 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 .gr-stippen > i.aan { background: var(--goed); border-color: var(--goed); }
 .gr-stippen small { margin-left: 2px; color: var(--zacht); font-size: var(--t-12); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gr-rij.af .gr-stippen small { color: var(--goed); font-weight: var(--w-700); }
+html[style*="--schaal"] .gr-link { flex-wrap: wrap; row-gap: 0; } html[style*="--schaal"] .gr-link .gr-stippen { margin-inline-start: calc(36px + var(--s-8)); } /* grote letters: de stippen op een eigen regel, anders was de pagina breder dan het scherm */
 .gr-lessen { flex: 1 1 auto; min-width: 60px; display: flex; align-items: center; gap: var(--s-8); }
 .gr-lessen .balk { flex: 1; min-width: 40px; display: block; }
 .gr-lessen .balk > i { background: var(--k); }
@@ -1414,7 +1418,8 @@ body:has(.voet) #toast { bottom: calc(var(--voet, 76px) + 12px); }
    Alleen de laatste rij knoppen van de stap, en alleen als er een knop te zien is. De teller "2 / 8" weg: de balk laat het al zien. */
 @media (max-width: 600px) {
   /* alleen als er iets te doen is: een grijze Verder lag over de oefening zelf */
-  #pagina > .knoppen:last-child:has(> .knop:not([hidden]):not(:disabled)) {
+  /* .los: een stap met een eigen Controleer per zin (Dictee, Zeg na): daar lag de vaste Verder over Controleer op een lage telefoon */
+  #pagina > .knoppen:not(.los):last-child:has(> .knop:not([hidden]):not(:disabled)) {
     position: sticky; bottom: 0; z-index: 3; margin: 12px calc(-1 * max(var(--s-16), env(safe-area-inset-left))) 0; padding: 14px max(var(--s-16), env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));
     background: linear-gradient(to top, var(--bg) 72%, color-mix(in srgb, var(--bg) 0%, transparent));
   }
@@ -1620,7 +1625,8 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 /* in het menu van de kop: "Tekst" en de vier knoppen op één regel. Een tik laat het menu open. */
 .menu-tekst { display: flex; align-items: center; gap: var(--s-12); margin-top: var(--s-4); padding: var(--s-8) var(--s-4) 2px var(--s-16); border-top: 1px solid var(--lijn); }
 .taalmenu.blad .menu-tekst { padding-left: var(--s-16); }
-.menu-tekst > span { flex: 1 1 auto; min-width: 0; }
+.menu-tekst > span { flex: 1 1 auto; min-width: 0; overflow-wrap: normal; hyphens: none; }
+.taal-letters { margin-top: var(--s-4); padding: var(--s-12) var(--s-16) var(--s-4); border-top: 1px solid var(--lijn); }
 .menu-tekst .tekst-keuze { flex: none; }
 .taalmenu .tekst-keuze > button, .taalmenu.blad .tekst-keuze > button { flex: none; min-width: 48px; min-height: 48px; padding: 0 var(--s-8); border-radius: var(--r-12); text-align: center; font-size: var(--t-16); }
 .taalmenu .tekst-keuze > button[aria-checked="true"] { background: var(--accent-zacht); }
@@ -1628,6 +1634,7 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 /* de knop Hulp in de kop: het woord staat er altijd, met EN of FA eronder als de hulp aan staat. Uit: grijs met een rand. */
 .kop .rond.taal { display: inline-grid; place-content: center; justify-items: center; line-height: 1.1; letter-spacing: 0; font-size: calc(var(--t-12) / var(--schaal, 1)); }
 .kop .rond.taal > b { font-weight: var(--w-700); letter-spacing: .04em; }
+body.en .kop .rond.taal { background-clip: content-box; } /* aan en uit even groot: 40 in een tikruimte van 48 */
 .kop .rond.taal.uit { color: var(--zacht); }
 .kop .rond.taal { padding: var(--s-4); background-clip: content-box; } /* 40 in een tikruimte van 48 */
 .kop .rond.taal.uit { background: transparent; } .kop .rond.taal.uit:not(:focus-visible) { outline: 1.5px solid var(--omtrek); outline-offset: -5.5px; } /* uit: alleen een rand, aan: gevuld. Een streep door EN was niet te lezen. */
@@ -1809,4 +1816,4 @@ body.en .knop[data-en]:has(> .icoon) { flex-flow: row wrap; column-gap: var(--s-
 .tegels.drie > .tegel { min-height: var(--m-rij); justify-content: center; }
 /* heel smal: de balk onder een examen heeft de rand nodig voor de knoppen */
 @media (max-width: 370px) { .voet { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); } }
-@media (max-width: 340px) { .voet:has(.vlag-knop) .knop { padding-inline: var(--s-8); } .voet-icoon { min-width: 42px; } }
+@media (max-width: 340px) { .voet:has(.vlag-knop) .knop { padding-inline: var(--s-8); } .voet-icoon { min-width: 42px; } html[style*="--schaal"] .voet:has(.vlag-knop) > :is(b, span), html[style*="--schaal"] .voet:has(.vlag-knop) > span > b { font-size: calc(var(--t-14) / var(--schaal, 1)); padding-inline: 0; } html[style*="--schaal"] .voet:has(.vlag-knop) > span { gap: 0; } }

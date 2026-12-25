@@ -2525,6 +2525,22 @@ window.SchrijfTips = (() => {
     return null;
   }
 
+  // "Ik keuken schoonmaken.", "Jij brood brengen.": het hele werkwoord achteraan, en geen ander werkwoord bij ik, jij of hij
+  function heelAchteraan(z) {
+    if (z.vraag) return null;
+    for (const i of starts(z)) {
+      const o = z.onderwerp(i), v = o && i + o.n;
+      if (!o || o.n > 1 || !/^(?:ik|jij|hij)$/.test(o.soort) || /^(?:je|men|iedereen|iemand|niemand)$/.test(z.l(i)) || !z.vast(i) || z.isBijzin(i)) continue;
+      const j = z.einde(v), x = z.vormVan(j, 'mv');
+      if (j <= v || j - v > 6 || !x || z.zn(j) || z.vormVan(j, 'ik', 'hij', 'vd') || GRENS.has(z.l(j + 1)) || !z.alleBekend(v, j)) continue;
+      if (tel(v, j - 1).some((k) => !z.geenWw(k) || GRENS.has(z.l(k)) || z.l(k) === 'te' || !z.vast(k))) continue;
+      const kern = x.los ? x.kern : x.inf, vorm = o.soort === 'ik' ? z.I.ik.get(kern) : z.I.hij.get(kern);
+      if (!vorm) continue;
+      return { soort: 'vorm', ...HELP.vorm, plek: [i, j], nl: ['Het werkwoord moet bij ', { b: z.l(i) }, ' passen: ', { b: `${z.w(i)} ${vorm} ${z.stuk(v, j - 1)}${x.los ? ' ' + x.los : ''}` }, '.'] };
+    }
+    return null;
+  }
+
   // "Ik schoonmaken.", "Ik opruimen de keuken.": een werkwoord met een los deel, nog heel, meteen na het onderwerp
   function losNaIk(z) {
     if (z.vraag) return null;
@@ -2543,7 +2559,7 @@ window.SchrijfTips = (() => {
   // ---------- alle tips ----------
   const spelling = (z) => z.t.map((x, i) => (x.fout ? { ...schrijf('spelling', x.w, x.fout, HELP.spelling), plek: [i, i] } : null)).filter(Boolean);
   // regels over de bouw van de zin: hoogstens één per zin (een fout geeft anders twee tips)
-  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, kommaVooraan, anderBegin, plek, bijzin, dieZin, dieKort, wantGewoon, naEn, tijdErtussen, wordenDoen, vraagJullie, dieKan, deelwoordVoor, tijdVooraan, datKan, opElkeDag, losNaIk, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, jeAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij, achterin];
+  const BOUW = [mijn, zijOuders, ikSpelling, datMist, dubbelOnderwerp, tweeWerkwoorden, vraagVooraan, vooraan, kommaVooraan, anderBegin, plek, bijzin, dieZin, dieKort, wantGewoon, naEn, tijdErtussen, wordenDoen, vraagJullie, dieKan, deelwoordVoor, tijdVooraan, datKan, opElkeDag, losNaIk, heelAchteraan, vraagInZin, geenWerkwoord, tweedeWerkwoord, heelWerkwoord, vorm, vormAchteraan, jeAchteraan, vormNaEn, losDeel, jullie, wordt, wie, hulpwerkwoord, deelwoord, erIs, verledenTijd, ikMist, hijZij, achterin];
   const WOORD = [spelling, aanElkaar, lidwoord, lidwoordVer, bijvoeglijk, voorzetsels, voorzetsels2, mist, mistMeer, mistDeel2, ronde3, ronde4, getal, dubbelNee, geenOfNiet, klein, kleineWoorden, vasteWoorden, verder, nogMeer, beginners];
 
   // Staat het stuk vooraan in de zin, dan heeft de goede vorm ook een hoofdletter, en anders niet. Een vraag houdt zijn vraagteken.
@@ -2571,7 +2587,10 @@ window.SchrijfTips = (() => {
       const nu = WOORD.flatMap((r) => r(z) || []);
       for (const t of nu) for (const [k, goed] of t.zet || []) { const x = z.t[k]; x.ruw = x.ruw.replace(x.w, goed); x.w = goed; }
       for (const r of BOUW) { const t = r(z); if (t) { nu.unshift(t); break; } }
-      nu.map((t, k) => [t, k]).sort((a, b) => a[0].plek[0] - b[0].plek[0] || a[1] - b[1]).forEach(([t]) => {
+      // getallen: na "twee kind" is "twee kinderen" de enige tip (niet ook "een kind"), en "mijn dochter vier" is vier jaar, niet het werkwoord vieren
+      const getalVoor = (k) => GETAL.has(z.l(k)) || /^\d+$/.test(z.l(k));
+      const goedeTips = nu.filter((t) => !(t.soort === 'mist' && t.plek[0] > 0 && getalVoor(t.plek[0] - 1)) && !(t.soort === 'vorm' && z.l(t.plek[1]) === 'vier' && (t.plek[1] === z.n - 1 || !z.vast(t.plek[1])) && z.l(t.plek[1] - 1) !== 'ik'));
+      goedeTips.map((t, k) => [t, k]).sort((a, b) => a[0].plek[0] - b[0].plek[0] || a[1] - b[1]).forEach(([t]) => {
         netjes(t, z);
         t.tekst = t.nl.map((x) => (typeof x === 'string' ? x : x.b)).join('');
         if (gezien.has(t.tekst)) return;
@@ -2596,8 +2615,10 @@ window.SchrijfTips = (() => {
     // staat er een persoonsvorm die we kennen ("We hadden pech onderweg."), dan is het een zin, ook met onbekende woorden
     if (vreemd.length * 2 >= alle.length && alle.length >= 2 && !alle.some((k) => z.vormVan(k, 'ik', 'hij', 'jij', 'vt', 'vtm'))) return 'vreemd';
     if (vreemd.length || alle.some((k) => z.isWw(k))) return 'ja';
-    const i = /^(?:want|omdat|maar|en|dus)$/.test(z.l(0)) ? 1 : 0;
-    return z.onderwerp(i) && !van([zin]).length ? 'geen' : 'ja';
+    if (/\b(?:sorry|excuses|excuus|pardon|bedankt|dank|succes|plezier|probleem|dag)\b/.test(kaal(zin))) return 'ja'; // "Mijn excuses.", "Sorry daarvoor.": goed zonder werkwoord
+    // "Sla de spijker in de muur.", "Zet het klaar.": een gebiedende wijs die de lijst alleen als ander woord kent
+    if (/^(?:sla|was|bel|zet|pas|let|leg|vul|tel|stap|plan|trek|vraag|boek|meld|stuur|bak|pak|douche|open|draai|kook|werk)$/.test(z.l(0)) && z.n > 2) return 'ja';
+    return van([zin]).length ? 'ja' : 'geen';
   }
 
   // de lijsten vast maken als de pagina niets te doen heeft: dan is de eerste Controleer ook op een oude telefoon snel

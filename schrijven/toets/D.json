@@ -42,8 +42,10 @@
     },
     {
      "p": "Wat kunt u doen in uw stad of dorp?",
-     "model": "In mijn stad kan ik goed winkelen en er is een mooi park.",
-     "zelf": true
+     "val": [
+      "\\b(?:kan|kunt|kun|kunnen)\\b|\\ber (?:is|zijn)\\b|winkel|wandel|fiets|zwem|sport|speel|spelen|\\beten\\b|\\beet\\b|museum|bioscoop|markt|\\bpark\\b|restaurant|bezoek"
+     ],
+     "model": "In mijn stad kan ik goed winkelen en er is een mooi park."
     },
     {
      "p": "Wat vindt u van uw stad of dorp?",
@@ -77,9 +79,10 @@
     },
     {
      "p": "Schrijf hoeveel geld u vraagt.",
+     "samen": true,
      "model": "Ik vraag vijf euro per persoon.",
      "val": [
-      "euro|€|geld|\\d|betal|vijf|tien|twintig"
+      "€ ?\\d|\\d ?(?:€|euro)|\\beuro\\b"
      ]
     }
    ],

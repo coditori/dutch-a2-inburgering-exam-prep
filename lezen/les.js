@@ -30,7 +30,9 @@
   const ga = (i) => { App.sprong(stand, i); stand.stap = i; bewaar(); toon(); };
   const nTekst = les.teksten.length;
   const namen = stappen.map((s) => (s.soort === 'woorden' ? ['Woorden', 'words'] : s.soort === 'tekst' ? [nTekst > 1 ? `Lees en kies ${s.ti + 1}` : 'Lees en kies', 'read, then answer'] : s.soort === 'onthoud' ? ['Onthoud', 'remember'] : ['Uitslag', 'result']));
-  const balk = () => App.balk({ n: stappen.length, nu: stand.stap, max: stand.max, open: stappen.length - 2, namen, ga, staat: (i) => (stappen[i].soort === 'tekst' && foutInTekst(stappen[i].ti) ? 'fout' : null) });
+  const bezocht = (i) => (stand.was ? !!stand.was[i] : i <= (stand.ver || 0));
+  const gedaan = (i) => (stappen[i].soort === 'tekst' ? vragen.every((q, nr) => q.ti !== stappen[i].ti || stand.antwoorden[nr] != null) : bezocht(i));
+  const balk = () => App.balk({ gedaan, n: stappen.length, nu: stand.stap, max: stand.max, open: stappen.length - 2, namen, ga, staat: (i) => (stappen[i].soort === 'tekst' && foutInTekst(stappen[i].ti) ? 'fout' : null) });
   const naarUitslag = () => ga(stappen.length - 1);
   // Een knop "Tekst 4" op de uitslag opent de foute vragen van die tekst opnieuw, zonder het groene antwoord: dit zijn hun nummers.
   // Alleen in het geheugen: wie weggaat zonder te antwoorden, houdt zijn oude antwoord (en de stap blijft rood).
@@ -153,7 +155,8 @@
     }
     // stappen overgeslagen: eerst de open vragen
     const open = vragen.findIndex((_, i) => stand.antwoorden[i] == null);
-    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(vragen.filter((_, i) => stand.antwoorden[i] != null).length, totaal, () => ga(vragen[open].ti + 1), () => { stand.toch = true; bewaar(); toon(); }));
+    if (open >= 0 && !stand.geteld && !stand.toch) stand.stap = vragen[open].ti + 1, bewaar(); // "Ga verder" gaat dan naar de eerste open vraag
+    if (open >= 0 && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(vragen.filter((_, i) => stand.antwoorden[i] != null).length, totaal, () => ga(vragen[open].ti + 1), () => { stand.toch = true; stand.stap = stappen.length - 1; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Lezen.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10), sec: Math.round((Date.now() - stand.start) / 1000) };
@@ -177,7 +180,7 @@
       el('div', { class: 'kaart midden' },
         el('div', { class: 'groot' }, `${goed} / ${totaal}`),
         // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
-        gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+        gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
           : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
             fout.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
               : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
@@ -197,6 +200,7 @@
     stand.stap = Math.max(0, Math.min(stand.stap, stappen.length - 1));
     stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Lezen.P.lessen[les.id], stappen.length)); // een les die u al haalde is helemaal open
     stand.ver = Math.max(stand.ver || 0, stand.stap);
+    (stand.was = stand.was || Object.fromEntries(Array.from({ length: stand.ver }, (_, i) => [i, 1])))[stand.stap] = 1;
     balk();
     const s = stappen[stand.stap];
     if (s.soort === 'woorden') toonWoorden();

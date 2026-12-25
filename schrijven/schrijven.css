@@ -62,7 +62,7 @@ body.en .plaatje-woord [data-en]::after, body.en.fa .plaatje-woord [data-fa]::af
 /* Kopieer: rechtsboven in een brief, de tekst loopt eromheen */
 .brief .kopieer { float: inline-end; margin: calc(-1 * var(--s-8)) calc(-1 * var(--s-8)) var(--s-4) var(--s-12); background: #efe9d2; color: #1d2330; }
 .controle { list-style: none; padding: 0; margin: var(--s-12) 0; }
-.controle li { padding: var(--s-4) 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); }
+.controle li { padding: var(--s-4) 0; } .controle li.ok { color: var(--goed); } .controle li.nee { color: var(--fout); } .controle li.kijk { color: var(--tekst); } .controle li.kijk > b { color: var(--accent); }
 .controle .tip { display: block; padding-left: 1.4em; font-size: var(--t-14); color: var(--tekst); }
 /* een gele tip over de grammatica (Schrijven.controleer, uit.tips): na de groene en rode regels, telt niet mee */
 .controle li.let { background: var(--geel); color: var(--tekst); border-radius: var(--r-8); padding: var(--s-8) var(--s-12); margin-top: var(--s-8); }
@@ -108,6 +108,10 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
 .pnt b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--vlak2); font-variant-numeric: tabular-nums; }
 .pnt.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .pnt.aan b { background: var(--accent); color: var(--op-accent); }
+.pnt > span { flex: 1 1 auto; min-width: 0; } body.en .pnt[data-en] { flex-wrap: wrap; row-gap: 0; } body.en .pnt[data-en] > span { flex-basis: calc(100% - 30px - var(--s-12)); } body.en .pnt[data-en]::after { flex: 1 1 100%; margin: 0; padding-inline-start: calc(30px + var(--s-12)); text-align: start; } /* de hulp onder de tekst, op dezelfde lijn */
 @media print { .blad { page-break-after: always; box-shadow: none; } .mail-balk { background: #2f5aa8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 /* "Oefen de foute" als hoofdknop op het eindscherm van een les (les.js): 48 px hoog */
 .knop.oefen-fout:not(.licht) { min-height: 48px; }
+
+/* de zinnen op de eerste kaart van een les (S12): elke zin met zijn luisterknop */
+.les-zinnen { list-style: none; margin: var(--s-8) 0 0; padding: 0; } .les-zinnen li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-12); padding: var(--s-4) 0; border-top: 1px solid var(--lijn); }

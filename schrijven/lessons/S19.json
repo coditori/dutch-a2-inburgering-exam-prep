@@ -154,6 +154,9 @@
      {
       "p": "",
       "model": "Wil je elke dag de brieven uit de brievenbus halen?",
+      "ook": [
+       "Wil je de brieven elke dag uit de brievenbus halen?"
+      ],
       "val": [
        "brief|brieven|\\bbus\\b|\\bpost\\b"
       ]
@@ -161,6 +164,9 @@
      {
       "p": "",
       "model": "Wil je de tuin twee keer water geven?",
+      "ook": [
+       "Wil je twee keer de tuin water geven?"
+      ],
       "val": [
        "water|tuin|plant|bloem|sproei|gieter"
       ]
@@ -168,6 +174,9 @@
      {
       "p": "",
       "model": "Zet op woensdag de container buiten.",
+      "ook": [
+       "Zet de container op woensdag buiten."
+      ],
       "val": [
        "container|afval|vuilnis|\\bvuil|kliko|prullenbak|\\bbak\\b"
       ]
@@ -232,7 +241,10 @@
   },
   {
    "soort": "tegels",
-   "zin": "Zet de container op woensdag buiten."
+   "zin": "Zet de container op woensdag buiten.",
+   "ook": [
+    "Zet op woensdag de container buiten."
+   ]
   }
  ]
 }

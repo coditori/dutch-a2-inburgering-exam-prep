@@ -14,10 +14,15 @@ window.Schrijven = (() => {
   const los = (s) => App.kaal(strak(s)).replace(/[.,!?;:]/g, '');
   const MAANDEN = 'januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december';
 
+  const losWoord = (s) => /^[a-zà-ÿ]/.test(s) && !/[.!?]$/.test(s); // geen zin: geen hoofdletter en geen punt
   // één regel typen en vergelijken. geeft { invoer, kijk() -> 'goed' | 'bijna' | 'fout' }
   function vergelijk(invoer, goed) {
     const a = strak(invoer), b = strak(goed);
     if (a === b) return 'goed';
+    if (losWoord(b) && los(a) === los(b)) return 'goed'; // "de winkel": geen zin, dus een hoofdletter of een punt erbij is niet fout
+    // een komma midden in de zin ("..., omdat ik ziek ben") mag ontbreken: dat is ook goed Nederlands. Na een aanhef ("Hallo Eva,") niet.
+    const zonder = (s) => s.replace(/,(?= [a-z])/g, '');
+    if (zonder(a) === zonder(b)) return 'goed';
     return los(a) === los(b) ? 'bijna' : 'fout';
   }
 
@@ -73,8 +78,8 @@ window.Schrijven = (() => {
     const zetKnop = () => { knop.disabled = !invoer.value.trim(); };
     const kijkKnop = el('button', { class: 'knop licht', en: 'look again', hidden: !o.geheugen, onclick: () => { voorbeeld.classList.remove('dicht'); invoer.value = ''; zetKnop(); setTimeout(() => voorbeeld.classList.add('dicht'), 3000); } }, 'Nog een keer kijken');
     doel.append(
-      el('p', { class: 'zacht', en: o.vraag ? '' : (o.geheugen ? 'Read the sentence. It disappears when you start typing. Type it from memory.' : 'Copy the sentence exactly: capital letter and full stop.') },
-        o.vraag || (o.geheugen ? 'Lees de zin. De zin gaat weg als u begint. Typ de zin uit het hoofd.' : 'Schrijf de zin precies over. Let op de hoofdletter en de punt.')),
+      el('p', { class: 'zacht', en: o.vraag ? '' : (o.geheugen ? 'Read the sentence. It disappears when you start typing. Type it from memory.' : losWoord(goed) ? 'Copy the words exactly.' : 'Copy the sentence exactly: capital letter and full stop.') },
+        o.vraag || (o.geheugen ? 'Lees de zin. De zin gaat weg als u begint. Typ de zin uit het hoofd.' : losWoord(goed) ? 'Schrijf de woorden precies over.' : 'Schrijf de zin precies over. Let op de hoofdletter en de punt.')),
       voorbeeld, invoer, el('div', { class: 'knoppen' }, knop, kijkKnop), uit);
     if (o.opgelost) { invoer.value = goed; return opgelost(); }
     if (o.geheugen) invoer.addEventListener('focus', () => voorbeeld.classList.add('dicht'));
@@ -99,8 +104,12 @@ window.Schrijven = (() => {
       } else {
         invoer.classList.remove('goed'); invoer.classList.add('fout');
         uit.textContent = '';
-        uit.append(el('p', { class: 'uitslag fout', en: r === 'bijna' ? 'Almost. Check the capital letter, the full stop or the question mark.' : 'Not right yet. Look at the sentence and try again.' },
-          r === 'bijna' ? '✘ Bijna goed. Kijk naar de hoofdletter, de punt of het vraagteken.' : '✘ Nog niet goed. Kijk naar de zin en probeer het nog een keer.'));
+        // bijna: zeg wat er mis is, niet drie dingen waarvan er twee goed zijn
+        const a = strak(invoer.value), b = strak(goed), slot = (s) => (s.match(/[.!?,]$/) || [''])[0];
+        const mis = r !== 'bijna' ? null : a[0] !== b[0] ? ['de hoofdletter aan het begin', 'Almost. Check the capital letter at the start.'] : slot(a) !== slot(b) ? (slot(b) === '?' ? ['het vraagteken aan het einde', 'Almost. Check the question mark at the end.'] : slot(b) === ',' ? ['de komma aan het einde', 'Almost. Check the comma at the end.'] : ['de punt aan het einde', 'Almost. Check the full stop at the end.'])
+          : a.toLowerCase() === b.toLowerCase() ? ['de hoofdletters', 'Almost. Check the capital letters.'] : ['de hoofdletters en de leestekens', 'Almost. Check the capital letters and the punctuation.'];
+        uit.append(el('p', { class: 'uitslag fout', en: mis ? mis[1] : 'Not right yet. Look at the sentence and try again.' },
+          mis ? `✘ Bijna goed. Kijk naar ${mis[0]}.` : '✘ Nog niet goed. Kijk naar de zin en probeer het nog een keer.'));
         if (pogingen >= 3) { voorbeeld.classList.remove('dicht'); voorbeeld.textContent = goed; }
         toonUitslag(uit.firstChild);
       }
@@ -110,8 +119,8 @@ window.Schrijven = (() => {
   // ---------- oefening: bouw de zin met tegels ----------
   // zin = "Morgen werk ik niet."   klaar(eersteKeerGoed)
   // al: de leerling bouwde deze zin al. Hij staat er af: de tegels in de goede volgorde, zonder Controleer.
-  // Controleer is pas aan als alle tegels in de zin staan.
-  function tegels(doel, zin, klaar, uitleg, al) {
+  // Controleer is pas aan als alle tegels in de zin staan. ook (mag weg) = zinnen met dezelfde woorden in een andere volgorde die ook goed is.
+  function tegels(doel, zin, klaar, uitleg, al, ook) {
     const woorden = strak(zin).split(' ');
     let volgorde = App.schud(woorden.map((_, i) => i));
     if (woorden.length > 1 && volgorde.every((v, i) => v === i)) volgorde.reverse();
@@ -136,7 +145,7 @@ window.Schrijven = (() => {
     function kijk() {
       if (af || gekozen.length < woorden.length) return;
       pogingen++;
-      const goed = gekozen.map((nr) => woorden[nr]).join(' ') === woorden.join(' ');
+      const goed = [zin, ...(ook || [])].map(strak).includes(gekozen.map((nr) => woorden[nr]).join(' '));
       uit.textContent = '';
       if (goed) {
         opgelost();
@@ -196,6 +205,19 @@ window.Schrijven = (() => {
     if (soort === 'geboortedatum' && (d > nu || jaar < nu.getFullYear() - 120)) return 'Kijk naar het jaar. Schrijf uw geboortedatum.';
     return '';
   }
+  const vandaagTekst = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; };
+  // Dezelfde gegevens, anders geschreven: 06 12345678 = 0612345678 = +31 6 12345678, 1234 AB = 1234ab, 12-03-1982 = 12 maart 1982 = 12-03-82
+  function gelijkeVorm(soort, w) {
+    const s = strak(String(w)).toLowerCase();
+    if (soort === 'telefoon') return s.replace(/\D/g, '').replace(/^(?:0031|31)0?/, '0');
+    if (soort === 'postcode' || soort === 'email') return s.replace(/\s/g, '');
+    if (/datum$/.test(soort)) {
+      const m = s.match(/^(\d{1,2})[-/. ]([a-z]+|\d{1,2})[-/. ](\d{2,4})$/); if (!m) return s;
+      const maand = /^\d/.test(m[2]) ? +m[2] : MAANDEN.split('|').indexOf(m[2]) + 1, nu = new Date().getFullYear() % 100;
+      return `${+m[1]}-${maand}-${m[3].length === 2 ? (soort === 'geboortedatum' && +m[3] > nu ? 1900 : 2000) + +m[3] : +m[3]}`;
+    }
+    return los(s);
+  }
   const zinOk = (s) => /^[A-ZÀ-Ý0-9]/.test(s.trim()) && /[.!?]$/.test(s.trim()) && s.trim().split(/\s+/).length >= 3;
 
   // f = { kop, velden: [{ label, soort, opties?, val? }] }   klaar(alles goed bij de eerste keer, waarden)
@@ -239,7 +261,8 @@ window.Schrijven = (() => {
         else if (r.v.soort === 'open') { if (!zinOk(w)) melding = 'Schrijf een hele zin, met een hoofdletter en een punt.'; else if (r.v.val && !r.v.val.some((x) => new RegExp(x, 'i').test(w))) melding = 'Geef antwoord op de vraag.'; else if (window.SchrijfTips && window.SchrijfTips.werkwoord(w) === 'vreemd') melding = 'Schrijf een hele zin in het Nederlands.'; }
         else if (VELD[r.v.soort] && !VELD[r.v.soort][0].test(w)) melding = VELD[r.v.soort][1];
         else if (/datum$/.test(r.v.soort) && datumFout(w, r.v.soort)) melding = datumFout(w, r.v.soort);
-        else if (eigen && eigen[r.v.soort] && los(eigen[r.v.soort]) !== los(w)) melding = 'Dit is anders dan uw eigen gegevens: ' + eigen[r.v.soort];
+        else if (/^datum$/.test(r.v.soort) && /\bvandaag\b/i.test(r.v.label) && gelijkeVorm('datum', w) !== gelijkeVorm('datum', vandaagTekst())) melding = `Vandaag is het ${vandaagTekst()}.`;
+        else if (eigen && eigen[r.v.soort] && gelijkeVorm(r.v.soort, eigen[r.v.soort]) !== gelijkeVorm(r.v.soort, w)) melding = 'Dit is anders dan uw eigen gegevens: ' + eigen[r.v.soort];
         r.hint.textContent = melding;
         if (r.vak.classList) { r.vak.classList.toggle('fout', !!melding && r.v.soort !== 'keuze'); r.vak.classList.toggle('goed', !melding && r.v.soort !== 'keuze'); }
         if (melding) fout++;
@@ -337,6 +360,7 @@ window.Schrijven = (() => {
   // Zonder computer-intelligentie: vaste regels per punt + hoofdletters, punten, aanhef, afsluiting. Test: node tools/test_schrijven_controle.js
   // Elk punt heeft een eigen zin nodig, of een eigen deel van een zin: "Ik kan morgen niet komen, want ik ben ziek." telt voor twee punten.
   // p.val: woorden die bij het punt horen (reguliere expressies, hoofdletters tellen niet).
+  // p.samen: het punt mag in een zin staan die al voor een ander punt telt.
   // p.zelf: de leerling bedenkt de inhoud zelf (een reden, wat u doet). Dan telt elke echte zin die geen ander punt nodig heeft.
   const GROET = /^(?:beste|lieve|hallo|hoi|hey|hi|dag|geachte|goedemorgen|goedemiddag|goedenavond)\b/i;
   const SLOT = /^(?:(?:met )?(?:vriendelijke |hartelijke |lieve |veel |warme )?groet(?:en|jes)?|mvg|liefs)\b\s*[,.!]?\s*(.*)$/i;
@@ -344,6 +368,8 @@ window.Schrijven = (() => {
   // de groet achter de laatste zin op dezelfde regel: "Geef de sleutel aan de baas. Groetjes, Ana". Erachter alleen een naam (met een
   // hoofdletter), of niets: "Doe de groeten aan Eva." en "Groetjes aan je moeder." zijn gewone zinnen.
   const SLOT_ACHTER = /^(.*[.!?])\s+((?:[Mm]et )?(?:[Vv]riendelijke |[Hh]artelijke |[Ll]ieve |[Vv]eel |[Ww]arme )?[Gg]roet(?:en|jes)?|[Mm]vg|MVG|[Ll]iefs)\s*[,.!]?(?:\s+([A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]*(?: [A-Za-zÀ-ÿ'’-]+){0,2}))?[.!]?$/;
+  // "Tot morgen," met een naam eronder: een gewone groet in een briefje aan iemand die u kent. Niet in een e-mail met Beste of Geachte.
+  const SLOT_LOS = /^(?:tot (?:morgen|straks|snel|dan|later|ziens|gauw|(?:maan|dins|woens|donder|vrij|zater|zon)dag|volgende week)|alvast bedankt|bedankt|dank je(?: wel)?|veel succes|fijne dag|doei|dag|kus(?:jes)?)\s*[,.!]?$/i;
   // zinnen die in elke e-mail kunnen staan: geen antwoord op een punt dat de leerling zelf bedenkt
   const VAST = /^(?:(?:heel |hartelijk |alvast )*(?:bedankt|dank (?:u|je|jullie)(?: wel)?)\b.*|ik schrijf (?:u|je|jou|jullie)(?: (?:een|deze) (?:e-?mail|mail|brief|briefje))?(?: omdat ik een vraag heb)?|ik (?:heb )?een vraag(?: heb)?|tot (?:ziens|snel|dan|straks|later)|hoe gaat het(?: met (?:u|je|jou))?|met mij gaat (?:het )?goed|ik hoop (?:dat (?:het|dit) (?:kan|goed is|lukt)|op (?:een )?(?:snel )?antwoord|dat (?:u|je|jij) mij (?:kunt|kan|kunnen) helpen)|ik wacht op (?:uw|je|jouw) (?:antwoord|reactie)|(?:een )?fijne dag(?: nog)?)$/;
   const VOEGWOORD = /^(?:want|omdat|maar|dus|daarom|zodat|en|of)\s+/i;
@@ -472,7 +498,7 @@ window.Schrijven = (() => {
       }
       return null;
     });
-    return { keuze: beste.keuze, tip };
+    return { keuze: beste.keuze, tip, woord };
   }
 
   // tekst: wat de leerling schreef. opties.voorgedrukt: de aanhef en de afsluiting staan al op het papier (de oefenexamens):
@@ -501,7 +527,12 @@ window.Schrijven = (() => {
         const m = regels[k].match(SLOT);
         if (m && (!m[1] || NAAM.test(m[1]))) { i = k; naam = !!m[1] || k < regels.length - 1; break; }
       }
-      if (i < 0) {
+      const n = regels.length;
+      if (i < 0 && n > 2 && SLOT_LOS.test(regels[n - 2]) && /^[A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]*(?: [A-Za-zÀ-ÿ'’-]+){0,2}[.!]?$/.test(regels[n - 1])) {
+        if (!/^(?:beste|geachte)\b/i.test(t.aanhef || '')) { i = n - 2; naam = true; }
+        else { naam = true; regels = regels.slice(0, n - 2); } // formeel: de naam staat er, de groet hoort anders
+      }
+      if (i < 0 && !naam) {
         // achter de laatste zin: dat telt, met een tip om er nieuwe regels van te maken
         for (let k = regels.length - 1; k >= 0 && k >= regels.length - 2; k--) {
           const m = regels[k].match(SLOT_ACHTER);
@@ -519,16 +550,30 @@ window.Schrijven = (() => {
     }
     // de eerste regel van een tekst ("Dit is mijn tekst over ...:") is geen zin
     regels = regels.filter((r) => !/:$/.test(r) && !(t.begin && los(r) === los(t.begin)));
-    const zinnen = zinnenVan(regels);
+    // overgeschreven uit de opdracht ("Schrijf dat u een cadeau wilt kopen voor Lisa."): geen eigen zin, telt nergens voor
+    const opdracht = new Set([...t.punten.map((p) => p.p), t.opdracht, ...String(t.situatie || '').split(/(?<=[.!?])\s+/)].filter(Boolean).map(los));
+    const alle = zinnenVan(regels), overgeschreven = alle.filter((z) => opdracht.has(los(z)));
+    const zinnen = alle.filter((z) => !opdracht.has(los(z)));
     const echte = zinnen.filter((z) => z.split(/\s+/).length >= 2);
     const delen = delenVan(zinnen.slice(0, 40)); // een heel lange tekst: de punten staan in de eerste 40 zinnen
-    const { keuze, tip } = verdeel(t.punten, delen);
+    const { keuze, tip, woord } = verdeel(t.punten, delen);
     // Een punt is pas goed met een echte zin. Geen werkwoord ("Ik brood.") of bijna alleen woorden die niet bestaan ("bla bla bla")? Dan rood,
     // met wat er mist. SchrijfTips.werkwoord zegt bij twijfel (een woord dat het niet kent) dat het goed is.
+    // p.samen: dit punt mag in dezelfde zin staan als een ander punt ("Wil jij ook tien euro betalen?": doe je mee, en hoeveel). Een beoordelaar telt ze allebei.
+    t.punten.forEach((p, i) => { if (p.samen && keuze[i] < 0) keuze[i] = woord[i].findIndex((x) => x); });
+    // Vindt de computer geen bekend woord, maar staat er nog een zin die voor geen punt telt? Dan is het punt niet rood: de leerling ziet die zin
+    // en kijkt zelf ("In de zomer eten wij dit." is een antwoord op "Wanneer eet u dit?", ook als de lijst zomer niet kent).
+    const over = delen.map((d, k) => k).filter((k) => delen[k].vrij && delen[k].a === 0 && !delen.some((e) => e.zin === delen[k].zin && e.b > delen[k].b) && !keuze.some((c) => c >= 0 && delen[c].zin === delen[k].zin));
+    t.punten.forEach((p, i) => { if (keuze[i] < 0 && over.length) keuze[i] = over.shift(); });
+    // de zinnen zonder bekend woord in de volgorde van de tekst bij de punten: de eerste zin hoort bij het eerste open punt
+    const los1 = t.punten.map((_, i) => i).filter((i) => keuze[i] >= 0 && !woord[i][keuze[i]]);
+    los1.map((i) => keuze[i]).sort((x, y) => delen[x].zin - delen[y].zin || delen[x].a - delen[y].a).forEach((k, n) => { keuze[los1[n]] = k; });
     const zegt = zinnen.slice(0, 40).map((z) => (window.SchrijfTips && window.SchrijfTips.werkwoord ? window.SchrijfTips.werkwoord(z) : 'ja'));
     const wat = keuze.map((c) => (c < 0 ? 'ja' : zegt[delen[c].zin]));
     t.punten.forEach((p, i) => uit.push({ naam: `punt ${i + 1}: ${p.p || 'een zin over het plaatje'}`, ok: keuze[i] >= 0 && wat[i] === 'ja', punt: true,
-      tip: wat[i] === 'geen' ? `Hier mist een werkwoord: "${delen[keuze[i]].tekst}"` : wat[i] === 'vreemd' ? `Deze zin is niet goed te lezen: "${delen[keuze[i]].tekst}"` : tip[i] }));
+      // geen woorden om op te letten (een reden, wat u doet): de computer weet niet of de zin antwoord geeft. Dan ziet de leerling welke zin telt en kijkt zelf.
+      zelf: keuze[i] >= 0 && wat[i] === 'ja' && !woord[i][keuze[i]] ? delen[keuze[i]].tekst : null,
+      tip: overgeschreven.length && keuze[i] < 0 && opdracht.has(los(p.p || '')) && overgeschreven.some((z) => los(z) === los(p.p)) ? 'Dit is de tekst van de opdracht. Schrijf uw eigen zin.' : wat[i] === 'geen' ? `Hier mist een werkwoord: "${delen[keuze[i]].tekst}"` : wat[i] === 'vreemd' ? `Deze zin is niet goed te lezen: "${delen[keuze[i]].tekst}"` : tip[i] }));
     // "Ik kan niet komen, want ik ben ziek." telt als twee zinnen; heeft elk punt een eigen deel, dan zijn er genoeg zinnen
     const telt = Math.max(delen.filter((d) => d.deel && d.n >= 2 && !delen.some((e) => e !== d && e.deel && e.zin === d.zin && e.a >= d.a && e.b <= d.b)).length, keuze.filter((c) => c >= 0).length);
     uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: telt >= (t.min || t.punten.length) });
@@ -580,12 +625,13 @@ window.Schrijven = (() => {
       const punten = r.filter((x) => x.punt);
       const goed = punten.every((x) => x.ok) && ok >= r.length - 1;
       lijst.textContent = '';
-      r.forEach((x) => lijst.append(el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
+      r.forEach((x) => lijst.append(x.zelf ? el('li', { class: 'kijk' }, el('b', { 'aria-hidden': 'true' }, '? '), x.naam, el('span', { class: 'tip' }, `Uw zin: "${x.zelf}" `, el('span', { en: 'Is this an answer? The computer cannot see that.' }, 'Is dit een antwoord? Kijk zelf.')))
+        : el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
       // de gele tips na de groene en rode regels: ze tellen niet mee voor goed
       r.tips.forEach((x) => lijst.append(el('li', { class: 'let', en: x.en }, '💡 ', x.nl.map((s) => (typeof s === 'string' ? s : el('b', {}, s.b))))));
       if (r.tips.meer) lijst.append(el('li', { class: 'zacht klein', en: 'There are more tips. First correct these, then check again.' }, 'Er zijn nog meer tips. Verbeter eerst deze en controleer opnieuw.'));
       na.textContent = '';
-      na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'All points are there.' : 'Look at the red lines, change your text and check again.' }, goed ? '✔ Alle punten staan erin.' : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
+      na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? (r.some((x) => x.zelf) ? 'Every point has a sentence. Check yourself at the question mark.' : 'All points are there.') : 'Look at the red lines, change your text and check again.' }, goed ? (r.some((x) => x.zelf) ? '✔ Elk punt heeft een zin. Kijk zelf bij het vraagteken.' : '✔ Alle punten staan erin.') : 'Kijk naar de rode regels. Verander uw tekst en controleer opnieuw.'),
         el('p', { class: 'zacht klein', en: 'The computer does not check all grammar.' }, 'De computer controleert niet alle grammatica.'));
       return goed;
     }

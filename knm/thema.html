@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=dbb041ab">
-<script src="../shared/thema.js?v=dbb041ab"></script>
-<link rel="stylesheet" href="knm.css?v=dbb041ab">
+<link rel="stylesheet" href="../shared/app.css?v=eae6774c">
+<script src="../shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="knm.css?v=eae6774c">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=dbb041ab"></script>
-<script src="../shared/srs.js?v=dbb041ab"></script>
-<script src="../shared/audio.js?v=dbb041ab"></script>
-<script src="../shared/app.js?v=dbb041ab"></script>
-<script src="../shared/woordspel.js?v=dbb041ab"></script>
-<script src="../lezen/lezen.js?v=dbb041ab"></script>
-<script src="knm.js?v=dbb041ab"></script>
+<script src="../shared/woorden.js?v=eae6774c"></script>
+<script src="../shared/srs.js?v=eae6774c"></script>
+<script src="../shared/audio.js?v=eae6774c"></script>
+<script src="../shared/app.js?v=eae6774c"></script>
+<script src="../shared/woordspel.js?v=eae6774c"></script>
+<script src="../lezen/lezen.js?v=eae6774c"></script>
+<script src="knm.js?v=eae6774c"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -84,7 +84,7 @@
       }
       stand.stap = i;
       stand.max = Math.max(stand.max || 0, App.vrijTot(KNM.P.lessen[les], n), i); // deze stap haalde u al: alle kaarten en vragen zijn open
-      App.balk({ n, nu: i, max: stand.max, open: n - 1, ga: (j) => { if (j > (stand.ver || 0)) stand.sprong = true; ga(j); } }); // een tik in de balk voorbij waar u gewoon kwam: rondkijken
+      App.balk({ gedaan: (j) => !!antw[j], n, nu: i, max: stand.max, open: n - 1, ga: (j) => { if (j > (stand.ver || 0)) stand.sprong = true; ga(j); } }); // een tik in de balk voorbij waar u gewoon kwam: rondkijken
       stand.ver = Math.max(stand.ver || 0, i);
       bewaarStand();
       App.sluitPop(); Spraak.stop();
@@ -120,7 +120,7 @@
       el('div', { class: 'groot' }, `${weet == null ? goed : weet} / ${totaal}`),
       weet != null ? el('p', { class: 'uitslag', en: 'This many facts you knew already. Now you have read them all.' }, 'Zoveel weetjes wist u al. Nu hebt u ze allemaal gelezen.') :
       // niet gehaald: eerst wat goed ging, dan hoeveel genoeg is (rustig, geen rood alarm)
-      ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+      ok ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
         : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
           el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('knm', 4 * themas.length, ok, weet != null && weet / totaal < 0.8),

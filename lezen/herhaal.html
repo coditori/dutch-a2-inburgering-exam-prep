@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=dbb041ab">
-<script src="../shared/thema.js?v=dbb041ab"></script>
+<link rel="stylesheet" href="../shared/app.css?v=eae6774c">
+<script src="../shared/thema.js?v=eae6774c"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=dbb041ab"></script>
-<script src="../shared/srs.js?v=dbb041ab"></script>
-<script src="../shared/audio.js?v=dbb041ab"></script>
-<script src="../shared/app.js?v=dbb041ab"></script>
-<script src="../shared/woordspel.js?v=dbb041ab"></script>
+<script src="../shared/woorden.js?v=eae6774c"></script>
+<script src="../shared/srs.js?v=eae6774c"></script>
+<script src="../shared/audio.js?v=eae6774c"></script>
+<script src="../shared/app.js?v=eae6774c"></script>
+<script src="../shared/woordspel.js?v=eae6774c"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -41,12 +41,15 @@
   const pagina = document.getElementById('pagina');
   let rij = [], goed = 0, gedaan = 0, totaal = 0, nuSterk = 0, oefenen = false; // nuSterk = woorden die in deze ronde sterk werden
 
+  // Weggegaan midden in een ronde? Wat nog open was (ook de woorden die nog een keer kwamen) blijft de hele dag staan: App.herhaalOpen().
+  const onthoud = (nu) => { if (!oefenen) App.schrijf('herhaal-open', nu && nu.length ? { dag: SRS.vandaag(), rij: nu, goed, gedaan, totaal } : null); };
   function start(kaarten, extra) {
     oefenen = !!extra;
     rij = kaarten.slice(0, RONDE).map((k) => Object.assign({}, k, extra ? { extra: true } : {}));
     goed = 0; gedaan = 0; nuSterk = 0; totaal = rij.length;
     volgende();
   }
+  function verder(o) { oefenen = false; rij = o.rij.slice(); goed = o.goed || 0; gedaan = o.gedaan || 0; totaal = o.totaal || rij.length; nuSterk = 0; volgende(); }
   // het antwoord op een kaart: alle kaarten van het woord (een woord kan er twee hebben)
   const antwoord = (k, ok) => {
     if (k.extra) return;
@@ -56,7 +59,7 @@
 
   function begin() {
     pagina.textContent = '';
-    const lijst = App.herhaalLijst(), n = Math.min(RONDE, lijst.length);
+    const open = App.herhaalOpen(), lijst = App.herhaalLijst(), n = open ? open.rij.length : Math.min(RONDE, lijst.length);
     const stand = App.tredeStand();
     const gekend = () => { const st = App.woordStand(); return [...st.kaarten].filter(([nr, d]) => App.opLadder(App.W.lijst[nr]) && App.punten(nr, st) === 2).map(([nr, d]) => ({ id: d.ids[0], ids: d.ids, nr, soort: 'w', nl: App.W.lijst[nr][1], box: d.box, k: d.k })); };
     const kanOefenen = !n && stand.some((x) => x.bekend);
@@ -66,11 +69,11 @@
     const woorden = (x) => `${x} ${x === 1 ? 'woord' : 'woorden'}`;
     // Begin is alleen de grote knop als er iets is. Anders: de ladder (nieuwe woorden), en wat er te oefenen valt.
     const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'learn new words' }, 'Leer nieuwe woorden');
-    const leeg = !stand.some((x) => x.bekend); // nog geen enkel woord gekend: geen "klaar" en geen lijst met nullen
+    const leeg = !n && !dan && !stand.some((x) => x.bekend); // nog geen enkel woord gekend: geen "klaar" en geen lijst met nullen
     pagina.append(
       el('div', { class: 'kaart' + (leeg ? ' mv-leeg' : '') },
         leeg ? el('p', { class: 'mv-leeg-teken', 'aria-hidden': 'true' }, App.teken('opnieuw')) : null,
-        el('h3', {}, n ? `Vandaag: ${woorden(n)}` : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
+        el('h3', {}, n ? (open ? `Vandaag nog: ${woorden(n)}` : `Vandaag: ${woorden(n)}`) : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
         el('div', { class: 'zacht klein uitleg' }, // achter de i naast de kop
           el('p', { en: 'Here you keep the words you know. You see a sentence with a gap, and choose the word. Do you know a word very well? Then you type it. Never more than 10 at a time.' },
             'Hier houdt u de woorden vast die u kent. U ziet een zin met een gat en kiest het woord. Kent u een woord heel goed? Dan typt u het. Nooit meer dan 10 per keer.'),
@@ -80,7 +83,7 @@
           el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${woorden(dan)}` : `Over ${over} dagen: ${woorden(dan)}`))
           : el('p', { class: 'zacht', en: 'Learn new words first. The words you know come back here.' }, 'Leer eerst nieuwe woorden. De woorden die u kent, komen hier terug.'),
         el('div', { class: 'knoppen' },
-          n ? el('button', { class: 'knop', en: 'start', onclick: () => start(App.herhaalLijst()) }, 'Begin') : ladder,
+          n ? el('button', { class: 'knop', en: 'start', onclick: () => (open ? verder(open) : start(App.herhaalLijst())) }, open ? 'Ga verder' : 'Begin') : ladder,
           kanOefenen ? el('button', { class: 'knop licht', en: 'practise anyway: 10 words you know (nothing changes)', onclick: () => start(App.schud(gekend()), true) }, 'Toch nu oefenen') : null,
           n ? ladder : null)),
       ...(leeg ? [] : [el('h2', { en: 'words you know, per step' }, 'Woorden die u kent'),
@@ -96,6 +99,7 @@
 
   function volgende() {
     pagina.textContent = '';
+    onthoud(rij);
     const k = rij.shift();
     if (!k) {
       if (gedaan) App.tel('herhaal.klaar');
@@ -110,7 +114,7 @@
           el('a', { class: 'knop licht', href: '../index.html#woorden', en: 'to the ladder' }, 'Naar de ladder'))));
       return;
     }
-    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
+    pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * (totaal - rij.length - 1) / totaal) : 0}%` })) /* pas vol als elk woord goed was */,
       el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}`));
     // Het eerste antwoord telt (voor de uitslag en voor het vak). Fout? Dan komt de kaart aan het einde van de ronde terug, tot het goed is.
     // Fout getypt (vak 3 en 4) telt niet: de kaart komt terug als keuzevraag, en dat antwoord telt.

@@ -55,7 +55,10 @@
   },
   {
    "soort": "tegels",
-   "zin": "Kan ik op woensdag om twee uur komen?"
+   "zin": "Kan ik op woensdag om twee uur komen?",
+   "ook": [
+    "Kan ik om twee uur op woensdag komen?"
+   ]
   },
   {
    "soort": "tegels",

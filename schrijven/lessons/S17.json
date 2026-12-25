@@ -71,6 +71,9 @@
       "p": "Schrijf op welke dag u vrij wilt zijn. Bedenk zelf een dag en een datum.",
       "p_en": "Write on which day you want to be off. Think of a day and a date yourself.",
       "model": "Ik wil graag op vrijdag 12 juni vrij zijn.",
+      "ook": [
+       "Ik wil op vrijdag 12 juni graag vrij zijn."
+      ],
       "val": [
        "^(?!.*(?:collega|voor mij))(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}))(?=.*(?:\\bvrij\\b|verlof|vakantie|\\bwil\\b|\\bmag\\b|\\bgraag\\b))"
       ]
@@ -85,6 +88,9 @@
       "p": "Schrijf welke collega uw werk kan overnemen.",
       "p_en": "Write which colleague can take over your work.",
       "model": "Mijn collega Marco kan op die dag voor mij werken.",
+      "ook": [
+       "Mijn collega Marco kan voor mij op die dag werken."
+      ],
       "val": [
        "collega|voor mij|mijn werk|\\bkan (?!.*\\bniet\\b).*werk|neemt .*\\bover\\b|overnemen|vervang"
       ]
@@ -160,6 +166,9 @@
       "p": "Schrijf dat u de cursus wilt volgen.",
       "p_en": "Write that you want to take the course.",
       "model": "Ik wil graag de cursus Nederlands volgen.",
+      "ook": [
+       "Ik wil de cursus Nederlands graag volgen."
+      ],
       "val": [
        "^(?!.*\\b(?:wanneer|hoeveel|welke|hoe|kost|prijs|betalen)\\b).*(?:cursus|leren|meedoen|mee doen|aanmelden|inschrijven|opgeven)"
       ]

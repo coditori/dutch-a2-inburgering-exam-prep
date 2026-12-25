@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profiel | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=dbb041ab">
-<script src="shared/thema.js?v=dbb041ab"></script>
+<link rel="stylesheet" href="shared/app.css?v=eae6774c">
+<script src="shared/thema.js?v=eae6774c"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=dbb041ab"></script>
-<script src="shared/srs.js?v=dbb041ab"></script>
-<script src="shared/audio.js?v=dbb041ab"></script>
-<script src="shared/app.js?v=dbb041ab"></script>
+<script src="shared/woorden.js?v=eae6774c"></script>
+<script src="shared/srs.js?v=eae6774c"></script>
+<script src="shared/audio.js?v=eae6774c"></script>
+<script src="shared/app.js?v=eae6774c"></script>
 <script>
 // Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
 // Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
@@ -51,7 +51,7 @@
   const NAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
   const komma = (c10) => (c10 / 10).toFixed(1).replace('.', ',');
   const besteVan = (x) => (x.cijfers.length ? Math.max(...x.cijfers.map((c) => c[1])) / 100 : null); // het beste oefenexamen van dit examen, van 0 tot 1
-  const procentVan = (p) => App.klaarProcent(p.examens.map((x) => ({ n: x.n, gedaan: x.gedaan, geslaagd: !!App.medaille(besteVan(x)) })));
+  const procentVan = (p) => App.klaarProcent(p.examens.map((x, i) => ({ n: x.n, gedaan: x.gedaan, toetsDeel: x.cijfers.filter((c) => App.medaille(c[1] / 100)).length / ((App.lijst(`${App.WORTEL}${App.EXAMENS[i]}/toets/index.json`) || []).length || 4) })));
   function kaart(p, vanMij) {
     const procent = procentVan(p);
     return el('article', { class: 'pkaart' },

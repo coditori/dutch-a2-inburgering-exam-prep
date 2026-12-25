@@ -15,6 +15,18 @@
   "nl"
  ],
  "woorden": [],
+ "kop": {
+  "nl": "Zinnen voor een e-mail",
+  "en": "sentences for an e-mail"
+ },
+ "zinnen": [
+  "Ik wil graag een afspraak maken.",
+  "Ik kan vrijdag niet werken.",
+  "Kunt u mij helpen met het formulier?",
+  "Ik heb een vraag over de cursus.",
+  "Ik kom morgen om tien uur.",
+  "Wilt u mij een bericht sturen?"
+ ],
  "uitleg": [
   {
    "nl": "Deze zinnen kunt u in bijna elke e-mail gebruiken. Leer ze uit het hoofd.",

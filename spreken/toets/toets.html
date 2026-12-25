@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=dbb041ab">
-<script src="../../shared/thema.js?v=dbb041ab"></script>
-<link rel="stylesheet" href="../../spreken/spreken.css?v=dbb041ab">
+<link rel="stylesheet" href="../../shared/app.css?v=eae6774c">
+<script src="../../shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="../../spreken/spreken.css?v=eae6774c">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=dbb041ab"></script>
-<script src="../../shared/srs.js?v=dbb041ab"></script>
-<script src="../../shared/audio.js?v=dbb041ab"></script>
-<script src="../../shared/app.js?v=dbb041ab"></script>
-<script src="../../spreken/stilte.js?v=dbb041ab"></script>
-<script src="../../spreken/spreken.js?v=dbb041ab"></script>
+<script src="../../shared/woorden.js?v=eae6774c"></script>
+<script src="../../shared/srs.js?v=eae6774c"></script>
+<script src="../../shared/audio.js?v=eae6774c"></script>
+<script src="../../shared/app.js?v=eae6774c"></script>
+<script src="../../spreken/stilte.js?v=eae6774c"></script>
+<script src="../../spreken/spreken.js?v=eae6774c"></script>
 <script>
 // Toets in de vorm van het examen, zoals de oefenexamens van DUO: 16 vragen in 4 onderdelen, 35 minuten.
 // De vraag speelt vanzelf. Opnemen: hoogstens 1 minuut per vraag (de opname stopt vanzelf), u ziet hoe lang u al spreekt,
@@ -50,6 +50,9 @@
   // het beoordelingsmodel van DUO, in eenvoudige woorden. [sleutel, naam, en, [[punten, tekst, en], ...]]
   const ANTWOORD = [[0, 'Geen antwoord, of niet op de vraag', 'no answer, or not about the question'], [1, 'Eén deel, of niet duidelijk', 'one part, or not clear'],
     [2, 'Twee delen: een goed antwoord', 'both parts: a good answer'], [3, 'Twee delen, heel duidelijk en goed', 'both parts, very clear and very good']];
+  // onderdeel 4 (drie plaatjes) en "Noem drie dingen": drie delen, niet twee
+  const ANTWOORD3 = [[0, 'Geen antwoord, of niet op de vraag', 'no answer, or not about the question'], [1, 'Eén of twee delen, of niet duidelijk', 'one or two parts, or not clear'],
+    [2, 'Drie delen: een goed antwoord', 'all three parts: a good answer'], [3, 'Drie delen, heel duidelijk en goed', 'all three parts, very clear and very good']];
   const SAMEN = [[0, 'Losse woorden of zinnen', 'loose words or sentences'], [1, 'Met en, maar, want, omdat of hij, zij, dat', 'with en, maar, want, omdat, or hij, zij, dat']];
   const TAAL = [
     ['w', 'Woorden', 'words', [[0, 'Alleen woorden uit de vraag', 'only words from the question'], [1, 'Eenvoudige eigen woorden', 'simple words of my own'], [2, 'Veel verschillende woorden', 'many different words']]],
@@ -80,19 +83,20 @@
     pagina.textContent = ''; stopKlok();
     const eerder = Spreken.P.toets[id] || [];
     pagina.append(el('main', {}, App.toetsBegin({
+      wacht: true,
       titel: toets.titel,
       feiten: [['vraag', `${vragen.length} vragen`, 'questions'], ['klok', `${MINUTEN} min`, 'minutes']],
       uitleg: [[`De toets heeft ${vragen.length} vragen in vier onderdelen: vragen met een video, met 1 plaatje, met 2 plaatjes en met 3 plaatjes.`, ''],
         ['Net als bij DUO: de vraag speelt vanzelf. U spreekt hoogstens 1 minuut per vraag. U mag opnieuw luisteren, opnieuw opnemen en terug gaan. Geef altijd antwoord op de twee delen van de vraag.', 'As in the DUO practice exam: the question plays by itself. You speak at most 1 minute per question. You may listen again, record again and go back. Always answer both parts of the question.'],
         ['Gebruik een koptelefoon met microfoon als u die hebt. Op het examen praten de andere mensen in de zaal tegelijk.', 'Use a headset if you have one. In the exam room other people speak at the same time.']],
-      eerder: eerder.length ? 'Eerder: ' + eerder.map((r) => `${App.cijferVan('spreken', r.score, r.totaal)} (${r.datum})`).join('; ') : null,
+      eerder: App.eerderTekst('spreken', eerder),
       start: () => { stand = { id, start: Date.now(), nu: 0, gedaan: {}, vlag: {}, punten: {}, taal: {} }; bewaar(); examen(); } })));
   }
 
   function examen() {
     stand.vlag = stand.vlag || {};
     stopKlok();
-    klok = App.examenKlok({ kop, minuten: MINUTEN, start: stand.start, op0: inleveren });
+    klok = App.examenKlok({ kop, minuten: MINUTEN, stand, bewaar, op0: inleveren });
     if (!stand.klaar) teken();
   }
 
@@ -263,7 +267,7 @@
         el('button', { class: 'knop licht klein', onclick: () => Spreken.speel(p.model) }, App.teken('luid'), 'Luister')),
       stand.gedaan[nr] ? [
         el('h3', { en: 'your answer: did you answer both parts of the question?' }, 'Uw antwoord'),
-        keuze(ANTWOORD, pt.a, (x) => { pt.a = x; klaar(); }),
+        keuze(it.deel === 4 || it.drie ? ANTWOORD3 : ANTWOORD, pt.a, (x) => { pt.a = x; klaar(); }),
         el('h3', { en: 'did you connect your sentences?' }, 'Samenhang'),
         keuze(SAMEN, pt.c, (x) => { pt.c = x; klaar(); }),
         o && o.tekst ? el('p', { class: 'zacht klein', en: 'The computer chose a first answer from what it heard. Change it if it is wrong.' }, 'De computer koos al iets uit wat hij hoorde. Klopt het niet? Kies zelf.') : null] : null,

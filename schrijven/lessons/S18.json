@@ -75,6 +75,9 @@
       "p": "Vraag of Lena met u wil ruilen.",
       "p_en": "Ask if Lena wants to swap with you.",
       "model": "Wil jij zaterdag met mij ruilen?",
+      "ook": [
+       "Wil jij met mij zaterdag ruilen?"
+      ],
       "val": [
        "ruil|voor mij|\\b(?:kun|kan|wil) (?:jij|je)\\b"
       ]
@@ -89,6 +92,9 @@
       "p": "Schrijf op welke dag u wel kunt werken.",
       "p_en": "Write on which day you can work.",
       "model": "Ik kan wel op zondag werken.",
+      "ook": [
+       "Ik kan op zondag wel werken."
+      ],
       "val": [
        "^(?!.*\\bniet\\b)(?=.*(?:\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|volgende week|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}))(?=.*(?:\\bwel\\b|\\bik (?:kan|kun)\\b|\\b(?:kan|kun) ik\\b|\\bik werk\\b|\\bwerk ik\\b|\\bvrij\\b|\\btijd\\b))"
       ]
@@ -115,6 +121,9 @@
       "p": "Schrijf wat u wilt lenen.",
       "p_en": "Write what you want to borrow.",
       "model": "Mag ik zaterdag jouw auto lenen?",
+      "ook": [
+       "Mag ik jouw auto zaterdag lenen?"
+      ],
       "val": [
        "leen|lenen|gebruik|nodig|\\bmag ik\\b|\\b(?:kan|kun) ik\\b"
       ]
@@ -129,6 +138,9 @@
       "p": "Schrijf wanneer Tom de auto terugkrijgt. Bedenk zelf wanneer.",
       "p_en": "Write when Tom gets the car back. Think of a time yourself.",
       "model": "Je krijgt de auto zaterdagavond terug.",
+      "ook": [
+       "Je krijgt zaterdagavond de auto terug."
+      ],
       "val": [
        "terug|\\bweer\\b|krijg|breng (?:ik )?(?:hem|de auto|je auto|jouw auto)"
       ]
@@ -157,6 +169,9 @@
       "p": "Schrijf wanneer het feest is.",
       "p_en": "Write when the party is.",
       "model": "Ik geef op zaterdag 8 juni een feest voor mijn verjaardag.",
+      "ook": [
+       "Ik geef een feest op zaterdag 8 juni voor mijn verjaardag."
+      ],
       "val": [
        "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\buur\\b|\\bhalf\\b|\\bkwart\\b|\\d{1,2}[.:]\\d{2}|\\bom \\d|avond|middag|ochtend"
       ]
@@ -189,11 +204,17 @@
   },
   {
    "soort": "tegels",
-   "zin": "Kun jij zaterdag voor mij werken?"
+   "zin": "Kun jij zaterdag voor mij werken?",
+   "ook": [
+    "Kun jij voor mij zaterdag werken?"
+   ]
   },
   {
    "soort": "tegels",
-   "zin": "Ik kan wel op zondag werken."
+   "zin": "Ik kan wel op zondag werken.",
+   "ook": [
+    "Ik kan op zondag wel werken."
+   ]
   }
  ]
 }

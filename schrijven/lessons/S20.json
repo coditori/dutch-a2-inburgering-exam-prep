@@ -79,7 +79,7 @@
       "p_en": "When is your birthday?",
       "model": "Mijn verjaardag is op 14 maart.",
       "val": [
-       "\\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|morgen|vandaag|volgende week|weekend|\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|zomer|winter|lente|herfst|\\d"
+       "\\d{1,2}(?:e|ste|de)? ?(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)|\\d{1,2}[-/]\\d{1,2}|\\b(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\\b|(?:verjaardag|jarig|geboren)\\b.*(?:\\d|dag\\b|week|weekend|morgen|vandaag|zomer|winter|lente|herfst|maand)|(?:morgen|vandaag|volgende week|weekend|dag|zomer|winter|lente|herfst)\\b.*(?:verjaardag|jarig)"
       ]
      },
      {
@@ -87,7 +87,7 @@
       "p_en": "Who comes to your birthday?",
       "model": "Mijn familie en mijn vrienden komen bij mij thuis.",
       "val": [
-       "familie|vriend|buren|buurman|buurvrouw|kinderen|\\bkind|collega|ouders|moeder|vader|broer|\\bzus|\\bman\\b|vrouw|\\bopa\\b|\\boma\\b|\\boom\\b|tante|neef|nicht|gasten|mensen|iedereen|niemand|\\bkom"
+       "(?:familie|vriend|buren|buurman|buurvrouw|kinderen|\\bkind|collega|ouders|moeder|vader|broer|\\bzus|\\bman\\b|vrouw|\\bopa\\b|\\boma\\b|\\boom\\b|tante|neef|nicht|gasten|mensen|iedereen|niemand|zoon|dochter).*(?:\\bkom|\\bnodig|uitnodig|\\bvier|\\beet\\b|\\beten\\b|bij mij|op bezoek|feest|\\bzijn er\\b|\\bis er\\b|samen|\\bmet\\b)|(?:\\bkom|\\bnodig|uitnodig|\\bvier|\\beet\\b|\\beten\\b|bij mij|op bezoek|feest|\\bzijn er\\b|\\bis er\\b|samen|\\bmet\\b).*(?:familie|vriend|buren|buurman|buurvrouw|kinderen|\\bkind|collega|ouders|moeder|vader|broer|\\bzus|\\bman\\b|vrouw|\\bopa\\b|\\boma\\b|\\boom\\b|tante|neef|nicht|gasten|mensen|iedereen|niemand|zoon|dochter)|er komt niemand|\\balleen\\b"
       ]
      },
      {
@@ -191,7 +191,10 @@
   },
   {
    "soort": "tegels",
-   "zin": "Ik wandel graag met mijn man in het park."
+   "zin": "Ik wandel graag met mijn man in het park.",
+   "ook": [
+    "Ik wandel met mijn man graag in het park."
+   ]
   }
  ]
 }

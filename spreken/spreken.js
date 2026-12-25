@@ -471,6 +471,9 @@ window.Spreken = (() => {
     // Zeg na: het voorbeeld is de zin die al boven staat, met zijn eigen knop Luister. Dan niet nog een keer (twee knoppen Luister).
     const zelfdeZin = !!o.zin && o.model.length === 1 && o.model[0] === o.zin;
     const verder = el('button', { class: 'knop', hidden: true, en: 'next', onclick: () => { Spraak.stop(); o.klaar(vakjes.every((v) => v.i.checked), laatste); } }, 'Verder');
+    // één vakje en geen computer die keek (zonder microfoon): twee knoppen in plaats van een vakje. Wie het vakje vergat, kreeg 0 van 10.
+    const kies = (ok) => { Spraak.stop(); o.klaar(ok, laatste); };
+    const zelfKies = el('div', { class: 'knoppen zelf-kies', hidden: true }, el('button', { type: 'button', class: 'knop licht', en: 'not right yet', onclick: () => kies(false) }, '✘ Niet goed'), el('button', { type: 'button', class: 'knop', en: 'I said it right', onclick: () => kies(true) }, '✔ Goed'));
     const zelf = el('button', { class: 'knop licht klein', en: 'no microphone: say it aloud and check yourself', onclick: () => toonCheck(null, null) }, 'Zonder microfoon');
 
     // de uitslag in de les: de kaart met de medaille (als de computer iets hoorde), uw opname, de vakjes.
@@ -480,14 +483,15 @@ window.Spreken = (() => {
     //   herkenning, niets gehoord     "De computer hoorde niets. ..."
     //   res = null (Zonder microfoon, of geenMic: de microfoon deed het niet)   zelf hardop zeggen; de knop blijft "Opnemen"
     function toonCheck(res, u, geenMic) {
-      lijst.hidden = false; modelVak.hidden = zelfdeZin; verder.hidden = false; zelf.hidden = true;
+      const zelfEen = !u && vakjes.length === 1;
+      lijst.hidden = zelfEen; modelVak.hidden = zelfdeZin; verder.hidden = zelfEen; zelfKies.hidden = !zelfEen; zelf.hidden = true;
       lijstKop.hidden = !u;
       uit.textContent = '';
       if (u) { const k = uitslagKaart(u); k.classList.add('in-les'); k.removeAttribute('role'); uit.append(k); } // role=status alleen in het scherm: één keer voorlezen
       if (res && res.url) uit.append(el('p', {}, el('span', { en: 'your recording' }, 'Uw opname: '), el('audio', { controls: true, src: res.url })));
       if (!res) {
-        uit.append(geenMic ? el('p', { class: 'tip', en: 'No microphone. Say it aloud and tick the boxes yourself.' }, 'Geen microfoon. Zeg het hardop en zet zelf de vinkjes.')
-          : el('p', { class: 'tip', en: 'Say it aloud. Then tick the boxes yourself.' }, 'Zeg het hardop. Zet dan zelf de vinkjes.'));
+        uit.append(geenMic ? zelfEen ? el('p', { class: 'tip', en: 'No microphone. Listen, then say it. Was it right?' }, 'Geen microfoon. Luister en zeg het. Was het goed?') : el('p', { class: 'tip', en: 'No microphone. Say it aloud and tick the boxes yourself.' }, 'Geen microfoon. Zeg het hardop en zet zelf de vinkjes.')
+          : zelfEen ? el('p', { class: 'tip', en: 'Listen, then say it. Was it right?' }, 'Luister en zeg het. Was het goed?') : el('p', { class: 'tip', en: 'Say it aloud. Then tick the boxes yourself.' }, 'Zeg het hardop. Zet dan zelf de vinkjes.'));
       } else if (res.tekst && !u) uit.append(el('div', { class: 'gehoord' }, el('span', { class: 'zacht klein', en: 'the computer heard' }, 'De computer hoorde: '), res.tekst));
       else if (!res.url && !res.tekst) {
         uit.append(el('p', { class: 'tip', en: 'The computer heard nothing. Record again, a bit louder, or tick the boxes yourself.' }, 'De computer hoorde niets. Neem nog een keer op, wat harder, of zet zelf de vinkjes.'));
@@ -551,7 +555,7 @@ window.Spreken = (() => {
       if (r.res) uit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     knop.addEventListener('click', () => { if (rec || knop.disabled) return; Spraak.stop(); neemOp(klikContext()); });
-    doel.append(el('div', { class: 'opname' }, knop, zelf), uit, lijst, modelVak, el('div', { class: 'knoppen' }, verder));
+    doel.append(el('div', { class: 'opname' }, knop, zelf), uit, lijst, modelVak, zelfKies, el('div', { class: 'knoppen' }, verder));
   }
 
   // de vakjes en de automatische controle bij een item

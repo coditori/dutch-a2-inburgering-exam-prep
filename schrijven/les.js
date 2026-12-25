@@ -49,7 +49,8 @@
     formulier: ['Vul het formulier in', 'fill in the form'], voorbeeld: ['Voorbeeld', 'example'], bouw: ['Maak de zinnen', 'make the sentences'], schrijf: ['Schrijf', 'write your own text'], papier: ['Papier', 'write it by hand'], set: ['Oefenexamen', 'practice exam'], klaar: ['Uitslag', 'result'] };
   const balk = () => {
     const lijst = actief(), p = plek();
-    App.balk({ n: lijst.length, nu: p.stap, max: p.max, open: lijst.length - (lijst[lijst.length - 1].soort === 'klaar' ? 2 : 1), namen: lijst.map((s) => NAAM[s.soort]), ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
+    const gedaan = (i) => { const s = lijst[i]; return s.nr != null && telt.includes(s.nr) && !['voorbeeld', 'papier'].includes(s.soort) ? (s.soort === 'bouw' ? uitslagen()[s.nr] != null || (deelVan(s.nr).bouw || 0) >= s.o.taak.punten.length : uitslagen()[s.nr] != null) : (p.was ? !!p.was[i] : i <= (p.ver || 0)); };
+    App.balk({ gedaan, n: lijst.length, nu: p.stap, max: p.max, open: lijst.length - (lijst[lijst.length - 1].soort === 'klaar' ? 2 : 1), namen: lijst.map((s) => NAAM[s.soort]), ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
       opnieuw: telt.length && lijst[p.stap].soort !== 'klaar' ? opnieuw : null });
   };
   // het teken "Begin opnieuw" in de balk: een schone poging vanaf de eerste oefening. Al iets gedaan? Dan eerst één vraag.
@@ -71,7 +72,9 @@
   const kopje = (s) => pagina.append(el('p', { class: 'zacht klein oefening-nr' }, `Oefening ${s.nr + 1} van ${les.oefeningen.length}`));
 
   function toonBegin() {
-    if (les.uitleg) pagina.append(el('div', { class: 'kaart' }, el('h3', { en: 'the rule' }, 'De regel'), les.uitleg.map((u) => el('p', { en: u.en || '' }, App.woorden(u.nl, nieuw)))));
+    // les.kop (mag weg) = een andere kop dan "De regel"; les.zinnen = de zinnen waar de uitleg over gaat, elk met een luisterknop
+    if (les.uitleg) pagina.append(el('div', { class: 'kaart' }, el('h3', { en: les.kop ? les.kop.en : 'the rule' }, les.kop ? les.kop.nl : 'De regel'), les.uitleg.map((u) => el('p', { en: u.en || '' }, App.woorden(u.nl, nieuw))),
+      les.zinnen ? el('ul', { class: 'les-zinnen' }, les.zinnen.map((z) => el('li', {}, el('span', { class: 'zin' }, App.woorden(z, nieuw)), App.luisterKnop(() => Spraak.zeg(z), 'luister naar de zin')))) : null));
     if ((les.woorden || []).length) {
       pagina.append(el('h2', { en: 'new words' }, 'Nieuwe woorden'),
         el('p', { class: 'zacht', en: 'Click a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),
@@ -117,7 +120,7 @@
       const eerste = al || deel.g1 != null; // het eerste deel is al af
       const na1 = (g1) => { if (telt() && o.typ !== false) zetDeel(nr, { g1 }); tweede(g1, true); };
       if (s.soort === 'gat') Schrijven.gat(vak, o, na1, eerste);
-      else Schrijven.tegels(vak, o.zin, na1, null, eerste);
+      else Schrijven.tegels(vak, o.zin, na1, null, eerste, o.ook);
       if (eerste) tweede(al || deel.g1, false);
     } else if (s.soort === 'formulier') Schrijven.formulier(vak, o, (goed, waarden) => { if (telt()) zetDeel(nr, { waarden }); af(goed); }, null, al ? deel.waarden : null);
     if (al) rij.append(opnieuwKnop());
@@ -148,7 +151,7 @@
     const zin = (k, gedaan) => {
       const d = el('div', { class: 'bouwzin' }, el('p', { en: t.punten[k].p_en }, el('span', { class: Schrijven.kleur(k) }, t.punten[k].p || `${beeld(k)}Zin ${k + 1}`)), woord(k));
       vak.append(d);
-      Schrijven.tegels(d, t.punten[k].model, () => { if (!fris) zetDeel(s.nr, { bouw: Math.max(k + 1, deelVan(s.nr).bouw || 0) }); setTimeout(() => volgende(k + 1, true), 700); }, null, gedaan);
+      Schrijven.tegels(d, t.punten[k].model, () => { if (!fris) zetDeel(s.nr, { bouw: Math.max(k + 1, deelVan(s.nr).bouw || 0) }); setTimeout(() => volgende(k + 1, true), 700); }, null, gedaan, t.punten[k].ook);
       return d;
     };
     const volgende = (k, nu) => {
@@ -218,7 +221,8 @@
     }
     // stappen overgeslagen: eerst de open oefeningen
     const open = telt.filter((nr) => stand.uitslag[nr] == null);
-    if (open.length && !stand.ronde && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(totaal - open.length, totaal, () => { stand.stap = stappen.findIndex((s) => s.nr === open[0]); bewaar(); toon(); }, () => { stand.toch = true; bewaar(); toon(); }));
+    if (open.length && !stand.ronde && !stand.geteld && !stand.toch) stand.stap = stappen.findIndex((s) => s.nr === open[0]), bewaar(); // "Ga verder" gaat dan naar de eerste open oefening
+    if (open.length && !stand.ronde && !stand.geteld && !stand.toch) return pagina.append(App.nogOpen(totaal - open.length, totaal, () => { stand.stap = stappen.findIndex((s) => s.nr === open[0]); bewaar(); toon(); }, () => { stand.toch = true; stand.stap = stappen.length - 1; bewaar(); toon(); }));
     if (!stand.geteld) {
       App.tel('les.klaar', goed / totaal >= 0.8 ? 'gehaald' : 'niet'); // de eerste uitslag van deze poging
       Schrijven.P.lessen[les.id] = { score: goed, beste: Math.max(oud.beste, goed), totaal, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) };
@@ -235,14 +239,16 @@
       App.tel('les.fouten', ok ? 'gehaald' : 'niet');
       stand.ronde = { nrs: rest, uitslag: {}, deel: {}, stap: 0, max: 0 };
       rest.forEach((nr) => { if (les.oefeningen[nr].soort === 'opdracht') delete stand.tekst[nr]; });
+      if (stand.eerst == null) stand.eerst = goed; // de score van de eerste keer
       bewaar(); toon();
     };
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
-      el('p', { class: 'zacht', en: 'An answer counts when it is right the first time.' }, 'Een antwoord telt als het de eerste keer goed is.'),
+      stand.eerst != null && goed > stand.eerst ? el('p', { class: 'zacht', en: 'right the first time, and corrected' }, `${stand.eerst} de eerste keer goed, ${goed - stand.eerst} verbeterd.`)
+        : el('p', { class: 'zacht', en: 'An answer counts when it is right the first time.' }, 'Een antwoord telt als het de eerste keer goed is.'),
       les.oefeningen.some((o) => o.soort === 'opdracht') ? el('p', { class: 'zacht', en: 'Your own text counts when you do not look at the example.' }, 'Uw eigen tekst telt als u niet naar het voorbeeld kijkt.') : null,
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
-      ok ? el('p', { class: 'uitslag goed', en: 'Passed. The next lesson is open.' }, '✔ Gehaald. De volgende les is open.')
+      ok ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
         : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
           rest.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
@@ -264,6 +270,7 @@
       stand.max = Math.max(stand.max || 0, stand.stap, App.vrijTot(Schrijven.P.lessen[les.id], stappen.length)); // een les die u al haalde is helemaal open
       stand.ver = Math.max(stand.ver || 0, stand.stap);
     }
+    (p.was = p.was || Object.fromEntries(Array.from({ length: p.ver || 0 }, (_, i) => [i, 1])))[p.stap] = 1;
     balk();
     const s = lijst[p.stap];
     if (s.soort === 'begin') toonBegin();
