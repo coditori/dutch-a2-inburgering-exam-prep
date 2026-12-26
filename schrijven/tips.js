@@ -1014,7 +1014,7 @@ window.SchrijfTips = (() => {
   const hoortLos = (I, p, w) => !!w && DEEL.has(p) && (I.vorm.get(p + w) || []).some((x) => x.los === p);
   // een naam aan het begin: "Anna maakt ...", "Tom doet ...". Het eerste woord heeft altijd een hoofdletter, dus alleen een onbekend woord.
   // waar begint het onderwerp dat meteen voor woord i staat? "ik", "Tom", "mijn man": die plaats, anders i zelf
-  const voorWw = (z, i) => { for (let q = Math.max(0, i - 4); q < i; q++) { const o = z.onderwerp(q, true); if (o && q + o.n === i && z.vast(i - 1)) return q; } return naamVooraan(z, i - 1) ? i - 1 : i; };
+  const voorWw = (z, i) => { if (PERSOON.test(z.l(i + 1)) && !PERSOON.test(z.l(i - 1))) return i; /* "Aan het eind van mijn verslag wil ik ..." */ for (let q = Math.max(0, i - 4); q < i; q++) { const o = z.onderwerp(q, true); if (o && q + o.n === i && z.vast(i - 1)) return VOORZETSEL.has(z.l(q - 1)) ? i : q; } return naamVooraan(z, i - 1) ? i - 1 : i; };
   const naamVooraan = (z, i) => i === 0 && z.vast(0) && /^[A-ZÀ-Ý][a-zà-ÿ]+$/.test(z.w(0)) && !Zin.bekend(z.l(0), z.I);
   function mist(z) {
     const I = z.I, uit = [], metLw = (n) => (LIEVER_DE.has(n) ? `${I.lidwoord.get(n)} ${n}` : `een ${n}`);
@@ -2634,7 +2634,7 @@ window.SchrijfTips = (() => {
         const niet = z.l(v - 1) === 'niet' && v - 1 > b ? 1 : 0, voor = `${z.stuk(b, v - 1 - niet)} `, na = niet ? 'niet ' : ''; // "Je mag niet doen aan de lamp.": de lamp niet aandoen
         const zeg = (los, zin) => ({ soort: 'laatste', ...HELP.laatste, plek: [i, j], nl: ['Het is één woord, aan het einde: ', { b: `${zin}${los}${z.l(v)}` }, z.vraag && j === z.n - 1 ? '?' : '.'] });
         // "vroeg staan op": het losse deel als laatste woord, meteen na het werkwoord
-        if (v + 1 === j && hoortLos(z.I, p, z.l(v)) && (VRIJ_DEEL.test(p) || !z.t.some((y) => /^(?:er|daar|waar|hier)$/.test(y.l)))) return zeg(p, `${z.stuk(b, v - 1)} `);
+        if (v + 1 === j && (j === z.n - 1 || !z.vast(j) || /^(?:en|maar|want|omdat|dus|of)$/.test(z.l(j + 1))) /* niet "gaan in dat jaar" */ && hoortLos(z.I, p, z.l(v)) && (VRIJ_DEEL.test(p) || !z.t.some((y) => /^(?:er|daar|waar|hier)$/.test(y.l)))) return zeg(p, `${z.stuk(b, v - 1)} `);
         // "maken schoon de gang", "vullen in het formulier"
         if (hoortLos(z.I, p, z.l(v)) && z.vast(v + 1)) { const e = ding(z, v + 2); if (e > 0 && paarOk(p, x.inf, z.l(e)) && (e === j || VOORZETSEL.has(z.l(e + 1))) && !tel(e + 1, j).some((k) => !z.geenWw(k))) return zeg(p, `${voor}${z.stuk(v + 2, j)} ${na}`); }
         // "doen de deur open", "halen op van school" (het ding ervoor): alleen met het losse deel als laatste woord
