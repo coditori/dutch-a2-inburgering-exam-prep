@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=2687fdd7">
-<script src="../shared/thema.js?v=2687fdd7"></script>
-<link rel="stylesheet" href="schrijven.css?v=2687fdd7">
+<link rel="stylesheet" href="../shared/app.css?v=84c47908">
+<script src="../shared/thema.js?v=84c47908"></script>
+<link rel="stylesheet" href="schrijven.css?v=84c47908">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -42,11 +42,11 @@
   </div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="schrijven"><span data-en="Also: write both e-mail frames by hand from memory. You check your own work, so be strict.">En: schrijf de twee kaders uit het hoofd met de hand. U kijkt zelf na, dus wees streng.</span></p>
 </main>
-<script src="../shared/woorden.js?v=2687fdd7"></script>
-<script src="../shared/srs.js?v=2687fdd7"></script>
-<script src="../shared/audio.js?v=2687fdd7"></script>
-<script src="../shared/app.js?v=2687fdd7"></script>
-<script src="schrijven.js?v=2687fdd7"></script>
+<script src="../shared/woorden.js?v=84c47908"></script>
+<script src="../shared/srs.js?v=84c47908"></script>
+<script src="../shared/audio.js?v=84c47908"></script>
+<script src="../shared/app.js?v=84c47908"></script>
+<script src="schrijven.js?v=84c47908"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -56,7 +56,7 @@
   fetch('toets/schrijven1.pdf', { method: 'HEAD' }).then((r) => r.ok).catch(() => false).then((er) => {
     if (er) return;
     document.getElementById('duo-waar').hidden = false;
-    document.querySelectorAll('#duo a').forEach((a) => { a.href = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp'; a.rel = 'noopener'; a.dataset.tel = 'uit.duo'; });
+    document.querySelectorAll('#duo a').forEach((a) => { a.href = App.duoOefen(); a.rel = 'noopener'; a.dataset.tel = 'uit.duo'; });
   });
   const TREDE = { 1: 'Trede 1: woorden, zinnen, uw gegevens', 2: 'Trede 2: een zin bouwen', 3: 'Trede 3: e-mail en korte tekst', 4: 'Trede 4: examen op papier' };
   const TREDE_EN = { 1: 'words, sentences, your details', 2: 'build a sentence', 3: 'e-mail and short text', 4: 'exam on paper' }; // de hulp bij de naam van een trede

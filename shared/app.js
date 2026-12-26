@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.61.2';
+  const VERSIE = '1.61.3';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -168,7 +168,9 @@ window.App = (() => {
       return hulp && hulp !== blok && blok.contains(hulp) && !span.contains(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     });
     let tekst = '', plek = -1;
-    while (w.nextNode()) { if (plek < 0 && span.contains(w.currentNode)) plek = tekst.length; tekst += w.currentNode.data; }
+    while (w.nextNode()) {
+      if (/[.?!]$/.test(tekst) && /^\S/.test(w.currentNode.data)) tekst += ' '; // een nieuwe regel (br) zonder spatie: "gehaald.U kent"
+      if (plek < 0 && span.contains(w.currentNode)) plek = tekst.length; tekst += w.currentNode.data; }
     return context(tekst, Math.max(0, plek));
   }
 
@@ -2861,11 +2863,14 @@ window.App = (() => {
     const rust = (KLAAR_REGEL[map] || {}).rust, nu = rij[i] && Date.parse(rij[i].datum), eerder = i > 0 && rij[i - 1] && Date.parse(rij[i - 1].datum);
     return !!(rust && i > 0 && isFinite(nu) && isFinite(eerder) && (nu - eerder) / 864e5 < rust);
   }
-  const DUO_OEFEN = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp';
+  // de oefenexamens van DUO: de Nederlandse pagina, of met hulp (EN of FA) de Engelse. ververs() zet elke link goed als de hulp verandert.
+  const DUO_OEFEN = 'https://www.inburgeren.nl/examen-doen/oefenen.jsp', DUO_OEFEN_EN = 'https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp';
+  const zetDuo = () => document.querySelectorAll('a[href^="https://www.inburgeren.nl/"]').forEach((a) => { if (a.href === DUO_OEFEN || a.href === DUO_OEFEN_EN) a.href = hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN; });
+  document.addEventListener('hulptaal', zetDuo);
   // Klaar volgens de regel? Dan de knop naar de oefenexamens van DUO, voor het vak boven aan een overzicht. Anders null.
   function klaarKnop(map, toetsen, P) {
     const k = klaarStand(map, toetsen, P);
-    return k.af >= k.nodig ? el('a', { class: 'knop', href: DUO_OEFEN, target: '_blank', rel: 'noopener', en: 'you are ready here: now take the practice exams of DUO' }, 'Oefenexamens van DUO') : null;
+    return k.af >= k.nodig ? el('a', { class: 'knop', href: hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN, target: '_blank', rel: 'noopener', en: 'you are ready here: now take the practice exams of DUO' }, 'Oefenexamens van DUO') : null;
   }
   // toetsen = [{ id }] van het examen, P = de voortgang. Geeft { af, nodig }: zoveel toetsen haalden de regel al.
   function klaarStand(map, toetsen, P) {
@@ -2879,5 +2884,5 @@ window.App = (() => {
   }
 
   return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, DUO_OEFEN, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

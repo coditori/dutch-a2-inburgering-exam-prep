@@ -304,7 +304,12 @@ window.Account = (() => {
     // alles weg bij het account (niet in deze browser), en uitloggen
     async verwijder() { const g = staat.gebruiker; if (!g || !wolk) return; await wolk.wis(g.uid); zet('account-afdruk', null); zet('account-kaart', null); await wolk.loguit(); },
     // samenvoegen van twee kopieën van een sleutel, ook voor "Lees uit een bestand" (instellingen.html). null = deze sleutel hoort niet bij de voortgang
-    voegSamen: (k, hier, daar) => (SLEUTELS.includes(k) ? voegSamen(k, hier, daar, true) : null),
+    // ouder = het bestand is van een eerdere dag dan wat hier staat: dan blijft elke kaart zoals hij hier is (een fout van vandaag blijft een fout)
+    voegSamen: (k, hier, daar, ouder) => {
+      if (!SLEUTELS.includes(k)) return null;
+      if (ouder && (k === 'srs' || k === 'knm-kaarten') && hier != null && daar != null) return JSON.stringify(Object.assign({}, json(daar, {}), json(hier, {})));
+      return voegSamen(k, hier, daar, true);
+    },
     // de kaart van iemand anders, voor de link profiel.html#u=...
     async kaartVan(uid) { await klaar; if (!wolk || !UID.test(uid)) return null; return wolk.kaart(uid); },
   };

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=2687fdd7">
-<script src="shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="shared/app.css?v=84c47908">
+<script src="shared/thema.js?v=84c47908"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count for half.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen voor de helft mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=2687fdd7"></script>
-<script src="shared/srs.js?v=2687fdd7"></script>
-<script src="shared/audio.js?v=2687fdd7"></script>
-<script src="shared/app.js?v=2687fdd7"></script>
-<script src="shared/woordspel.js?v=2687fdd7"></script>
+<script src="shared/woorden.js?v=84c47908"></script>
+<script src="shared/srs.js?v=84c47908"></script>
+<script src="shared/audio.js?v=84c47908"></script>
+<script src="shared/app.js?v=84c47908"></script>
+<script src="shared/woordspel.js?v=84c47908"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -168,7 +168,7 @@
         el('span', { class: 'gr-cijfer' }, App.medailleTeken(m), App.cijfer(beste, 1)),
         el('span', { class: 'gr-stippen', title: `Klaar als: ${App.KLAAR_TEKST[x.map].nl}` }, Array.from({ length: k.nodig }, (_, i) => el('i', { class: i < k.af ? 'aan' : '' })),
           el('small', k.kans != null ? { en: App.KANS_TEKST[k.kans][1] } : k.af >= k.nodig ? { en: 'ready' } : {}, k.kans != null ? App.KANS_TEKST[k.kans][0].replace(/^een /, '') : k.af >= k.nodig ? 'klaar' : `${k.af} van ${k.nodig}`))),
-      k.af >= k.nodig ? el('a', { class: 'gr-zwak', href: App.DUO_OEFEN, target: '_blank', rel: 'noopener', 'data-tel': 'start.duo', 'data-tel-code': x.map, 'aria-label': `${x.naam}: klaar. Doe nu de oefenexamens van DUO` },
+      k.af >= k.nodig ? el('a', { class: 'gr-zwak', href: App.duoOefen(), target: '_blank', rel: 'noopener', 'data-tel': 'start.duo', 'data-tel-code': x.map, 'aria-label': `${x.naam}: klaar. Doe nu de oefenexamens van DUO` },
         teken('speel'), el('span', { en: 'practice exams of DUO' }, 'Oefenexamens van DUO')) : zwak ? el('a', { class: 'gr-zwak', href: zwak.href, 'data-tel': 'start.zwak', 'data-tel-code': x.map, title: `Oefen: ${zwak.naam}`, 'aria-label': `zwakste soort: ${P.zwak.n}. Oefen: ${zwak.naam}` },
         teken('speel'), el('span', P.zwak.en ? { en: P.zwak.en } : {}, P.zwak.n)) : null);
   };
@@ -194,11 +194,11 @@
     const wat = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
     if (nog < 7) { // de laatste week: geen lessen per week meer
       weken.append(...[el('p', {}, el('b', { en: 'days until your exam' }, `Nog ${wat(nog, 'dag', 'dagen')}`)),
-        el('p', { en: 'No new lessons now. Practise your mistakes, or take one more practice exam.' }, 'Begin nu geen nieuwe lessen. Oefen uw fouten, of doe nog een oefenexamen.'), kies('Verander', 'change')]);
+        el('p', { en: 'Practise your mistakes now, or take one more practice exam.' }, 'Oefen nu uw fouten, of doe nog een oefenexamen.'), kies('Verander', 'change')]);
       return;
     }
     // zo vaak: 3 per week, of (minder dan een per week) 1 per 6 weken. week = hoeveel dat er per week zijn, voor de minuten
-    const tempo = (x, een, meer) => (x >= n ? { tekst: `${wat(Math.ceil(x / n), een, meer)} per week`, week: Math.ceil(x / n) } : { tekst: `1 ${een} per ${Math.floor(n / x)} weken`, week: 1 / Math.floor(n / x) });
+    const tempo = (x, een, meer) => (x >= n ? { tekst: `${wat(Math.ceil(x / n), een, meer)} per week`, week: Math.ceil(x / n) } : n < 2 * x ? { tekst: `1 ${een} per week`, week: 1 } : { tekst: `1 ${een} per ${Math.floor(n / x)} weken`, week: 1 / Math.floor(n / x) });
     const L = lessen ? tempo(lessen, 'les', 'lessen') : { week: 0 }, E = examens ? tempo(examens, 'oefenexamen', 'oefenexamens') : { week: 0 };
     const perDag = (min) => Math.max(5, Math.round(min / 7 / 5) * 5), eMin = examens ? E.week * examenMin / examens : 0;
     const alles = perDag(L.week * 10 + eMin), alleen = perDag(eMin);
@@ -440,6 +440,7 @@
       const s = App.woordStand();
       if (goed >= 0.9 * n) perTrede[t].forEach((nr) => { if (!fout.has(nr) && App.punten(nr, s) < 2 && !((s.kaarten.get(nr) || {}).a && App.punten(nr, s) === 0)) App.woordGekend(nr, s); });
       else if (goed >= 0.7 * n) perTrede[t].forEach((nr) => App.woordPunt(nr, s));
+      tekenCijfers(); // de totalen hierboven tellen meteen mee
       const x = App.tredeStand()[t], doel = spelVak();
       const [nl, en] = goed >= 0.9 * n ? [`${goed} van de ${n}. U kent deze trede.`, 'right. You know this step.']
         : goed >= 0.7 * n ? [`${goed} van de ${n}. U kent al veel. Elk woord nog één keer goed.`, 'right. You know a lot already. Each word one more right answer.']

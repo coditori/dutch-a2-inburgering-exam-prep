@@ -1339,7 +1339,7 @@ body.en .gr-zwak { margin-bottom: var(--s-8); }
 }
 /* telefoon: de chip altijd op een eigen regel, onder het cijfer en de stippen (na het teken van het examen) */
 @media (max-width: 560px) {
-  .gr-zwak { flex: 0 0 calc(100% - 46px); max-width: calc(100% - 46px); margin: calc(-1 * var(--s-8)) 0 var(--s-8) var(--s-48); font-size: var(--t-14); }
+  .gr-zwak { flex: 0 0 calc(100% - 48px); max-width: calc(100% - 48px); margin: calc(-1 * var(--s-8)) 0 var(--s-8) var(--s-48); font-size: var(--t-14); }
 }
 .bewaar-vraag .icoon, .bewaar-rij .icoon { width: 18px; height: 18px; }
 .bewaar-vraag[aria-pressed="true"] { color: var(--nieuw); }

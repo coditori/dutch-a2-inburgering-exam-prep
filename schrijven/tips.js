@@ -10,7 +10,7 @@ window.SchrijfTips = (() => {
 
   // ---------- woorden ----------
   // zelfstandige naamwoorden die je kunt tellen: enkelvoud/meervoud. Staat er één zonder een, de, mijn ..., dan mist er iets.
-  const TELBAAR_DE = paren(`afspraak/afspraken sleutel/sleutels dokter/dokters huisarts/huisartsen tandarts/tandartsen docent/docenten juf/juffen
+  const TELBAAR_DE = paren(`afspraak/afspraken kassa/kassa's gang/gangen zolder/zolders kelder/kelders kantine/kantines sleutel/sleutels dokter/dokters huisarts/huisartsen tandarts/tandartsen docent/docenten juf/juffen
     winkel/winkels supermarkt/supermarkten markt/markten bank/banken bibliotheek/bibliotheken apotheek/apotheken gemeente/gemeenten fabriek/fabrieken
     vraag/vragen brief/brieven kaart/kaarten foto/foto's baan/banen klacht/klachten reden/redenen opleiding/opleidingen
     auto/auto's fiets/fietsen bus/bussen trein/treinen tram/trams metro/metro's taxi/taxi's vrachtwagen/vrachtwagens
@@ -25,7 +25,7 @@ window.SchrijfTips = (() => {
     aardappel/aardappelen persoon/personen oom/ooms tante/tantes container/containers formulierenmap/formulierenmappen pen/pennen
     halte/haltes brievenbus/brievenbussen schoonmaker/schoonmakers verkoper/verkopers chauffeur/chauffeurs kok/koks bakker/bakkers kapper/kappers
     mens/mensen douche/douches buurt/buurten speeltuin/speeltuinen bioscoop/bioscopen sporthal/sporthallen receptie/recepties wedstrijd/wedstrijden vergadering/vergaderingen mat/matten straatlamp/straatlampen kraan/kranen lift/liften verwarming/verwarmingen klas/klassen les/lessen machine/machines leraar/leraren lerares/leraressen muur/muren vloer/vloeren trap/trappen balie/balies garage/garages hoek/hoeken fout/fouten`);
-  const TELBAAR_HET = paren(`kind/kinderen huis/huizen boek/boeken formulier/formulieren probleem/problemen gesprek/gesprekken contract/contracten
+  const TELBAAR_HET = paren(`kind/kinderen toilet/toiletten bureau/bureaus aanrecht/aanrechten huis/huizen boek/boeken formulier/formulieren probleem/problemen gesprek/gesprekken contract/contracten
     cadeau/cadeaus cadeautje/cadeautjes kaartje/kaartjes pakje/pakjes pakket/pakketten recept/recepten medicijn/medicijnen ziekenhuis/ziekenhuizen
     restaurant/restaurants station/stations park/parken zwembad/zwembaden museum/musea kantoor/kantoren bedrijf/bedrijven raam/ramen hotel/hotels bed/bedden magazijn/magazijnen balkon/balkons
     meisje/meisjes dier/dieren ei/eieren land/landen dorp/dorpen woord/woorden feest/feesten bericht/berichten antwoord/antwoorden

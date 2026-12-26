@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=2687fdd7">
-<script src="shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="shared/app.css?v=84c47908">
+<script src="shared/thema.js?v=84c47908"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=2687fdd7"></script>
-<script src="shared/srs.js?v=2687fdd7"></script>
-<script src="shared/audio.js?v=2687fdd7"></script>
-<script src="shared/app.js?v=2687fdd7"></script>
+<script src="shared/woorden.js?v=84c47908"></script>
+<script src="shared/srs.js?v=84c47908"></script>
+<script src="shared/audio.js?v=84c47908"></script>
+<script src="shared/app.js?v=84c47908"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -249,10 +249,12 @@
       // Niets gaat verloren: het bestand komt bij wat hier al staat, zoals bij een account (elke poging van beide kanten, het beste blijft).
       // Een ouder bestand wist zo geen nieuwer examen. Instellingen van hier blijven; wat hier nog niet is, komt erbij. Niets van het account zelf.
       for (let i = 0; i < 60 && !window.Account; i++) await new Promise((af) => setTimeout(af, 50)); // account.js laadt na de pagina
+      const laatst = (s) => { try { return Math.max(0, ...JSON.parse(s)); } catch (e) { return 0; } }; // de laatste dag waarop er geoefend is
+      const ouder = laatst(o[VOOR + 'dagen']) < laatst(localStorage.getItem(VOOR + 'dagen'));
       for (const k of sleutels) {
         const kort = k.slice(VOOR.length), hier = localStorage.getItem(k);
         if (/^(?:account|demo)-/.test(kort)) continue;
-        const samen = window.Account ? window.Account.voegSamen(kort, hier, o[k]) : null;
+        const samen = window.Account ? window.Account.voegSamen(kort, hier, o[k], ouder) : null;
         if (samen != null) localStorage.setItem(k, samen); else if (hier == null) localStorage.setItem(k, o[k]);
       }
       document.dispatchEvent(new CustomEvent('mijn-woorden-anders'));
