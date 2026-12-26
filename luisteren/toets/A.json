@@ -85,6 +85,9 @@
       "Bij de bakker.",
       "In de supermarkt.",
       "Bij zijn broer."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -93,6 +96,9 @@
       "Om 22.00 uur.",
       "Om 20.00 uur.",
       "Om 21.00 uur."
+     ],
+     "regel": [
+      6
      ]
     },
     {
@@ -101,6 +107,9 @@
       "Of hij stoelen wil meenemen.",
       "Of hij brood van de bakker wil meenemen.",
       "Of hij met verhuizen wil helpen."
+     ],
+     "regel": [
+      8
      ]
     }
    ]
@@ -150,6 +159,9 @@
       "Ze zijn gratis.",
       "Ze zijn verplicht.",
       "Ze duren twee dagen."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -158,6 +170,9 @@
       "Met een formulier op de website.",
       "Met een telefoongesprek.",
       "Met een brief en een cv."
+     ],
+     "regel": [
+      6
      ]
     }
    ]
@@ -243,6 +258,9 @@
       "Morgen om 16.00 uur.",
       "Morgen tussen 8.00 en 12.00 uur.",
       "Donderdag tussen 13.00 en 17.00 uur."
+     ],
+     "regel": [
+      10
      ]
     },
     {
@@ -252,6 +270,9 @@
       "De verwarming uit zetten.",
       "De douche niet gebruiken.",
       "Geld voor de reparatie klaarleggen."
+     ],
+     "regel": [
+      14
      ]
     }
    ]
@@ -301,6 +322,9 @@
       "In het park bij het station.",
       "In de speeltuin in de Parkstraat.",
       "In de tuin van het buurthuis."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -309,6 +333,9 @@
       "Zes weken.",
       "Vier weken.",
       "Acht weken."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -354,6 +381,9 @@
       "Het oude gebouw is te klein.",
       "Het ziekenhuis is te ver weg.",
       "Er is te weinig plek om te parkeren."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -362,6 +392,9 @@
       "Eerst bellen.",
       "Een afspraak maken op internet.",
       "Naar de spoedeisende hulp gaan."
+     ],
+     "regel": [
+      4
      ]
     },
     {
@@ -371,6 +404,9 @@
       "Niets.",
       "2 euro.",
       "4 euro."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -408,6 +444,9 @@
       "Voor 12 personen.",
       "Voor 10 personen.",
       "Voor 2 personen."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -416,6 +455,9 @@
       "Haar moeder wil vroeg naar huis.",
       "Haar broer komt later.",
       "Het restaurant is dan nog rustig."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -424,6 +466,9 @@
       "Of er vegetarisch eten is.",
       "Hoe laat het restaurant open is.",
       "Hoeveel het eten kost."
+     ],
+     "regel": [
+      3
      ]
     }
    ]
@@ -494,6 +539,9 @@
       "Spreken.",
       "Lezen.",
       "Luisteren."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -502,6 +550,9 @@
       "In juli.",
       "In juni.",
       "In mei."
+     ],
+     "regel": [
+      9
      ]
     }
    ]
@@ -551,6 +602,10 @@
       "Naar het zwembad bij het station.",
       "Naar het zwembad in de Parkstraat.",
       "Naar het zwembad bij de bibliotheek."
+     ],
+     "regel": [
+      2,
+      3
      ]
     },
     {
@@ -560,6 +615,9 @@
       "Om 14.00 uur.",
       "Om 15.00 uur.",
       "Om 15.30 uur."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -568,6 +626,9 @@
       "Geld.",
       "Haar pinpas.",
       "Kaartjes voor de bus."
+     ],
+     "regel": [
+      6
      ]
     }
    ]
@@ -621,6 +682,10 @@
       "Een brief schrijven en die op papier meenemen.",
       "Een brief schrijven en die met de e-mail sturen.",
       "Een brief naar de gemeente sturen."
+     ],
+     "regel": [
+      1,
+      3
      ]
     },
     {
@@ -630,6 +695,9 @@
       "In lokaal vier, op de tweede verdieping.",
       "In dit lokaal, op de tweede verdieping.",
       "In de bibliotheek."
+     ],
+     "regel": [
+      6
      ]
     }
    ]
@@ -707,6 +775,9 @@
       "Eten voor ongeveer tien personen.",
       "Stoelen voor buiten.",
       "Geld voor de kaartjes."
+     ],
+     "regel": [
+      4
      ]
     },
     {
@@ -717,6 +788,9 @@
       "Om 14.00 uur.",
       "Om 16.00 uur.",
       "Om 19.00 uur."
+     ],
+     "regel": [
+      8
      ]
     },
     {
@@ -725,6 +799,9 @@
       "De kinderen dansen voor de school.",
       "De ouders eten samen buiten.",
       "De kinderen verkopen kaartjes."
+     ],
+     "regel": [
+      11
      ]
     }
    ]

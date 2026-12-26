@@ -79,8 +79,8 @@
   },
   {
    "patroon": "4. Ik ga het liefst ___.",
-   "uitleg": "Niet: Ik ga liever niet ___.",
-   "uitleg_en": "Negative: 'Ik ga liever niet ...' (I'd rather not go ...).",
+   "uitleg": "Met niet: Ik ga liever niet ___.",
+   "uitleg_en": "With niet: 'Ik ga liever niet ...' (I'd rather not go ...).",
    "zinnen": [
     {
      "nl": "Ik ga het liefst naar het strand.",

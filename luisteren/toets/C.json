@@ -79,6 +79,9 @@
       "Hij wil weten wat zij van het park vindt.",
       "Hij verkoopt kaartjes voor het zwembad.",
       "Hij zoekt een school in de buurt."
+     ],
+     "regel": [
+      0
      ]
     },
     {
@@ -87,6 +90,10 @@
       "De vragen thuis op internet invullen.",
       "Nu vijf minuten vragen beantwoorden.",
       "Morgen naar het park gaan."
+     ],
+     "regel": [
+      6,
+      9
      ]
     }
    ]
@@ -142,6 +149,9 @@
       "Om 5.00 uur.",
       "Om 7.00 uur.",
       "Om 14.30 uur."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -150,6 +160,9 @@
       "Het is dan minder warm.",
       "De kinderen hebben vakantie.",
       "De chef is op vakantie."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -158,6 +171,9 @@
       "Aan Maria van het kantoor.",
       "Aan de chef.",
       "Aan zijn collega."
+     ],
+     "regel": [
+      8
      ]
     }
    ]
@@ -207,6 +223,9 @@
       "Op donderdag.",
       "Op dinsdag.",
       "Op woensdag."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -216,6 +235,9 @@
       "Zijn telefoon en een pen.",
       "Zijn rijbewijs en zijn pas.",
       "Zijn boek over de verkeersregels."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -261,6 +283,9 @@
       "Met de trein.",
       "Met de auto.",
       "Met de bus."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -270,6 +295,9 @@
       "Om 8.10 uur.",
       "Om 9.30 uur.",
       "Om 16.00 uur."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -279,6 +307,9 @@
       "Hoe laat zij terug zijn op kantoor.",
       "Hoeveel de kaartjes kosten.",
       "Waarom de auto van Jan kapot is."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -340,6 +371,9 @@
       "400 euro.",
       "300 euro.",
       "450 euro."
+     ],
+     "regel": [
+      6
      ]
     },
     {
@@ -349,6 +383,9 @@
       "Op donderdag.",
       "Op vrijdag.",
       "Op maandag."
+     ],
+     "regel": [
+      9
      ]
     }
    ]
@@ -394,6 +431,9 @@
       "Interessant.",
       "Moeilijk.",
       "Saai."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -403,6 +443,9 @@
       "Op vrijdag.",
       "Op zaterdag.",
       "Op zondag."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -473,6 +516,9 @@
       "Zij kan niet goed werken.",
       "Zij drinkt te veel koffie.",
       "Zij heeft pijn in haar buik."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -481,6 +527,9 @@
       "Twee maanden.",
       "Drie weken.",
       "Vier weken."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -489,6 +538,9 @@
       "In de praktijk van de huisarts.",
       "In het ziekenhuis.",
       "Bij de apotheek."
+     ],
+     "regel": [
+      10
      ]
     }
    ]
@@ -546,6 +598,9 @@
       "Hij maakt brood.",
       "Hij maakt taarten.",
       "Hij helpt in de winkel."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -554,6 +609,9 @@
       "Taarten maken.",
       "Brood maken.",
       "Vroeg opstaan."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -562,6 +620,9 @@
       "Zes maanden.",
       "Een jaar.",
       "Vier maanden."
+     ],
+     "regel": [
+      7
      ]
     }
    ]
@@ -599,6 +660,9 @@
       "Bij Jan, de buurman van de winkel.",
       "Bij Anna.",
       "Bij meneer Smit."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -607,6 +671,9 @@
       "85 euro.",
       "75 euro.",
       "95 euro."
+     ],
+     "regel": [
+      3
      ]
     }
    ]
@@ -652,6 +719,9 @@
       "Het is elke dag open.",
       "Het heeft een grote supermarkt.",
       "Het ligt naast het station."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -662,7 +732,11 @@
       "60 euro.",
       "50 euro.",
       "40 euro."
-     ]
+     ],
+     "regel": [
+      5
+     ],
+     "som": "€ 60 min € 5 korting = € 55"
     },
     {
      "v": "Waarom kunt u zaterdag niet met de auto komen?",
@@ -670,6 +744,9 @@
       "De parkeerplaats is nog niet open.",
       "De weg naar het station is dicht.",
       "Er is een groot feest."
+     ],
+     "regel": [
+      6
      ]
     }
    ]

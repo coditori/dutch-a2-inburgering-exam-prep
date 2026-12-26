@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
-<script src="../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="schrijven.css?v=c64607f9">
+<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
+<script src="../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="schrijven.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -42,11 +42,11 @@
   </div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="schrijven"><span data-en="Also: write both e-mail frames by hand from memory. You check your own work, so be strict.">En: schrijf de twee kaders uit het hoofd met de hand. U kijkt zelf na, dus wees streng.</span></p>
 </main>
-<script src="../shared/woorden.js?v=c64607f9"></script>
-<script src="../shared/srs.js?v=c64607f9"></script>
-<script src="../shared/audio.js?v=c64607f9"></script>
-<script src="../shared/app.js?v=c64607f9"></script>
-<script src="schrijven.js?v=c64607f9"></script>
+<script src="../shared/woorden.js?v=f6391fa0"></script>
+<script src="../shared/srs.js?v=f6391fa0"></script>
+<script src="../shared/audio.js?v=f6391fa0"></script>
+<script src="../shared/app.js?v=f6391fa0"></script>
+<script src="schrijven.js?v=f6391fa0"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -72,8 +72,8 @@
     ...App.sectieKop('schrijven'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', { en: 'lessons passed' }, `${lessen.filter((l) => Schrijven.gehaald(l.id)).length} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      loopt ? App.halfToetsKnop(loopt, '') : eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
-        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
+      App.metPlan('schrijven', toetsen, loopt ? App.halfToetsKnop(loopt, '') : App.klaarKnop('schrijven', toetsen, P) || (eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null), loopt)));
   document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
       return { label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Schrijven.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));

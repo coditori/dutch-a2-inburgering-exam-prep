@@ -115,3 +115,10 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
 
 /* de zinnen op de eerste kaart van een les (S12): elke zin met zijn luisterknop */
 .les-zinnen { list-style: none; margin: var(--s-8) 0 0; padding: 0; } .les-zinnen li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-12); padding: var(--s-4) 0; border-top: 1px solid var(--lijn); }
+
+/* na het schrijfexamen: de tips bij wat de leerling overtypte */
+.beter-doen { text-align: start; margin: var(--s-16) 0; }
+
+/* Typ de zin: de eigen zin met het woord waar de fout zit */
+.waar-fout { margin: var(--s-8) 0 0; font-size: var(--t-16); }
+.waar-fout .mis { color: var(--fout); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

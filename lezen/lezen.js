@@ -51,14 +51,17 @@ window.Lezen = (() => {
   }
 
   // de zin met het antwoord laten oplichten. stil: niet naar de zin scrollen (de les toont dan de uitslag met inBeeld)
-  function markeer(doel, bewijs, stil) {
+  // ook (mag weg) = nog meer plekken: bij een som staat de helft van het antwoord ergens anders (v.b2: de prijs, en "€ 15 extra")
+  function markeer(doel, bewijs, stil, ook) {
     doel.querySelectorAll('.zin.hl').forEach((z) => z.classList.remove('hl'));
     if (!bewijs) return;
-    let raak = [...doel.querySelectorAll('.zin')].filter((z) => z.dataset.ruw.includes(bewijs));
-    if (!raak.length) { // bewijs loopt over twee zinnen: de hele regel
-      const p = [...doel.querySelectorAll('p[data-regel]')].find((x) => x.dataset.regel.includes(bewijs));
-      if (p) raak = [...p.querySelectorAll('.zin')];
-    }
+    const plek = (tekst) => {
+      const zinnen = [...doel.querySelectorAll('.zin')].filter((z) => z.dataset.ruw.includes(tekst));
+      if (zinnen.length) return zinnen;
+      const p = [...doel.querySelectorAll('p[data-regel]')].find((x) => x.dataset.regel.includes(tekst)); // loopt over twee zinnen: de hele regel
+      return p ? [...p.querySelectorAll('.zin')] : [];
+    };
+    const raak = [bewijs, ...(ook || [])].flatMap(plek);
     raak.forEach((z) => z.classList.add('hl'));
     if (raak[0] && !stil) raak[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }

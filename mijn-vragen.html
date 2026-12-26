@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=c64607f9">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=c64607f9">
-<link rel="stylesheet" href="knm/knm.css?v=c64607f9">
-<script src="shared/thema.js?v=c64607f9"></script>
+<link rel="stylesheet" href="shared/app.css?v=f6391fa0">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=f6391fa0">
+<link rel="stylesheet" href="knm/knm.css?v=f6391fa0">
+<script src="shared/thema.js?v=f6391fa0"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=c64607f9"></script>
-<script src="shared/srs.js?v=c64607f9"></script>
-<script src="shared/audio.js?v=c64607f9"></script>
-<script src="shared/app.js?v=c64607f9"></script>
-<script src="lezen/lezen.js?v=c64607f9"></script>
-<script src="luisteren/luisteren.js?v=c64607f9"></script>
+<script src="shared/woorden.js?v=f6391fa0"></script>
+<script src="shared/srs.js?v=f6391fa0"></script>
+<script src="shared/audio.js?v=f6391fa0"></script>
+<script src="shared/app.js?v=f6391fa0"></script>
+<script src="lezen/lezen.js?v=f6391fa0"></script>
+<script src="luisteren/luisteren.js?v=f6391fa0"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -138,10 +138,11 @@
       na.textContent = '';
       na.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'right' : 'Not right. The right answer is green.' }, goed ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'));
       // waarom: de zin uit de tekst waar het antwoord staat (die is ook geel), en de uitleg als de toets die heeft
-      if (x.map === 'lezen' && q.v.b) na.append(el('p', { class: 'waarom' }, el('b', { en: 'in the text' }, 'In de tekst:'), ' ', App.woorden(q.v.b.replace(/^[#-] /, '').replace(/ \| /g, ': '))));
+      if (x.map === 'lezen' && q.v.b) na.append(el('p', { class: 'waarom' }, el('b', { en: 'in the text' }, 'In de tekst:'), ' ', App.woorden([...(q.v.b2 || []), q.v.b].map((b) => b.replace(/^[#-] /, '').replace(/ \| /g, ': ')).join(' ')))); 
       if (q.v.w) na.append(el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom?'), ' ', App.woorden(q.v.w)));
-      if (x.map === 'lezen' && q.v.b) Lezen.markeer(links, q.v.b, window.matchMedia('(max-width: 800px)').matches); // op een telefoon staat de tekst onder de vraag: niet erheen springen, de zin staat al bij de uitslag
-      if (x.map === 'luisteren') { const tr = Luister.transcript(q.it.regels); links.append(tr.vak); }
+      if (q.v.som) na.append(App.somRegel(q.v.som));
+      if (x.map === 'lezen' && q.v.b) Lezen.markeer(links, q.v.b, window.matchMedia('(max-width: 800px)').matches, q.v.b2); // op een telefoon staat de tekst onder de vraag: niet erheen springen, de zin staat al bij de uitslag
+      if (x.map === 'luisteren') { const tr = Luister.transcript(q.it.regels); links.append(tr.vak); if (q.v.regel) na.append(Luister.waarHetStaat(tr, q.it.regels, q.v.regel)); }
       if (goed && MijnVragen.heeft(x.map, x.toets, x.nr)) na.append(el('p', {}, el('button', { class: 'knop tekst klein', en: 'remove from My questions: I know it now', onclick: (e) => { MijnVragen.zet(x.map, x.toets, x.nr, x.v, false); e.currentTarget.replaceWith(el('span', { class: 'zacht klein' }, '✔ Van de lijst gehaald')); } }, teken('kruis'), 'Ik weet het nu: haal van de lijst')));
       verder.hidden = false;
       if (goed) App.goed(verder); else verder.focus({ preventScroll: true });

@@ -167,7 +167,7 @@
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       // niet gehaald: eerst wat goed ging, dan hoeveel genoeg is (rustig, geen rood alarm); Nog een keer is dan de grote knop
       ok ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
-        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+        : [/* geen groene regel met een vinkje: die leek op "Gehaald", en het getal staat er al */
           el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('spreken', index.length, ok),
       el('p', { class: 'zacht klein', en: 'Questions that went wrong come back tomorrow.' }, 'Vragen die fout gingen, komen morgen terug.'),

@@ -66,6 +66,7 @@ window.Account = (() => {
       for (const k of ['a', 'b', 'c']) if (x[k] || y[k]) z[k] = 1;
       for (const k of ['av', 'bv']) { const v = [x[k], y[k]].filter((n) => n != null); if (v.length) z[k] = Math.min(...v); }
       if (x.cn || y.cn) z.cn = Math.max(x.cn || 0, y.cn || 0);
+      if (x.u || y.u) z.u = Math.max(x.u || 0, y.u || 0);
       uit[id] = z;
     }
     return uit;
@@ -272,6 +273,8 @@ window.Account = (() => {
     },
     // alles weg bij het account (niet in deze browser), en uitloggen
     async verwijder() { const g = staat.gebruiker; if (!g || !wolk) return; await wolk.wis(g.uid); zet('account-afdruk', null); zet('account-kaart', null); await wolk.loguit(); },
+    // samenvoegen van twee kopieën van een sleutel, ook voor "Lees uit een bestand" (instellingen.html). null = deze sleutel hoort niet bij de voortgang
+    voegSamen: (k, hier, daar) => (SLEUTELS.includes(k) ? voegSamen(k, hier, daar) : null),
     // de kaart van iemand anders, voor de link profiel.html#u=...
     async kaartVan(uid) { await klaar; if (!wolk || !UID.test(uid)) return null; return wolk.kaart(uid); },
   };

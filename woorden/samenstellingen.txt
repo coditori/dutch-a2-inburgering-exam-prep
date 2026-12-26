@@ -8,6 +8,8 @@
 
 # ---------- niet splitsen ----------
 bijzonder | -
+automaat | -
+rembrandt | -
 bijdrage | -
 meteen | -
 volwassene | -
@@ -115,3 +117,4 @@ weekend | week end
 woningcorporatie | woning corporatie
 woonhuisverzekering | woonhuis verzekering
 zwembad | zwem bad
+bijstand | bij stand

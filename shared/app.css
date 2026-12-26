@@ -745,6 +745,7 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .wchip.bezig { background: var(--vlak); color: inherit; border: 1px dashed var(--accent); }
 .wchip.bezig.half { background: linear-gradient(90deg, var(--accent-zacht) 50%, var(--vlak) 50%); border-style: solid; border-color: var(--accent-zacht); }
 .wchip.sterk { background: var(--goed-zacht); border-color: transparent; box-shadow: inset 0 0 0 1.5px #d9a400; }
+.wchip.mis { border: 1px dashed var(--fout); } /* in deze ronde fout: niet groen, ook als het woord gekend blijft */
 .legenda .wchip { font-size: var(--t-12); padding: 1px var(--s-8); }
 .legenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); margin-bottom: var(--s-12); }
 .balk.twee { position: relative; }
@@ -776,7 +777,15 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .spel-eind .groot { font-size: var(--t-22); font-weight: var(--w-700); margin: var(--s-12) 0 var(--s-4); }
 .trap-lijst .thema-kop { display: flex; align-items: center; justify-content: space-between; gap: var(--s-12); margin: var(--s-16) 0 var(--s-8); font-size: var(--t-16); }
 .trap-lijst .thema-kop:first-of-type { margin-top: var(--s-4); }
-dialog.spelvenster { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+dialog.spelvenster { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+dialog.vraagvenster.spelvenster { padding: 0 0 env(safe-area-inset-bottom); }
+dialog.spelvenster > div:focus { outline: none; } /* het rollende midden krijgt de focus van het venster: geen rand om het hele venster */
+/* alleen het midden rolt: de kop met Stop en de rij met Verder blijven staan, en de plek voor de rolbalk is er vanaf het begin */
+dialog.spelvenster[open] { display: flex; flex-direction: column; }
+dialog.spelvenster > div { overflow-y: auto; scrollbar-gutter: stable both-edges; scrollbar-width: thin; padding: 0 var(--s-16) var(--s-16); min-height: 0; }
+dialog.spelvenster .spel-kop { position: sticky; top: 0; z-index: 2; background: var(--vlak); padding: var(--s-16) 0 var(--s-8); margin-bottom: var(--s-8); }
+dialog.spelvenster .knoppen:not(:has(> .knop[hidden]:only-child)) { position: sticky; bottom: calc(-1 * var(--s-16)); z-index: 2; background: var(--vlak); margin: var(--s-8) 0 calc(-1 * var(--s-16)); padding: var(--s-12) 0 var(--s-16); }
+.spel-slot { margin: var(--s-16) 0 0; }
 dialog.spelvenster .spel-stippen { margin-top: var(--s-4); } dialog.spelvenster :is(.opties, .spel-antwoord) { max-width: none; }
 @media (max-width: 560px) {
   .spel-vraag .opties { gap: var(--s-8); } .spel-vraag .opties .optie { min-height: 52px; }
@@ -1025,7 +1034,9 @@ a.mw-bron { color: var(--accent); }
 .prij-naam { flex-wrap: wrap; } .prij-naam span { white-space: nowrap; }
 /* Mijn woorden: de notitie gebruikt de hele breedte; "Bewaard" staat even in het veld zelf */
 .mw-notitie { position: relative; }
-.mw-notitie .stand { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 0 var(--s-8); border-radius: var(--r-rond); background: var(--vlak); pointer-events: none; }
+.mw-notitie { flex-direction: column; gap: 2px; }
+.mw-notitie textarea { width: 100%; flex: none; }
+.mw-notitie .stand { align-self: flex-end; min-width: 0; line-height: 1.4; pointer-events: none; } /* onder het vak: over de tekst heen maakte "Bewaard" de eigen woorden onleesbaar */
 @media (max-width: 560px) {
   /* de filters op één regel die opzij rolt, in plaats van drie regels */
   .mw-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--s-16)); padding: 2px var(--s-16); } /* tot de rand van het scherm: zo ziet u dat er meer is */
@@ -1092,7 +1103,8 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .confetti i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; animation: confetti-val linear both; }
 @keyframes confetti-val { to { transform: translate(var(--opzij, 0), 106vh) rotate(var(--draai, 360deg)); } }
 /* op de knoppen A, B, C, D, op de tegels en op het profiel */
-.toetsknop { min-height: 66px; } .toetsknop .medaille { width: 22px; height: 22px; }
+.toetsknop { min-height: 66px; }
+.toetsknoppen:has(.toetsknop > span) .toetsknop { justify-content: flex-start; padding-top: var(--s-8); min-height: 76px; } /* één cijfer eronder: de letters A, B, C blijven op één lijn */ .toetsknop .medaille { width: 22px; height: 22px; }
 .tegel b .medaille { width: 1.35em; height: 1.35em; }
 .pcijfer .medaille { width: 20px; height: 20px; } .pcijfer.niet { background: var(--vlak2); }
 .prij .ex-icoon { position: relative; }
@@ -1104,6 +1116,7 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 /* na een les: het teken van het examen met de balk van de lessen (App.lesVoortgang) */
 .les-voortgang { display: flex; align-items: center; gap: var(--s-12); max-width: 360px; margin: var(--s-16) auto; text-align: start; }
 .les-voortgang > div { flex: 1; min-width: 0; } .les-voortgang .balk { height: 10px; margin-bottom: var(--s-4); } .les-voortgang .balk > i { background: var(--k, var(--accent)); transition-duration: .9s; }
+.les-morgen { margin: var(--s-16) 0 0; }
 .les-voortgang.nieuw .ex-icoon { animation: m-spring .8s cubic-bezier(.2, 1.7, .4, 1) both; }
 /* een antwoord in een les: het goede antwoord springt even, een fout antwoord schudt; de melding springt mee, en groeit bij 3 goed op rij */
 .optie.goed { animation: goed-sprong .35s cubic-bezier(.2, 1.6, .4, 1); } .optie.fout { animation: fout-schud .35s; }
@@ -1119,6 +1132,7 @@ body.en .wkaart .rond[title=vertaling] { display: none; }
 .moed-dag.aan i { opacity: 1; background: currentColor; -webkit-text-fill-color: var(--moed-op, var(--vlak)); }
 .moed-dag.vandaag i { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 30%, transparent); } .moed-dag.straks { opacity: .8; }
 .moed-reeks { align-self: center; font-size: var(--t-16); font-weight: var(--w-700); white-space: nowrap; }
+html[style*="--schaal"] .moed-reeks { white-space: normal; }
 .moed-medailles { display: flex; gap: var(--s-12); font-weight: var(--w-700); font-variant-numeric: tabular-nums; } .moed-medailles span { display: inline-flex; align-items: center; gap: var(--s-4); } .moed-medailles .medaille { width: 26px; height: 26px; }
 .moed-tekst { flex-basis: 100%; margin: 0; font-weight: var(--w-600); }
 #vandaag .moed { --moed-op: var(--held); } #vandaag .moed .m-lint { fill: var(--op-held); } #vandaag.kaart.groot-held .moed-tekst { font-size: var(--t-16); }
@@ -1281,6 +1295,14 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 /* ---------- klaar voor het examen (startpagina): per examen één regel ---------- */
 .gereed h2 { margin: 0 0 var(--s-8); font-size: var(--t-22); }
 .gr-rijen { display: flex; flex-direction: column; }
+/* hoeveel weken nog tot het examen, en wat dat per week is */
+.plan-vak { border-top: 1px solid var(--lijn); padding-top: var(--s-12); margin-top: var(--s-4); }
+.plan-vak p { margin: 0 0 var(--s-8); }
+.plan-keus { display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: var(--s-8); max-width: 480px; } /* zes even brede knoppen op één rij, ook op de smalste telefoon */
+.plan-keus .knop:not(.tekst) { padding-inline: 0; }
+@media (max-width: 350px) { .plan-keus { grid-template-columns: repeat(3, 1fr); } } /* zes van 44 px passen daar niet */
+.plan-keus .knop.tekst { grid-column: 1 / -1; justify-self: start; padding-inline: 0; }
+.plan-vak .knop.plan-knop { padding-inline: 0; }
 .gr-rij { --k: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-8); min-height: 52px; border-top: 1px solid var(--lijn); }
 .gr-rij:first-child { border-top: 0; }
 .gr-rij.k-lezen { --k: var(--k-lezen); } .gr-rij.k-luisteren { --k: var(--k-luisteren); } .gr-rij.k-schrijven { --k: var(--k-schrijven); } .gr-rij.k-spreken { --k: var(--k-spreken); } .gr-rij.k-knm { --k: var(--k-knm); }
@@ -1582,7 +1604,7 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 .lesplan { margin-bottom: var(--s-8); }
 .lesplan .trede-nr .icoon { width: 18px; height: 18px; }
 .les-lijst { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--s-8) var(--s-12); }
-.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; align-content: center; gap: var(--s-12); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
+.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; align-content: center; gap: var(--s-12) var(--s-16); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
 @media (hover: hover) { .les-rij:hover { background: var(--vlak2); } }
 .les-rij:active { background: var(--vlak2); }
 .les-rij:focus-visible { outline-offset: -2px; }
@@ -1602,7 +1624,7 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 /* de ladder tijdens het spel: alleen het paneel, de trap is één balk in de kop (plan 6) */
 .trap-paneel.spel-paneel { border-top: 0; }
 .trap-paneel > .spel:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.spel-eind .wchips { margin-bottom: var(--s-4); }
+.spel-eind .wchips { margin-bottom: var(--s-12); }
 .spel-eind .knoppen { margin-top: var(--s-16); }
 .spel-zin { font-size: var(--t-22); line-height: 1.6; margin: var(--s-4) 0; }
 .gat-leeg { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--accent); margin: 0 var(--s-4); }
@@ -1723,7 +1745,7 @@ dialog.spelvenster .spel-vraag > .knop.licht { background: var(--accent-zacht); 
   html[style*="--schaal"] .voet .knop { font-size: calc(var(--t-16) / var(--schaal, 1)); padding-inline: var(--s-8); } html[style*="--schaal"] .voet > :not(.knop):not(.voet-icoon) { font-size: var(--t-14); }
 }
 .spel-vraag .optie { justify-content: center; text-align: center; }
-input.regel::placeholder { color: var(--zacht); opacity: 1; }
+input::placeholder, textarea::placeholder { color: var(--zacht); opacity: 1; }
 .kop .rond.taal.uit { font-size: calc(var(--t-12) / var(--schaal, 1)); letter-spacing: 0; }
 .ps-tel { white-space: nowrap; }
 /* drie of vier poppetjes naast elkaar (de familie) passen ook met grote letters op een smalle telefoon */

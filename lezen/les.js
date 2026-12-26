@@ -181,13 +181,13 @@
         el('div', { class: 'groot' }, `${goed} / ${totaal}`),
         // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
         gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
-          : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+          : [/* geen groene regel met een vinkje: die leek op "Gehaald", en het getal staat er al */
             fout.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
               : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
           App.lesVoortgang('lezen', index.length, gehaald),
         App.foutKnoppen(fout, gehaald),
         les.trede >= 4 ? el('p', { class: 'zacht klein', en: 'time' }, `Tijd: ${Math.floor(Lezen.P.lessen[les.id].sec / 60)} min ${Lezen.P.lessen[les.id].sec % 60} s`) : null,
-        el('p', { class: 'zacht klein', en: 'Tomorrow: review the words and sentences.' }, 'Morgen: herhaal de woorden en de zinnen.'),
+        el('p', { class: 'zacht klein les-morgen', en: 'Tomorrow: review the words and sentences.' }, 'Morgen: herhaal de woorden en de zinnen.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           gehaald && volgende ? el('a', { class: 'knop', href: `les.html?les=${volgende.id}`, en: 'next lesson', onclick: () => App.schrijf('lezen-bezig', null) }, `Volgende les: ${volgende.id}`) : null,
           opnieuw,

@@ -45,11 +45,12 @@
 /* de uitslag van stap b en d: hoeveel u al wist, en de knop naar Weetjes herhalen */
 .komt-terug { margin-top: var(--s-12); }
 .komt-terug .knop { margin-top: var(--s-4); }
-/* bronnen.html: elke rij van BRONNEN.md als een blok, het feit en daaronder de bron; lange adressen breken af */
+/* bronnen.html: elk feit met daaronder de site waar het staat */
 .bronnen { overflow-wrap: anywhere; }
 .bronnen .bron { padding: var(--s-12) 0; border-bottom: 1px solid var(--lijn); }
 .bronnen .bron p { margin: 2px 0; }
-.bronnen ul { padding-inline-start: var(--s-24); }
+.bronnen .bron:last-child { border-bottom: 0; }
+.bronnen .bron a { display: inline-block; padding: var(--s-12) 0; margin: calc(-1 * var(--s-12)) 0; }
 /* de test van stap a, na het antwoord: de drie woorden met hun betekenis, de knop Vertaling ernaast (bovenaan) */
 .vertaal-rij:has(> .betekenissen) { align-items: flex-start; }
 .betekenissen p { margin: var(--s-4) 0; }

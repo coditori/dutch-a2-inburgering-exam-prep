@@ -12,6 +12,8 @@
 .transcript { background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--rond); padding: var(--s-12) var(--s-16); margin-top: var(--s-12); }
 .transcript p { margin: 0 0 .5em; padding: 2px var(--s-8); border-radius: var(--r-8); }
 .transcript p.nu { background: var(--accent-zacht); color: var(--op-accent-zacht); }
+.transcript p.antwoord { background: var(--geel); color: var(--tekst); }
+.waar-het-staat { display: flex; align-items: center; gap: var(--s-12); }
 .transcript .wie { font-weight: var(--w-700); margin-right: var(--s-8); }
 .transcript .w.nu { background: var(--geel); color: var(--tekst); }
 input.dictee { font: inherit; width: 100%; padding: var(--s-8) var(--s-12); border: 1px solid var(--omtrek); border-radius: var(--r-12); background: var(--vlak); color: var(--tekst); }
@@ -27,3 +29,6 @@ input.typ { font: inherit; width: 11em; max-width: 100%; min-height: var(--m-vel
 .fragment-beeld .met-foto img { max-width: 100%; max-height: 40vh; width: auto; margin: 0 auto; border-radius: var(--r-12); }
 /* trede 1 en 2: naast de grote knop wat u doet ("Luister eerst. Tik dan op het goede plaatje.") */
 .speler .speel-uitleg { flex: 1 1 10em; margin: 0; color: var(--zacht); }
+
+/* Bijna hetzelfde: de letters die verschillen */
+.paar-woord mark { background: var(--geel); color: var(--tekst); border-radius: var(--r-4); padding: 0 2px; } .paar-regel { font-weight: var(--w-600); }

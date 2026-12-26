@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=c64607f9">
-<script src="shared/thema.js?v=c64607f9"></script>
+<link rel="stylesheet" href="shared/app.css?v=f6391fa0">
+<script src="shared/thema.js?v=f6391fa0"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=c64607f9"></script>
-<script src="shared/srs.js?v=c64607f9"></script>
-<script src="shared/audio.js?v=c64607f9"></script>
-<script src="shared/app.js?v=c64607f9"></script>
-<script src="shared/woordspel.js?v=c64607f9"></script>
+<script src="shared/woorden.js?v=f6391fa0"></script>
+<script src="shared/srs.js?v=f6391fa0"></script>
+<script src="shared/audio.js?v=f6391fa0"></script>
+<script src="shared/app.js?v=f6391fa0"></script>
+<script src="shared/woordspel.js?v=f6391fa0"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -57,7 +57,7 @@
   const balk = el('div', { class: 'mw-balk' }, el('div', { class: 'mw-zoek' }, teken('zoek'), veld, wis), filters);
 
   // past het woord bij de zoektekst? Het Nederlands, het Engels, de eigen notitie, of de zin waar het woord bewaard werd.
-  const past = (x, q) => !q || kaal(x.nl).includes(q) || (x.regel && kaal(x.regel.en).includes(q)) || kaal(x.n).includes(q) || kaal(x.z || '').includes(q);
+  const past = (x, q) => !q || kaal(x.nl).includes(q) || (x.regel && kaal(x.regel.extra || '').includes(q)) || (x.regel && kaal(x.regel.en).includes(q)) || kaal(x.n).includes(q) || kaal(x.z || '').includes(q);
   const kern = (nl) => kaal(App.lidwoord(nl)[1]); // voor A tot Z: zonder de of het
 
   // ---------- waar het woord bewaard werd (x.b, App.Mijn): een link terug naar die les ----------
@@ -149,7 +149,8 @@
         const [lw] = App.lidwoord(r[1]);
         return el('li', { class: 'mw-rij' },
           el('span', { class: 'beeld' + (r[4] ? Woordspel.beeldMaat(r[4]) : ' leeg'), 'aria-hidden': 'true' }, r[4] || lw || r[1].slice(0, 1)),
-          el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), r[7] ? el('span', { class: 'mw-uitleg', lang: 'nl' }, r[7]) : null, el('span', { class: 'klein zacht', hulp: r[2] })),
+          el('div', { class: 'mw-woord' }, el('b', { lang: 'nl' }, App.metLidwoord(r[1])), r[7] ? el('span', { class: 'mw-uitleg', lang: 'nl' }, r[7]) : null,
+            App.hulpAan() || !r[7] ? el('span', { class: 'klein zacht', hulp: r[2] }) : null),
           el('div', { class: 'mw-knoppen' }, App.luisterKnop(() => Spraak.zeg(r[1]), 'luister naar ' + r[1]), App.bewaarKnop(r[1], true)));
       }))];
   }

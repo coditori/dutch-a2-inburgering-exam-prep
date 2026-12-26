@@ -21,8 +21,7 @@
    "sit": "Ik neem altijd een woordenboek mee naar de les.",
    "vraag": "Wat neemt u mee naar uw les? Vertel ook waarom.",
    "model": [
-    "Ik neem mijn boek en een pen mee.",
-    "Dan kan ik in de les schrijven."
+    "Ik neem mijn boek en een pen mee, want ik moet in de les schrijven."
    ],
    "sleutel": [
     [
@@ -59,8 +58,7 @@
    "sit": "Ik werk in een ziekenhuis. Ik help graag mensen.",
    "vraag": "Wat voor werk wilt u graag doen? Vertel ook waarom.",
    "model": [
-    "Ik wil graag in een winkel werken.",
-    "Ik praat graag met klanten."
+    "Ik wil graag in een winkel werken, want ik praat graag met klanten."
    ],
    "sleutel": [
     [
@@ -134,7 +132,7 @@
    "vraag": "Hoe vaak luistert u naar de radio? Vertel ook wat u dan hoort.",
    "model": [
     "Ik luister elke ochtend naar de radio.",
-    "Ik luister naar muziek."
+    "Ik hoor dan muziek en het nieuws."
    ],
    "sleutel": [
     [
@@ -319,8 +317,7 @@
    "sit": "U gaat werken in een restaurant.",
    "vraag": "Wat doet u liever: koken of de gasten helpen? Vertel ook waarom.",
    "model": [
-    "Ik help liever de gasten.",
-    "Ik praat graag met mensen."
+    "Ik help liever de gasten, want ik praat graag met mensen."
    ],
    "sleutel": [
     [
@@ -362,8 +359,7 @@
    "sit": "U wilt meer bewegen.",
    "vraag": "Waar sport u liever: binnen of buiten? Vertel ook waarom.",
    "model": [
-    "Ik sport liever buiten.",
-    "Dat is gratis."
+    "Ik sport liever buiten, want dat is gratis."
    ],
    "sleutel": [
     [
@@ -397,8 +393,7 @@
    "sit": "U gaat verhuizen.",
    "vraag": "Waar woont u liever: in de stad of in een dorp? Vertel ook waarom.",
    "model": [
-    "Ik woon liever in een dorp.",
-    "Daar is het rustig."
+    "Ik woon liever in een dorp, want daar is het rustig."
    ],
    "sleutel": [
     [
@@ -554,9 +549,9 @@
    "sit": "Lisa heeft deze spullen gekocht voor haar nieuwe woning.",
    "vraag": "Vertel welke spullen dat zijn. Vertel ook in welke kamer zij staan.",
    "model": [
-    "Ik zie een stoel. De stoel staat in de keuken.",
-    "Ik zie een bed. Het bed staat in de slaapkamer.",
-    "Ik zie een bank. De bank staat in de woonkamer."
+    "Ik zie een stoel. Hij staat in de keuken.",
+    "Ik zie een bed. Dat staat in de slaapkamer.",
+    "Ik zie ook een bank. Hij staat in de woonkamer."
    ],
    "sleutel": [
     [

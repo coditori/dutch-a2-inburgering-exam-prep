@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: weetjes herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
-<script src="../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="knm.css?v=c64607f9">
+<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
+<script src="../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="knm.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=c64607f9"></script>
-<script src="../shared/srs.js?v=c64607f9"></script>
-<script src="../shared/audio.js?v=c64607f9"></script>
-<script src="../shared/app.js?v=c64607f9"></script>
-<script src="../lezen/lezen.js?v=c64607f9"></script>
-<script src="knm.js?v=c64607f9"></script>
+<script src="../shared/woorden.js?v=f6391fa0"></script>
+<script src="../shared/srs.js?v=f6391fa0"></script>
+<script src="../shared/audio.js?v=f6391fa0"></script>
+<script src="../shared/app.js?v=f6391fa0"></script>
+<script src="../lezen/lezen.js?v=f6391fa0"></script>
+<script src="knm.js?v=f6391fa0"></script>
 <script>
 // Weetjes herhalen met Leitner-dozen: fout = morgen terug, goed = over 2, 4, 8, 16 dagen.
 (async () => {
@@ -90,7 +90,7 @@
     pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
       el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}, ${k.thema}`),
       el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'),
-        el('div', { class: 'vraagtekst' }, App.woorden(k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter, knoppen));
+        el('div', { class: 'vraagtekst' }, App.woorden(k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter), knoppen);
   }
   // het einde: de score, en de weetjes die u niet wist, met het antwoord (en de vertaling achter de knop)
   function einde() {

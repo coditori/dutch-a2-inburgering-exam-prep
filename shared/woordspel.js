@@ -89,13 +89,15 @@ window.Woordspel = (() => {
   // 3 foute antwoorden: van dezelfde trede, eerst hetzelfde thema. Nooit hetzelfde plaatje of dezelfde betekenis als het goede
   // antwoord (anders zijn er twee goed), en geen plaatje dat erop lijkt: geen gelijk deel (📆 naast 📅🎉). Bij een vraag met
   // plaatjes lijken ook de foute niet op elkaar.
+  // groeten: bij "hallo" past ook "als u iemand ziet, tot 12 uur". Een groet staat dus nooit als fout antwoord bij een andere groet.
+  const GROETEN = new Set(['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens']);
   function fouten(nr, waarde, metBeeld, mag) {
     const r = WL[nr], uit = [], gezien = new Set([String(waarde(nr))]);
     const goedBeeld = new Set(stukken(r[4])), opScherm = new Set(goedBeeld);
     const kand = (f) => App.schud(WL.map((_, n) => n).filter((n) => n !== nr && App.opLadder(WL[n]) && f(WL[n])));
     for (const n of [...kand((x) => x[0] === r[0] && x[3] === r[3]), ...kand((x) => x[0] === r[0] && x[3] !== r[3]), ...kand((x) => x[0] !== r[0])]) {
       if (uit.length === 3) break;
-      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n))) continue;
+      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || (GROETEN.has(r[1]) && GROETEN.has(WL[n][1]))) continue;
       const w = waarde(n), b = stukken(WL[n][4]);
       if (!w || gezien.has(String(w)) || WL[n][2] === r[2] || b.some((x) => goedBeeld.has(x)) || (metBeeld && b.some((x) => opScherm.has(x)))) continue;
       gezien.add(String(w)); uit.push(n);
@@ -144,7 +146,8 @@ window.Woordspel = (() => {
     return el('div', { class: 'spel-antwoord' },
       el('div', { class: 'kaart-antwoord' },
         r[4] ? el('div', { class: 'beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null,
-        el('div', {}, el('b', {}, r[1], ' ', luister(r[1])), r[7] ? el('div', { class: 'klein', lang: 'nl' }, r[7]) : null, el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }))),
+        el('div', {}, el('b', {}, r[1], ' ', luister(r[1])), r[7] ? el('div', { class: 'klein', lang: 'nl' }, r[7]) : null,
+          App.hulpAan() || !r[7] ? el('div', { class: 'zacht', style: 'font-style:italic', hulp: r[2] }) : null /* geen hulp gekozen en er is uitleg in het Nederlands: dan geen Engels */)),
       r[6] ? el('p', { class: 'kaart-zin' }, el('span', {}, r[6]), ' ', luister(r[6], 'luister naar de zin')) : null);
   }
 
@@ -168,7 +171,7 @@ window.Woordspel = (() => {
     const doos = el('div', { class: 'spel-vraag' });
     let uitkomst = null;
     const melding = el('div', { class: 'spel-melding', 'aria-live': 'polite' });
-    const verder = el('button', { type: 'button', class: 'knop', hidden: true, en: 'next', onclick: () => o.klaar(uitkomst) }, 'Verder');
+    const verder = el('button', { type: 'button', class: 'knop', hidden: true, en: 'next', onclick: () => { if (uitkomst) o.klaar(uitkomst); } }, 'Verder'); // twee keer "klaar" voor één woord maakte het venster leeg
     // de betekenis zonder wat er tussen haakjes staat: daar staat soms het Nederlandse woord ("pas om drie uur"), en dat verraadt het antwoord
     const betekenis = (n) => { const e = el('span', { hulp: WL[n][2] }), kaal = e.textContent.replace(/\s*\([^)]*\)/g, '').trim(); if (kaal) e.textContent = kaal; return e; };
     const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' + beeldMaat(WL[n][4]) : ''), onclick: () => kies(n) },
@@ -252,11 +255,12 @@ window.Woordspel = (() => {
       el('i', { class: p >= 1 ? 'vol' : '' }), el('i', { class: p >= 2 ? 'vol' : '' }), n === 'sterk' ? teken('ster') : null);
   }
   // een woord als chip: kleur naar het niveau, de punten erachter. Een klik op het woord: de pop-up (plaatje, geluid, vertaling).
-  function chip(nr, st = App.woordStand()) {
+  // mis: in deze ronde fout: dan niet groen
+  function chip(nr, st = App.woordStand(), mis = false) {
     const r = WL[nr], n = App.niveau(nr, st), p = App.punten(nr, st);
-    return el('span', { class: 'wchip ' + n + (p === 1 ? ' half' : ''), title: NIVEAU_EN[n] }, r[4] ? el('span', { 'aria-hidden': 'true' }, r[4] + ' ') : null, App.woorden(r[1]), ' ', stipjes(nr, st));
+    return el('span', { class: 'wchip ' + (mis ? 'mis' : n + (p === 1 ? ' half' : '')), title: NIVEAU_EN[n] }, r[4] ? el('span', { 'aria-hidden': 'true' }, r[4] + ' ') : null, App.woorden(r[1]), ' ', stipjes(nr, st));
   }
-  const chips = (nrs, st = App.woordStand()) => el('div', { class: 'wchips' }, nrs.map((nr) => chip(nr, st)));
+  const chips = (nrs, st = App.woordStand(), mis = []) => el('div', { class: 'wchips' }, nrs.map((nr) => chip(nr, st, mis.includes(nr))));
   // uitleg bij de chips: wat de kleuren en stipjes betekenen
   const legenda = () => el('p', { class: 'klein zacht legenda' },
     el('span', { class: 'wchip' }, 'nieuw ', el('span', { class: 'stipjes' }, el('i'), el('i'))), ' ',
@@ -294,11 +298,13 @@ window.Woordspel = (() => {
     function klaar(uitslag) {
       if (langs) { const g = uitslag.filter((u) => u.goed).map((u) => u.nr); g.forEach((nr) => langs.gedaan.add(nr)); langs.op(g); }
       const st = App.woordStand(), open = nrs.filter((nr) => (langs ? !langs.gedaan.has(nr) : App.punten(nr, st) < 2)).length, n = open ? rondeRij(st).rij.length : 0;
+      const mis = uitslag.filter((u) => !u.goed).length;
       doel.textContent = '';
       doel.append(kop(),
-        uitslag.length ? chips(uitslag.map((u) => u.nr), st) : '',
+        uitslag.length ? chips(uitslag.map((u) => u.nr), st, uitslag.filter((u) => !u.goed).map((u) => u.nr)) : '',
         langs && !open ? el('p', { class: 'midden uitslag goed', en: 'You had every word right once. They stay in My words.' }, '✔ U had elk woord een keer goed. Ze staan in Mijn woorden.')
-          : el('p', { class: 'midden', en: open ? 'words to go' : 'You know all these words.' }, open ? `Nog ${open} ${open === 1 ? 'woord' : 'woorden'} te gaan.` : 'U kent al deze woorden.'),
+          : el('p', { class: 'spel-slot', en: open ? 'words to go' : mis ? 'The words you got wrong come back in Herhalen.' : 'You know all these words.' }, open ? `Nog ${open} ${open === 1 ? 'woord' : 'woorden'} te gaan.`
+            : mis ? `${uitslag.length - mis} van de ${uitslag.length} goed. ${mis === 1 ? 'Eén woord komt' : `${mis} woorden komen`} terug bij Herhalen.` : 'U kent al deze woorden.'),
         el('div', { class: 'knoppen', style: 'justify-content:center' },
           n ? el('button', { type: 'button', class: 'knop', en: 'more words', onclick: ronde }, `Nog ${n} ${n === 1 ? 'woord' : 'woorden'}`) : null,
           el('button', { type: 'button', class: open ? 'knop rand' : 'knop', en: 'done', onclick: sluit }, 'Klaar')));

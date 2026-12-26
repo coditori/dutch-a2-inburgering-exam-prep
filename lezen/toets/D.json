@@ -73,7 +73,10 @@
       "op zaterdag 8 maart om 9.00 uur",
       "op dinsdag 11 maart om 9.00 uur"
      ],
-     "b": "Dat kan op werkdagen tussen 8.30 en 12.00 uur."
+     "b": "Dat kan op werkdagen tussen 8.30 en 12.00 uur.",
+     "b2": [
+      "Bel dan uiterlijk maandag 10 maart naar de afdeling: 030 - 555 30 30."
+     ]
     },
     {
      "v": "Hoe laat moet mevrouw Rossi op 13 maart in het ziekenhuis zijn?",
@@ -82,7 +85,11 @@
       "om 10.40 uur",
       "om 10.55 uur"
      ],
-     "b": "Kom een kwartier vóór uw afspraak, want u moet eerst een formulier invullen."
+     "b": "Kom een kwartier vóór uw afspraak, want u moet eerst een formulier invullen.",
+     "b2": [
+      "tijd | 10.40 uur"
+     ],
+     "som": "10.40 uur, een kwartier eerder = 10.25 uur"
     }
    ]
   },
@@ -348,7 +355,10 @@
       "niets: het gaat automatisch",
       "de Belastingdienst bellen"
      ],
-     "b": "Dan moet u vanaf juli zelf het nieuwe bedrag overmaken."
+     "b": "Dan moet u vanaf juli zelf het nieuwe bedrag overmaken.",
+     "b2": [
+      "Vanaf 1 juli is dat € 662,40 per maand."
+     ]
     },
     {
      "sit": "Meneer De Boer is het niet eens met de nieuwe huur.",
@@ -394,7 +404,11 @@
       "€ 12",
       "niets"
      ],
-     "b": "Kinderen tot 12 jaar betalen niets."
+     "b": "Kinderen tot 12 jaar betalen niets.",
+     "b2": [
+      "Voor de lunch betaalt u € 3 per persoon."
+     ],
+     "som": "Nina € 3, haar zoon van 8 niets = € 3"
     },
     {
      "v": "Wat krijgt Nina van de organisatie?",

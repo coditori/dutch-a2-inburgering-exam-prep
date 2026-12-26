@@ -7,21 +7,21 @@
 # Na een verandering: python3 tools/bouw.py
 
 # ---------- groeten, klok ----------
-hallo | dit zegt u als u iemand ziet
-goedemorgen | dit zegt u als u iemand ziet, tot 12 uur
-goedemiddag | dit zegt u als u iemand ziet, van 12 tot 6 uur
-goedenavond | dit zegt u als u iemand ziet, na 6 uur
-dag / doei | dit zegt u als u komt of weggaat; dit zegt u als u weggaat
-tot ziens | dit zegt u als u weggaat en iemand later weer ziet
-dank u wel / dank je wel | dit zegt u als iemand iets goeds voor u doet
-alstublieft / alsjeblieft | dit zegt u als u iets geeft of iets vraagt
-sorry | dit zegt u als u iets fout doet
-ja / nee | ja: het klopt; nee: het klopt niet
+hallo | als u iemand ziet
+goedemorgen | hallo, tot 12 uur
+goedemiddag | hallo, van 12 tot 6 uur
+goedenavond | hallo, na 6 uur
+dag / doei | als u weggaat. Ook: hallo (dag)
+tot ziens | als u weggaat: tot de volgende keer
+dank u wel / dank je wel | als iemand iets goeds voor u doet
+alstublieft / alsjeblieft | als u iets geeft of vraagt
+sorry | als u iets fout doet
+ja / nee | ja: goed; nee: niet goed
 het uur | 60 minuten
 de minuut | 60 seconden
 half | een van twee gelijke delen. Ook: 2.30 uur is ... drie
 kwart voor / kwart over | 15 minuten voor het hele uur; 15 minuten na het hele uur
-hoe laat is het? | dit vraagt u als u de tijd wilt weten
+hoe laat is het? | u wilt de tijd weten
 de seconde | een heel korte tijd. Een minuut heeft er 60
 het kwartier | 15 minuten
 de tijd | wat u op een klok ziet. Ook: uren of minuten om iets te doen: ik heb geen ...
@@ -45,7 +45,7 @@ uzelf | u, en niet iemand anders
 zich | hij, zij of u zelf: hij wast ...
 de / het | staat voor een woord. U weet al wie of wat het is
 een | staat voor een woord. Het is niet belangrijk wie of wat. Ook: het getal 1
-dit / dat | iets dat hier is: ... huis; iets dat daar is: ... huis
+dit / dat | iets dat hier is: ... huis; iets dat daar is: ... huis. Ook: ik denk ... het goed is
 deze / die | iets dat hier is: ... stoel; iets dat daar is: ... stoel
 niet | dit zegt nee: ik kom ... betekent: ik blijf thuis
 geen | nul, niet een
@@ -181,7 +181,7 @@ warm / koud | zoals de zomer; zoals de winter
 open / dicht | u kunt naar binnen; u kunt niet naar binnen
 druk / rustig | veel mensen of veel te doen; weinig mensen of weinig te doen
 snel / langzaam | in weinig tijd; in veel tijd
-ziek / gezond | uw lichaam is niet goed; uw lichaam is goed
+ziek / gezond | uw lichaam is niet goed; uw lichaam is goed. Ook: goed voor uw lichaam: fietsen is ...
 moe | u wilt slapen of rusten
 blij | u vindt iets fijn en u lacht
 klaar | het is af, u hoeft niets meer te doen
@@ -599,7 +599,7 @@ de staking | mensen stoppen met werken, want ze willen iets van de baas
 de stage | werken om te leren, als deel van uw school
 de vaardigheid | iets dat u goed kunt
 het talent | iets dat u heel goed kunt, zonder veel te leren
-het beoordelingsgesprek | uw baas zegt hoe u uw werk doet
+het beoordelingsgesprek | uw baas zegt wat u goed doet en wat beter kan
 het netwerk | alle mensen die u kent en die u kunnen helpen
 de bijscholing | een cursus om uw werk beter te doen
 de zzp'er | werkt voor zichzelf, zonder baas
@@ -1385,7 +1385,7 @@ wennen | iets nieuws wordt langzaam gewoon
 wensen | iets goeds voor iemand willen
 werken | iets doen voor geld. Ook: het doet het, het is niet kapot
 werpen | gooien
-weten | het in uw hoofd hebben: ik ken het antwoord
+weten | het in uw hoofd hebben: ik ... hoe laat het is
 wijzen | met uw vinger laten zien waar
 willen | graag hebben of graag doen
 winnen | de beste zijn in een spel

@@ -256,7 +256,10 @@
       "€ 58,85 en € 53 extra",
       "€ 53"
      ],
-     "b": "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra."
+     "b": "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra.",
+     "b2": [
+      "volwassenen (18 jaar en ouder) | € 77,85 | 10 jaar geldig"
+     ]
     },
     {
      "sit": "De dochter van Alex is 9 jaar. Zij heeft ook een paspoort nodig.",
@@ -310,7 +313,12 @@
       "€ 13,50",
       "€ 4,00"
      ],
-     "b": "kinderen tot 4 jaar | gratis"
+     "b": "kinderen tot 4 jaar | gratis",
+     "b2": [
+      "kinderen van 4 tot en met 15 jaar | € 4,00",
+      "volwassenen | € 5,50"
+     ],
+     "som": "gratis + € 4,00 + € 5,50 = € 9,50"
     },
     {
      "sit": "Emma wil op dinsdag om 19.30 uur gaan zwemmen. Haar dochter van 10 wil mee.",
@@ -465,7 +473,8 @@
       "zich vrijdag 17 mei aanmelden bij de gemeente",
       "vrijdag vóór 22.00 uur een plaats kiezen"
      ],
-     "b": "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt."
+     "b": "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt.",
+     "som": "De woensdag vóór zaterdag 18 mei is 15 mei"
     }
    ]
   },

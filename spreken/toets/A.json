@@ -22,8 +22,7 @@
    "sit": "Ik leer Nederlands op school en thuis met de televisie.",
    "vraag": "Hoe leert u Nederlands? Vertel ook wat u moeilijk vindt.",
    "model": [
-    "Ik leer Nederlands op school en met een boek.",
-    "Ik vind spreken moeilijk."
+    "Ik leer Nederlands op school, maar ik vind spreken moeilijk."
    ],
    "sleutel": [
     [
@@ -57,8 +56,7 @@
    "sit": "Ik werk in een groot park. Ik werk graag buiten.",
    "vraag": "Werkt u liever binnen of buiten? Vertel ook waarom.",
    "model": [
-    "Ik werk liever binnen.",
-    "Buiten is het vaak koud en het regent veel."
+    "Ik werk liever binnen, want buiten is het vaak koud."
    ],
    "sleutel": [
     [
@@ -91,8 +89,7 @@
    "sit": "Ik ga graag met mijn zus winkelen in de stad.",
    "vraag": "Waar gaat u het liefst winkelen? Vertel ook waarom.",
    "model": [
-    "Ik ga het liefst naar de markt.",
-    "Daar is het goedkoop en gezellig."
+    "Ik ga het liefst naar de markt, want daar is het goedkoop en gezellig."
    ],
    "sleutel": [
     [
@@ -129,8 +126,7 @@
    "sit": "Ik woon al vijf jaar in een klein dorp.",
    "vraag": "In welke plaats woont u nu? Vertel ook wat u daar leuk vindt.",
    "model": [
-    "Ik woon in Utrecht.",
-    "Ik vind het centrum mooi."
+    "Ik woon in Utrecht en ik vind het centrum mooi."
    ],
    "sleutel": [
     [
@@ -213,7 +209,7 @@
    "vraag": "Vertel wat het probleem is. Vertel ook wat Anna nu kan doen.",
    "model": [
     "De trein heeft vertraging.",
-    "Anna kan haar werk bellen."
+    "Anna kan haar werk bellen, want zij komt te laat."
    ],
    "sleutel": [
     [
@@ -243,8 +239,7 @@
    ],
    "vraag": "Wat doen de vader en zijn zoon? Vertel ook hoe vaak u dat doet.",
    "model": [
-    "Zij zwemmen in het zwembad.",
-    "Ik zwem bijna nooit."
+    "Zij zwemmen in het zwembad, maar ik zwem bijna nooit."
    ],
    "sleutel": [
     [
@@ -317,8 +312,7 @@
    "sit": "U zoekt werk.",
    "vraag": "Waar werkt u liever: thuis of op een kantoor? Vertel ook waarom.",
    "model": [
-    "Ik werk liever op een kantoor.",
-    "Daar zie ik mijn collega's."
+    "Ik werk liever op een kantoor, want daar zie ik mijn collega's."
    ],
    "sleutel": [
     [
@@ -353,8 +347,7 @@
    "sit": "U koopt een nieuwe jas.",
    "vraag": "Welke jas koopt u liever? Vertel ook waarom.",
    "model": [
-    "Ik koop liever de winterjas.",
-    "In de winter is het hier koud."
+    "Ik koop liever de winterjas, want in de winter is het hier koud."
    ],
    "sleutel": [
     [
@@ -403,8 +396,7 @@
    "sit": "U gaat een dag weg met uw familie.",
    "vraag": "Waar gaat u liever naartoe? Vertel ook waarom.",
    "model": [
-    "Ik ga liever naar de dierentuin.",
-    "Mijn kinderen vinden dieren heel leuk."
+    "Ik ga liever naar de dierentuin, want mijn kinderen vinden dieren heel leuk."
    ],
    "sleutel": [
     [
@@ -447,8 +439,8 @@
    "vraag": "Vertel wat Alex doet.",
    "model": [
     "Alex stapt op de fiets. De docent houdt de fiets vast.",
-    "Alex fietst langzaam. De docent loopt mee.",
-    "Daarna fietst Alex alleen op straat."
+    "Alex fietst langzaam en de docent loopt mee.",
+    "Daarna fietst hij alleen op straat."
    ],
    "sleutel": [
     [

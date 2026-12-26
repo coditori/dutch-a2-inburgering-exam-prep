@@ -77,6 +77,9 @@
       "Hij wil zijn nieuwe adres doorgeven.",
       "Hij wil een nieuw identiteitsbewijs.",
       "Hij wil een huurcontract tekenen."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -85,6 +88,9 @@
       "Zijn huurcontract.",
       "Een brief van de woningcorporatie.",
       "Zijn identiteitsbewijs."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -95,6 +101,9 @@
       "Om negen uur bij de balie zijn.",
       "Vanmiddag terugkomen.",
       "Zijn vriend Sam sturen."
+     ],
+     "regel": [
+      9
      ]
     }
    ]
@@ -150,6 +159,9 @@
       "Het pakje mee terug nemen.",
       "Het kantoor bellen.",
       "Een briefje in de brievenbus doen."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -158,6 +170,9 @@
       "Drie dagen.",
       "Twee dagen.",
       "Vier weken."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -168,6 +183,9 @@
       "Het kantoor.",
       "Een collega met veel ervaring.",
       "De klant."
+     ],
+     "regel": [
+      6
      ]
     }
    ]
@@ -211,6 +229,9 @@
       "Naar rechts lopen.",
       "Rechtdoor lopen.",
       "Overstappen op een andere bus."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -220,6 +241,9 @@
       "Achter de bibliotheek.",
       "Voor het kantoor.",
       "Bij het gemeentehuis."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -229,6 +253,9 @@
       "Bij de balie op de tweede verdieping.",
       "Bij de balie op de eerste verdieping.",
       "Bij de balie bij de ingang."
+     ],
+     "regel": [
+      4
      ]
     }
    ]
@@ -271,6 +298,9 @@
       "In zijn kast in de kleedkamer.",
       "In de keuken.",
       "Bij de trap."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -281,6 +311,9 @@
       "Het op een briefje schrijven.",
       "Zelf nieuwe melk bestellen.",
       "Nieuwe melk in de winkel kopen."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -334,6 +367,9 @@
       "In een kinderdagverblijf.",
       "Bij de buitenschoolse opvang.",
       "Op een basisschool."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -343,6 +379,9 @@
       "Veertig euro betalen.",
       "Met de docent praten.",
       "Zich aanmelden voor het examen."
+     ],
+     "regel": [
+      4
      ]
     },
     {
@@ -351,6 +390,9 @@
       "Niets.",
       "40 euro.",
       "4 euro."
+     ],
+     "regel": [
+      6
      ]
     }
    ]
@@ -396,6 +438,9 @@
       "Er staat een kapotte bus op de weg.",
       "Er zijn werkzaamheden.",
       "Het regent hard."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -406,6 +451,9 @@
       "Tot tien uur wachten.",
       "Met de auto gaan.",
       "Door de Lindelaan rijden."
+     ],
+     "regel": [
+      5
      ]
     },
     {
@@ -414,6 +462,9 @@
       "Tot 12.00 uur.",
       "Tot 10.00 uur.",
       "Tot 8.30 uur."
+     ],
+     "regel": [
+      4
      ]
     }
    ]
@@ -461,6 +512,9 @@
       "De klant zijn geld teruggeven.",
       "Anna roepen.",
       "Het kantoor bellen."
+     ],
+     "regel": [
+      1
      ]
     },
     {
@@ -470,6 +524,9 @@
       "Het kantoor bellen.",
       "Anna roepen.",
       "Haar kassa dicht doen."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -478,6 +535,9 @@
       "Om 12.30 uur.",
       "Om 12.00 uur.",
       "Om 13.00 uur."
+     ],
+     "regel": [
+      5
      ]
     }
    ]
@@ -516,6 +576,9 @@
       "Op dinsdag.",
       "Op donderdag.",
       "Op vrijdag."
+     ],
+     "regel": [
+      2
      ]
     },
     {
@@ -525,6 +588,9 @@
       "Opdracht 12.",
       "Opdracht 13.",
       "Opdracht 15."
+     ],
+     "regel": [
+      3
      ]
     }
    ]
@@ -564,7 +630,11 @@
       "3 euro.",
       "20 euro.",
       "Niets."
-     ]
+     ],
+     "regel": [
+      1
+     ],
+     "som": "3 dagen: de eerste gratis, dan 2 keer € 1 = € 2"
     },
     {
      "v": "Wat gebeurt er met een fiets voor het station?",
@@ -572,6 +642,9 @@
       "De gemeente neemt de fiets mee.",
       "De fiets gaat naar de fietsenstalling.",
       "De eigenaar krijgt een brief."
+     ],
+     "regel": [
+      3
      ]
     },
     {
@@ -580,6 +653,9 @@
       "Van 6.00 tot 24.00 uur.",
       "Dag en nacht.",
       "Van 6.00 tot 12.00 uur."
+     ],
+     "regel": [
+      4
      ]
     }
    ]

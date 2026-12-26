@@ -118,6 +118,14 @@ window.Luister = (() => {
     return { vak, opRegel, opTijd };
   }
 
+  // na een examenvraag: de regel van het fragment met het antwoord wordt geel, en u kunt alleen die regel nog eens horen.
+  // tr = transcript(...), nrs = de nummers van de regels (v.regel in toets/*.json)
+  function waarHetStaat(tr, regels, nrs) {
+    nrs.forEach((k) => { const p = tr.vak.children[k]; if (p) p.classList.add('antwoord'); });
+    return el('p', { class: 'waar-het-staat' }, el('button', { type: 'button', class: 'rond', title: 'luister naar de gele zin', 'aria-label': 'luister naar de gele zin', onclick: () => speel(nrs.map((k) => regels[k])) }, App.teken('luid')),
+      el('span', { en: 'The yellow sentence in the text holds the answer.' }, 'Het antwoord staat in de gele zin.'));
+  }
+
   // woorden vergelijken voor het dictee: geeft [{ w, goed, getypt }] voor de goede zin en het percentage
   // getypt (bij een fout woord): wat de leerling op die plek typte, als dat te vinden is: het getypte woord tussen de goede woorden ervoor en erna
   // Een getal mag in letters en in cijfers: "vier euro tien" = "4 euro 10" = "€ 4,10" = "4,10 euro". Beide worden cijfers.
@@ -151,5 +159,5 @@ window.Luister = (() => {
   // Dezelfde ronde als bij Lezen (Lezen.ronde: de opties staan daar), maar met de voortgang van Luisteren en het geluid stopt bij elke vraag.
   const ronde = (o) => Lezen.ronde(o, { P, bewaar, naLes, stop });
 
-  return { P, bewaar, gehaald, isOpen, naLes, speel, stop, speler, examenSpeler, voorLaad, INSTRUCTIE, transcript, vergelijk, dicteeRegel, ronde, STEM, NAAM };
+  return { P, bewaar, gehaald, isOpen, naLes, speel, stop, speler, examenSpeler, voorLaad, INSTRUCTIE, transcript, waarHetStaat, vergelijk, dicteeRegel, ronde, STEM, NAAM };
 })();

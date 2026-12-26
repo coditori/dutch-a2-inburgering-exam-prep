@@ -391,7 +391,7 @@
   {
    "id": "bijstand-gemeente",
    "v": "Waar vraagt u bijstand aan?",
-   "a": "Bij de gemeente. Ga meteen: u krijgt bijstand pas vanaf de dag van uw aanvraag.",
+   "a": "Bij de gemeente. Ga meteen: u krijgt bijstand meestal pas vanaf de dag dat u zich meldt.",
    "en": "Where do you apply for social assistance? At the municipality. Go at once: you only get it from the day you apply.",
    "beeld": "🏛️"
   },
@@ -500,7 +500,7 @@
     "Nog een keer WW aanvragen.",
     "Bijstand aanvragen bij de SVB."
    ],
-   "w": "Na de WW kunt u bijstand aanvragen bij de gemeente. Doe dat meteen: u krijgt bijstand pas vanaf de dag van uw aanvraag.",
+   "w": "Na de WW kunt u bijstand aanvragen bij de gemeente. Doe dat meteen: u krijgt bijstand meestal pas vanaf de dag dat u zich meldt.",
    "beeld": "🆘"
   },
   {

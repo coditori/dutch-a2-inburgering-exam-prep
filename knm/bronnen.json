@@ -1,0 +1,285 @@
+{
+ "datum": "6 december 2026",
+ "themas": [
+  {
+   "naam": "Omgangsvormen",
+   "feiten": [
+    [
+     "Koningsdag is op 27 april. Is dat een zondag? Dan is het op 26 april.",
+     "koninklijkhuis.nl",
+     "Koningsdag"
+    ],
+    [
+     "Op 4 mei om 20.00 uur is heel Nederland twee minuten stil. Op 5 mei is het Bevrijdingsdag.",
+     "4en5mei.nl",
+     "Nationale Herdenking"
+    ],
+    [
+     "Keti Koti is op 1 juli. Het is geen officiële vrije dag.",
+     "rijksoverheid.nl",
+     "Nationale Herdenking Slavernijverleden"
+    ],
+    [
+     "Trouwen doet u bij de gemeente, vanaf 18 jaar.",
+     "rijksoverheid.nl",
+     "trouwen"
+    ],
+    [
+     "Hulp van Slachtofferhulp Nederland is gratis.",
+     "slachtofferhulp.nl",
+     "contact"
+    ]
+   ]
+  },
+  {
+   "naam": "Wonen",
+   "feiten": [
+    [
+     "Een verhuizing geeft u uiterlijk 5 dagen na de verhuizing door aan de gemeente.",
+     "rijksoverheid.nl",
+     "verhuizing doorgeven aan de gemeente"
+    ],
+    [
+     "De borg is hoogstens 2 maanden kale huur.",
+     "rijksoverheid.nl",
+     "regels voor verhuurders en verhuurbemiddelaars"
+    ],
+    [
+     "Huurtoeslag vraagt u aan bij Dienst Toeslagen.",
+     "belastingdienst.nl",
+     "huurtoeslag"
+    ],
+    [
+     "Komt u er niet uit met de verhuurder? Dan helpt de Huurcommissie.",
+     "rijksoverheid.nl",
+     "wanneer kan ik terecht bij de Huurcommissie"
+    ],
+    [
+     "Na het koopcontract hebt u 3 dagen bedenktijd.",
+     "rijksoverheid.nl",
+     "een huis kopen"
+    ],
+    [
+     "Ruikt u gas? Bel 0800 - 9009.",
+     "consument.acm.nl",
+     "gaslucht of stroomstoring"
+    ]
+   ]
+  },
+  {
+   "naam": "Gezondheid",
+   "feiten": [
+    [
+     "Een zorgverzekering is verplicht, binnen 4 maanden nadat u in Nederland komt wonen.",
+     "rijksoverheid.nl",
+     "zorgverzekering"
+    ],
+    [
+     "Kinderen tot 18 jaar betalen geen premie en geen eigen risico.",
+     "rijksoverheid.nl",
+     "eigen risico zorgverzekering"
+    ],
+    [
+     "Voor de huisarts betaalt u geen eigen risico.",
+     "rijksoverheid.nl",
+     "eigen risico zorgverzekering"
+    ],
+    [
+     "Prikken voor kinderen zijn gratis en niet verplicht.",
+     "rijksvaccinatieprogramma.nl",
+     "over het programma"
+    ],
+    [
+     "De huisarts kan een tolk regelen.",
+     "pharos.nl",
+     "tolken in de zorg"
+    ],
+    [
+     "In het Donorregister kunt u uw keuze altijd veranderen.",
+     "donorregister.nl",
+     "welke keuzes heeft u"
+    ]
+   ]
+  },
+  {
+   "naam": "Onderwijs",
+   "feiten": [
+    [
+     "Een kind moet naar school vanaf 5 jaar.",
+     "rijksoverheid.nl",
+     "leerplicht en kwalificatieplicht"
+    ],
+    [
+     "In groep 8 krijgt een kind een schooladvies en een doorstroomtoets.",
+     "rijksoverheid.nl",
+     "tijdlijn schooladvies"
+    ],
+    [
+     "De ouderbijdrage is niet verplicht.",
+     "rijksoverheid.nl",
+     "is de vrijwillige ouderbijdrage verplicht"
+    ],
+    [
+     "Kinderbijslag komt van de SVB, voor kinderen tot 18 jaar.",
+     "rijksoverheid.nl",
+     "kinderbijslag"
+    ],
+    [
+     "Kinderopvangtoeslag vraagt u aan bij Dienst Toeslagen.",
+     "belastingdienst.nl",
+     "kinderopvangtoeslag"
+    ],
+    [
+     "Studiefinanciering vraagt u aan bij DUO.",
+     "duo.nl",
+     "voorwaarden studiefinanciering"
+    ]
+   ]
+  },
+  {
+   "naam": "Overheid",
+   "feiten": [
+    [
+     "Aangifte van een geboorte doet u binnen 3 dagen bij de gemeente.",
+     "rijksoverheid.nl",
+     "geboorteaangifte"
+    ],
+    [
+     "Volwassenen: een paspoort is 10 jaar geldig.",
+     "rijksoverheid.nl",
+     "duur geldigheid paspoort"
+    ],
+    [
+     "Een verblijfsvergunning vraagt u aan bij de IND.",
+     "ind.nl",
+     "verblijfsvergunning"
+    ],
+    [
+     "Nederlander worden: u vraagt het aan bij de gemeente, de IND beslist.",
+     "ind.nl",
+     "naturalisatie"
+    ],
+    [
+     "Belastingaangifte doet u tussen 1 maart en 1 mei.",
+     "belastingdienst.nl",
+     "aangifte inkomstenbelasting"
+    ],
+    [
+     "Uw DigiD geeft u nooit aan een ander.",
+     "digid.nl",
+     "DigiD Machtigen"
+    ]
+   ]
+  },
+  {
+   "naam": "Werk",
+   "feiten": [
+    [
+     "Een WW-uitkering vraagt u aan bij het UWV, uiterlijk 1 week na uw laatste werkdag.",
+     "uwv.nl",
+     "WW aanvragen",
+     "https://www.uwv.nl/nl/ww/ww-aanvragen"
+    ],
+    [
+     "Voor WW hebt u minstens 26 van de laatste 36 weken gewerkt.",
+     "uwv.nl",
+     "WW aanvragen",
+     "https://www.uwv.nl/nl/ww/ww-aanvragen"
+    ],
+    [
+     "Bijstand vraagt u aan bij de gemeente.",
+     "rijksoverheid.nl",
+     "nieuwe regels bijstand 2026 en 2027",
+     "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/bijstand/nieuwe-regels-bijstand-2026-en-2027"
+    ],
+    [
+     "Bent u ziek? De werkgever betaalt minstens 70% van het loon.",
+     "rijksoverheid.nl",
+     "hoeveel loon krijg ik doorbetaald als ik ziek ben",
+     "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoeveel-loon-krijg-ik-doorbetaald-als-ik-ziek-ben"
+    ],
+    [
+     "In de proeftijd mogen u en de werkgever meteen stoppen.",
+     "rijksoverheid.nl",
+     "regels bij proeftijd"
+    ],
+    [
+     "Het IDW vergelijkt een buitenlands diploma met Nederlandse opleidingen.",
+     "idw.nl",
+     "wie zijn wij",
+     "https://www.idw.nl/wie-zijn-wij/"
+    ]
+   ]
+  },
+  {
+   "naam": "Politiek en rechten",
+   "feiten": [
+    [
+     "De Tweede Kamer heeft 150 leden, de Eerste Kamer 75.",
+     "rijksoverheid.nl",
+     "zetelverdeling parlement"
+    ],
+    [
+     "Stemmen mag vanaf 18 jaar.",
+     "kiesraad.nl",
+     "verkiezingen"
+    ],
+    [
+     "Artikel 1 van de Grondwet: iedereen is gelijk, discriminatie is verboden.",
+     "rijksoverheid.nl",
+     "Grondwet"
+    ],
+    [
+     "Demonstreren mag. U meldt het vooraf bij de gemeente.",
+     "rijksoverheid.nl",
+     "demonstreren"
+    ],
+    [
+     "Prinsjesdag is op de derde dinsdag van september.",
+     "rijksoverheid.nl",
+     "wat is Prinsjesdag"
+    ],
+    [
+     "De politie, zonder spoed: 0900 - 8844. Met spoed: 112.",
+     "rijksoverheid.nl",
+     "wanneer 112 bellen"
+    ]
+   ]
+  },
+  {
+   "naam": "Geschiedenis en land",
+   "feiten": [
+    [
+     "Nederland heeft twaalf provincies.",
+     "rijksoverheid.nl",
+     "provincies"
+    ],
+    [
+     "Het Koninkrijk heeft vier landen: Nederland, Aruba, Curaçao en Sint Maarten.",
+     "rijksoverheid.nl",
+     "waaruit bestaat het Koninkrijk"
+    ],
+    [
+     "De Watersnoodramp was in 1953. Daarna kwamen de Deltawerken.",
+     "rijkswaterstaat.nl",
+     "Deltawerken"
+    ],
+    [
+     "De Tweede Wereldoorlog in Nederland: 1940 tot 1945.",
+     "canonvannederland.nl",
+     "de Tweede Wereldoorlog"
+    ],
+    [
+     "Suriname is onafhankelijk sinds 1975.",
+     "tweedekamer.nl",
+     "Suriname"
+    ],
+    [
+     "Het Wilhelmus is het volkslied.",
+     "koninklijkhuis.nl",
+     "volkslied"
+    ]
+   ]
+  }
+ ]
+}

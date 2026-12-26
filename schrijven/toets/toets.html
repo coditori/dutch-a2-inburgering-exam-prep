@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=c64607f9">
-<script src="../../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="../schrijven.css?v=c64607f9">
+<link rel="stylesheet" href="../../shared/app.css?v=f6391fa0">
+<script src="../../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="../schrijven.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=c64607f9"></script>
-<script src="../../shared/srs.js?v=c64607f9"></script>
-<script src="../../shared/audio.js?v=c64607f9"></script>
-<script src="../../shared/app.js?v=c64607f9"></script>
-<script src="../schrijven.js?v=c64607f9"></script>
-<script defer src="../tips.js?v=c64607f9"></script>
+<script src="../../shared/woorden.js?v=f6391fa0"></script>
+<script src="../../shared/srs.js?v=f6391fa0"></script>
+<script src="../../shared/audio.js?v=f6391fa0"></script>
+<script src="../../shared/app.js?v=f6391fa0"></script>
+<script src="../schrijven.js?v=f6391fa0"></script>
+<script defer src="../tips.js?v=f6391fa0"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -190,7 +190,11 @@
         if (t.punten[0].p) vak.append(el('ul', {}, t.punten.map((x, i) => el('li', {}, el('span', { class: Schrijven.kleur(i) }, x.p)))));
         vak.append(el('p', { class: 'zacht' }, 'Voorbeeld (uw antwoord mag anders zijn):'), Schrijven.modelKaart(t, true));
         const typ = el('details', {}, el('summary', { en: 'optional: type your answer for an automatic check of the points' }, 'Typ uw antwoord over: de computer kijkt of alle punten erin staan'));
-        Schrijven.schrijfvak(typ, t, { voorgedrukt: true });
+        // wat de leerling overtypte blijft staan, met de controle: ook na opnieuw laden en na "Terug naar de opdrachten"
+        stand.tekst = stand.tekst || {};
+        const had = stand.tekst[nr];
+        if (had) typ.open = true;
+        Schrijven.schrijfvak(typ, t, { voorgedrukt: true, bewaard: had, nagekeken: !!had, opInvoer: (v) => { if (v.trim()) stand.tekst[nr] = v; else delete stand.tekst[nr]; bewaar(); } });
         vak.append(typ);
       }
       const rijen = el('div', { class: 'beoordeling' });
@@ -228,8 +232,11 @@
       model(t).forEach(([k, , , rij]) => { const m = rij[rij.length - 1][0]; max[k] = (max[k] || 0) + m; kwijt[k] = (kwijt[k] || 0) + (p.a === 0 ? m : m - (p[k] || 0)); });
     });
     const volgorde = 'agswc';
+    // hoeveel punten er liggen, maal het deel dat kwijt is: samenhang is maar 1 punt per opdracht, grammatica 2. Alleen het deel stuurde een
+    // leerling met 1 van de 6 punten voor grammatica naar de les over want en omdat.
+    const zwaarte = (k) => kwijt[k] * kwijt[k] / max[k];
     return Object.keys(max).filter((k) => PUNT_LES[k] && kwijt[k] > 0 && PUNT_LES[k][2] !== nietLes)
-      .sort((x, y) => kwijt[y] / max[y] - kwijt[x] / max[x] || volgorde.indexOf(x) - volgorde.indexOf(y))[0] || null;
+      .sort((x, y) => zwaarte(y) - zwaarte(x) || volgorde.indexOf(x) - volgorde.indexOf(y))[0] || null;
   }
   // onder de 6,0: het herstel. 1. Verbeter uw fouten: de les voor het punt van het model dat het laagst scoorde. 2. De les voor de soort
   // opdracht die de meeste punten verloor. 3. De woorden uit de voorbeelden van de opdrachten met verloren punten.
@@ -244,6 +251,14 @@
     const teksten = set.items.flatMap((t, nr) => (puntenVan(nr) < maxVan(t) ? [t.situatie, ...(t.punten || []).map((x) => x.model), ...(t.velden || []).map((v) => v.model)] : []));
     return App.herstelKaart({ map: 'schrijven', toets: id, poging, P: Schrijven.P, a, b, woorden: App.leerWoorden(teksten) });
   }
+  // Wat kan beter? De tips bij de antwoorden die de leerling overtypte (stand.tekst), in de woorden van de controle: hoogstens vijf.
+  function beterDoen() {
+    if (!stand.tekst || !window.SchrijfTips) return null;
+    const gezien = new Set(), tips = [];
+    set.items.forEach((t, nr) => { if (stand.tekst[nr]) for (const x of Schrijven.controleer(stand.tekst[nr], t, { voorgedrukt: true }).tips) { const s = x.nl.map((y) => y.b || y).join(''); if (!gezien.has(s)) { gezien.add(s); tips.push([nr, x]); } } });
+    return tips.length ? el('div', { class: 'beter-doen' }, el('h3', { en: 'what you can do better' }, 'Dit kunt u beter doen'),
+      el('ul', { class: 'controle' }, tips.slice(0, 5).map(([nr, x]) => el('li', { class: 'let', en: x.en }, `Opdracht ${nr + 1}: `, x.nl.map((s) => (typeof s === 'string' ? s : el('b', {}, s.b))))))) : null;
+  }
   // na "Bewaar de uitslag": het cijfer met de lijn, de punten per opdracht en (onder de 6,0) het herstel. Blijft staan tot u opnieuw begint.
   async function uitslagScherm(nieuw) {
     stopKlok();
@@ -254,6 +269,7 @@
     pagina.append(el('div', { class: 'kaart midden' },
       ...App.cijferBlok(stand.score, TOTAAL, 'punten', { map: 'schrijven', zelf: true, eerder: pogingen.filter((_, i) => i !== (hier < 0 ? pogingen.length - 1 : hier)).map((r) => App.cijferDeel('schrijven', r.score, r.totaal || TOTAAL)) }),
       stand.minuten != null ? el('p', { class: 'zacht' }, `Tijd: ${stand.minuten} ${stand.minuten === 1 ? 'minuut' : 'minuten'}` + (stand.minuten > MINUTEN ? ' (te lang: het examen is 40 minuten)' : '')) : null,
+      beterDoen(),
       herstel(rijen, lessen),
       App.perSoort(rijen, 'Punten per opdracht'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },

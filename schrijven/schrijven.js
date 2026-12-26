@@ -96,24 +96,47 @@ window.Schrijven = (() => {
       if (invoer.disabled || !invoer.value.trim()) return;
       uitVak(invoer); // vóór disabled: anders houdt Safari een uitgeschakeld vak met de cursor
       pogingen++;
-      const r = vergelijk(invoer.value, goed);
+      const ander = (o.ook || []).find((z) => vergelijk(invoer.value, z) === 'goed'); // een andere goede volgorde
+      const r = ander ? 'goed' : vergelijk(invoer.value, goed);
       if (r === 'goed') {
         opgelost();
         toonUitslag(uit.firstChild);
         klaar(pogingen === 1);
       } else {
+        misMeld(doel);
         invoer.classList.remove('goed'); invoer.classList.add('fout');
         uit.textContent = '';
         // bijna: zeg wat er mis is, niet drie dingen waarvan er twee goed zijn
         const a = strak(invoer.value), b = strak(goed), slot = (s) => (s.match(/[.!?,]$/) || [''])[0];
         const mis = r !== 'bijna' ? null : a[0] !== b[0] ? ['de hoofdletter aan het begin', 'Almost. Check the capital letter at the start.'] : slot(a) !== slot(b) ? (slot(b) === '?' ? ['het vraagteken aan het einde', 'Almost. Check the question mark at the end.'] : slot(b) === ',' ? ['de komma aan het einde', 'Almost. Check the comma at the end.'] : ['de punt aan het einde', 'Almost. Check the full stop at the end.'])
           : a.toLowerCase() === b.toLowerCase() ? ['de hoofdletters', 'Almost. Check the capital letters.'] : ['de hoofdletters en de leestekens', 'Almost. Check the capital letters and the punctuation.'];
-        uit.append(el('p', { class: 'uitslag fout', en: mis ? mis[1] : 'Not right yet. Look at the sentence and try again.' },
-          mis ? `✘ Bijna goed. Kijk naar ${mis[0]}.` : '✘ Nog niet goed. Kijk naar de zin en probeer het nog een keer.'));
+        const waar = mis ? null : waarFout(invoer.value, goed);
+        uit.append(el('p', { class: 'uitslag fout', en: mis ? mis[1] : waar.en }, mis ? `✘ Bijna goed. Kijk naar ${mis[0]}.` : `✘ Nog niet goed. ${waar.nl}`));
+        if (waar) uit.append(waar.zin);
         if (pogingen >= 3) { voorbeeld.classList.remove('dicht'); voorbeeld.textContent = goed; }
         toonUitslag(uit.firstChild);
       }
     }
+  }
+
+  // de les hoort dat er een fout antwoord was (schrijven/les.js bewaart dat meteen)
+  const misMeld = (doel) => doel.dispatchEvent(new CustomEvent('mis'));
+  // Waar zit de eerste fout in wat de leerling overtypte? Geeft de eigen zin met het rode woord, en in één regel wat eraan mis is.
+  // Wie het verschil tussen winkil en winkel niet hoort, vindt het anders niet.
+  function waarFout(getypt, goed) {
+    const T = getypt.trim().split(/\s+/), G = goed.trim().split(/\s+/), k = (w) => String(w || '').toLowerCase().replace(/[.,!?;:]+$/, '');
+    let i = 0;
+    while (i < T.length && i < G.length && k(T[i]) === k(G[i])) i++;
+    const rood = new Set([i]);
+    let nl = 'Kijk naar het rode woord.', en = 'Not right yet. Look at the red word.', gat = false;
+    if (i >= T.length || (T.length < G.length && k(T[i]) === k(G[i + 1]))) { gat = true; rood.clear(); nl = 'Er mist een woord bij de rode streep.'; en = 'Not right yet. A word is missing at the red line.'; }
+    else if (G[i + 1] && k(T[i]) === k(G[i]) + k(G[i + 1])) { nl = 'Het rode stuk is twee woorden.'; en = 'Not right yet. The red part is two words.'; }
+    else if (T[i + 1] && k(T[i]) + k(T[i + 1]) === k(G[i])) { rood.add(i + 1); nl = 'Het rode stuk is één woord.'; en = 'Not right yet. The red part is one word.'; }
+    else if (i >= G.length || (T.length > G.length && k(T[i + 1]) === k(G[i]))) { nl = 'Het rode woord is te veel.'; en = 'Not right yet. The red word is one too many.'; }
+    const zin = el('p', { class: 'waar-fout', lang: 'nl' }), streep = () => el('b', { class: 'mis', 'aria-label': 'hier mist een woord' }, '___');
+    T.forEach((w, j) => { if (gat && j === i) zin.append(streep(), ' '); zin.append(rood.has(j) ? el('b', { class: 'mis' }, w) : w, ' '); });
+    if (gat && i >= T.length) zin.append(streep());
+    return { nl, en, zin };
   }
 
   // ---------- oefening: bouw de zin met tegels ----------
@@ -148,9 +171,11 @@ window.Schrijven = (() => {
       const goed = [zin, ...(ook || [])].map(strak).includes(gekozen.map((nr) => woorden[nr]).join(' '));
       uit.textContent = '';
       if (goed) {
+        const rij = gekozen.map((nr) => woorden[nr]).join(' ');
         opgelost();
-        klaar(pogingen === 1);
+        klaar(pogingen === 1, [zin, ...(ook || [])].find((z) => strak(z) === rij)); // de zin die de leerling zelf maakte: die typt zij straks uit het hoofd
       } else {
+        misMeld(doel);
         // het eerste woord dat niet op zijn plek staat, krijgt een rode rand: zo weet de leerling waar de fout begint
         const mis = gekozen.findIndex((nr, plek) => woorden[nr] !== woorden[plek]);
         if (boven.children[mis]) boven.children[mis].classList.add('fout');
@@ -173,7 +198,7 @@ window.Schrijven = (() => {
     const opgelost = () => { plek.textContent = woord; knoppen.forEach((k) => { k.disabled = true; }); uit.textContent = ''; uit.append(el('p', { class: 'uitslag goed', en: 'right' }, '✔ Goed!')); };
     const knoppen = App.schud(o.opties).map((x) => el('button', { class: 'knop licht', type: 'button', onclick: () => {
       if (x === woord) { opgelost(); klaar(eerste); }
-      else { eerste = false; uit.textContent = ''; uit.append(el('p', { class: 'uitslag fout', en: 'Not right. Choose another word.' }, '✘ Niet goed. Kies een ander woord.')); }
+      else { eerste = false; misMeld(doel); uit.textContent = ''; uit.append(el('p', { class: 'uitslag fout', en: 'Not right. Choose another word.' }, '✘ Niet goed. Kies een ander woord.')); }
     } }, x));
     doel.append(el('p', { class: 'zacht', en: 'Choose the right word.' }, 'Kies het goede woord.'),
       el('div', { class: 'voorbeeld' }, App.woorden(voor), plek, App.woorden(na)), el('div', { class: 'knoppen' }, knoppen), uit);
@@ -269,7 +294,7 @@ window.Schrijven = (() => {
       });
       uit.textContent = '';
       if (!fout) { opgelost(); klaar(pogingen === 1, rijen.map((r) => r.lees())); }
-      else uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`));
+      else { misMeld(doel); uit.append(el('p', { class: 'uitslag fout' }, `✘ ${fout} ${fout === 1 ? 'vak is' : 'vakken zijn'} nog niet goed.`)); }
       toonUitslag(uit.firstChild);
     } }, f.knop || 'Controleer');
     const taak = el('div', { class: 'taak' }, el('h3', { en: f.kop_en }, App.woorden(f.kop)), f.situatie ? el('p', {}, App.woorden(f.situatie)) : null, App.vertaling(f.situatie_en),
@@ -517,7 +542,7 @@ window.Schrijven = (() => {
         ok = m[2] === ',' || m[2] === '!';
         if (m[3]) regels[0] = m[3]; else regels.shift();
       }
-      if (!o.voorgedrukt) uit.push({ naam: 'aanhef (Beste ... , / Hallo ... ,)', ok });
+      if (!o.voorgedrukt) uit.push({ naam: 'aanhef (Beste ... , / Hallo ... ,)', en: 'the greeting', ok });
     }
     if (t.afsluiting) {
       // de laatste regel met de groet; de naam staat eronder of op dezelfde regel ("Groetjes, Ario")
@@ -543,8 +568,8 @@ window.Schrijven = (() => {
         }
       }
       if (!o.voorgedrukt) {
-        uit.push({ naam: 'afsluiting (Met vriendelijke groet, / Groetjes,)', ok: i >= 0 });
-        uit.push({ naam: 'uw naam onder de afsluiting', ok: naam });
+        uit.push({ naam: 'afsluiting (Met vriendelijke groet, / Groetjes,)', en: 'the closing', ok: i >= 0 });
+        uit.push({ naam: 'uw naam onder de afsluiting', en: 'your name under the closing', ok: naam });
       }
       if (i >= 0) regels = regels.slice(0, i);
     }
@@ -576,10 +601,10 @@ window.Schrijven = (() => {
       tip: overgeschreven.length && keuze[i] < 0 && opdracht.has(los(p.p || '')) && overgeschreven.some((z) => los(z) === los(p.p)) ? 'Dit is de tekst van de opdracht. Schrijf uw eigen zin.' : wat[i] === 'geen' ? `Hier mist een werkwoord: "${delen[keuze[i]].tekst}"` : wat[i] === 'vreemd' ? `Deze zin is niet goed te lezen: "${delen[keuze[i]].tekst}"` : tip[i] }));
     // "Ik kan niet komen, want ik ben ziek." telt als twee zinnen; heeft elk punt een eigen deel, dan zijn er genoeg zinnen
     const telt = Math.max(delen.filter((d) => d.deel && d.n >= 2 && zegt[d.zin] === 'ja' && !delen.some((e) => e !== d && e.deel && e.zin === d.zin && e.a >= d.a && e.b <= d.b)).length, keuze.filter((c, i) => c >= 0 && wat[i] === 'ja').length);
-    uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: telt >= (t.min || t.punten.length) });
+    uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, en: 'at least this many sentences', ok: telt >= (t.min || t.punten.length) });
     if (echte.length || !overgeschreven.length) { // alleen regels van de opdracht: over hoofdletters en punten valt niets te zeggen
-    uit.push({ naam: 'elke zin begint met een hoofdletter', ok: echte.length > 0 && echte.every((z) => HOOFDLETTER.test(z)) });
-    uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', ok: echte.length > 0 && echte.every((z) => /[.!?]["'’”)]*$/.test(z)) });
+    uit.push({ naam: 'elke zin begint met een hoofdletter', en: 'every sentence starts with a capital letter', ok: echte.length > 0 && echte.every((z) => HOOFDLETTER.test(z)) });
+    uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', en: 'every sentence ends with a full stop or a question mark', ok: echte.length > 0 && echte.every((z) => /[.!?]["'’”)]*$/.test(z)) });
     }
     uit.tips = window.SchrijfTips ? window.SchrijfTips.van(zinnen) : [];
     if (achter && !o.voorgedrukt) uit.tips.unshift({ soort: 'regel', nl: ['Zet ', { b: `${achter[0].toUpperCase()}${achter.slice(1)},` }, ' en uw naam elk op een nieuwe regel.'], en: 'Put the closing and your name each on a new line.' });
@@ -628,7 +653,7 @@ window.Schrijven = (() => {
       const goed = punten.every((x) => x.ok) && ok >= r.length - 1;
       lijst.textContent = '';
       r.forEach((x) => lijst.append(x.zelf ? el('li', { class: 'kijk' }, el('b', { 'aria-hidden': 'true' }, '? '), x.naam, el('span', { class: 'tip' }, `Uw zin: "${x.zelf}" `, el('span', { en: 'Is this an answer? The computer cannot see that.' }, 'Is dit een antwoord? Kijk zelf.')))
-        : el('li', { class: x.ok ? 'ok' : 'nee' }, (x.ok ? '✔ ' : '✘ ') + x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
+        : el('li', { class: x.ok ? 'ok' : 'nee' }, x.ok ? '✔ ' : '✘ ', x.en && !x.ok ? el('span', { en: x.en }, x.naam) : x.naam, x.tip ? el('span', { class: 'tip' }, x.tip) : null)));
       // de gele tips na de groene en rode regels: ze tellen niet mee voor goed
       r.tips.forEach((x) => lijst.append(el('li', { class: 'let', en: x.en }, '💡 ', x.nl.map((s) => (typeof s === 'string' ? s : el('b', {}, s.b))))));
       if (r.tips.meer) lijst.append(el('li', { class: 'zacht klein', en: 'There are more tips. First correct these, then check again.' }, 'Er zijn nog meer tips. Verbeter eerst deze en controleer opnieuw.'));

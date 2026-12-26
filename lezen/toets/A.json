@@ -55,7 +55,11 @@
       "€ 30",
       "niets"
      ],
-     "b": "Dan betaalt u € 10 voor elk kwartier dat u te laat bent."
+     "b": "Dan betaalt u € 10 voor elk kwartier dat u te laat bent.",
+     "b2": [
+      "Halen kan tussen 16.30 en 18.00 uur."
+     ],
+     "som": "18.00 tot 18.30 uur is 2 kwartier. 2 keer € 10 = € 20"
     },
     {
      "sit": "De oma van Mila haalt haar vandaag op.",
@@ -106,7 +110,8 @@
       "5 mei",
       "14 mei"
      ],
-     "b": "U kunt uw verhuizing doorgeven vanaf vier weken vóór de verhuizing tot uiterlijk vijf dagen na de verhuizing."
+     "b": "U kunt uw verhuizing doorgeven vanaf vier weken vóór de verhuizing tot uiterlijk vijf dagen na de verhuizing.",
+     "som": "10 mei en 5 dagen = 15 mei"
     },
     {
      "sit": "Oscar gaat bij zijn broer wonen.",
@@ -157,7 +162,11 @@
       "om 7.00 uur",
       "om 18.00 uur"
      ],
-     "b": "Sara | O | O | vrij | M | M | vrij"
+     "b": "Sara | O | O | vrij | M | M | vrij",
+     "b2": [
+      "M = middagdienst: 13.00 - 18.00 uur"
+     ],
+     "som": "donderdag = M. M begint om 13.00 uur"
     },
     {
      "sit": "Sara wil op dinsdag vrij zijn. Zij zoekt een collega om mee te ruilen.",
@@ -300,7 +309,11 @@
       "€ 5",
       "niets"
      ],
-     "b": "Het feest kost € 5 per volwassene."
+     "b": "Het feest kost € 5 per volwassene.",
+     "b2": [
+      "Kinderen betalen niets."
+     ],
+     "som": "2 volwassenen: 2 keer € 5 = € 10"
     },
     {
      "sit": "Lena woont in de Lindelaan. Zij heeft op 21 juni om 14.00 uur haar auto nodig.",
@@ -310,7 +323,10 @@
       "haar auto na 15.00 uur halen",
       "een briefje in de brievenbus van nummer 12 doen"
      ],
-     "b": "Parkeer uw auto dus op tijd in een andere straat."
+     "b": "Parkeer uw auto dus op tijd in een andere straat.",
+     "b2": [
+      "De straat is die dag vanaf 12.00 uur dicht voor auto's."
+     ]
     }
    ]
   },
@@ -438,7 +454,11 @@
       "€ 0,30",
       "€ 0,20"
      ],
-     "b": "Voor kinderen tot 18 jaar is dat € 0,10."
+     "b": "Voor kinderen tot 18 jaar is dat € 0,10.",
+     "b2": [
+      "Dan betaalt u € 0,20 per boek per dag."
+     ],
+     "som": "2 boeken, 3 dagen: 6 keer € 0,10 = € 0,60"
     },
     {
      "sit": "Clara wil vandaag twee uur op een computer werken.",
@@ -449,7 +469,11 @@
       "niets",
       "€ 4"
      ],
-     "b": "Dan betaalt u € 1 per half uur."
+     "b": "Dan betaalt u € 1 per half uur.",
+     "b2": [
+      "Met uw pasje mag u een computer een uur per dag gratis gebruiken."
+     ],
+     "som": "1 uur gratis, 1 uur betalen: 2 keer een half uur = € 2"
     }
    ]
   },

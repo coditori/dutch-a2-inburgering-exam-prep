@@ -50,7 +50,8 @@
   const balk = () => {
     const lijst = actief(), p = plek();
     const gedaan = (i) => { const s = lijst[i]; return s.nr != null && telt.includes(s.nr) && !['voorbeeld', 'papier'].includes(s.soort) ? (s.soort === 'bouw' ? uitslagen()[s.nr] != null || (deelVan(s.nr).bouw || 0) >= s.o.taak.punten.length : uitslagen()[s.nr] != null) : (p.was ? !!p.was[i] : i <= (p.ver || 0)); };
-    App.balk({ gedaan, n: lijst.length, nu: p.stap, max: p.max, open: lijst.length - (lijst[lijst.length - 1].soort === 'klaar' ? 2 : 1), namen: lijst.map((s) => NAAM[s.soort]), ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
+    App.balk({ gedaan, n: lijst.length, nu: p.stap, max: p.max, // de uitslag gaat open bij de laatste oefening: wie daar vastloopt, moet niet eerst foutloos typen
+      open: lijst.length - (lijst[lijst.length - 1].soort === 'klaar' && p.stap < lijst.length - 2 && !(p.max >= lijst.length - 1) ? 2 : 1), namen: lijst.map((s) => NAAM[s.soort]), ga: (i) => { if (!stand.ronde) App.sprong(stand, i); p.stap = i; bewaar(); toon(); },
       opnieuw: telt.length && lijst[p.stap].soort !== 'klaar' ? opnieuw : null });
   };
   // het teken "Begin opnieuw" in de balk: een schone poging vanaf de eerste oefening. Al iets gedaan? Dan eerst één vraag.
@@ -67,7 +68,8 @@
   function metVerder(nr) {
     const uit = stand.ronde ? stand.ronde.uitslag : stand.uitslag; // in een ronde telt het eerste antwoord in de ronde; goed is dan ook goed voor de les
     const rij = knopVerder(uit[nr] == null);
-    return { rij, af: (goed) => { if (uit[nr] == null) { uit[nr] = !!goed; if (goed) stand.uitslag[nr] = true; bewaar(); } rij.firstChild.disabled = false; } };
+    // deel.mis = de eerste keer was fout, ook als de leerling daarna de pagina sloot: dan telt het goede antwoord niet als "de eerste keer goed"
+    return { rij, af: (ok) => { const goed = ok && !deelVan(nr).mis; if (uit[nr] == null) { uit[nr] = !!goed; if (goed) stand.uitslag[nr] = true; bewaar(); } rij.firstChild.disabled = false; } };
   }
   const kopje = (s) => pagina.append(el('p', { class: 'zacht klein oefening-nr' }, `Oefening ${s.nr + 1} van ${les.oefeningen.length}`));
 
@@ -105,23 +107,24 @@
     let al = !fris && !telt(); // al af: alles staat er opgelost
     if (al && s.soort === 'formulier' && !deel.waarden) al = false; // af in een oude stand, zonder de waarden: een leeg formulier (Verder is aan)
     const vak = el('div');
+    vak.addEventListener('mis', () => { if (telt() && !deelVan(nr).mis) zetDeel(nr, { mis: true }); }); // Schrijven.typ, tegels, gat en formulier melden een fout antwoord
     pagina.append(vak);
     if (o.uitleg) vak.append(el('p', { en: o.en || '' }, el('b', {}, App.woorden(o.uitleg, nieuw))));
     if (s.soort === 'typ') Schrijven.typ(vak, Object.assign({}, o, { opgelost: al }), af);
     else if (s.soort === 'gat' || s.soort === 'tegels') {
       // twee delen: eerst het gat of de tegels, dan de hele zin typen (o.typ === false: alleen het eerste deel)
-      const tweede = (g1, nu) => {
+      const tweede = (g1, nu, eigen) => { // eigen = de zin die de leerling met de tegels maakte (een andere goede volgorde mag)
         if (o.typ === false) { if (nu) af(g1); return; }
         const d = el('div', { style: 'margin-top:var(--s-16)' });
         vak.append(d);
-        Schrijven.typ(d, s.soort === 'gat' ? { toon: o.zin.replace(/[{}]/g, ''), vraag: 'Typ nu de hele zin.', opgelost: al } : { toon: o.zin, geheugen: true, opgelost: al }, (g2) => af(g1 && g2));
+        Schrijven.typ(d, s.soort === 'gat' ? { toon: o.zin.replace(/[{}]/g, ''), vraag: 'Typ nu de hele zin.', opgelost: al } : { toon: eigen || o.zin, ook: [o.zin, ...(o.ook || [])], geheugen: true, opgelost: al }, (g2) => af(g1 && g2));
         if (nu) Schrijven.inBeeld(d); // het nieuwe deel in beeld, onder de vaste balk met Verder
       };
       const eerste = al || deel.g1 != null; // het eerste deel is al af
-      const na1 = (g1) => { if (telt() && o.typ !== false) zetDeel(nr, { g1 }); tweede(g1, true); };
+      const na1 = (g1, eigen) => { if (telt() && o.typ !== false) zetDeel(nr, eigen && eigen !== o.zin ? { g1, eigen } : { g1 }); tweede(g1, true, eigen); };
       if (s.soort === 'gat') Schrijven.gat(vak, o, na1, eerste);
       else Schrijven.tegels(vak, o.zin, na1, null, eerste, o.ook);
-      if (eerste) tweede(al || deel.g1, false);
+      if (eerste) tweede(al || deel.g1, false, deel.eigen);
     } else if (s.soort === 'formulier') Schrijven.formulier(vak, o, (goed, waarden) => { if (telt()) zetDeel(nr, { waarden }); af(goed); }, null, al ? deel.waarden : null);
     if (al) rij.append(opnieuwKnop());
     pagina.append(rij);
@@ -179,7 +182,7 @@
     pagina.append(el('h2', { en: 'now write your own answer' }, 'Schrijf'), Schrijven.taakKaart(t, { kleur: true, gezien: gezien(s.o) && 'kort' }));
     const vak = el('div');
     pagina.append(vak);
-    Schrijven.schrijfvak(vak, t, { kader: s.o.kader, bewaard: stand.tekst[s.nr], nagekeken: al, opInvoer: (v) => { stand.tekst[s.nr] = v; bewaar(); } }, (goed) => { if (goed) { af(true); model.hidden = false; } }); // verbeteren mag: de oefening telt als goed als de controle goed is zonder het voorbeeld
+    Schrijven.schrijfvak(vak, t, { kader: s.o.kader, bewaard: stand.tekst[s.nr], nagekeken: al, opInvoer: (v) => { stand.tekst[s.nr] = v; bewaar(); } }, (goed) => { if (goed) { af(true); model.hidden = false; const knop = pagina.querySelector('.toon-voorbeeld'); if (knop) knop.remove(); } }); // het voorbeeld staat er nu: de knop met "dan telt deze oefening niet" gaat weg. // verbeteren mag: de oefening telt als goed als de controle goed is zonder het voorbeeld
     pagina.append(al ? '' : el('div', { class: 'toon-voorbeeld' }, el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'show the model answer', onclick: (e) => { model.hidden = false; e.currentTarget.closest('.toon-voorbeeld').remove(); af(false); } }, 'Toon het voorbeeld')),
       el('p', { class: 'zacht klein', en: 'If you look at the example, this exercise does not count.' }, 'Kijkt u naar het voorbeeld? Dan telt deze oefening niet.')), model, rij);
   }
@@ -249,7 +252,7 @@
       les.oefeningen.some((o) => o.soort === 'opdracht') ? el('p', { class: 'zacht', en: 'Your own text counts when you do not look at the example.' }, 'Uw eigen tekst telt als u niet naar het voorbeeld kijkt.') : null,
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
       ok ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
-        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+        : [/* geen groene regel met een vinkje: die leek op "Gehaald", en het getal staat er al */
           rest.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('schrijven', index.length, ok),

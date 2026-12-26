@@ -221,7 +221,11 @@
       "om 23.00 uur",
       "om 22.00 uur"
      ],
-     "b": "Dat is een uur eerder dan nu."
+     "b": "Dat is een uur eerder dan nu.",
+     "b2": [
+      "De laatste bus 8 vertrekt vanaf 2 september om 23.00 uur van het station."
+     ],
+     "som": "23.00 uur is een uur eerder dan 24.00 uur"
     }
    ]
   },
@@ -341,7 +345,11 @@
       "€ 105",
       "€ 90"
      ],
-     "b": "Ik kan de tafel en de stoelen voor € 15 extra bij u thuis bezorgen, maar alleen in Utrecht."
+     "b": "Ik kan de tafel en de stoelen voor € 15 extra bij u thuis bezorgen, maar alleen in Utrecht.",
+     "b2": [
+      "Prijs: € 120."
+     ],
+     "som": "€ 120 + € 15 = € 135"
     },
     {
      "sit": "Peter wil de wasmachine van Emma kopen. Hij werkt elke zaterdag.",
@@ -399,7 +407,11 @@
       "€ 160",
       "€ 150"
      ],
-     "b": "Dan betaalt u € 10 extra per jaar."
+     "b": "Dan betaalt u € 10 extra per jaar.",
+     "b2": [
+      "volwassenen | € 210"
+     ],
+     "som": "€ 210 + € 10 = € 220"
     },
     {
      "sit": "Alex wil eerst weten of hij voetballen leuk vindt.",

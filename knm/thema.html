@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
-<script src="../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="knm.css?v=c64607f9">
+<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
+<script src="../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="knm.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=c64607f9"></script>
-<script src="../shared/srs.js?v=c64607f9"></script>
-<script src="../shared/audio.js?v=c64607f9"></script>
-<script src="../shared/app.js?v=c64607f9"></script>
-<script src="../shared/woordspel.js?v=c64607f9"></script>
-<script src="../lezen/lezen.js?v=c64607f9"></script>
-<script src="knm.js?v=c64607f9"></script>
+<script src="../shared/woorden.js?v=f6391fa0"></script>
+<script src="../shared/srs.js?v=f6391fa0"></script>
+<script src="../shared/audio.js?v=f6391fa0"></script>
+<script src="../shared/app.js?v=f6391fa0"></script>
+<script src="../shared/woordspel.js?v=f6391fa0"></script>
+<script src="../lezen/lezen.js?v=f6391fa0"></script>
+<script src="knm.js?v=f6391fa0"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -121,7 +121,7 @@
       weet != null ? el('p', { class: 'uitslag', en: 'This many facts you knew already. Now you have read them all.' }, 'Zoveel weetjes wist u al. Nu hebt u ze allemaal gelezen.') :
       // niet gehaald: eerst wat goed ging, dan hoeveel genoeg is (rustig, geen rood alarm)
       ok ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
-        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+        : [/* geen groene regel met een vinkje: die leek op "Gehaald", en het getal staat er al */
           el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('knm', 4 * themas.length, ok, weet != null && weet / totaal < 0.8),
       extra || null,
@@ -220,7 +220,7 @@
           knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => kies(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => kies(true) }, '✔ Wist ik'));
         } }, 'Toon het antwoord'));
       }
-      pagina.append(el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'), el('div', { class: 'vraagtekst' }, App.woorden(k.v, nieuw), ' ', el('button', { class: 'rond', title: 'luister', onclick: () => Spraak.zeg(k.v) }, App.teken('luid'))), achter, knoppen));
+      pagina.append(el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'), el('div', { class: 'vraagtekst' }, App.woorden(k.v, nieuw), ' ', el('button', { class: 'rond', title: 'luister', onclick: () => Spraak.zeg(k.v) }, App.teken('luid'))), achter), knoppen); // los van het vak: op een telefoon blijven de knoppen onder in beeld
     }, klaar);
   }
 

@@ -233,7 +233,7 @@
       el('div', { class: 'groot' }, `${goed} / ${totaal}`),
       // niet gehaald: eerst wat goed ging, dan hoeveel er nog bij moeten en hoe (rustig, geen rood alarm)
       gehaald ? el('p', { class: 'uitslag goed', en: 'Passed. Well done!' }, '✔ Gehaald. Goed gedaan!')
-        : [goed ? el('p', { class: 'uitslag goed', en: 'right' }, `✔ ${goed} van ${totaal} goed`) : null,
+        : [/* geen groene regel met een vinkje: die leek op "Gehaald", en het getal staat er al */
           fout.length ? App.nogNodig(Math.ceil(totaal * 4 / 5) - goed)
             : el('p', { class: 'uitslag', en: 'That many right answers is enough to pass. Try again!' }, `${Math.ceil(totaal * 4 / 5)} goed is genoeg. Probeer het nog een keer!`)],
       App.lesVoortgang('luisteren', index.length, gehaald),

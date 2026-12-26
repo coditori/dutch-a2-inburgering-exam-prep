@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
-<script src="../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="luisteren.css?v=c64607f9">
+<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
+<script src="../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="luisteren.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
   <div id="ladder"></div>
   <h2 data-en="practice exams: 25 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
   <ol class="uitleg" style="margin:0 0 var(--s-12);padding-left:1.2em">
-      <li data-en="Read the question and the answers before the audio starts.">Lees de vraag en de antwoorden vóór het geluid begint.</li>
+      <li data-en="The audio starts at once. Tap pause, read the question and the answers, and then listen.">Het geluid begint meteen. Tik op pauze, lees de vraag en de antwoorden, en luister dan.</li>
       <li data-en="Listen only for that answer: numbers, times, days, niet / geen.">Luister alleen naar dat antwoord: getallen, tijden, dagen, niet / geen.</li>
       <li data-en="People change their mind. The last thing they agree on is usually the answer.">Mensen veranderen van idee. Het laatste wat zij afspreken is meestal het antwoord.</li>
     </ol>
@@ -36,12 +36,12 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="luisteren"><span data-en="From trede 3 on, also listen to real people every day: the DUO practice exams, netinnederland.nl, NOS Jeugdjournaal.">Luister vanaf trede 3 ook elke dag naar echte mensen: netinnederland.nl, het NOS Jeugdjournaal.</span></p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="https://www.netinnederland.nl" target="_blank" rel="noopener">netinnederland.nl</a></p>
 </main>
-<script src="../shared/woorden.js?v=c64607f9"></script>
-<script src="../shared/srs.js?v=c64607f9"></script>
-<script src="../shared/audio.js?v=c64607f9"></script>
-<script src="../shared/app.js?v=c64607f9"></script>
-<script src="../lezen/lezen.js?v=c64607f9"></script>
-<script src="luisteren.js?v=c64607f9"></script>
+<script src="../shared/woorden.js?v=f6391fa0"></script>
+<script src="../shared/srs.js?v=f6391fa0"></script>
+<script src="../shared/audio.js?v=f6391fa0"></script>
+<script src="../shared/app.js?v=f6391fa0"></script>
+<script src="../lezen/lezen.js?v=f6391fa0"></script>
+<script src="luisteren.js?v=f6391fa0"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -66,8 +66,8 @@
     ...App.sectieKop('luisteren'), // het teken en de naam van dit examen: zo ziet u waar u bent
     el('p', { en: 'lessons passed' }, `${klaar} van ${lessen.length} lessen gehaald.`),
     el('div', { class: 'knoppen' },
-      loopt ? App.halfToetsKnop(loopt, '') : eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
-        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null));
+      App.metPlan('luisteren', toetsen, loopt ? App.halfToetsKnop(loopt, '') : App.klaarKnop('luisteren', toetsen, P) || (eerste ? el('a', { class: 'knop', href: `les.html?les=${eerste.id}`, en: eerste.titel_en || 'next lesson' }, `Les ${eerste.id}: ${eerste.titel}`, App.stapTeken(half))
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null), loopt)));
   // de lessen per trede; een trainer staat na zijn les
   const trainer = (t) => { const r = P.trainers[t.id]; return { extra: true, label: 'Extra oefening', titel: `${t.titel}: ${t.uitleg}`, en: t.en, href: `trainers/${t.id}.html`, score: r ? `${r.beste}/${r.totaal}` : null }; };
   document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],

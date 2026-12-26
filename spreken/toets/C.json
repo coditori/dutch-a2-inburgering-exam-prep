@@ -54,8 +54,7 @@
    "sit": "Ik werk in een fabriek. Ik heb heel leuke collega's.",
    "vraag": "Wat vindt u belangrijk op uw werk? Vertel ook waarom.",
    "model": [
-    "Ik vind leuke collega's belangrijk.",
-    "Dan ga ik graag naar mijn werk."
+    "Ik vind leuke collega's belangrijk, want dan ga ik graag naar mijn werk."
    ],
    "sleutel": [
     [
@@ -91,8 +90,7 @@
    "sit": "Ik heb een kat. Zij slaapt de hele dag op de bank.",
    "vraag": "Hebt u een dier in huis? Vertel ook waarom.",
    "model": [
-    "Nee, ik heb geen dier.",
-    "Mijn huis is te klein."
+    "Nee, ik heb geen dier, want mijn huis is te klein."
    ],
    "sleutel": [
     [
@@ -262,8 +260,7 @@
    "sit": "U leert nieuwe woorden.",
    "vraag": "Hoe leert u liever: met een boek of met uw telefoon? Vertel ook waarom.",
    "model": [
-    "Ik leer liever met mijn telefoon.",
-    "Dan kan ik ook in de bus leren."
+    "Ik leer liever met mijn telefoon, want dan kan ik ook in de bus leren."
    ],
    "sleutel": [
     [
@@ -303,8 +300,7 @@
    "sit": "U zoekt een nieuwe baan.",
    "vraag": "Welk werk vindt u leuker? Vertel ook waarom.",
    "model": [
-    "Ik vind het werk met de fietsen leuker.",
-    "Ik repareer graag dingen."
+    "Ik vind het werk met de fietsen leuker, want ik repareer graag dingen."
    ],
    "sleutel": [
     [
@@ -392,7 +388,7 @@
    "vraag": "Wat doet u liever? Vertel ook met wie u dat doet.",
    "model": [
     "Ik ga liever naar de film.",
-    "Ik ga met mijn vrienden."
+    "Dat doe ik met mijn vrienden."
    ],
    "sleutel": [
     [

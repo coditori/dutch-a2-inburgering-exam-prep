@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema's en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
-<script src="../shared/thema.js?v=c64607f9"></script>
-<link rel="stylesheet" href="knm.css?v=c64607f9">
+<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
+<script src="../shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="knm.css?v=f6391fa0">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -24,20 +24,20 @@
 <main>
   <div class="kaart" id="vandaag"></div>
   <h2 data-en="lessons" id="lessen">Lessen</h2>
-  <p class="zacht uitleg" data-knop="Wat is KNM?" data-knop-en="what is KNM?" data-en="Knowledge of Dutch society: 8 themes. Each theme: words, facts, situations, and more facts from your own lesson material.">Kennis van de Nederlandse Maatschappij: 8 thema's. Elk thema: woorden, weetjes, situaties en meer weetjes uit uw eigen lesmateriaal.</p>
+  <p class="zacht uitleg" data-knop="Wat is KNM?" data-knop-en="what is KNM?" data-en="Knowledge of Dutch society: 8 themes. Each theme: words, facts, situations and more facts.">Kennis van de Nederlandse Maatschappij: 8 thema's. Elk thema: woorden, weetjes, situaties en meer weetjes.</p>
   <div id="themas"></div>
   <h2 data-en="practice exams: 40 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
   <p class="zacht klein toets-info">40 vragen | 45 min</p>
   <div id="toetsen"></div>
-  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="knm"><span data-en="Tests A and B are at the level of the DUO practice exams. Tests C and D are like the real exam: the answers look alike, so read every word.">Toets A en B zijn zo moeilijk als de oefenexamens van DUO. Toets C en D zijn zoals het echte examen: de antwoorden lijken op elkaar, dus lees elk woord.</span></p>
+  <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="knm"><span data-en="Many answers are the name of an organisation. Learn those names: gemeente, SVB, UWV, DUO.">Veel antwoorden zijn de naam van een organisatie. Leer die namen: gemeente, SVB, UWV, DUO.</span></p>
   <p class="klein"><a href="https://www.inburgeren.nl/en/taking-the-integration-exam/practicing.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="bronnen.html">Bronnen van de feiten</a></p>
 </main>
-<script src="../shared/woorden.js?v=c64607f9"></script>
-<script src="../shared/srs.js?v=c64607f9"></script>
-<script src="../shared/audio.js?v=c64607f9"></script>
-<script src="../shared/app.js?v=c64607f9"></script>
-<script src="../lezen/lezen.js?v=c64607f9"></script>
-<script src="knm.js?v=c64607f9"></script>
+<script src="../shared/woorden.js?v=f6391fa0"></script>
+<script src="../shared/srs.js?v=f6391fa0"></script>
+<script src="../shared/audio.js?v=f6391fa0"></script>
+<script src="../shared/app.js?v=f6391fa0"></script>
+<script src="../lezen/lezen.js?v=f6391fa0"></script>
+<script src="knm.js?v=f6391fa0"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -54,6 +54,7 @@
   const alle = KNM.rij(themas);
   const eerste = alle.find((id) => !KNM.gehaald(id) && KNM.isOpen(themas, id));
   const loopt = App.halfToets('knm', toetsen); // een oefenexamen dat nog loopt gaat voor
+  const half = App.halfLes('knm'); // een stap die u half deed: daar gaat u verder, met hoe ver u bent
   const naam = (id) => { const t = themas.find((x) => id.startsWith(x.id + '-')); const s = KNM.STAPPEN.find((x) => x[0] === id.slice(-1)); return `${t.titel}: ${s[1]}`; };
   const toetsLijst = toetsen.map((t) => { const r = P.toets[t.id] || []; return { id: t.id, titel: t.titel, href: `toets/toets.html?t=${t.id}`, beste: r.length ? App.besteDeel('knm', r, t.vragen) : null }; });
   const volgendeToets = toetsLijst.find((t) => !App.medaille(t.beste));
@@ -65,8 +66,8 @@
     el('p', {}, el('span', { en: 'lessons passed' }, `${alle.filter(KNM.gehaald).length} van ${alle.length} lessen gehaald.`), el('br'),
       el('span', { en: 'facts you know well' }, `U kent ${gekend} ${gekend === 1 ? 'weetje' : 'weetjes'}.`)),
     el('div', { class: 'knoppen' },
-      loopt ? App.halfToetsKnop(loopt, '') : eerste ? el('a', { class: 'knop', href: `thema.html?t=${eerste.slice(0, -2)}&stap=${eerste.slice(-1)}`, en: 'next lesson' }, naam(eerste))
-        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null,
+      App.metPlan('knm', toetsen, loopt ? App.halfToetsKnop(loopt, '') : App.klaarKnop('knm', toetsen, P) || (half ? el('a', { class: 'knop', href: half.href.replace(/^knm\//, ''), en: half.les.titel_en }, half.les.titel, App.stapTeken(half)) : eerste ? el('a', { class: 'knop', href: `thema.html?t=${eerste.slice(0, -2)}&stap=${eerste.slice(-1)}`, en: 'next lesson' }, naam(eerste))
+        : volgendeToets ? el('a', { class: 'knop', href: volgendeToets.href, en: 'practice exams' }, `Oefenexamen: ${volgendeToets.titel}`) : null), loopt),
       KNM.herhaalKnop('herhaal.html')));
 
   // de lessen per thema (vier stappen); een trainer staat na de stap waar hij bij hoort, De vraag lezen bij het eerste thema

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=c64607f9">
-<script src="shared/thema.js?v=c64607f9"></script>
+<link rel="stylesheet" href="shared/app.css?v=f6391fa0">
+<script src="shared/thema.js?v=f6391fa0"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -69,7 +69,7 @@
   <div class="kaart">
     <label class="instelling"><input type="checkbox" id="door">
       <span><b data-en="go on automatically after a right answer">Vanzelf verder na een goed antwoord</b><br>
-      <span class="zacht klein" data-en="After a right answer you see 'Goed antwoord!' and the next question comes by itself. After a wrong answer you click 'Verder' yourself.">Na een goed antwoord ziet u 'Goed antwoord!' en komt de volgende vraag vanzelf. Na een fout antwoord klikt u zelf op 'Verder'.</span></span></label>
+      <span class="zacht klein" data-en="After a right answer you see 'Goed antwoord!' and the next question comes by itself. After a wrong answer, or if there is an explanation to read, you click 'Verder' yourself.">Na een goed antwoord ziet u 'Goed antwoord!' en komt de volgende vraag vanzelf. Na een fout antwoord, of als er uitleg staat, klikt u zelf op 'Verder'.</span></span></label>
     <label class="instelling"><input type="checkbox" id="en">
       <span><b data-en="show help in your language with the buttons">Hulp in uw taal bij de knoppen</b><br>
       <span class="zacht klein" data-en="This is the same as the Hulp button at the top of every page.">Dit is hetzelfde als de knop Hulp boven aan elke pagina.</span></span></label>
@@ -91,7 +91,7 @@
   </div>
 
   <h2 data-en="your progress" id="voortgang">Uw voortgang</h2>
-  <p class="zacht klein uitleg" data-en="Progress is saved in this browser, on this computer, for this address only. Another browser or another address (for example 127.0.0.1 instead of localhost) starts empty.">De voortgang staat in deze browser, op deze computer, alleen voor dit adres. Een andere browser of een ander adres (bijvoorbeeld 127.0.0.1 en niet localhost) begint leeg.</p>
+  <p class="zacht klein uitleg" data-en="Your progress is saved in this browser on this device. On another phone or computer you start empty. Take it with you: save it to a file here, and open that file there.">Uw voortgang staat in deze browser op dit apparaat. Op een andere telefoon of computer begint u leeg. Neem uw voortgang mee: bewaar hem hier in een bestand, en open dat bestand daar.</p>
   <div class="kaart">
     <table class="ladder voortgang" id="stand"></table>
     <div class="knoppen">
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=c64607f9"></script>
-<script src="shared/srs.js?v=c64607f9"></script>
-<script src="shared/audio.js?v=c64607f9"></script>
-<script src="shared/app.js?v=c64607f9"></script>
+<script src="shared/woorden.js?v=f6391fa0"></script>
+<script src="shared/srs.js?v=f6391fa0"></script>
+<script src="shared/audio.js?v=f6391fa0"></script>
+<script src="shared/app.js?v=f6391fa0"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -137,7 +137,7 @@
     const vak = App.el('input', { type: 'checkbox', value: map, checked: !keus.length || keus.includes(map) });
     vak.addEventListener('change', () => {
       const aan = [...mijnVak.querySelectorAll('input:checked')].map((i) => i.value);
-      if (!aan.length) { vak.checked = true; return; } // minstens één examen
+      if (!aan.length) { vak.checked = true; App.toast('Minstens één examen blijft aan', 'at least one exam stays on'); return; }
       App.tel('instel.examens');
       App.schrijf('instellingen', Object.assign(App.instellingen(), { examens: aan.length === App.EXAMENS.length ? [] : aan }));
     });
@@ -246,8 +246,17 @@
       const o = JSON.parse(await f.text());
       const sleutels = Object.keys(o).filter((k) => k.startsWith(VOOR) && typeof o[k] === 'string');
       if (!sleutels.length) throw new Error('leeg');
-      sleutels.forEach((k) => localStorage.setItem(k, o[k]));
-      melding.className = 'uitslag goed'; melding.textContent = `✔ Voortgang gelezen (${sleutels.length} delen).`;
+      // Niets gaat verloren: het bestand komt bij wat hier al staat, zoals bij een account (elke poging van beide kanten, het beste blijft).
+      // Een ouder bestand wist zo geen nieuwer examen. Instellingen van hier blijven; wat hier nog niet is, komt erbij. Niets van het account zelf.
+      for (let i = 0; i < 60 && !window.Account; i++) await new Promise((af) => setTimeout(af, 50)); // account.js laadt na de pagina
+      for (const k of sleutels) {
+        const kort = k.slice(VOOR.length), hier = localStorage.getItem(k);
+        if (/^(?:account|demo)-/.test(kort)) continue;
+        const samen = window.Account ? window.Account.voegSamen(kort, hier, o[k]) : null;
+        if (samen != null) localStorage.setItem(k, samen); else if (hier == null) localStorage.setItem(k, o[k]);
+      }
+      document.dispatchEvent(new CustomEvent('mijn-woorden-anders'));
+      zeg('goed', '✔ Voortgang gelezen. Wat hier al stond, is er ook nog.');
       App.tel('instel.bestand', 'lees');
       door.checked = App.instellingen().door; en.checked = App.lees('en', false); document.body.classList.toggle('en', en.checked); App.zetThema(App.thema()); stand();
     } catch (err) { melding.className = 'uitslag fout'; melding.textContent = '✘ Dit bestand is geen voortgang van deze site.'; }
@@ -255,10 +264,10 @@
   });
 
   document.getElementById('wis').addEventListener('click', async () => {
-    if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen blijven. Dit kan niet terug.',
-      en: 'All scores, lessons, tests, word cards and your own form details will be deleted. Your settings stay. This cannot be undone.', ja: 'Wis alles' })) return;
+    if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen en Mijn woorden blijven. Dit kan niet terug.',
+      en: 'All scores, lessons, tests, word cards and your own form details will be deleted. Your settings and My words stay. This cannot be undone.', ja: 'Wis voortgang' })) return;
     App.tel('instel.opnieuw', 'alles');
-    App.wis(); stand(); zeg('goed', '✔ Alles is gewist. U begint opnieuw.');
+    App.wis(); stand(); zeg('goed', '✔ Uw voortgang is gewist. Mijn woorden staat er nog.');
   });
 })();
 </script>

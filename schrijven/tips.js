@@ -599,7 +599,8 @@ window.SchrijfTips = (() => {
       if (z.l(r) === 'te' || (tel(r, j).some((k) => z.l(k) === 'te') && o.n > 1)) return null;
       if (r >= j || !z.vast(r) || !z.kent(r) || !z.geenWw(r) || (NIET_NA_S.has(eerste) && !(voor && eerste === 'samen')) || z.t[r].naam) return null;
       const achteraan = o.n > 1 && (/^(?:de|het|mijn|zijn|haar)$/.test(eerste) || GETAL.has(eerste)) && (i === 0 || MENS.has(z.l(r - 1)) || z.t[r - 1].naam || GETAL.has(eerste)); // "Mijn zoon de groenten snijdt."
-      if (o.n > 1 && !achteraan && !/^(?:niet|een|geen|altijd|vaak|soms|nooit|graag|meestal|ook)$/.test(eerste)) return null; // "De winkel op de hoek sluit" is goed
+      const toestandIs = o.n > 1 && z.l(i - 1) !== 'want' && r + 1 === j && (TOESTAND.has(eerste) || eerste === 'kapot') && !z.zn(r) && /^(?:is|zijn|was|waren)$/.test(z.l(j)) && z.eind; // "Mijn vrouw ziek is."
+      if (o.n > 1 && !achteraan && !toestandIs && !/^(?:niet|een|geen|altijd|vaak|soms|nooit|graag|meestal|ook)$/.test(eerste)) return null; // "De winkel op de hoek sluit" is goed
       if (o.soort !== 'ik' && o.soort !== 'hij' && VOORZETSEL.has(eerste)) return null; // "Wij in Nederland eten vroeg"
       if (eerste === 'een' && z.isWw(r + 1) && !z.zn(r + 1)) return null; // "De opleiding een houdt ...": nummer een
       let v = r + 1;
@@ -1000,7 +1001,8 @@ window.SchrijfTips = (() => {
   // na zoeken, zien ... hoort hier meestal de; bij de andere woorden een
   const LIEVER_DE = set('krant sleutel dokter huisarts tandarts docent juf gemeente kat deur keuken badkamer douche verwarming container receptie lift kraan koelkast wasmachine vloer muur');
   const GEEFT_IETS = set(`heb hebt heeft hebben had hadden wil wilt willen zoek zoekt zoeken koop koopt kopen kocht maak maakt maken krijg krijgt krijgen kreeg zie ziet zien zag neem neemt nemen nam
-    schrijf schrijft schreef stuur stuurt stuurde lees leest las pak pakt huur huurt vind mis bezoek bezoekt repareer verkoop verkoopt verkocht breng brengt bracht open opent sluit poets maakte leen leent draag draagt`);
+    schrijf schrijft schreef stuur stuurt stuurde lees leest las pak pakt huur huurt vind mis bezoek bezoekt repareer verkoop verkoopt verkocht breng brengt bracht open opent sluit poets maakte leen leent draag draagt
+    geef geeft geven gaf leg legt leggen legde zet zetten`);
   function mist(z) {
     const I = z.I, uit = [], metLw = (n) => (LIEVER_DE.has(n) ? `${I.lidwoord.get(n)} ${n}` : `een ${n}`);
     // "Verwarming in mijn woning is kapot.", "Kinderen van mijn broer spelen buiten."
@@ -1068,7 +1070,8 @@ window.SchrijfTips = (() => {
     const I = z.I;
     for (let i = 0; i + 1 < z.n; i++) {
       if (GETAL.has(z.l(i)) || /^\d+$/.test(z.l(i))) if (z.l(i + 1) === 'jaren' && z.l(i + 2) === 'oud') return { ...schrijf('getal', `${z.w(i)} jaar oud`, z.stuk(i, i + 2), HELP.jaar), plek: [i, i + 2] };
-      const b = MET_E.has(z.l(i + 1)) && z.vast(i + 1) ? 1 : 0; // "veel aardige mens"
+      const kort = BIJV.has(z.l(i + 1)) && z.vast(i + 1) && I.enkel.has(z.l(i + 2)) && !I.enkel.has(z.l(i + 1)); // "twee klein kind": kleine kinderen
+      const b = (MET_E.has(z.l(i + 1)) && z.vast(i + 1)) || kort ? 1 : 0; // "veel aardige mens"
       const g = z.l(i), n = z.l(i + 1 + b), mv = I.enkel.get(n);
       if (!mv || MAAT.has(n) || !z.vast(i) || z.t[i + 1 + b].naam) continue;
       const cijfer = /^\d{1,3}$/.test(g) && +g > 1;
@@ -1079,7 +1082,8 @@ window.SchrijfTips = (() => {
       if (g === 'paar') { if (z.l(i - 1) !== 'een') continue; return { ...schrijf('getal', `een paar ${b ? z.w(i + 1) + ' ' : ''}${mv}`, z.stuk(i - 1, i + 1 + b), HELP.getal), plek: [i - 1, i + 1 + b], zet: [[i + 1 + b, mv]] }; }
       if (/^(?:veel|weinig)$/.test(g) && (LOS_GOED.has(n) || (n === 'vraag' && z.l(i + 2 + b) === 'naar'))) continue;
       if (!/^(?:week|dag|maand)$/.test(n) && z.vast(i + 1 + b) && i + 2 + b < z.n && z.zn(i + 2 + b) && !z.isWw(i + 2 + b)) continue;
-      return { ...schrijf('getal', `${z.stuk(i, i + b)} ${mv}`, `${z.stuk(i, i + b)} ${n}`, HELP.getal), plek: [i, i + 1 + b], zet: [[i + 1 + b, mv]] };
+      const bv = b ? (kort ? BIJV.get(z.l(i + 1)) : z.w(i + 1)) + ' ' : '';
+      return { ...schrijf('getal', `${z.w(i)} ${bv}${mv}`, `${z.stuk(i, i + b)} ${n}`, HELP.getal), plek: [i, i + 1 + b], zet: [[i + 1 + b, mv], ...(kort ? [[i + 1, BIJV.get(z.l(i + 1))]] : [])] };
     }
     return null;
   }
@@ -2586,7 +2590,24 @@ window.SchrijfTips = (() => {
       if (!z.n) continue;
       const nu = WOORD.flatMap((r) => r(z) || []);
       for (const t of nu) for (const [k, goed] of t.zet || []) { const x = z.t[k]; x.ruw = x.ruw.replace(x.w, goed); x.w = goed; }
-      for (const r of BOUW) { const t = r(z); if (t) { nu.unshift(t); break; } }
+      for (const r of BOUW) {
+        const t = r(z);
+        if (!t) continue;
+        // de zin in de tip is zelf ook goed: "Jij sleutel geven" wordt "Jij geeft de sleutel", met een tip over "de" erbij
+        for (const x of t.nl) {
+          if (!x.b || x.b.split(' ').length < 3) continue;
+          const z2 = new Zin(x.b + '.', I);
+          for (const m of mist(z2)) {
+            const k = z.t.findIndex((y) => y.l === z2.l(m.plek[1]));
+            if (k < 0 || !m.zet) continue;
+            for (const [q, goed] of m.zet) { const y = z2.t[q]; y.ruw = y.ruw.replace(y.w, goed); y.w = goed; }
+            if (!nu.some((y) => y.soort === 'mist' && y.plek[0] <= k && y.plek[1] >= k)) nu.push({ ...m, plek: [k, k] });
+          }
+          x.b = z2.stuk(0, z2.n - 1);
+        }
+        nu.unshift(t);
+        break;
+      }
       // getallen: na "twee kind" is "twee kinderen" de enige tip (niet ook "een kind"), en "mijn dochter vier" is vier jaar, niet het werkwoord vieren
       const getalVoor = (k) => GETAL.has(z.l(k)) || /^\d+$/.test(z.l(k));
       const goedeTips = nu.filter((t) => !(t.soort === 'mist' && t.plek[0] > 0 && getalVoor(t.plek[0] - 1)) && !(t.soort === 'vorm' && z.l(t.plek[1]) === 'vier' && (t.plek[1] === z.n - 1 || !z.vast(t.plek[1])) && z.l(t.plek[1] - 1) !== 'ik'));
