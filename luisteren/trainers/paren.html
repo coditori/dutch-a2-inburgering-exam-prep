@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: bijna hetzelfde | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=f6391fa0">
-<script src="../../shared/thema.js?v=f6391fa0"></script>
-<link rel="stylesheet" href="../luisteren.css?v=f6391fa0">
+<link rel="stylesheet" href="../../shared/app.css?v=cb746895">
+<script src="../../shared/thema.js?v=cb746895"></script>
+<link rel="stylesheet" href="../luisteren.css?v=cb746895">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=f6391fa0"></script>
-<script src="../../shared/srs.js?v=f6391fa0"></script>
-<script src="../../shared/audio.js?v=f6391fa0"></script>
-<script src="../../shared/app.js?v=f6391fa0"></script>
-<script src="../../lezen/lezen.js?v=f6391fa0"></script>
-<script src="../luisteren.js?v=f6391fa0"></script>
+<script src="../../shared/woorden.js?v=cb746895"></script>
+<script src="../../shared/srs.js?v=cb746895"></script>
+<script src="../../shared/audio.js?v=cb746895"></script>
+<script src="../../shared/app.js?v=cb746895"></script>
+<script src="../../lezen/lezen.js?v=cb746895"></script>
+<script src="../luisteren.js?v=cb746895"></script>
 <script>
 // Bijna hetzelfde (minimale paren): u hoort één woord. Welk woord is het? Inhoud: paren.json
 // vormen: de twee woorden, en: Engels (achter de knop Vertaling).
@@ -42,7 +42,7 @@
       const deel = (w) => { const m = /^([^aeiouy]?)([^aeiouy]*(?:ij|[aeiouy]+))(.*)$/i.exec(w); return m ? m.slice(1) : [w, '', '']; }; // graag, kraag: alleen de g en de k
       const [d0, d1] = item.vormen.map(deel), welkDeel = [0, 1, 2].filter((k) => d0[k] !== d1[k]);
       const vet = (w) => { const d = deel(w); return welkDeel.length === 1 ? el('b', { class: 'paar-woord' }, d.map((x, k) => (k === welkDeel[0] && x ? el('mark', {}, x) : x))) : el('b', {}, w); };
-      const KORT = { a: 'aa', e: 'ee', o: 'oo', u: 'uu', i: 'ie' };
+      const KORT = { a: 'aa', e: 'ee', o: 'oo' }; // niet i en ie: de ie van liep is ook kort, alleen een andere klank
       const regel = welkDeel.length !== 1 ? null : welkDeel[0] === 1 ? (KORT[d0[1]] === d1[1] ? `${d0[1]} is kort, ${d1[1]} is lang.` : KORT[d1[1]] === d0[1] ? `${d0[1]} is lang, ${d1[1]} is kort.` : `Hoor het verschil: ${d0[1]} en ${d1[1]}.`) : `Hoor het verschil: ${d0[welkDeel[0]] || 'geen letter'} en ${d1[welkDeel[0]] || 'geen letter'}.`;
       const hoor = () => el('button', { type: 'button', class: 'rond', title: 'luister naar de twee woorden', 'aria-label': `luister naar ${item.vormen[0]} en ${item.vormen[1]}`, onclick: () => Luister.speel([{ s: 'A', v: 1, t: item.vormen[0] }, { s: 'A', v: 1, t: item.vormen[1] }]) }, App.teken('luid'));
       const welk = Math.random() < 0.5 ? 0 : 1;

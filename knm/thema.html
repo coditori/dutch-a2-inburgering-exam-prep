@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=f6391fa0">
-<script src="../shared/thema.js?v=f6391fa0"></script>
-<link rel="stylesheet" href="knm.css?v=f6391fa0">
+<link rel="stylesheet" href="../shared/app.css?v=cb746895">
+<script src="../shared/thema.js?v=cb746895"></script>
+<link rel="stylesheet" href="knm.css?v=cb746895">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=f6391fa0"></script>
-<script src="../shared/srs.js?v=f6391fa0"></script>
-<script src="../shared/audio.js?v=f6391fa0"></script>
-<script src="../shared/app.js?v=f6391fa0"></script>
-<script src="../shared/woordspel.js?v=f6391fa0"></script>
-<script src="../lezen/lezen.js?v=f6391fa0"></script>
-<script src="knm.js?v=f6391fa0"></script>
+<script src="../shared/woorden.js?v=cb746895"></script>
+<script src="../shared/srs.js?v=cb746895"></script>
+<script src="../shared/audio.js?v=cb746895"></script>
+<script src="../shared/app.js?v=cb746895"></script>
+<script src="../shared/woordspel.js?v=cb746895"></script>
+<script src="../lezen/lezen.js?v=cb746895"></script>
+<script src="knm.js?v=cb746895"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -162,13 +162,14 @@
   // klikbaar (het kaartje met de vertaling). Wat de drie woorden betekenen, staat er pas na het antwoord: daarvoor zou u de vertaling
   // kiezen, niet het Nederlandse woord, en dan is het geen test meer. De woorden zelf zag u net op de kaarten, met hun vertaling.
   // Na het antwoord: de hele zin, de vertaling van de zin (als de les zin_en heeft) en de betekenis van elk woord, ✔ bij het goede.
+  // niet (mag weg) bij een woord: woorden die ook in de zin passen ("In het ziekenhuis werkt de tolk"): die staan nooit als fout antwoord erbij
   const metGat = (i) => !!basis[i] && /\{.+\}/.test(basis[i].zin);
   const testKlopt = (t) => Array.isArray(t) && t.length > 0 && t.every((r) => Array.isArray(r) && r.length && r.every((j) => Number.isInteger(j) && basis[j]) && metGat(r[0]));
   function woordTest() {
     const kaal = (nl) => nl.replace(/^(de|het|een) /, '');
     if (stand.deel !== 1 || !testKlopt(stand.test)) {
       const plaatsen = basis.map((w, i) => i);
-      stand = { les, deel: 1, sprong: stand.sprong, test: App.schud(plaatsen.filter(metGat)).slice(0, 5).map((i) => [i, ...App.schud(plaatsen.filter((j) => j !== i)).slice(0, 2)]) };
+      stand = { les, deel: 1, sprong: stand.sprong, test: App.schud(plaatsen.filter(metGat)).slice(0, 5).map((i) => [i, ...App.schud(plaatsen.filter((j) => j !== i && !(basis[i].niet || []).includes(basis[j].nl))).slice(0, 2)]) };
       bewaarStand();
     }
     const items = stand.test.map(([i, ...f]) => {
@@ -216,6 +217,7 @@
       } else {
         knoppen.append(el('button', { class: 'knop', en: 'show the answer', onclick: () => {
           achter.hidden = false; knoppen.textContent = '';
+          bewaar({ goed: false }); // gelezen: wie nu op Verder boven aan tikt, sloeg dit weetje niet over
           const kies = (ok) => { KNM.Kaarten.antwoord(id, ok); bewaar({ goed: ok }); verder(); };
           knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => kies(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => kies(true) }, '✔ Wist ik'));
         } }, 'Toon het antwoord'));

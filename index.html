@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=f6391fa0">
-<script src="shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="shared/app.css?v=cb746895">
+<script src="shared/thema.js?v=cb746895"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count for half.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen voor de helft mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=f6391fa0"></script>
-<script src="shared/srs.js?v=f6391fa0"></script>
-<script src="shared/audio.js?v=f6391fa0"></script>
-<script src="shared/app.js?v=f6391fa0"></script>
-<script src="shared/woordspel.js?v=f6391fa0"></script>
+<script src="shared/woorden.js?v=cb746895"></script>
+<script src="shared/srs.js?v=cb746895"></script>
+<script src="shared/audio.js?v=cb746895"></script>
+<script src="shared/app.js?v=cb746895"></script>
+<script src="shared/woordspel.js?v=cb746895"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -106,6 +106,10 @@
   const plan = naToets && naToets.stap != null ? null : App.herstelPlan(MIJN);
   const planLes = plan ? [el('a', { class: 'ook-les', href: `${plan.x.map}/toets/toets.html?t=${plan.toets.id}`, 'data-tel': 'start.fouten', 'data-tel-code': plan.x.map }, el('small', {}, plan.x.naam),
     el('span', { en: 'practise your mistakes from this practice exam' }, `Oefen uw fouten: ${plan.toets.id}`), el('span', { class: 'knop-stap' }, `${plan.stap} / 3`))] : [];
+  // Een oefenexamen dat nog loopt en niet op de grote knop staat: ook hier eerst, vóór een nieuwe les
+  if (lopend && verderMap !== lopend.map) planLes.unshift(el('a', { class: 'ook-les', href: `${lopend.map}/toets/toets.html?t=${lopend.toets.id}`, 'data-tel': 'start.fouten', 'data-tel-code': lopend.map }, el('small', {}, lopend.x.naam),
+    el('span', { en: 'back to your practice exam' }, `Oefenexamen ${lopend.toets.id}`), App.stapTeken(lopend)));
+  planLes.splice(2);
   const ookVandaag = nieuw ? [] : planLes.concat(MIJN.filter((x) => x.map !== verderMap && x.gedaan < x.n)
     .map((x) => ({ x, h: App.halfLes(x.map, x.lessen) })).sort((a, b) => !!b.h - !!a.h || a.x.gedaan / a.x.n - b.x.gedaan / b.x.n) // wat u half maakte eerst
     .slice(0, 2 - planLes.length).map(({ x, h }) => {
@@ -143,7 +147,7 @@
 
   // ---------- klaar voor het examen: per examen dat u nog moet doen één regel ----------
   // Het teken van het examen, het beste cijfer met de medaille, stippen voor de regel van "Wanneer bent u klaar?" (App.klaarStand:
-  // Lezen 23 van 25 op twee toetsen ...) en de zwakste soort van het laatste oefenexamen (tik: de trainer of les). Nog geen
+  // Lezen 20 van 25 op twee toetsen ...) en de zwakste soort van het laatste oefenexamen (tik: de trainer of les). Nog geen
   // oefenexamen? Dan de lessen. Nooit een knop of zin die naar een oefenexamen duwt: de leerling kiest zelf.
   const gereed = document.getElementById('gereed');
   const gereedRij = (x) => {
@@ -163,7 +167,7 @@
         icoon, el('b', { class: 'gr-naam' }, x.naam),
         el('span', { class: 'gr-cijfer' }, App.medailleTeken(m), App.cijfer(beste, 1)),
         el('span', { class: 'gr-stippen', title: `Klaar als: ${App.KLAAR_TEKST[x.map].nl}` }, Array.from({ length: k.nodig }, (_, i) => el('i', { class: i < k.af ? 'aan' : '' })),
-          el('small', k.af >= k.nodig ? { en: 'ready' } : {}, k.af >= k.nodig ? 'klaar' : `${k.af} van ${k.nodig}`))),
+          el('small', k.kans != null ? { en: App.KANS_TEKST[k.kans][1] } : k.af >= k.nodig ? { en: 'ready' } : {}, k.kans != null ? App.KANS_TEKST[k.kans][0].replace(/^een /, '') : k.af >= k.nodig ? 'klaar' : `${k.af} van ${k.nodig}`))),
       k.af >= k.nodig ? el('a', { class: 'gr-zwak', href: App.DUO_OEFEN, target: '_blank', rel: 'noopener', 'data-tel': 'start.duo', 'data-tel-code': x.map, 'aria-label': `${x.naam}: klaar. Doe nu de oefenexamens van DUO` },
         teken('speel'), el('span', { en: 'practice exams of DUO' }, 'Oefenexamens van DUO')) : zwak ? el('a', { class: 'gr-zwak', href: zwak.href, 'data-tel': 'start.zwak', 'data-tel-code': x.map, title: `Oefen: ${zwak.naam}`, 'aria-label': `zwakste soort: ${P.zwak.n}. Oefen: ${zwak.naam}` },
         teken('speel'), el('span', P.zwak.en ? { en: P.zwak.en } : {}, P.zwak.n)) : null);
@@ -393,7 +397,7 @@
     if (nuVol) zin.push([`Trede ${t} is vol. U kent ${x.totaal} woorden.`, 'This step is full. You know all its words.']);
     else {
       if (erbij) zin.push([`${erbij} ${erbij === 1 ? 'woord' : 'woorden'} gekend.`, 'That is how many new words you know now.']);
-      if (terug) zin.push([`${terug} ${terug === 1 ? 'woord komt' : 'woorden komen'} terug.`, 'words come back in the next games.']);
+      if (terug) zin.push([`${terug} ${terug === 1 ? 'woord komt' : 'woorden komen'} terug.`, 'These words come back in the next games.']);
       // een volle trede: een woord dat nu fout was, blijft gekend maar komt terug bij Herhalen. Zeg dat, en niet "Goed gedaan"
       const mis = uitslag.filter((u) => !u.goed).length;
       if (!zin.length) zin.push(mis ? [`${uitslag.length - mis} van de ${uitslag.length} goed. ${mis === 1 ? 'Eén woord komt' : `${mis} woorden komen`} terug bij Herhalen.`, 'The words you got wrong come back in Herhalen.'] : ['Goed gedaan.', 'Well done.']);

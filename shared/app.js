@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.61.0';
+  const VERSIE = '1.61.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1058,12 +1058,16 @@ window.App = (() => {
   // eigen stand terug.
   function toetsStand(map, id) {
     let mijn = null, mijnT = 0; // de stand die deze pagina las of schreef, en zijn t
+    const werk = (s) => JSON.stringify([(s || {}).antwoorden || {}, (s || {}).gedaan || {}]); // wat de leerling deed: alleen iets nieuws telt als oefenen
+    let was = null;
     const zelf = {
-      lees() { const s = toetsStanden(map)[id]; mijn = s && typeof s === 'object' ? s : null; mijnT = tVan(mijn); return mijn; },
+      lees() { const s = toetsStanden(map)[id]; mijn = s && typeof s === 'object' ? s : null; mijnT = tVan(mijn); was = werk(mijn); return mijn; },
       bewaar(stand) {
         const alle = toetsStanden(map);
         mijnT = Math.max(Date.now(), mijnT + 1, tVan(alle[id]) + 1);
-        if (stand && !stand.klaar && (Object.keys(stand.antwoorden || {}).length || Object.keys(stand.gedaan || {}).length)) telDag(); // een examenvraag is ook oefenen: de dag telt
+        // een nieuw antwoord op een examenvraag is ook oefenen: de dag telt. Het examen alleen openen niet (de klok bewaart ook)
+        if (stand && !stand.klaar && (Object.keys(stand.antwoorden || {}).length || Object.keys(stand.gedaan || {}).length) && werk(stand) !== was) telDag();
+        was = werk(stand);
         if (stand) { stand.t = mijnT; alle[id] = stand; } else delete alle[id];
         mijn = stand || null;
         schrijf(map + '-toets-bezig', { id, toetsen: alle });
@@ -1690,7 +1694,7 @@ window.App = (() => {
     return el('div', { class: 'kans' },
       metZin === false ? null : el('p', { class: 'midden klein', en: `DUO practice exam: with this score you have ${KANS_TEKST[stap][1]} to pass the real exam.` },
         'Volgens DUO: ', el('b', {}, KANS_TEKST[stap][0]), ' om te slagen.'),
-      metZin === false ? el('p', { class: 'midden klein kans-kop', en: 'your chance in the real exam, according to DUO' }, 'Uw kans op het echte examen, volgens DUO:') : null,
+      metZin === false ? el('p', { class: 'midden klein kans-kop', en: 'your chance in the real exam. DUO gives this table with its own practice exams' }, 'Uw kans op het echte examen, volgens de tabel van de oefenexamens van DUO:') : null,
       el('div', { class: 'kans-balk', dir: 'ltr', role: 'img', 'aria-label': `kans om te slagen: ${KANS_TEKST[stap][0]}` },
         KANS_TEKST.map((t, i) => el('span', { class: `kans-${i}` + (i === stap ? ' nu' : ''), }, el('small', {}, `${KANS[map][i]}${i < 3 ? '-' + (KANS[map][i + 1] - 1) : '-25'}`), el('b', { en: ['none', 'low', 'fair', 'high'][i] }, KANS_KORT[i])))));
   }
@@ -1799,6 +1803,7 @@ window.App = (() => {
   const MOED = [[100, 'U bent klaar voor het examen. Succes!', 'You are ready for the exam. Good luck!'], [75, 'Bijna klaar voor het examen. Nog een klein stukje!', 'Almost ready for the exam. Just a little more!'],
     [50, 'U bent over de helft. Ga zo door!', 'You are past halfway. Keep going!'], [25, 'U bent al een heel eind. De helft komt in zicht!', 'You have come a long way. Halfway is in sight!'],
     [1, 'Goed begin! Elke dag een beetje.', 'A good start! A little every day.'], [0, 'Begin vandaag: vijf minuten is genoeg.', 'Start today: five minutes is enough.']];
+  const heeftDatum = () => (Number(instellingen().examenDag) || 0) > window.SRS.vandaag();
   function aanmoediging(procent, delen, metDagen) {
     let [, nl, en] = MOED.find(([v]) => procent >= v);
     if (procent < 1 && metDagen && Dagen.vandaag()) [, nl, en] = MOED[4]; // vandaag al geoefend: niet "Begin vandaag"
@@ -1818,8 +1823,9 @@ window.App = (() => {
         ['goud', 'zilver', 'brons'].filter((m) => tel[m]).map((m) => el('span', {}, medailleTeken(m), `× ${tel[m]}`))) : null,
       // nog niet geoefend vandaag: "Oefen vandaag vijf minuten." erbij, behalve als de zin dat al zegt (0%: "vijf minuten is genoeg").
       // Wel geoefend: dat ziet u al aan het vinkje bij vandaag in de week.
-      metDagen ? el('p', { class: 'moed-tekst', en: Dagen.vandaag() || procent < 1 ? en : en + ' Practise five minutes today.' },
-        Dagen.vandaag() || procent < 1 ? nl : nl + ' Oefen vandaag vijf minuten.') : null);
+      // Zei de leerling wanneer het examen is? Dan staat het echte aantal minuten bij het plan: "vijf minuten" is dan geen goede raad.
+      metDagen ? el('p', { class: 'moed-tekst', en: Dagen.vandaag() || procent < 1 ? en : en + (heeftDatum() ? ' Practise today too.' : ' Practise five minutes today.') },
+        Dagen.vandaag() || procent < 1 ? nl : nl + (heeftDatum() ? ' Oefen ook vandaag.' : ' Oefen vandaag vijf minuten.')) : null);
   }
   // Hoe ver bent u, van 0 tot 100? Per examen telt het hoogste van twee: het deel van de lessen dat u haalde, of het deel van
   // de oefenexamens dat u haalde (1 van de 4 = een kwart). Zo staat iemand die de basis al kent en direct een oefenexamen haalt niet op 0%, en ook niet
@@ -2820,10 +2826,11 @@ window.App = (() => {
   // goed = het deel goed dat telt (Lezen: 20 van 25), null = een 6,0. nodig = zoveel verschillende toetsen; 0 = alle toetsen.
   // min = hoogstens zoveel minuten. De oefenexamens van DUO zitten er niet in: die doet de leerling buiten deze site.
   const KLAAR_REGEL = {
-    // Lezen en Luisteren: de score waarbij DUO de kans "groot" noemt (KANS). rust = zoveel dagen na een poging telt dezelfde toets niet:
+    // Lezen en Luisteren: ruim in de stap die DUO "redelijk" noemt (KANS). Niet pas bij "groot" (23 en 22): dat is een 9,0, en wie een 7 haalt,
+    // kan ook slagen. De startpagina zegt erbij hoe groot de kans is (klaarStand: kans). rust = zoveel dagen na een poging telt dezelfde toets niet:
     // na het inleveren staan alle antwoorden op het scherm, dus een tweede keer zegt niets over het echte examen.
-    lezen: { goed: 23 / 25, nodig: 2, rust: 14 },
-    luisteren: { goed: 22 / 25, nodig: 2, rust: 14 },
+    lezen: { goed: 20 / 25, nodig: 2, rust: 14 },
+    luisteren: { goed: 21 / 25, nodig: 2, rust: 14 },
     knm: { goed: 32 / 40, nodig: 0, rust: 1 }, // KNM is weten: de volgende dag mag het weer
     // Schrijven en Spreken kijkt de leerling zelf na: daarom een 7,0 (niet de laagste voldoende) en twee keer
     schrijven: { cijfer: 0.7, nodig: 2, min: 35 },
@@ -2832,8 +2839,8 @@ window.App = (() => {
   // De regel in woorden, op één plek: het vak "Klaar voor het examen?" op de startpagina en "Wanneer bent u klaar?" onder elk examen
   // (daar vult uitleg() elk element met data-klaar). Zo zeggen ze altijd hetzelfde.
   const KLAAR_TEKST = {
-    lezen: { nl: 'minstens 23 van de 25 goed op 2 oefenexamens, de eerste keer dat u ze doet of na 2 weken', en: 'at least 23 of 25 right on 2 practice exams, the first time you take them or after 2 weeks' },
-    luisteren: { nl: 'minstens 22 van de 25 goed op 2 oefenexamens, de eerste keer dat u ze doet of na 2 weken', en: 'at least 22 of 25 right on 2 practice exams, the first time you take them or after 2 weeks' },
+    lezen: { nl: 'minstens 20 van de 25 goed op 2 oefenexamens, de eerste keer dat u ze doet of na 2 weken. Bij 23 of meer is uw kans groot', en: 'at least 20 of 25 right on 2 practice exams, the first time you take them or after 2 weeks. With 23 or more you have a good chance' },
+    luisteren: { nl: 'minstens 21 van de 25 goed op 2 oefenexamens, de eerste keer dat u ze doet of na 2 weken. Bij 22 of meer is uw kans groot', en: 'at least 21 of 25 right on 2 practice exams, the first time you take them or after 2 weeks. With 22 or more you have a good chance' },
     knm: { nl: 'minstens 32 van de 40 goed op alle 4 oefenexamens', en: 'at least 32 of 40 right on all 4 practice exams' },
     schrijven: { nl: 'minstens een 7,0 op 2 oefenexamens, elk binnen 35 minuten', en: 'at least a 7.0 on 2 practice exams, each within 35 minutes' },
     spreken: { nl: 'minstens een 7,0 op 2 oefenexamens', en: 'at least a 7.0 on 2 practice exams' },
@@ -2854,11 +2861,13 @@ window.App = (() => {
   function klaarStand(map, toetsen, P) {
     const R = KLAAR_REGEL[map] || { goed: null, nodig: 1 }, lijst = (P && P.toets) || {};
     const telt = (r) => r && r.totaal && (R.goed == null ? cijferDeel(map, r.score, r.totaal) + 1e-9 >= (R.cijfer || 0.6) : r.score / r.totaal + 1e-9 >= R.goed) && (!R.min || r.minuten == null || r.minuten <= R.min);
-    const af = (toetsen || []).filter((t) => (lijst[t.id] || []).some((r, i, rij) => telt(r) && !kentAntwoorden(map, rij, i))).length;
-    const nodig = R.nodig || (toetsen || []).length || 1;
-    return { af: Math.min(af, nodig), nodig };
+    const goede = (toetsen || []).map((t) => (lijst[t.id] || []).filter((r, i, rij) => telt(r) && !kentAntwoorden(map, rij, i))).filter((l) => l.length);
+    const af = goede.length, nodig = R.nodig || (toetsen || []).length || 1;
+    // kans = de stap van DUO (0 tot 3) bij de zwakste van de beste toetsen die tellen; null: dit examen heeft geen tabel
+    const stappen = KANS[map] && af >= nodig ? goede.map((l) => Math.max(...l.map((r) => kansStap(map, r.score, r.totaal)))).sort((a, b) => b - a).slice(0, nodig) : [];
+    return { af: Math.min(af, nodig), nodig, kans: stappen.length ? stappen[stappen.length - 1] : null };
   }
 
   return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, kansBalk, kentAntwoorden, klaarKnop, DUO_OEFEN, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, kansBalk, kentAntwoorden, klaarKnop, DUO_OEFEN, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

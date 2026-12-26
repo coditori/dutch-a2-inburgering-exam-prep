@@ -78,7 +78,10 @@
    "en": "estate agent",
    "beeld": "🧑‍💼🏠",
    "zin": "Een {makelaar} helpt u bij het kopen of verkopen van een huis.",
-   "thema": "wonen"
+   "thema": "wonen",
+   "niet": [
+    "de notaris"
+   ]
   },
   {
    "nl": "de notaris",
@@ -106,7 +109,14 @@
    "en": "energy supplier (the company that sells you gas and electricity)",
    "beeld": "⚡🏢",
    "zin": "U kiest zelf een {energieleverancier} voor uw huis.",
-   "thema": "wonen"
+   "thema": "wonen",
+   "niet": [
+    "de makelaar",
+    "de notaris",
+    "de hypotheek",
+    "de inboedelverzekering",
+    "de aansprakelijkheidsverzekering"
+   ]
   },
   {
    "nl": "de meterstand",

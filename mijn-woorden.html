@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=f6391fa0">
-<script src="shared/thema.js?v=f6391fa0"></script>
+<link rel="stylesheet" href="shared/app.css?v=cb746895">
+<script src="shared/thema.js?v=cb746895"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=f6391fa0"></script>
-<script src="shared/srs.js?v=f6391fa0"></script>
-<script src="shared/audio.js?v=f6391fa0"></script>
-<script src="shared/app.js?v=f6391fa0"></script>
-<script src="shared/woordspel.js?v=f6391fa0"></script>
+<script src="shared/woorden.js?v=cb746895"></script>
+<script src="shared/srs.js?v=cb746895"></script>
+<script src="shared/audio.js?v=cb746895"></script>
+<script src="shared/app.js?v=cb746895"></script>
+<script src="shared/woordspel.js?v=cb746895"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -141,7 +141,7 @@
     if (q.length < 2) return null;
     // eerst de woorden waar de zoektekst in het Nederlands staat, dan die met de zoektekst in de vertaling
     const open = App.W.lijst.filter((r) => !Mijn.heeft(r[1]));
-    const inNl = open.filter((r) => kaal(r[1]).includes(q));
+    const inNl = open.filter((r) => kaal(r[1]).includes(q) || kaal(r[5] || '').includes(q)); // r[5] = heeft gekookt
     const gevonden = [...inNl, ...open.filter((r) => !inNl.includes(r) && kaal(r[2]).includes(q))].slice(0, 8);
     if (!gevonden.length) return null;
     return [el('h2', { en: 'from the word list' }, 'Uit de woordenlijst'),

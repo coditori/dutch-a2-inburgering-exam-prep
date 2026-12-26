@@ -67,6 +67,12 @@
    "thema": "gezondheid",
    "vormen": [
     "specialisten"
+   ],
+   "niet": [
+    "de tolk",
+    "de verloskundige",
+    "de praktijkondersteuner",
+    "de kraamzorg"
    ]
   },
   {
@@ -116,7 +122,14 @@
    "en": "additional insurance",
    "beeld": "",
    "zin": "Een {aanvullende verzekering} is niet verplicht.",
-   "thema": "gezondheid"
+   "thema": "gezondheid",
+   "niet": [
+    "de tolk",
+    "de verwijsbrief",
+    "de specialist",
+    "de praktijkondersteuner",
+    "de verloskundige"
+   ]
   },
   {
    "nl": "de praktijkondersteuner",

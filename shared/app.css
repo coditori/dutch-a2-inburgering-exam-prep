@@ -1715,6 +1715,8 @@ body.en .ring span[data-en]::after, body.en.fa .ring span[data-fa]::after { disp
 /* de twee rondjes van een woord pas als er een vol is: twee lege rondjes zeggen een leerling niets */
 .wkaart .nl .stipjes:not(:has(.vol)) { display: none; }
 /* de tabel met uw voortgang (Instellingen) op een smalle telefoon met grote letters */
+/* met de hulp onder het woord is de knop twee of drie regels hoog: dan geen halve cirkels, anders steekt "Opnieuw" eruit */
+html[style*="--schaal"] #stand .knop { border-radius: var(--r-12); }
 @media (max-width: 380px) { #stand td { padding-inline: var(--s-4) 0; } #stand .knop { padding-inline: var(--s-8); } }
 /* de uitslag op een telefoon: het getal (1/4) zegt het al, de rij blokjes niet */
 @media (max-width: 560px) { .ps-balk { display: none !important; } .ps-rij { grid-template-columns: minmax(0, 1fr) auto 18px; } }
@@ -1839,3 +1841,6 @@ body.en .knop[data-en]:has(> .icoon) { flex-flow: row wrap; column-gap: var(--s-
 /* heel smal: de balk onder een examen heeft de rand nodig voor de knoppen */
 @media (max-width: 370px) { .voet { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); } }
 @media (max-width: 340px) { .voet:has(.vlag-knop) .knop { padding-inline: var(--s-8); } .voet-icoon { min-width: 42px; } html[style*="--schaal"] .voet:has(.vlag-knop) > :is(b, span), html[style*="--schaal"] .voet:has(.vlag-knop) > span > b { font-size: calc(var(--t-14) / var(--schaal, 1)); padding-inline: 0; } html[style*="--schaal"] .voet:has(.vlag-knop) > span { gap: 0; } }
+
+/* Staat de oranje knop Verder er, dan is de Verder boven de balk weg: twee knoppen voor één stap laten een beginner twijfelen. De plek blijft. */
+body:has(#pagina .knop[data-en="next"]:not(:disabled):not([hidden])) .stappen-nav > .knop:last-child { visibility: hidden; }
