@@ -83,7 +83,7 @@ window.Lezen = (() => {
         const pos = getComputedStyle(x).position;
         if ((pos !== 'fixed' && pos !== 'sticky') || x.contains(e)) continue;
         const b = x.getBoundingClientRect();
-        if (!b.height || b.height > innerHeight / 3) continue;
+        if (!b.height || b.height > innerHeight / (x.classList.contains('knoppen') ? 2 : 3)) continue; // twee knoppen met hulp en de grootste tekst: meer dan een derde
         if (b.top <= 4) boven = Math.max(boven, b.bottom); else if (b.bottom >= innerHeight - 4) onder = Math.max(onder, innerHeight - b.top);
       }
       const rand = 12, top = boven + rand, bodem = innerHeight - onder - rand;

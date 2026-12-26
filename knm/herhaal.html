@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: weetjes herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=57e9ef71">
-<script src="../shared/thema.js?v=57e9ef71"></script>
-<link rel="stylesheet" href="knm.css?v=57e9ef71">
+<link rel="stylesheet" href="../shared/app.css?v=18f91b20">
+<script src="../shared/thema.js?v=18f91b20"></script>
+<link rel="stylesheet" href="knm.css?v=18f91b20">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,17 +22,22 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=57e9ef71"></script>
-<script src="../shared/srs.js?v=57e9ef71"></script>
-<script src="../shared/audio.js?v=57e9ef71"></script>
-<script src="../shared/app.js?v=57e9ef71"></script>
-<script src="../lezen/lezen.js?v=57e9ef71"></script>
-<script src="knm.js?v=57e9ef71"></script>
+<script src="../shared/woorden.js?v=18f91b20"></script>
+<script src="../shared/srs.js?v=18f91b20"></script>
+<script src="../shared/audio.js?v=18f91b20"></script>
+<script src="../shared/app.js?v=18f91b20"></script>
+<script src="../lezen/lezen.js?v=18f91b20"></script>
+<script src="knm.js?v=18f91b20"></script>
 <script>
 // Weetjes herhalen met Leitner-dozen: fout = morgen terug, goed = over 2, 4, 8, 16 dagen.
+// herhaal.html?toets=A(&thema=wonen), vanuit de uitslag van een oefenexamen: de weetjes bij de fouten van dat examen (KNM.weetjesBij), van
+// een thema of van alle, in rondes van ongeveer 10. Wat u nog niet wist, komt in de volgende ronde terug. Alles een keer geweten: taak 2 van het
+// herstel is klaar (h.b; h.bg = de weetjes die u al wist). Een weetje uit de lessen komt daarna ook terug bij Weetjes herhalen.
 (async () => {
   const { el } = App;
-  App.kop('Weetjes herhalen', 'index.html');
+  const zoek = new URLSearchParams(location.search), letter = /^[A-Z]$/.test(zoek.get('toets') || '') ? zoek.get('toets') : null, thema = App.KNM_THEMA[zoek.get('thema')] ? zoek.get('thema') : null;
+  const uitslagAdres = `toets/toets.html?t=${letter}`;
+  App.kop(letter ? 'Weetjes bij uw fouten' : 'Weetjes herhalen', letter ? uitslagAdres : 'index.html');
   const pagina = document.getElementById('pagina');
   const themas = await Lezen.json('themes/index.json');
   KNM.Kaarten.ruim(themas); // kaarten van weetjes die er niet meer zijn: weg, vóór er iets geteld wordt
@@ -48,6 +53,8 @@
   const RONDE = 30; // hoogstens zoveel kaarten per ronde
   Spraak.map('audio/'); // de vragen van de weetjes staan in knm/audio/, zoals in de lessen
   let rij = [], goed = 0, gedaan = 0, totaal = 0, echt = true, gemist = [];
+  // wat er na elke kaart gebeurt: hier de dozen; na een oefenexamen ook het herstel (naExamen)
+  let opKlaar = (k, ok) => { if (echt) KNM.Kaarten.antwoord(k.id, ok); };
   const weetjes = (n) => `${n} ${n === 1 ? 'weetje' : 'weetjes'}`;
   const aanDeBeurt = () => KNM.Kaarten.aanDeBeurt().filter(kaart); // alleen kaarten met een weetje in de lessen
 
@@ -82,32 +89,79 @@
     if (!k) return einde();
     const en = el('p', { class: 'zacht', hidden: true, style: 'font-style:italic', hulp: k.en });
     const achter = el('div', { hidden: true }, el('div', { class: 'antwoord' }, App.woorden(k.a)), el('p', {}, App.vertaalKnop(en)), en);
-    const klaar = (ok) => { gedaan++; if (ok) goed++; else gemist.push(k); if (echt) KNM.Kaarten.antwoord(k.id, ok); volgende(); };
+    const klaar = (ok) => { gedaan++; if (ok) goed++; else gemist.push(k); opKlaar(k, ok); volgende(); };
     const knoppen = el('div', { class: 'knoppen', style: 'justify-content:center' }, el('button', { class: 'knop', en: 'show the answer', onclick: () => {
       achter.hidden = false; knoppen.textContent = '';
       knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => klaar(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => klaar(true) }, '✔ Wist ik'));
+      Lezen.inBeeld(achter.querySelector('.antwoord')); // een lange vraag op een kleine telefoon: het antwoord stond onder de knoppen
     } }, 'Toon het antwoord'));
     pagina.append(el('div', { class: 'balk', style: 'margin-bottom:var(--s-8)' }, el('i', { style: `width:${totaal ? Math.round(100 * gedaan / totaal) : 0}%` })),
       el('p', { class: 'zacht klein' }, `nog ${rij.length + 1}, ${k.thema}`),
       el('div', { class: 'kaart weetje' }, el('div', { class: 'kplaat' }, k.beeld || '❓'),
-        el('div', { class: 'vraagtekst' }, App.woorden(k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter), knoppen);
+        k.sit ? el('p', { class: 'weetje-sit' }, App.woorden(k.sit)) : null,
+        el('div', { class: 'vraagtekst' }, App.woorden(k.sit ? k.kort : k.v), ' ', App.luisterKnop(() => Spraak.zeg(k.v))), achter), knoppen);
   }
+  const gemistLijst = (en, nl) => el('div', { class: 'gemist' }, el('p', { class: 'klein zacht', en }, nl),
+    gemist.map((k) => el('div', { class: 'gemist-item' }, el('p', {}, el('b', {}, App.woorden(k.v))), el('p', {}, App.woorden(k.a)), App.vertaling(k.en))));
   // het einde: de score, en de weetjes die u niet wist, met het antwoord (en de vertaling achter de knop)
-  function einde() {
+  let einde = () => {
     if (gedaan) App.tel('herhaal.klaar');
     const meer = echt ? aanDeBeurt().length : 0; // meer dan één ronde vandaag
     pagina.append(el('div', { class: 'kaart midden' },
       el('div', { class: 'groot' }, `${goed} / ${gedaan}`),
       el('p', { en: meer ? 'Round done.' : 'Done for today.' }, meer ? 'Ronde klaar.' : 'Klaar voor vandaag.'),
-      gemist.length ? el('div', { class: 'gemist' },
-        el('p', { class: 'klein zacht', en: echt ? 'You did not know these. They come back tomorrow.' : 'You did not know these.' }, echt ? 'Deze wist u niet. Ze komen morgen terug.' : 'Deze wist u niet.'),
-        gemist.map((k) => el('div', { class: 'gemist-item' },
-          el('p', {}, el('b', {}, App.woorden(k.v))), el('p', {}, App.woorden(k.a)), App.vertaling(k.en)))) : null,
+      gemist.length ? gemistLijst(echt ? 'You did not know these. They come back tomorrow.' : 'You did not know these.', echt ? 'Deze wist u niet. Ze komen morgen terug.' : 'Deze wist u niet.') : null,
       el('div', { class: 'knoppen', style: 'justify-content:center' },
         meer ? el('button', { class: 'knop', en: 'next round', onclick: () => start(aanDeBeurt(), true) }, `Nog ${Math.min(RONDE, meer)}`) : null,
         el('a', { class: meer ? 'knop licht' : 'knop', href: 'index.html', en: 'all lessons' }, 'Alle lessen'))));
+  };
+  // ---------- de weetjes bij de fouten van een oefenexamen ----------
+  async function naExamen() {
+    const stand = App.toetsStand('knm', letter).lees();
+    let toets = null;
+    try { toets = await Lezen.json(`toets/${letter}.json`); } catch (e) { /* geen toets met deze letter */ }
+    // geen uitslag (meer), bijvoorbeeld omdat de leerling dit examen opnieuw begon: de les Weetjes van het thema, of het gewone herhalen
+    if (!toets || !stand || !stand.klaar || !stand.antwoorden || stand.versie !== toets.versie) { location.replace(thema ? `thema.html?t=${App.KNM_THEMA[thema][0]}&stap=b` : 'herhaal.html'); return; }
+    const alle = KNM.weetjesBij(toets, stand), hier = thema ? KNM.weetjesBij(toets, stand, thema) : alle;
+    if (!hier.length) { location.replace(uitslagAdres); return; }
+    // een kaart van de examenvraag zelf: het goede antwoord en de uitleg (w_en = de vertaling daarvan)
+    const vanVraag = (sleutel) => { const v = toets.vragen[+sleutel.slice(1)]; return { id: null, sleutel, sit: v.sit, kort: v.v, v: [v.sit, v.v].filter(Boolean).join(' '), a: `${v.o[0].replace(/([^.!?])$/, '$1.')} ${v.w}`, en: v.w_en, beeld: v.beeld, thema: data[App.KNM_THEMA[v.thema][0]].titel }; };
+    const kaartVan = (sleutel) => { if (sleutel[0] === '#') return vanVraag(sleutel); const k = kaart(sleutel); return k ? Object.assign(k, { sleutel }) : null; };
+    // het plan "Oefen uw fouten" hoort bij een cijfer onder de 6,0; bij een voldoende telt de pagina alleen mee zolang zij open is
+    const poging = App.pogingVan(KNM.P.toets[letter], stand), plan = poging && !App.medaille(App.cijferDeel('knm', stand.score, toets.vragen.length));
+    const h = ((App.lees('knm', {}).herstel || {})[letter]) || {};
+    const weet = new Set(plan && h.p === poging && Array.isArray(h.bg) ? h.bg : []);
+    const nog = () => hier.filter((s) => !weet.has(s));
+    if (!nog().length) hier.forEach((s) => weet.delete(s)); // alles al geweten: nog een keer van voren af
+    const laatst = new Set(); // net niet geweten: in de volgende ronde achteraan
+    // 10 per ronde, maar geen laatste ronde van een of twee kaarten: blijven er na 10 hoogstens 3 over, dan die ook
+    const perRonde = (n) => (n <= 13 ? n : 10);
+    const ronde = () => {
+      const n = nog(), l = [...n.filter((s) => !laatst.has(s)), ...n.filter((s) => laatst.has(s))].map(kaartVan).filter(Boolean).slice(0, perRonde(n.length));
+      laatst.clear(); rij = l; goed = 0; gedaan = 0; totaal = l.length; gemist = []; volgende();
+    };
+    opKlaar = (k, ok) => {
+      if (k.id) KNM.Kaarten.antwoord(k.id, ok);
+      App.telDag();
+      if (!ok) { laatst.add(k.sleutel); return; }
+      weet.add(k.sleutel);
+      if (plan) App.herstelZet('knm', letter, poging, (x) => { x.bg = [...new Set([...(x.bg || []), k.sleutel])]; if (alle.every((s) => x.bg.includes(s))) x.b = 1; }, KNM.P);
+    };
+    einde = () => {
+      const n = nog().length;
+      if (!n) App.tel('herhaal.klaar');
+      pagina.append(el('div', { class: 'kaart midden' },
+        el('div', { class: 'groot' }, `${goed} / ${gedaan}`),
+        n ? el('p', { class: 'uitslag', en: 'facts left' }, `Nog ${weetjes(n)}.`) : el('p', { class: 'uitslag goed', en: 'Done: you now know the facts behind your mistakes.' }, '✔ Klaar: u weet nu de weetjes bij uw fouten.'),
+        gemist.length ? gemistLijst('You did not know these yet.', 'Deze wist u nog niet.') : null,
+        el('div', { class: 'knoppen', style: 'justify-content:center' },
+          n ? el('button', { class: 'knop', en: 'next round', onclick: ronde }, `Verder met ${perRonde(n)}`) : null,
+          el('a', { class: n ? 'knop licht' : 'knop', href: uitslagAdres, en: 'back to your result' }, 'Terug naar de uitslag'))));
+    };
+    ronde();
   }
-  begin();
+
+  if (letter) naExamen(); else begin();
 })();
 </script>
 </body>

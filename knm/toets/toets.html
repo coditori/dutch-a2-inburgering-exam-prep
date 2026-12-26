@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=57e9ef71">
-<script src="../../shared/thema.js?v=57e9ef71"></script>
-<link rel="stylesheet" href="../knm.css?v=57e9ef71">
+<link rel="stylesheet" href="../../shared/app.css?v=18f91b20">
+<script src="../../shared/thema.js?v=18f91b20"></script>
+<link rel="stylesheet" href="../knm.css?v=18f91b20">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=57e9ef71"></script>
-<script src="../../shared/srs.js?v=57e9ef71"></script>
-<script src="../../shared/audio.js?v=57e9ef71"></script>
-<script src="../../shared/app.js?v=57e9ef71"></script>
-<script src="../../lezen/lezen.js?v=57e9ef71"></script>
-<script src="../knm.js?v=57e9ef71"></script>
+<script src="../../shared/woorden.js?v=18f91b20"></script>
+<script src="../../shared/srs.js?v=18f91b20"></script>
+<script src="../../shared/audio.js?v=18f91b20"></script>
+<script src="../../shared/app.js?v=18f91b20"></script>
+<script src="../../lezen/lezen.js?v=18f91b20"></script>
+<script src="../knm.js?v=18f91b20"></script>
 <script>
 // KNM-toets zoals het echte examen: 40 vragen per thema, 45 minuten, drie antwoorden, uitslag aan het einde.
 // toets.html?t=A laadt A.json. Antwoorden en klok blijven bewaard als de pagina opnieuw laadt, per toets (App.toetsStand):
@@ -169,8 +169,8 @@
     pagina.textContent = '';
     pagina.append(el('main', {}, el('div', { class: 'kaart' },
       ...App.cijferBlok(stand.score, n, null, { map: 'knm', eerder: (KNM.P.toets[id] || []).slice(0, -1).map((x) => App.cijferDeel('knm', x.score, x.totaal || n)) }),
-      // onder de 6,0: drie kleine taken (verbeter de fouten, herhaal de weetjes van het zwakste thema, leer de woorden)
-      App.herstelNaToets({ map: 'knm', toets: id, stand, P: KNM.P, n, rijen, fout: fout.map((i) => [vragen[i].sit, vragen[i].v, vragen[i].o[0]]) }),
+      // onder de 6,0: drie kleine taken (verbeter de fouten, leer de weetjes die bij de fouten horen, leer de woorden)
+      App.herstelNaToets({ map: 'knm', toets: id, stand, P: KNM.P, n, rijen, b: weetTaak(), fout: fout.map((i) => [vragen[i].sit, vragen[i].v, vragen[i].o[0]]) }),
       App.perSoort(rijen, 'Per thema'),
       App.bewaarVragenRij('knm', id, vragen.map((v, i) => [i, v.v, v.sit || '']).filter(([i]) => stand.antwoorden[i] !== 0), (stand.gemarkeerd || []).length),
       el('div', { class: 'kop-rij uitslag-kop' }, el('h3', { en: 'your answers' }, 'Uw antwoorden'),
@@ -181,12 +181,18 @@
       el('div', { class: 'knoppen' }, el('button', { class: 'knop licht', en: 'again', onclick: welkom }, 'Nog een keer'), el('a', { class: 'knop', href: '../index.html' }, 'Naar de thema\'s')))));
     window.scrollTo(0, 0);
   }
-  // per thema: hoeveel goed. Elk thema met een fout is een link naar de weetjes van dat thema (App.oefenDoel, App.perSoort).
+  const zoveel = (n) => `${n} ${n === 1 ? 'weetje' : 'weetjes'}`;
+  // taak 2 van het herstel: de weetjes bij alle fouten (KNM.weetjesBij), in rondes op knm/herhaal.html
+  function weetTaak() {
+    const alle = KNM.weetjesBij(toets, stand);
+    return { naam: 'Leer de weetjes', en: 'learn the facts behind your mistakes', klein: `${zoveel(alle.length)} bij uw fouten`, href: `../herhaal.html?toets=${id}`, alle };
+  }
+  // per thema: hoeveel goed. Elk thema met een fout is een link naar de weetjes bij die fouten (App.oefenDoel, App.perSoort).
   function themaRijen() {
     const rijen = {};
     vragen.forEach((v, i) => {
       const t = App.KNM_THEMA[v.thema];
-      const r = rijen[v.thema] = rijen[v.thema] || { soort: v.thema, naam: THEMA[v.thema] || v.thema, en: t ? t[2] : null, goed: 0, totaal: 0, doel: App.oefenDoel('knm', v.thema) };
+      const r = rijen[v.thema] = rijen[v.thema] || { soort: v.thema, naam: THEMA[v.thema] || v.thema, en: t ? t[2] : null, goed: 0, totaal: 0, doel: Object.assign(App.oefenDoel('knm', v.thema, null, id), { naam: zoveel(KNM.weetjesBij(toets, stand, v.thema).length), en: 'facts' }) };
       r.totaal++; if (stand.antwoorden[i] === 0) r.goed++;
     });
     return Object.values(rijen);

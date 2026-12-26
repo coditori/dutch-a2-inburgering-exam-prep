@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.62.0';
+  const VERSIE = '1.63.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -2640,11 +2640,13 @@ window.App = (() => {
     omgang: ['6-omgangsvormen', 'omgangsvormen, waarden en normen', 'Manners, values and norms'], staat: ['7-staatsinrichting', 'staatsinrichting en rechtsstaat', 'How the state works, and the rule of law'],
     geschiedenis: ['8-geschiedenis', 'geschiedenis en geografie', 'History and geography'] };
   // les = { id, titel, titel_en } uit lessons/index.json (mag ook alleen het nummer zijn)
-  function oefenDoel(map, soort, les) {
+  // toets (mag weg, alleen KNM) = de letter van het oefenexamen: dan de weetjes bij de fouten van dat examen in dit thema (knm/herhaal.html)
+  function oefenDoel(map, soort, les, toets) {
     if (/^[A-Z]\d\d$/.test(soort || '')) {
       const l = les && typeof les === 'object' ? les : null;
       return { href: `${map}/les.html?les=${soort}`, naam: l && l.titel ? `${soort}: ${l.titel}` : `Les ${soort}`, en: (l && l.titel_en) || 'lesson', sleutel: [map, 'lessen', soort] };
     }
+    if (map === 'knm' && toets && KNM_THEMA[soort]) return { href: `knm/herhaal.html?toets=${encodeURIComponent(toets)}&thema=${soort}`, naam: 'Weetjes', en: 'facts' };
     if (map === 'knm') { const t = KNM_THEMA[soort]; return t ? { href: `knm/thema.html?t=${t[0]}&stap=b`, naam: 'Weetjes', en: 'facts', sleutel: ['knm', 'lessen', t[0] + '-b'] } : null; }
     return (OEFEN_DOEL[map] || {})[soort] || null;
   }
@@ -2662,7 +2664,8 @@ window.App = (() => {
   // 1. Verbeter uw fouten   2. Oefen uw zwakste soort   3. Leer de woorden. Elke taak vult een derde van de ring.
   // Bewaard in de voortgang van het examen (P.herstel: gaat mee naar het account, shared/account.js), per toets voor de laatste poging:
   //   { p: de poging (pogingSleutel), t: wanneer begonnen, a, b, c: 1 = gedaan,
-  //     av, bv: hoe vaak de les of trainer van taak a of b al gedaan was toen de leerling erop tikte (keer), cn: hoeveel woorden bewaard }
+  //     av, bv: hoe vaak de les of trainer van taak a of b al gedaan was toen de leerling erop tikte (keer), cn: hoeveel woorden bewaard,
+  //     ag, bg, cg: de vragen, weetjes (KNM) en woorden die al een keer goed waren }
   // Een les of trainer telt als gedaan zodra hij daarna nog een keer klaar is (keer is hoger): niet al bij het openen.
   // Een nieuwe poging van dezelfde toets begint een nieuw herstel.
   const pogingSleutel = (r) => (r && typeof r === 'object' ? [r.datum, r.score, r.totaal, r.sec != null ? r.sec : r.minuten].join('|') : '');
@@ -2700,9 +2703,10 @@ window.App = (() => {
     const af = { a: !!h.a, b: !!h.b, c: !!h.c };
     const nu = {};
     // een les of trainer telt pas als hij goed ging (80%, zoals een les), niet als hij alleen gedaan is
-    for (const k of ['a', 'b']) if (!af[k] && taken[k] && taken[k].sleutel && h[k + 'v'] != null && keerVan(taken[k].sleutel) > h[k + 'v'] && lesGehaald(uitslagVan(taken[k].sleutel))) { af[k] = true; nu[k] = 1; }
+    // (h.as, h.bs: een plan van vóór 1.63.0, toen stap 2 van KNM nog een les was)
+    for (const k of ['a', 'b']) { const s = (taken[k] && taken[k].sleutel) || h[k + 's']; if (!af[k] && s && h[k + 'v'] != null && keerVan(s) > h[k + 'v'] && lesGehaald(uitslagVan(s))) { af[k] = true; nu[k] = 1; } }
     if (Object.keys(nu).length) herstelZet(map, toets, p, (x) => Object.assign(x, nu), P);
-    return Object.assign(af, { cn: h.cn || 0, cw: Array.isArray(h.cw) ? h.cw : null, cg: Array.isArray(h.cg) ? h.cg.length : 0, ag: Array.isArray(h.ag) ? h.ag.length : null, bv: h.bv != null, n: (af.a ? 1 : 0) + (af.b ? 1 : 0) + (af.c ? 1 : 0) });
+    return Object.assign(af, { cn: h.cn || 0, cw: Array.isArray(h.cw) ? h.cw : null, cg: Array.isArray(h.cg) ? h.cg.length : 0, ag: Array.isArray(h.ag) ? h.ag.length : null, bg: Array.isArray(h.bg) ? h.bg : null, bv: h.bv != null, n: (af.a ? 1 : 0) + (af.b ? 1 : 0) + (af.c ? 1 : 0) });
   }
   // de ring van drie delen: n = hoeveel taken klaar (0 tot 3)
   function herstelRing(n) {
@@ -2731,7 +2735,8 @@ window.App = (() => {
   //   map, toets, poging, P (de voortgang van de pagina, mag weg),
   //   a: { naam, en, klein, href, sleutel? }   1. Verbeter uw fouten: Mijn vragen met de foute vragen van deze toets (klaar als ze alle
   //        gedaan zijn: mijn-vragen.html zet a), of bij Schrijven en Spreken de les voor het punt dat het laagst scoorde (sleutel)
-  //   b: { naam, en, klein, href, sleutel }      2. Oefen uw zwakste soort: de trainer of les (oefenDoel)
+  //   b: { naam, en, klein, href, sleutel }      2. Oefen uw zwakste soort: de trainer of les (oefenDoel). KNM: de weetjes bij de fouten
+  //        (alle = hun sleutels, zonder sleutel van een les): klaar als de leerling ze alle een keer wist (knm/herhaal.html zet b en bg)
   //   woorden: [nummers in de woordenlijst]       3. Leer de woorden: ze komen in Mijn woorden en u oefent ze daar meteen; dan pas is de taak af
   // }  Alle drie klaar: een vinkje in de ring, en rustig dat er een andere toets is, als de leerling wil. Geen knop, geen klok.
   function herstelKaart(o) {
@@ -2781,7 +2786,7 @@ window.App = (() => {
         el('div', { class: 'herstel-rijen' },
           rij(1, s.a, el('span', { class: 'herstel-tekst' }, el('b', { en: o.a.en }, o.a.naam), el('small', {}, o.a.n && s.ag != null ? `${s.ag} van ${o.a.n} nu goed` : o.a.klein + score('a'))),
             { href: o.a.href, 'data-tel': 'herstel.fouten', onclick: tik('a') }),
-          o.b ? rij(2, s.b, el('span', { class: 'herstel-tekst' }, el('b', { en: o.b.en }, o.b.naam), el('small', {}, o.b.klein + score('b'))),
+          o.b ? rij(2, s.b, el('span', { class: 'herstel-tekst' }, el('b', { en: o.b.en }, o.b.naam), el('small', {}, o.b.alle && s.bg ? `${o.b.alle.filter((x) => s.bg.includes(x)).length} van ${o.b.alle.length} weet u nu` : o.b.klein + score('b'))),
             { href: o.b.href, 'data-tel': 'herstel.zwak', onclick: tik('b') }) : null,
           s.c ? rij(3, true, el('span', { class: 'herstel-tekst' }, el('b', { en: 'learn the words' }, 'Leer de woorden'),
             el('small', { en: s.cn ? 'practised, and saved in My words' : 'you know these words already' }, s.cn ? `${s.cn} ${s.cn === 1 ? 'woord' : 'woorden'} een keer goed` : 'U kent ze al')), { href: WORTEL + 'mijn-woorden.html' })
@@ -2818,7 +2823,8 @@ window.App = (() => {
   const zwakTaak = (z, map) => (z && z.doel ? { naam: 'Oefen wat u moeilijk vindt', en: 'practise what is hard for you', klein: `${z.naam}${/[?!.]$/.test(z.naam) ? '' : ':'} ${z.doel.naam}`, href: WORTEL + z.doel.href, sleutel: z.doel.sleutel }
     : { naam: 'Oefen wat u moeilijk vindt', en: 'practise what is hard for you', klein: z ? z.naam : '', href: WORTEL + map + '/index.html', bijTik: true });
   // Het herstel na Lezen, Luisteren en KNM (vragen met één goed antwoord). o = { map, toets, stand (ingeleverd), P, n (vragen),
-  //   fout: per foute vraag de teksten (vraag, goed antwoord, ...) voor de woorden, rijen: per soort (perSoort) }. Een 6,0 of hoger: null.
+  //   fout: per foute vraag de teksten (vraag, goed antwoord, ...) voor de woorden, rijen: per soort (perSoort),
+  //   b (mag weg): taak 2 als die niet de trainer van de zwakste soort is (KNM: de weetjes bij de fouten) }. Een 6,0 of hoger: null.
   function herstelNaToets(o) {
     if (!o.stand || medaille(cijferDeel(o.map, o.stand.score, o.n))) return null;
     const poging = pogingVan(((o.P || {}).toets || {})[o.toets], o.stand);
@@ -2827,7 +2833,7 @@ window.App = (() => {
     return herstelKaart({ map: o.map, toets: o.toets, poging, P: o.P,
       a: { naam: 'Doe de foute vragen opnieuw', en: 'do the questions you got wrong again', n, klein: `${n} ${n === 1 ? 'vraag' : 'vragen'}`,
         href: WORTEL + `mijn-vragen.html?herstel=${o.map}&t=${encodeURIComponent(o.toets)}` },
-      b: zwakTaak(zwaksteRij(o.rijen), o.map),
+      b: o.b || zwakTaak(zwaksteRij(o.rijen), o.map),
       woorden: leerWoorden(o.fout.flat()) });
   }
 

@@ -114,6 +114,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [
+    "8-geschiedenis:watersnood-1953"
+   ],
    "v": "Wanneer was de Watersnoodramp in Zeeland?",
    "o": [
     "In 1953.",
@@ -127,6 +130,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "8-geschiedenis:onderduiken-anne-frank"
+   ],
    "sit": "Ilse bezoekt in Amsterdam het huis van Anne Frank.",
    "v": "Waarom zat Anne Frank daar in de oorlog verstopt?",
    "o": [
@@ -141,6 +147,7 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [],
    "v": "Wat is het IJsselmeer?",
    "o": [
     "Een groot meer dat vroeger zee was.",
@@ -148,12 +155,16 @@
     "Een polder in Flevoland."
    ],
    "w": "Door de Afsluitdijk werd de zee een meer: het IJsselmeer.",
+   "w_en": "What is the IJsselmeer? A big lake that used to be sea. The Afsluitdijk turned the sea into a lake.",
    "beeld": "💧",
    "foto": "A long dike with a road runs straight across wide water, with the sea on one side and a calm lake on the other."
   },
   {
    "thema": "geschiedenis",
    "eindterm": "5.2.1",
+   "weet": [
+    "8-geschiedenis:hoofdsteden-west-zuid"
+   ],
    "v": "In welke provincie ligt Maastricht?",
    "o": [
     "In Limburg.",
@@ -167,6 +178,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "8-geschiedenis:bevrijdingsdag"
+   ],
    "v": "Wat gebeurde er op 5 mei 1945?",
    "o": [
     "De bevrijding van Nederland.",
@@ -180,6 +194,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.2.2",
+   "weet": [
+    "2-wonen:jaarafrekening"
+   ],
    "sit": "Juul betaalt elke maand een bedrag voor energie. Na een jaar krijgt zij de jaarrekening.",
    "v": "Wat kan er dan gebeuren?",
    "o": [
@@ -194,6 +211,7 @@
   {
    "thema": "wonen",
    "eindterm": "3.1.2",
+   "weet": [],
    "sit": "Daan woont in een huurwoning. Hij wil een muur weghalen.",
    "v": "Wat moet hij eerst doen?",
    "o": [
@@ -202,12 +220,14 @@
     "Het melden aan de buren."
    ],
    "w": "Voor grote veranderingen in een huurwoning vraagt u eerst de verhuurder.",
+   "w_en": "You rent a home and want to take out a wall. What do you do first? Ask the landlord. For big changes in a rented home you always ask the landlord first.",
    "beeld": "🏠",
    "foto": "A man holds a sledgehammer and looks at a wall in the living room of his rented flat."
   },
   {
    "thema": "wonen",
    "eindterm": "3.1.3",
+   "weet": [],
    "sit": "Mees staat al drie jaar op de wachtlijst voor een sociale huurwoning. Door een ziekte kan hij niet meer in zijn huis wonen.",
    "v": "Wat kan hij aanvragen?",
    "o": [
@@ -216,12 +236,16 @@
     "Een hypotheek."
    ],
    "w": "Met een urgentieverklaring krijgt u sneller een woning.",
+   "w_en": "You are on the waiting list for social housing and an illness means you can no longer live in your home. What can you apply for? A priority statement (urgentieverklaring). With it you get a home sooner.",
    "beeld": "🏠",
    "foto": "A man on crutches stands at the bottom of a steep staircase in an old apartment building."
   },
   {
    "thema": "staat",
    "eindterm": "7.1.3",
+   "weet": [
+    "7-staatsinrichting:rechtsstaat"
+   ],
    "v": "Wat is een rechtsstaat?",
    "o": [
     "Een land waar niemand boven de wet staat.",
@@ -235,6 +259,9 @@
   {
    "thema": "staat",
    "eindterm": "5.2.1",
+   "weet": [
+    "8-geschiedenis:twaalf-provincies"
+   ],
    "v": "Hoeveel provincies heeft Nederland?",
    "o": [
     "Twaalf.",
@@ -248,6 +275,7 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
+   "weet": [],
    "sit": "Zoë is 19 jaar en heeft een Nederlands paspoort. Zij wil in de gemeenteraad komen.",
    "v": "Mag dat?",
    "o": [
@@ -256,12 +284,14 @@
     "Nee, alleen mannen mogen dat."
    ],
    "w": "Vanaf 18 jaar mag u stemmen en zelf gekozen worden.",
+   "w_en": "You are 19, have a Dutch passport and want to be on the municipal council (gemeenteraad). Is that allowed? Yes, from 18. From that age you may vote and be elected yourself.",
    "beeld": "🗳️",
    "foto": "A young woman speaks into a microphone during a meeting in a municipal council chamber."
   },
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [],
    "v": "Wie is het staatshoofd van Nederland?",
    "o": [
     "De koning.",
@@ -269,12 +299,16 @@
     "De burgemeester van Amsterdam."
    ],
    "w": "De koning is het staatshoofd. De minister-president is de baas van de ministers.",
+   "w_en": "Who is the head of state (staatshoofd) of the Netherlands? The king. The prime minister (minister-president) leads the ministers.",
    "beeld": "👑",
    "foto": "A royal palace with a grand facade and a flag flying on the roof under a blue sky."
   },
   {
    "thema": "staat",
    "eindterm": "7.1.2",
+   "weet": [
+    "8-geschiedenis:euro-2002"
+   ],
    "sit": "Nederland is lid van de Europese Unie.",
    "v": "Met welk geld betaalt u in de meeste landen van de Europese Unie?",
    "o": [
@@ -289,6 +323,7 @@
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [],
    "sit": "Vera werkt drie dagen per week.",
    "v": "Hoe heet dat?",
    "o": [
@@ -297,12 +332,14 @@
     "Zwart werken."
    ],
    "w": "Wie minder dan de hele week werkt, werkt in deeltijd.",
+   "w_en": "You work three days a week. What is that called? Working part-time (in deeltijd). Whoever works less than the full week works part-time.",
    "beeld": "💼",
    "foto": "A woman picks up her child from school in the afternoon, her work bag over her shoulder."
   },
   {
    "thema": "werk",
    "eindterm": "1.2.3",
+   "weet": [],
    "sit": "Koen werkt zonder contract. Hij krijgt het geld in de hand en betaalt geen belasting.",
    "v": "Mag dat?",
    "o": [
@@ -311,12 +348,16 @@
     "Alleen in het weekend."
    ],
    "w": "Over loon betaalt u belasting. Zwart werken is verboden.",
+   "w_en": "You work without a contract, get your money in cash and pay no tax. Is that allowed? No, that is undeclared work (zwart werken). You pay tax on wages. Zwart werken is forbidden.",
    "beeld": "💼",
    "foto": "A man on a ladder painting a house receives cash in an envelope from the homeowner."
   },
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [
+    "3-werk:regels-werkgever"
+   ],
    "sit": "Nina wordt ziek. Zij kan vandaag niet werken.",
    "v": "Wat doet zij als eerste?",
    "o": [
@@ -331,6 +372,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.7",
+   "weet": [
+    "3-werk:aow"
+   ],
    "sit": "Thijs is 67 jaar en stopt met werken.",
    "v": "Welk geld krijgt hij van de overheid?",
    "o": [
@@ -345,6 +389,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.2",
+   "weet": [
+    "3-werk:sollicitatiegesprek"
+   ],
    "sit": "Fleur ziet een vacature en wil solliciteren.",
    "v": "Wat stuurt zij meestal?",
    "o": [
@@ -359,6 +406,9 @@
   {
    "thema": "werk",
    "eindterm": "1.2.2",
+   "weet": [
+    "3-werk:ondernemingsraad"
+   ],
    "sit": "In het bedrijf van Milan werken 80 mensen. De werknemers willen meepraten over de plannen van het bedrijf.",
    "v": "Waar kan dat?",
    "o": [
@@ -373,6 +423,7 @@
   {
    "thema": "werk",
    "eindterm": "2.2.1",
+   "weet": [],
    "sit": "Saar werkt als vrijwilliger in het buurthuis.",
    "v": "Krijgt zij loon?",
    "o": [
@@ -381,12 +432,16 @@
     "Ja, van het UWV."
    ],
    "w": "Vrijwilligerswerk is werk zonder loon. Het is wel goed voor uw taal en uw cv.",
+   "w_en": "Does a volunteer get wages? No, a volunteer gets no wages. Volunteering is work without pay. It is good for your Dutch and your CV.",
    "beeld": "🙋",
    "foto": "A volunteer serves coffee to older people at tables in a neighbourhood community centre."
   },
   {
    "thema": "werk",
    "eindterm": "1.1.4",
+   "weet": [
+    "3-werk:idw-diploma"
+   ],
    "sit": "Ruben heeft een diploma uit een ander land. Hij wil weten wat het diploma in Nederland waard is.",
    "v": "Wie kan dat controleren?",
    "o": [
@@ -401,6 +456,10 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.2",
+   "weet": [
+    "5-instanties:aangifte-diefstal",
+    "5-instanties:paspoort-gemeente"
+   ],
    "sit": "Het identiteitsbewijs van Fenna is gestolen.",
    "v": "Wat doet zij?",
    "o": [
@@ -415,6 +474,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.3.2",
+   "weet": [],
    "sit": "Guus kan een rekening van de Belastingdienst niet in één keer betalen.",
    "v": "Wat kan hij vragen?",
    "o": [
@@ -423,12 +483,14 @@
     "Of het UWV de rekening betaalt."
    ],
    "w": "Kunt u niet alles in één keer betalen? Vraag dan om te betalen in termijnen.",
+   "w_en": "You cannot pay a bill from the tax office all at once. What can you ask? Whether you may pay in instalments (in termijnen).",
    "beeld": "💶",
    "foto": "A man sits at a table with a large pile of bills and holds his head in his hands."
   },
   {
    "thema": "instanties",
    "eindterm": "6.2.4",
+   "weet": [],
    "sit": "Lieke wil een grote garage in haar tuin bouwen.",
    "v": "Wat heeft zij misschien nodig van de gemeente?",
    "o": [
@@ -437,12 +499,14 @@
     "Een machtiging."
    ],
    "w": "Voor bouwen hebt u vaak een vergunning van de gemeente nodig.",
+   "w_en": "You want to build a big garage in your garden. What may you need from the municipality? A permit (vergunning). For building you often need one.",
    "beeld": "🏗️",
    "foto": "A woman stands in her back garden with a measuring tape, marking out space for a new garage."
   },
   {
    "thema": "instanties",
    "eindterm": "6.6.1",
+   "weet": [],
    "sit": "Een andere auto rijdt tegen de auto van Joep. Joep heeft schade.",
    "v": "Wie betaalt meestal de schade?",
    "o": [
@@ -451,12 +515,14 @@
     "De inboedelverzekering van Joep."
    ],
    "w": "Daarom is een autoverzekering verplicht voor iedereen met een auto.",
+   "w_en": "Another car hits your car and you have damage. Who usually pays? The insurance of the person who made the mistake. That is why car insurance is compulsory for everyone with a car.",
    "beeld": "🚗",
    "foto": "Two cars with dented bumpers stand at a crossroads while the drivers exchange details."
   },
   {
    "thema": "instanties",
    "eindterm": "6.6.1",
+   "weet": [],
    "sit": "Laura gaat een maand op vakantie naar een ander land. Zij wil verzekerd zijn als zij daar haar tas verliest.",
    "v": "Welke verzekering is handig?",
    "o": [
@@ -465,12 +531,16 @@
     "Een autoverzekering."
    ],
    "w": "Een reisverzekering is niet verplicht, maar wel handig op vakantie.",
+   "w_en": "You go on holiday abroad and want to be insured if you lose your bag. Which insurance is handy? Travel insurance (reisverzekering). It is not compulsory.",
    "beeld": "🧳",
    "foto": "A woman looks around in panic on a busy tourist square abroad after her bag has gone."
   },
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
+   "weet": [
+    "5-instanties:verblijf-90-dagen"
+   ],
    "sit": "Bas krijgt een brief van de IND.",
    "v": "Wat doet de IND?",
    "o": [
@@ -485,6 +555,9 @@
   {
    "thema": "instanties",
    "eindterm": "7.2.5",
+   "weet": [
+    "7-staatsinrichting:privacy"
+   ],
    "sit": "Maud wil weten welke gegevens de gemeente over haar heeft.",
    "v": "Mag zij die zien?",
    "o": [
@@ -499,6 +572,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.2.1",
+   "weet": [
+    "4-onderwijs:ouderlijk-gezag"
+   ],
    "v": "Tot hoeveel jaar hebben ouders het gezag over hun kind?",
    "o": [
     "Tot 18 jaar.",
@@ -512,6 +588,7 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.1.4",
+   "weet": [],
    "sit": "De dochter van Hanna is 8 jaar. Hanna werkt tot 18.00 uur.",
    "v": "Waar kan haar dochter na school naartoe?",
    "o": [
@@ -520,12 +597,16 @@
     "Naar het kinderdagverblijf."
    ],
    "w": "De buitenschoolse opvang is voor kinderen van de basisschool, vóór en na school.",
+   "w_en": "Your daughter is 8 and you work until 18.00. Where can she go after school? To after-school care (buitenschoolse opvang). It is for primary school children, before and after school.",
    "beeld": "🎒",
    "foto": "Primary school children play board games with a supervisor in an after-school care room."
   },
   {
    "thema": "onderwijs",
    "eindterm": "8.1.3",
+   "weet": [
+    "4-onderwijs:leerplicht-tot-16"
+   ],
    "sit": "Stef is 16 jaar en heeft geen diploma. Hij wil stoppen met school.",
    "v": "Mag dat?",
    "o": [
@@ -540,6 +621,7 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.1.2",
+   "weet": [],
    "sit": "De ouders van Lotte kiezen een school die bij hun geloof past.",
    "v": "Mag dat?",
    "o": [
@@ -548,12 +630,16 @@
     "Alleen als de school in hun straat staat."
    ],
    "w": "In Nederland is er vrijheid van onderwijs.",
+   "w_en": "Parents choose a school that fits their religion. Is that allowed? Yes, parents may choose a school themselves. In the Netherlands there is freedom of education.",
    "beeld": "🎒",
    "foto": "Children walk into a primary school building with a small church tower in the background."
   },
   {
    "thema": "omgang",
    "eindterm": "2.2.2",
+   "weet": [
+    "6-omgangsvormen:geboortekaartje"
+   ],
    "sit": "Een buurvrouw van Olaf krijgt een baby.",
    "v": "Wat doen Nederlanders vaak?",
    "o": [
@@ -568,6 +654,9 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.4",
+   "weet": [
+    "7-staatsinrichting:eigen-leven-kiezen"
+   ],
    "sit": "De ouders van Jip willen kiezen met wie hij later trouwt.",
    "v": "Wat zegt de Nederlandse wet?",
    "o": [
@@ -582,6 +671,7 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.1",
+   "weet": [],
    "sit": "Kiki zit in de trein in een stiltecoupé.",
    "v": "Wat mag zij daar niet doen?",
    "o": [
@@ -590,12 +680,14 @@
     "Slapen."
    ],
    "w": "In een stiltecoupé is het rustig: niet bellen en niet praten.",
+   "w_en": "You are in a quiet carriage (stiltecoupé) on the train. What may you not do there? Make phone calls. It is quiet there: no calls and no talking.",
    "beeld": "🤫",
    "foto": "Passengers sit quietly in a calm train carriage while one woman is about to answer her phone."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.1.2",
+   "weet": [],
    "sit": "Daan heeft een recept. Het is nacht en zijn eigen apotheek is dicht. Hij heeft het medicijn nu nodig.",
    "v": "Waar kan hij naartoe?",
    "o": [
@@ -604,12 +696,16 @@
     "Naar de tandarts."
    ],
    "w": "Er is altijd een apotheek in de buurt die 's nachts en in het weekend open is.",
+   "w_en": "It is night, your own pharmacy is closed and you need your medicine now. Where do you go? To the pharmacy that is open at night. There is always one in the area that is open at night and at weekends.",
    "beeld": "💊",
    "foto": "A man in a winter coat rings the bell at the door of a pharmacy at night."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.1.1",
+   "weet": [
+    "1-gezondheid:psycholoog-via-huisarts"
+   ],
    "sit": "Maya is al weken heel verdrietig en kan niet slapen.",
    "v": "Met wie praat zij eerst?",
    "o": [
@@ -624,6 +720,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
+   "weet": [
+    "1-gezondheid:fysiotherapeut"
+   ],
    "sit": "Tom gaat naar de fysiotherapeut. Dat zit niet in zijn basisverzekering.",
    "v": "Welke verzekering betaalt dit misschien?",
    "o": [
@@ -638,6 +737,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.4",
+   "weet": [
+    "1-gezondheid:consultatiebureau"
+   ],
    "sit": "De baby van Sara krijgt een prik tegen ziektes.",
    "v": "Waar krijgt de baby die?",
    "o": [
@@ -652,6 +754,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.1",
+   "weet": [],
    "sit": "Rik krijgt op het werk iets in zijn oog. Het doet veel pijn en hij ziet bijna niets.",
    "v": "Wat doet hij?",
    "o": [
@@ -660,6 +763,7 @@
     "Naar de drogist gaan."
    ],
    "w": "Bij iets ernstigs belt u meteen de huisarts. Die zegt of u naar de spoedeisende hulp moet.",
+   "w_en": "At work you get something in your eye. It hurts a lot and you can hardly see. What do you do? Call the GP (huisarts) straight away. With something serious the GP tells you whether you must go to the emergency department.",
    "beeld": "👁️",
    "foto": "A worker in a workshop holds his hand over one eye while a colleague helps him."
   }

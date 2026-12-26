@@ -66,6 +66,7 @@ window.Account = (() => {
       for (const k of ['a', 'b', 'c']) if (x[k] || y[k]) z[k] = 1;
       for (const k of ['av', 'bv']) { const v = [x[k], y[k]].filter((n) => n != null); if (v.length) z[k] = Math.min(...v); }
       if (x.cn || y.cn) z.cn = Math.max(x.cn || 0, y.cn || 0);
+      for (const k of ['ag', 'bg', 'cg']) if (Array.isArray(x[k]) && Array.isArray(y[k])) z[k] = [...new Set([...x[k], ...y[k]])]; // wat al een keer goed was, op welk apparaat ook
       if (x.u || y.u) z.u = Math.max(x.u || 0, y.u || 0);
       uit[id] = z;
     }

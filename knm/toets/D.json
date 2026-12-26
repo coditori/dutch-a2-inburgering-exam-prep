@@ -100,6 +100,7 @@
   {
    "thema": "werk",
    "eindterm": "1.1.7",
+   "weet": [],
    "sit": "Mira heeft nog nooit in Nederland gewerkt. Zij heeft geen geld.",
    "v": "Waar vraagt zij een uitkering aan?",
    "o": [
@@ -108,12 +109,14 @@
     "Bij de SVB."
    ],
    "w": "Hebt u nog niet gewerkt en geen geld? Dan vraagt u bijstand aan bij de gemeente.",
+   "w_en": "You have never worked in the Netherlands and you have no money. Where do you apply for a benefit? At the municipality (gemeente). There you apply for social assistance (bijstand).",
    "beeld": "🏛️",
    "foto": "A young woman sits at a counter in a municipal social services office and fills in a form with a pen."
   },
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [],
    "sit": "Tim werkt twee weken bij een nieuw bedrijf. Hij is in zijn proeftijd.",
    "v": "Mag zijn baas het contract nu stoppen?",
    "o": [
@@ -122,12 +125,14 @@
     "Nee, pas na een jaar."
    ],
    "w": "In de proeftijd mogen de werkgever en de werknemer het contract meteen stoppen.",
+   "w_en": "You are in your trial period (proeftijd). May your boss end the contract now? Yes. In the trial period the employer and the employee may both end the contract straight away.",
    "beeld": "⏱️",
    "foto": "A young man in a high-visibility vest talks with his manager next to stacked pallets in a large warehouse."
   },
   {
    "thema": "werk",
    "eindterm": "1.2.2",
+   "weet": [],
    "sit": "Lena krijgt minder loon dan in haar contract staat. Praten met haar baas helpt niet.",
    "v": "Wie kan haar helpen?",
    "o": [
@@ -136,12 +141,16 @@
     "De Kamer van Koophandel."
    ],
    "w": "De vakbond helpt werknemers bij problemen met hun werkgever, bijvoorbeeld over loon.",
+   "w_en": "You get less pay than your contract says, and talking to your boss does not help. Who can help you? The trade union (vakbond). It helps employees who have a problem with their employer, for example about pay.",
    "beeld": "✊",
    "foto": "A woman shows a sheet of paper to an adviser across a small table in a quiet office."
   },
   {
    "thema": "werk",
    "eindterm": "1.3.1",
+   "weet": [
+    "3-werk:discriminatie-werk"
+   ],
    "sit": "Collega's lachen Patrick steeds uit om zijn huidskleur.",
    "v": "Waar kan hij dit melden?",
    "o": [
@@ -156,6 +165,7 @@
   {
    "thema": "werk",
    "eindterm": "1.4.1",
+   "weet": [],
    "sit": "Een zzp'er krijgt geen loon als hij ziek is.",
    "v": "Welke verzekering kan hij zelf nemen?",
    "o": [
@@ -164,12 +174,14 @@
     "Een reisverzekering."
    ],
    "w": "Een zzp'er heeft geen werkgever die het loon betaalt. Daarom kan hij een arbeidsongeschiktheidsverzekering (AOV) nemen.",
+   "w_en": "A self-employed person (zzp'er) gets no pay when ill. Which insurance can they take out? Disability insurance (arbeidsongeschiktheidsverzekering, AOV). A zzp'er has no employer who pays the wages.",
    "beeld": "💻",
    "foto": "A self-employed woman works on a laptop at a small desk in her home studio, a cup of tea beside her."
   },
   {
    "thema": "werk",
    "eindterm": "1.1.6",
+   "weet": [],
    "sit": "Nick solliciteert als buschauffeur. De werkgever wil dat hij goed Nederlands spreekt.",
    "v": "Mag de werkgever dat vragen?",
    "o": [
@@ -178,12 +190,16 @@
     "Alleen bij een tijdelijk contract."
    ],
    "w": "Een werkgever mag goed Nederlands vragen als dat nodig is voor het werk. Een buschauffeur praat elke dag met reizigers.",
+   "w_en": "You apply for a job as a bus driver. May the employer ask for good Dutch? Yes, if the work needs it. A bus driver talks to passengers every day.",
    "beeld": "🚌",
    "foto": "A bus driver in uniform talks with a passenger at the open front door of a city bus."
   },
   {
    "thema": "werk",
    "eindterm": "1.4.1",
+   "weet": [
+    "3-werk:uitkering-eigen-bedrijf"
+   ],
    "sit": "Rik heeft een WW-uitkering. Hij wil een eigen bedrijf beginnen.",
    "v": "Wat moet hij eerst doen?",
    "o": [
@@ -198,6 +214,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.2",
+   "weet": [
+    "3-werk:uitzendbureau"
+   ],
    "v": "Waar vindt u snel tijdelijk werk?",
    "o": [
     "Bij een uitzendbureau.",
@@ -211,6 +230,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.7",
+   "weet": [
+    "3-werk:ww-binnen-een-week"
+   ],
    "sit": "Erik verliest zijn baan. Morgen is zijn eerste dag zonder werk.",
    "v": "Hoe snel moet hij WW aanvragen?",
    "o": [
@@ -225,6 +247,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.1.3",
+   "weet": [
+    "4-onderwijs:leerplicht-tot-16"
+   ],
    "sit": "Stef is 17 jaar. Hij heeft een vmbo-diploma en wil gaan werken.",
    "v": "Moet hij nog naar school?",
    "o": [
@@ -239,6 +264,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.2",
+   "weet": [
+    "4-onderwijs:stichting-leergeld"
+   ],
    "sit": "Sonja heeft weinig geld. Haar zoon wil op voetbal.",
    "v": "Wie kan helpen met de kosten?",
    "o": [
@@ -253,6 +281,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.2.3",
+   "weet": [
+    "4-onderwijs:raad-kinderbescherming"
+   ],
    "sit": "De Raad voor de Kinderbescherming vindt dat een kind thuis niet veilig is.",
    "v": "Wie beslist wat er dan gebeurt?",
    "o": [
@@ -267,6 +298,9 @@
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [
+    "7-staatsinrichting:koning"
+   ],
    "v": "Hoe heet de koning van Nederland?",
    "o": [
     "Willem-Alexander",
@@ -280,6 +314,9 @@
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [
+    "7-staatsinrichting:prinsjesdag"
+   ],
    "sit": "Het is Prinsjesdag: de derde dinsdag van september.",
    "v": "Wat doet de koning dan?",
    "o": [
@@ -294,6 +331,7 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
+   "weet": [],
    "sit": "Sofie heeft de Turkse nationaliteit. Zij woont al tien jaar in Nederland.",
    "v": "Mag zij stemmen voor de Tweede Kamer?",
    "o": [
@@ -302,12 +340,16 @@
     "Ja, na vijf jaar mag dat."
    ],
    "w": "Voor de Tweede Kamer stemmen alleen mensen met de Nederlandse nationaliteit. Voor de gemeenteraad mag Sofie wel stemmen.",
+   "w_en": "You have Turkish nationality and have lived in the Netherlands for ten years. May you vote for the Tweede Kamer? No, only people with Dutch nationality may. For the municipal council (gemeenteraad) you may vote.",
    "beeld": "🗳️",
    "foto": "A woman with dark curly hair stands outside a polling station in a school building and watches people go in."
   },
   {
    "thema": "staat",
    "eindterm": "7.2.8",
+   "weet": [
+    "7-staatsinrichting:eigen-leven-kiezen"
+   ],
    "sit": "Julia is getrouwd. Zij wil gaan werken, maar haar man wil dat niet.",
    "v": "Mag Julia gaan werken?",
    "o": [
@@ -322,6 +364,9 @@
   {
    "thema": "staat",
    "eindterm": "7.2.4",
+   "weet": [
+    "7-staatsinrichting:grondwet-artikel-1"
+   ],
    "sit": "Yannick wil een huis huren. De verhuurder zegt: wij verhuren niet aan mensen uit Marokko.",
    "v": "Mag dat?",
    "o": [
@@ -336,6 +381,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.2.1",
+   "weet": [
+    "2-wonen:energiebedrijf-wisselen"
+   ],
    "sit": "Ruben vindt zijn energie te duur. Hij wil naar een andere energieleverancier.",
    "v": "Mag dat?",
    "o": [
@@ -350,6 +398,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.1.1",
+   "weet": [
+    "2-wonen:huurcontract"
+   ],
    "sit": "Ella gaat een woning huren. Zij wil weten hoe lang haar opzegtermijn is.",
    "v": "Waar staat dat?",
    "o": [
@@ -364,6 +415,9 @@
   {
    "thema": "wonen",
    "eindterm": "6.6.1",
+   "weet": [
+    "2-wonen:woonhuisverzekering"
+   ],
    "sit": "Peter heeft een koophuis. Door een storm is het dak kapot.",
    "v": "Welke verzekering betaalt de schade aan het dak?",
    "o": [
@@ -378,6 +432,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.3.1",
+   "weet": [
+    "2-wonen:afval-verkeerde-dag"
+   ],
    "sit": "Joris zet zijn afval op maandag buiten. Het wordt pas op vrijdag opgehaald.",
    "v": "Wat kan er gebeuren?",
    "o": [
@@ -392,6 +449,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.3.2",
+   "weet": [
+    "1-gezondheid:alarmnummer-112"
+   ],
    "sit": "Max ziet een ongeluk met een fiets en een auto. De fietser bloedt veel.",
    "v": "Welk nummer belt Max?",
    "o": [
@@ -406,6 +466,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
+   "weet": [],
    "sit": "De zoon van Marco is 9 jaar. Hij gaat naar de tandarts voor controle.",
    "v": "Wie betaalt de tandarts?",
    "o": [
@@ -414,12 +475,16 @@
     "De school."
    ],
    "w": "Kinderen tot 18 jaar zijn gratis verzekerd, ook voor de tandarts. Volwassenen betalen de controle bij de tandarts zelf of nemen een extra verzekering.",
+   "w_en": "A boy of 9 goes to the dentist for a check-up. Who pays? Basic health insurance (basisverzekering). Children under 18 are insured for free, for the dentist too. Adults pay for the check-up themselves or take out extra insurance.",
    "beeld": "🦷",
    "foto": "A boy of about nine sits in a dentist's chair with his mouth open while a dentist in a mask checks his teeth."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.1.4",
+   "weet": [
+    "1-gezondheid:kraamzorg"
+   ],
    "sit": "Iris is drie maanden zwanger.",
    "v": "Wie regelt de kraamzorg voor na de bevalling?",
    "o": [
@@ -434,6 +499,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.5.1",
+   "weet": [
+    "1-gezondheid:wmo-hulp-thuis"
+   ],
    "sit": "De moeder van Bruno is oud. Zij kan haar huis niet meer schoonmaken.",
    "v": "Waar vraagt zij hulp aan?",
    "o": [
@@ -448,6 +516,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.4.4",
+   "weet": [
+    "1-gezondheid:digid-zorg"
+   ],
    "sit": "Nora wil online een rekening declareren bij haar zorgverzekeraar.",
    "v": "Wat heeft zij daarvoor vaak nodig?",
    "o": [
@@ -462,6 +533,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
+   "weet": [
+    "5-instanties:nationaliteit-opgeven"
+   ],
    "sit": "Hans wordt door naturalisatie Nederlander.",
    "v": "Mag hij zijn oude nationaliteit houden?",
    "o": [
@@ -476,6 +550,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.6.1",
+   "weet": [
+    "2-wonen:wa-verplicht"
+   ],
    "v": "Welke verzekering is verplicht als u een auto hebt?",
    "o": [
     "De WA-verzekering.",
@@ -489,6 +566,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.1.1",
+   "weet": [
+    "5-instanties:digid-veilig"
+   ],
    "sit": "Sophie heeft een DigiD. Haar man wil daarmee haar toeslag regelen.",
    "v": "Wie mag de DigiD van Sophie gebruiken?",
    "o": [
@@ -503,6 +583,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.3.2",
+   "weet": [
+    "5-instanties:belastingaangifte"
+   ],
    "v": "Vóór welke datum doet u aangifte van uw inkomen?",
    "o": [
     "Vóór 1 mei",
@@ -516,6 +599,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.5.2",
+   "weet": [
+    "5-instanties:juridisch-loket"
+   ],
    "sit": "Nina heeft ruzie met haar werkgever over haar contract. Zij heeft weinig geld.",
    "v": "Waar krijgt zij gratis advies over haar rechten?",
    "o": [
@@ -530,6 +616,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.4.1",
+   "weet": [
+    "5-instanties:meld-misdaad-anoniem"
+   ],
    "sit": "Wouter weet wie in zijn straat fietsen steelt. Hij wil het melden zonder zijn naam.",
    "v": "Welk nummer belt hij?",
    "o": [
@@ -544,6 +633,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.1",
+   "weet": [
+    "5-instanties:geboorte-melden"
+   ],
    "sit": "Lisa en Bas krijgen op maandag een dochter.",
    "v": "Wanneer geven zij de geboorte aan bij de gemeente?",
    "o": [
@@ -558,6 +650,9 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.5",
+   "weet": [
+    "6-omgangsvormen:kerst"
+   ],
    "v": "Welke feestdagen zijn er op 25 en 26 december?",
    "o": [
     "Kerst",
@@ -571,6 +666,7 @@
   {
    "thema": "omgang",
    "eindterm": "2.2.2",
+   "weet": [],
    "sit": "Thomas is jarig. Hij werkt op een kantoor.",
    "v": "Wat doet hij vaak op zijn werk?",
    "o": [
@@ -579,12 +675,16 @@
     "Hij krijgt taart van zijn baas."
    ],
    "w": "Wie jarig is, trakteert in Nederland zelf, bijvoorbeeld op taart voor de collega's.",
+   "w_en": "It is your birthday and you work in an office. What do you often do at work? You treat your colleagues (trakteren), for example to cake. In the Netherlands the person whose birthday it is does the treating.",
    "beeld": "🎂",
    "foto": "A smiling man holds out a box of pastries to colleagues gathered around his desk in an open-plan office. Soft daylight falls into the room."
   },
   {
    "thema": "omgang",
    "eindterm": "7.2.6",
+   "weet": [
+    "6-omgangsvormen:geweld-thuis"
+   ],
    "sit": "Mila hoort bijna elke avond dat de buurvrouw wordt geslagen.",
    "v": "Wie kan zij bellen voor advies?",
    "o": [
@@ -599,6 +699,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [
+    "8-geschiedenis:slavernij"
+   ],
    "v": "Wanneer stopte de slavernij in Suriname?",
    "o": [
     "In 1863",
@@ -612,6 +715,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "6-omgangsvormen:dodenherdenking"
+   ],
    "sit": "Het is 4 mei, 20.00 uur.",
    "v": "Wat doen veel mensen in Nederland?",
    "o": [
@@ -626,6 +732,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.2.1",
+   "weet": [
+    "8-geschiedenis:hoofdstad-amsterdam"
+   ],
    "v": "In welke stad zitten de regering en het parlement?",
    "o": [
     "Den Haag",
@@ -639,6 +748,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [
+    "8-geschiedenis:koninkrijk-landen"
+   ],
    "v": "Welk land hoort bij het Koninkrijk der Nederlanden?",
    "o": [
     "Aruba",

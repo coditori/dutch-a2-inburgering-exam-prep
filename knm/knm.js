@@ -133,5 +133,19 @@ window.KNM = (() => {
     return App.el('a', { class: klasse || 'knop licht', href, en: v.dag ? 'review facts: none due today' : 'review facts' }, `Weetjes herhalen: ${v.dag ? wanneer(v.dag) : v.n}`);
   };
 
-  return { STAPPEN, P, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten, OUD_KAARTEN, wanneer, herhaalKnop };
+  // ---------- de weetjes bij de fouten van een oefenexamen ----------
+  // Tot versie 1.62.0 wees de uitslag naar de tien weetjes van het zwakste thema: die leerden ongeveer 1 op de 14 fouten. Nu heeft elke
+  // examenvraag een lijst "weet" (knm/toets/*.json): de weetjes uit de lessen waar het antwoord in staat ('<thema>:<id>', zoals een kaart).
+  // Staat het antwoord in geen weetje, dan is de lijst leeg en maakt herhaal.html een kaart van de vraag zelf, met zijn uitleg: '#<nummer>'.
+  // Zo hoort bij elke fout minstens een kaart. thema (mag weg) = alleen de fouten van dat thema van de toets.
+  // Het thema met de meeste fouten komt eerst; een weetje dat bij twee fouten hoort, staat er een keer.
+  function weetjesBij(toets, stand, thema) {
+    const fout = toets.vragen.map((v, nr) => ({ v, nr })).filter((x) => (!thema || x.v.thema === thema) && ((stand || {}).antwoorden || {})[x.nr] !== 0);
+    const n = {};
+    for (const x of fout) n[x.v.thema] = (n[x.v.thema] || 0) + 1;
+    fout.sort((a, b) => n[b.v.thema] - n[a.v.thema] || a.nr - b.nr);
+    return [...new Set(fout.flatMap((x) => ((x.v.weet || []).length ? x.v.weet : [`#${x.nr}`])))];
+  }
+
+  return { STAPPEN, P, weetjesBij, bewaar, gehaald, sla, rij, isOpen, allesKlaar, Kaarten, OUD_KAARTEN, wanneer, herhaalKnop };
 })();

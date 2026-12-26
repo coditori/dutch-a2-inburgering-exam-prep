@@ -91,6 +91,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.1",
+   "weet": [
+    "5-instanties:inschrijven-brp"
+   ],
    "sit": "Elena komt in Nederland wonen. Zij schrijft zich in bij de gemeente.",
    "v": "Wat krijgt zij dan?",
    "o": [
@@ -105,6 +108,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.1.1",
+   "weet": [],
    "sit": "De moeder van Alex spreekt weinig Nederlands. Alex regelt haar toeslag online.",
    "v": "Hoe doet hij dat goed?",
    "o": [
@@ -113,12 +117,16 @@
     "Met het BSN van zijn moeder."
    ],
    "w": "Geef uw DigiD nooit aan een ander. Met DigiD Machtigen regelt iemand iets voor u met zijn eigen DigiD.",
+   "w_en": "You arrange your mother's allowance online for her. How do you do that properly? With DigiD Machtigen: you use your own DigiD to arrange something for someone else. Never give your DigiD to another person.",
    "beeld": "🔐",
    "foto": "A young man sits at a kitchen table next to his older mother and helps her with something on a laptop."
   },
   {
    "thema": "instanties",
    "eindterm": "7.2.5",
+   "weet": [
+    "7-staatsinrichting:privacy"
+   ],
    "sit": "Bij de gemeente staat een verkeerde geboortedatum van Nora.",
    "v": "Mag Nora dat laten veranderen?",
    "o": [
@@ -133,6 +141,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
+   "weet": [
+    "5-instanties:naturalisatie"
+   ],
    "sit": "Viktor heeft het inburgeringsexamen gehaald. Hij wil Nederlander worden.",
    "v": "Waar vraagt hij dat aan?",
    "o": [
@@ -147,6 +158,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.3.3",
+   "weet": [
+    "4-onderwijs:kinderbijslag-svb"
+   ],
    "sit": "Ouders met een kind tot 18 jaar krijgen kinderbijslag.",
    "v": "Wie betaalt de kinderbijslag?",
    "o": [
@@ -161,6 +175,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.5.1",
+   "weet": [],
    "sit": "Oscar is het niet eens met een brief van de gemeente.",
    "v": "Binnen welke tijd maakt hij bezwaar?",
    "o": [
@@ -169,12 +184,16 @@
     "Binnen een jaar."
    ],
    "w": "Bezwaar maakt u binnen zes weken na de datum van de brief. Dat geldt ook voor de Belastingdienst.",
+   "w_en": "You do not agree with a letter from the municipality. Within what time do you object? Within six weeks of the date of the letter. The same goes for the tax office.",
    "beeld": "✉️",
    "foto": "A man stands in his hallway reading a letter with a frown, an open envelope in his other hand."
   },
   {
    "thema": "instanties",
    "eindterm": "6.6.1",
+   "weet": [
+    "2-wonen:aansprakelijkheidsverzekering"
+   ],
    "sit": "De zoon van Kees speelt met een bal. Het raam van de buren gaat kapot.",
    "v": "Welke verzekering van Kees betaalt?",
    "o": [
@@ -189,6 +208,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.3.1",
+   "weet": [
+    "1-gezondheid:huisartsenpost"
+   ],
    "sit": "Het is zaterdagavond. De dochter van Sanne heeft hoge koorts.",
    "v": "Wie belt Sanne?",
    "o": [
@@ -203,6 +225,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.3",
+   "weet": [
+    "1-gezondheid:huisarts-zelf-kiezen"
+   ],
    "sit": "Clara is verhuisd naar een andere stad. Zij zoekt een nieuwe tandarts.",
    "v": "Wie kiest de tandarts?",
    "o": [
@@ -217,6 +242,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.1",
+   "weet": [],
    "sit": "De zus van Julia belt de huisarts. Zij wil weten wat Julia heeft.",
    "v": "Mag de huisarts dat vertellen?",
    "o": [
@@ -225,12 +251,14 @@
     "Nee, nooit."
    ],
    "w": "De huisarts heeft beroepsgeheim. Hij vertelt alleen iets aan een ander als u daar toestemming voor geeft.",
+   "w_en": "Your sister calls the GP and wants to know what is wrong with you. May the GP tell her? Only if you agree. The GP has a duty of confidentiality (beroepsgeheim) and tells others something only with your permission.",
    "beeld": "🤐",
    "foto": "A receptionist at a doctor's practice talks on the phone at the front desk, a closed folder in front of her."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.4.2",
+   "weet": [],
    "sit": "Henk betaalt zelf de rekening van de fysiotherapeut. Hij heeft een aanvullende verzekering.",
    "v": "Hoe krijgt hij zijn geld terug?",
    "o": [
@@ -239,12 +267,16 @@
     "Hij vraagt het aan de gemeente."
    ],
    "w": "Een rekening naar uw zorgverzekeraar sturen heet declareren. De zorgverzekeraar betaalt dan wat in uw aanvullende verzekering zit.",
+   "w_en": "You paid the physiotherapist yourself and you have additional insurance. How do you get your money back? Send the bill to your health insurer. That is called 'declareren' (claiming). The insurer then pays what your additional insurance covers.",
    "beeld": "📨",
    "foto": "A man sits at his kitchen table and holds a paper bill next to his phone, ready to send it to his health insurer."
   },
   {
    "thema": "gezondheid",
    "eindterm": "7.2.7",
+   "weet": [
+    "1-gezondheid:donorregister"
+   ],
    "sit": "Tom is 30 jaar. Hij kreeg twee brieven over het Donorregister. Hij vulde niets in.",
    "v": "Wat staat er bij zijn naam?",
    "o": [
@@ -259,6 +291,9 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.2.1",
+   "weet": [
+    "1-gezondheid:verwijsbrief-specialist"
+   ],
    "sit": "Marco heeft al maanden pijn in zijn knie. Hij wil naar een specialist.",
    "v": "Wat heeft hij nodig?",
    "o": [
@@ -273,6 +308,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.1",
+   "weet": [
+    "3-werk:map-inburgering"
+   ],
    "sit": "Linda moet inburgeren. Zij doet ook de MAP: die gaat over werk.",
    "v": "Waar doet zij de MAP?",
    "o": [
@@ -287,6 +325,10 @@
   {
    "thema": "werk",
    "eindterm": "1.1.7",
+   "weet": [
+    "3-werk:ww-uitkering",
+    "3-werk:ww-aanvragen-uwv"
+   ],
    "sit": "Het bedrijf van Jesse gaat dicht. Hij werkte daar vier jaar.",
    "v": "Waar vraagt hij een uitkering aan?",
    "o": [
@@ -301,6 +343,9 @@
   {
    "thema": "werk",
    "eindterm": "1.3.1",
+   "weet": [
+    "7-staatsinrichting:grondwet-artikel-1"
+   ],
    "sit": "Iris solliciteert bij een kantoor. Zij krijgt de baan niet, want zij komt uit een ander land.",
    "v": "Mag dat?",
    "o": [
@@ -315,6 +360,9 @@
   {
    "thema": "werk",
    "eindterm": "1.2.2",
+   "weet": [
+    "3-werk:cao"
+   ],
    "v": "Wie maken samen de afspraken in een cao?",
    "o": [
     "Vakbonden en werkgevers.",
@@ -328,6 +376,7 @@
   {
    "thema": "werk",
    "eindterm": "1.2.3",
+   "weet": [],
    "sit": "Van het loon van een werknemer gaat belasting af.",
    "v": "Wie betaalt die belasting aan de Belastingdienst?",
    "o": [
@@ -336,12 +385,16 @@
     "Het UWV."
    ],
    "w": "De werkgever haalt de loonbelasting en de premies, onder andere voor de AOW, van het bruto loon af. Hij betaalt die aan de Belastingdienst.",
+   "w_en": "Tax is taken off an employee's wages. Who pays that tax to the tax office? The employer. The employer takes the wage tax and the contributions, such as for the AOW, off the gross wage and pays them to the tax office.",
    "beeld": "🧾",
    "foto": "A payroll administrator works at a computer in a small office, with a calculator and folders on the desk."
   },
   {
    "thema": "werk",
    "eindterm": "1.1.4",
+   "weet": [
+    "3-werk:evc-certificaat"
+   ],
    "sit": "Pedro werkte tien jaar als kok. Hij heeft geen diploma.",
    "v": "Waarmee laat hij zien wat hij kan?",
    "o": [
@@ -356,6 +409,9 @@
   {
    "thema": "werk",
    "eindterm": "1.1.8",
+   "weet": [
+    "3-werk:werk-accepteren"
+   ],
    "sit": "Fenna heeft een WW-uitkering. Zij krijgt werk aangeboden in een winkel.",
    "v": "Moet zij dat werk accepteren?",
    "o": [
@@ -370,6 +426,7 @@
   {
    "thema": "werk",
    "eindterm": "1.1.3",
+   "weet": [],
    "sit": "Wendy zoekt werk. Zij kan alleen op dinsdag werken.",
    "v": "Wat betekent dat voor haar kans op werk?",
    "o": [
@@ -378,12 +435,16 @@
     "Dat maakt niet uit."
    ],
    "w": "Wanneer en hoe vaak u kunt werken, telt mee. Ook uw opleiding, uw ervaring, uw motivatie en uw Nederlands tellen mee.",
+   "w_en": "You are looking for work but can only work on Tuesdays. What does that mean for your chances? They are smaller. When and how often you can work counts. Your education, experience, motivation and Dutch count too.",
    "beeld": "🗓️",
    "foto": "A woman looks at job vacancies on a laptop at her kitchen table, with a paper wall calendar behind her."
   },
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [
+    "7-staatsinrichting:minister-president"
+   ],
    "v": "Hoe heet de minister-president van Nederland?",
    "o": [
     "Rob Jetten",
@@ -397,6 +458,9 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
+   "weet": [
+    "7-staatsinrichting:stemmen-gemeenteraad"
+   ],
    "sit": "Alice heeft de Turkse nationaliteit. Zij woont zes jaar met een verblijfsvergunning in Utrecht.",
    "v": "Mag zij stemmen voor de gemeenteraad?",
    "o": [
@@ -411,6 +475,9 @@
   {
    "thema": "staat",
    "eindterm": "7.2.3",
+   "weet": [
+    "7-staatsinrichting:kerk-en-staat"
+   ],
    "sit": "In sommige geloven mag een man met twee vrouwen trouwen.",
    "v": "Mag dat in Nederland?",
    "o": [
@@ -425,6 +492,9 @@
   {
    "thema": "staat",
    "eindterm": "7.2.8",
+   "weet": [
+    "7-staatsinrichting:eigen-leven-kiezen"
+   ],
    "sit": "Sara is 22 jaar. Zij wil alleen gaan wonen. Haar vader vindt dat niet goed.",
    "v": "Wie beslist?",
    "o": [
@@ -439,6 +509,9 @@
   {
    "thema": "staat",
    "eindterm": "7.2.1",
+   "weet": [
+    "7-staatsinrichting:eigen-leven-kiezen"
+   ],
    "sit": "Lisa wil monteur worden. Haar oom zegt: dat werk is alleen voor mannen.",
    "v": "Mag Lisa die opleiding doen?",
    "o": [
@@ -453,6 +526,9 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.4",
+   "weet": [
+    "6-omgangsvormen:geregistreerd-partnerschap"
+   ],
    "sit": "Joris en Ruud willen een geregistreerd partnerschap.",
    "v": "Waar regelen zij dat?",
    "o": [
@@ -467,6 +543,9 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.5",
+   "weet": [
+    "6-omgangsvormen:koningsdag"
+   ],
    "v": "Op welke dag is Koningsdag?",
    "o": [
     "27 april",
@@ -480,6 +559,9 @@
   {
    "thema": "omgang",
    "eindterm": "2.1.2",
+   "weet": [
+    "6-omgangsvormen:direct-zeggen"
+   ],
    "sit": "De juf zegt tegen de vader van Sem: 'Hij let niet goed op.'",
    "v": "Wat betekent dat in Nederland meestal?",
    "o": [
@@ -494,6 +576,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "8-geschiedenis:holocaust"
+   ],
    "v": "Hoe heet de moord op miljoenen Joden in de Tweede Wereldoorlog?",
    "o": [
     "De Holocaust",
@@ -507,6 +592,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "8-geschiedenis:discriminatie-verboden"
+   ],
    "sit": "Een man roept op straat slechte dingen over Joden.",
    "v": "Mag dat?",
    "o": [
@@ -521,6 +609,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [
+    "8-geschiedenis:keti-koti"
+   ],
    "v": "Wat herdenkt Nederland op 1 juli met Keti Koti?",
    "o": [
     "Het einde van de slavernij",
@@ -534,6 +625,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.2.2",
+   "weet": [
+    "8-geschiedenis:ov-betalen"
+   ],
    "sit": "Bas reist met de trein. Hij heeft een OV-chipkaart.",
    "v": "Wat moet hij doen als hij uitstapt?",
    "o": [
@@ -548,6 +642,9 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [
+    "8-geschiedenis:gastarbeiders"
+   ],
    "sit": "Na 1960 kwamen veel mensen uit Turkije en Marokko naar Nederland.",
    "v": "Waarom kwamen zij?",
    "o": [
@@ -562,6 +659,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.2.1",
+   "weet": [
+    "2-wonen:meterstanden-verhuizing"
+   ],
    "sit": "Lotte verhuist naar een ander huis.",
    "v": "Wat geeft zij door aan haar energieleverancier?",
    "o": [
@@ -576,6 +676,9 @@
   {
    "thema": "wonen",
    "eindterm": "3.1.2",
+   "weet": [
+    "2-wonen:huurcommissie"
+   ],
    "sit": "Het dak van de huurwoning van Bram lekt. De verhuurder doet niets.",
    "v": "Wie kan Bram helpen?",
    "o": [
@@ -590,6 +693,7 @@
   {
    "thema": "wonen",
    "eindterm": "3.3.1",
+   "weet": [],
    "v": "Waar brengt u oude batterijen naartoe?",
    "o": [
     "Naar de winkel.",
@@ -597,12 +701,16 @@
     "Naar de container voor papier."
    ],
    "w": "Batterijen zijn klein chemisch afval. U brengt ze terug naar de winkel of naar de milieustraat.",
+   "w_en": "Where do you take old batteries? Back to the shop. Batteries are small chemical waste. You take them back to the shop or to the recycling centre (milieustraat).",
    "beeld": "🔋",
    "foto": "A woman drops used batteries into a plain collection box near the entrance of a supermarket."
   },
   {
    "thema": "onderwijs",
    "eindterm": "8.1.5",
+   "weet": [
+    "4-onderwijs:seksuele-voorlichting"
+   ],
    "sit": "Daan zit op een christelijke basisschool. De klas krijgt les over seksuele diversiteit.",
    "v": "Moet de school deze les geven?",
    "o": [
@@ -617,6 +725,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.1",
+   "weet": [
+    "4-onderwijs:basisschool-gratis"
+   ],
    "sit": "De klas van Laura gaat op schoolreis. Haar ouders kunnen de ouderbijdrage niet betalen.",
    "v": "Mag Laura toch mee?",
    "o": [
@@ -631,6 +742,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.3.3",
+   "weet": [
+    "4-onderwijs:studiefinanciering-duo"
+   ],
    "sit": "Anton is 19 jaar. Hij gaat studeren aan de universiteit.",
    "v": "Waar vraagt hij studiefinanciering aan?",
    "o": [

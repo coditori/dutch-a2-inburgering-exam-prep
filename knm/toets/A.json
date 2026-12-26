@@ -114,6 +114,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.1.2",
+   "weet": [],
    "sit": "Jan heeft sinds gisteren een beetje keelpijn. Hij heeft geen koorts.",
    "v": "Wat kan hij het beste doen?",
    "o": [
@@ -122,12 +123,14 @@
     "112 bellen."
    ],
    "w": "Voor kleine klachten hoeft u niet meteen naar de dokter. Bij de drogist koopt u medicijnen zonder recept.",
+   "w_en": "You have had a slightly sore throat since yesterday and no fever. What do you do? Wait, or go to the drugstore (drogist). For small complaints you do not need a doctor straight away. The drogist sells medicine without a prescription.",
    "beeld": "🩺",
    "foto": "A man sits on a sofa wrapped in a blanket, holding a cup of tea and touching his throat."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
+   "weet": [],
    "sit": "Anna is net in Nederland komen wonen.",
    "v": "Wanneer moet zij een zorgverzekering nemen?",
    "o": [
@@ -136,12 +139,16 @@
     "Binnen één jaar."
    ],
    "w": "Iedereen die in Nederland komt wonen, moet binnen vier maanden een zorgverzekering hebben.",
+   "w_en": "You have just come to live in the Netherlands. When must you take out health insurance? Within four months. That is the rule for everyone who comes to live here.",
    "beeld": "🩺",
    "foto": "A woman with a suitcase stands in the hallway of a newly rented apartment and looks around the empty rooms."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.4.1",
+   "weet": [
+    "1-gezondheid:eigen-risico"
+   ],
    "sit": "Max krijgt een rekening van het ziekenhuis van € 200. Zijn verzekering zegt: dit is uw eigen risico.",
    "v": "Wie betaalt de € 200?",
    "o": [
@@ -156,6 +163,7 @@
   {
    "thema": "gezondheid",
    "eindterm": "4.5.1",
+   "weet": [],
    "sit": "De moeder van Els is oud. Zij kan niet meer zelf douchen en koken, maar zij wil thuis blijven wonen.",
    "v": "Wat kan helpen?",
    "o": [
@@ -164,12 +172,14 @@
     "De huisartsenpost."
    ],
    "w": "Thuiszorg helpt mensen thuis met zorg en met het huis.",
+   "w_en": "An old mother can no longer wash herself or cook, but wants to stay in her own home. What can help? Home care (thuiszorg): it helps people at home with care and with the house.",
    "beeld": "👵",
    "foto": "A home care nurse helps an elderly woman put on her cardigan in the living room of her own house."
   },
   {
    "thema": "gezondheid",
    "eindterm": "4.1.4",
+   "weet": [],
    "sit": "Lia is zwanger.",
    "v": "Naar wie gaat zij voor controles?",
    "o": [
@@ -178,12 +188,16 @@
     "Naar de apotheek."
    ],
    "w": "De verloskundige controleert de vrouw en de baby vóór de geboorte.",
+   "w_en": "Who does a pregnant woman see for check-ups? The midwife (verloskundige). The midwife checks the woman and the baby before the birth.",
    "beeld": "🤰",
    "foto": "A midwife listens to a pregnant woman's belly with a small device in a calm consulting room."
   },
   {
    "thema": "omgang",
    "eindterm": "2.1.3",
+   "weet": [
+    "6-omgangsvormen:eten-bij-iemand"
+   ],
    "sit": "Kees wil op bezoek gaan bij een Nederlandse collega.",
    "v": "Wat doet hij meestal eerst?",
    "o": [
@@ -198,6 +212,7 @@
   {
    "thema": "omgang",
    "eindterm": "6.1.2",
+   "weet": [],
    "sit": "Twee buren hebben een probleem over lawaai. Praten helpt niet.",
    "v": "Wie kan gratis helpen om het samen op te lossen?",
    "o": [
@@ -206,12 +221,16 @@
     "De Huurcommissie."
    ],
    "w": "Bij buurtbemiddeling helpen vrijwilligers buren om samen een oplossing te vinden.",
+   "w_en": "Two neighbours have a problem about noise and talking does not help. Who can help them for free to solve it together? Neighbour mediation (buurtbemiddeling): volunteers help neighbours find a solution.",
    "beeld": "🏘️",
    "foto": "Two neighbours sit at a table with a volunteer mediator in a community centre and talk calmly. Soft daylight falls into the room."
   },
   {
    "thema": "omgang",
    "eindterm": "1.3.1",
+   "weet": [
+    "7-staatsinrichting:grondwet-artikel-1"
+   ],
    "sit": "Emily is getrouwd met een vrouw. Een collega zegt daar steeds slechte dingen over.",
    "v": "Mag die collega dat?",
    "o": [
@@ -226,6 +245,9 @@
   {
    "thema": "instanties",
    "eindterm": "6.2.2",
+   "weet": [
+    "5-instanties:paspoort-gemeente"
+   ],
    "sit": "Bo is zijn rijbewijs verloren.",
    "v": "Waar vraagt hij een nieuw rijbewijs aan?",
    "o": [
@@ -240,6 +262,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.3.3",
+   "weet": [],
    "sit": "Sanne krijgt zorgtoeslag. Zij gaat minder verdienen dan vorig jaar.",
    "v": "Wat moet zij doen?",
    "o": [
@@ -248,12 +271,14 @@
     "Het doorgeven aan haar zorgverzekeraar."
    ],
    "w": "Verandert uw inkomen? Geef het door aan Dienst Toeslagen (vroeger: de Belastingdienst), dan krijgt u de goede toeslag.",
+   "w_en": "You get a healthcare allowance (zorgtoeslag) and you will earn less than last year. What must you do? Report your new income to Dienst Toeslagen (it used to be the tax office). Then you get the right amount.",
    "beeld": "💶",
    "foto": "A woman sits at a laptop at home with a calculator and a stack of papers, checking her monthly budget."
   },
   {
    "thema": "instanties",
    "eindterm": "6.5.1",
+   "weet": [],
    "sit": "Ilse krijgt een boete voor te snel rijden. Zij denkt dat zij niet te snel reed.",
    "v": "Wat kan zij doen?",
    "o": [
@@ -262,12 +287,14 @@
     "Aangifte doen bij de politie."
    ],
    "w": "Bent u het niet eens met een boete? Dan kunt u bezwaar maken.",
+   "w_en": "You get a speeding fine, but you think you were not driving too fast. What can you do? Object (bezwaar maken). If you do not agree with a fine, you can object.",
    "beeld": "✋",
    "foto": "A woman stands next to her parked car on a quiet road and reads a letter with a frown."
   },
   {
    "thema": "instanties",
    "eindterm": "6.1.1",
+   "weet": [],
    "sit": "Wim is het wachtwoord van zijn DigiD vergeten.",
    "v": "Wat doet hij?",
    "o": [
@@ -276,12 +303,16 @@
     "De DigiD van zijn vrouw gebruiken."
    ],
    "w": "DigiD is gratis. Een nieuw wachtwoord vraagt u online aan.",
+   "w_en": "You forgot your DigiD password. What do you do? Ask for a new password online. DigiD is free.",
    "beeld": "🔐",
    "foto": "A man sits at a laptop at home and scratches his head, a smartphone lying next to the keyboard."
   },
   {
    "thema": "instanties",
    "eindterm": "6.4.1",
+   "weet": [
+    "5-instanties:politie-geen-spoed"
+   ],
    "sit": "Er is ingebroken in het huis van Ria. De inbrekers zijn al weg.",
    "v": "Welk nummer belt zij?",
    "o": [
@@ -296,6 +327,7 @@
   {
    "thema": "instanties",
    "eindterm": "6.3.1",
+   "weet": [],
    "sit": "Stijn wil loon krijgen, geld overmaken en betalen in de winkel.",
    "v": "Wat heeft hij nodig?",
    "o": [
@@ -304,12 +336,14 @@
     "Een creditcard."
    ],
    "w": "Loon, huur en toeslagen gaan via een bankrekening.",
+   "w_en": "You want to receive wages, transfer money and pay in shops. What do you need? A bank account (bankrekening). Wages, rent and allowances all go through a bank account.",
    "beeld": "🏦",
    "foto": "A young man sits at a bank counter talking with a bank employee who points at a computer screen."
   },
   {
    "thema": "instanties",
    "eindterm": "6.2.3",
+   "weet": [],
    "sit": "Lot woont zeven jaar in Nederland. Zij wil Nederlander worden.",
    "v": "Hoe heet dat?",
    "o": [
@@ -318,12 +352,16 @@
     "Een verblijfsvergunning."
    ],
    "w": "Door naturalisatie krijgt u de Nederlandse nationaliteit.",
+   "w_en": "You have lived in the Netherlands for seven years and want to become Dutch. What is that called? Naturalisation (naturalisatie). Through naturalisatie you get Dutch nationality.",
    "beeld": "🇳🇱",
    "foto": "A woman holds a small bouquet of flowers at a citizenship ceremony in a bright town hall room."
   },
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [
+    "3-werk:soorten-contract"
+   ],
    "sit": "Gijs heeft een contract van 1 januari tot 1 juli.",
    "v": "Wat voor contract is dat?",
    "o": [
@@ -338,6 +376,7 @@
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [],
    "sit": "Mare werkt 40 uur per week. Haar baas betaalt minder dan het minimumloon.",
    "v": "Mag dat?",
    "o": [
@@ -346,12 +385,17 @@
     "Ja, in de eerste maand."
    ],
    "w": "Elke werkgever moet minstens het minimumloon betalen.",
+   "w_en": "Your boss pays less than the minimum wage. Is that allowed? No, it is forbidden. Every employer must pay at least the minimum wage.",
    "beeld": "💼",
    "foto": "A woman in a work apron counts a small amount of cash at the end of a shift in a restaurant kitchen."
   },
   {
    "thema": "werk",
    "eindterm": "1.1.7",
+   "weet": [
+    "3-werk:ww-uitkering",
+    "3-werk:ww-aanvragen-uwv"
+   ],
    "sit": "Het bedrijf van Jos heeft minder werk. Jos krijgt ontslag.",
    "v": "Wat doet hij als eerste?",
    "o": [
@@ -366,6 +410,9 @@
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [
+    "3-werk:arbeidscontract"
+   ],
    "sit": "Roos wil weten hoeveel vrije dagen zij per jaar heeft.",
    "v": "Waar staat dat?",
    "o": [
@@ -380,6 +427,7 @@
   {
    "thema": "werk",
    "eindterm": "1.2.1",
+   "weet": [],
    "sit": "Finn werkt met grote machines. Zijn baas geeft geen veilige werkkleding.",
    "v": "Wie is verantwoordelijk voor veilig werk?",
    "o": [
@@ -388,12 +436,14 @@
     "De vakbond."
    ],
    "w": "De werkgever moet zorgen voor veilig en gezond werk.",
+   "w_en": "Who is responsible for safe work? The employer. The employer must make sure that work is safe and healthy.",
    "beeld": "🦺",
    "foto": "A factory worker without protective gloves or goggles operates a large metal machine in a workshop. Soft daylight falls into the room."
   },
   {
    "thema": "werk",
    "eindterm": "1.1.5",
+   "weet": [],
    "sit": "Tess wil een cursus doen om meer te leren voor haar baan.",
    "v": "Met wie praat zij daar eerst over?",
    "o": [
@@ -402,12 +452,16 @@
     "Met het UWV."
    ],
    "w": "Veel werkgevers helpen met een cursus of een opleiding.",
+   "w_en": "You want to do a course to learn more for your job. Who do you talk to first? Your employer. Many employers help with a course or training.",
    "beeld": "💼",
    "foto": "A woman talks with her manager in a small meeting room, both looking at a laptop."
   },
   {
    "thema": "werk",
    "eindterm": "6.3.1",
+   "weet": [
+    "3-werk:loonstrook-jaaropgave"
+   ],
    "sit": "Luuk krijgt in januari een papier van zijn werkgever. Daarop staat zijn loon van het hele vorige jaar.",
    "v": "Hoe heet dat papier?",
    "o": [
@@ -422,6 +476,10 @@
   {
    "thema": "werk",
    "eindterm": "1.4.1",
+   "weet": [
+    "3-werk:eigen-bedrijf-regelen",
+    "3-werk:zzp-ziek"
+   ],
    "sit": "Iris werkt alleen, in haar eigen bedrijf.",
    "v": "Wat moet zij zelf regelen?",
    "o": [
@@ -436,6 +494,7 @@
   {
    "thema": "werk",
    "eindterm": "1.3.1",
+   "weet": [],
    "sit": "Bram solliciteert. In het gesprek vraagt de werkgever: 'Welk geloof hebt u?'",
    "v": "Moet Bram antwoord geven?",
    "o": [
@@ -444,12 +503,16 @@
     "Ja, anders krijgt hij een boete."
    ],
    "w": "Uw geloof is uw eigen zaak. Een werkgever mag daar niet op kiezen.",
+   "w_en": "In a job interview the employer asks: 'What is your religion?' Do you have to answer? No. Your religion is your own business. An employer may not choose people on it.",
    "beeld": "💼",
    "foto": "A young man in a suit sits across from two interviewers at a table in a company meeting room."
   },
   {
    "thema": "wonen",
    "eindterm": "3.1.2",
+   "weet": [
+    "2-wonen:huurcommissie"
+   ],
    "sit": "Evi krijgt een brief: de huur van haar woning wordt veel duurder. Zij is het er niet mee eens.",
    "v": "Wat kan zij doen?",
    "o": [
@@ -464,6 +527,7 @@
   {
    "thema": "wonen",
    "eindterm": "3.3.1",
+   "weet": [],
    "sit": "Sem heeft thuis oude medicijnen. Hij gebruikt ze niet meer.",
    "v": "Waar brengt hij ze naartoe?",
    "o": [
@@ -472,12 +536,16 @@
     "Bij het gft-afval."
    ],
    "w": "Oude medicijnen levert u in bij de apotheek. Ze horen niet bij het gewone afval.",
+   "w_en": "Where do you take old medicines? To the pharmacy (apotheek). They do not belong with the normal waste.",
    "beeld": "💊",
    "foto": "A man hands a paper bag of old medicines to a pharmacist across the counter."
   },
   {
    "thema": "wonen",
    "eindterm": "3.1.3",
+   "weet": [
+    "2-wonen:koopcontract-bedenktijd"
+   ],
    "sit": "Lars en Kim kopen een huis.",
    "v": "Bij wie tekenen zij de papieren voor het huis en de hypotheek?",
    "o": [
@@ -492,6 +560,9 @@
   {
    "thema": "wonen",
    "eindterm": "6.6.1",
+   "weet": [
+    "2-wonen:woonhuisverzekering"
+   ],
    "sit": "Er is brand geweest in de woning van Noa. Haar bank en haar tafel zijn kapot.",
    "v": "Welke verzekering betaalt nieuwe spullen?",
    "o": [
@@ -506,6 +577,10 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.1.4",
+   "weet": [
+    "4-onderwijs:peuteropvang",
+    "4-onderwijs:voorschool"
+   ],
    "sit": "De zoon van Jet is 3 jaar. Hij spreekt thuis geen Nederlands.",
    "v": "Waar kan hij spelen en Nederlands leren vóór de basisschool?",
    "o": [
@@ -520,6 +595,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.2.2",
+   "weet": [
+    "4-onderwijs:oudergesprek"
+   ],
    "sit": "De ouders van Daan krijgen een uitnodiging van de juf. Zij wil tien minuten met hen over zijn rapport praten.",
    "v": "Wat doen de ouders?",
    "o": [
@@ -534,6 +612,9 @@
   {
    "thema": "onderwijs",
    "eindterm": "8.1.1",
+   "weet": [
+    "4-onderwijs:hbo-hogeschool"
+   ],
    "sit": "Pien is 17 jaar. Zij heeft een havo-diploma.",
    "v": "Naar welke school kan zij met dit diploma?",
    "o": [
@@ -548,6 +629,7 @@
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.2",
+   "weet": [],
    "v": "Wie was koningin van Nederland in de Tweede Wereldoorlog?",
    "o": [
     "Wilhelmina",
@@ -555,12 +637,14 @@
     "Máxima"
    ],
    "w": "Koningin Wilhelmina was in de oorlog in Engeland.",
+   "w_en": "Who was queen of the Netherlands in the Second World War? Wilhelmina. During the war she was in England.",
    "beeld": "👑",
    "foto": "An old radio set stands on a wooden table in a 1940s living room with blackout curtains."
   },
   {
    "thema": "geschiedenis",
    "eindterm": "5.2.1",
+   "weet": [],
    "v": "Welke provincie ligt aan de zee?",
    "o": [
     "Zeeland",
@@ -568,12 +652,14 @@
     "Drenthe"
    ],
    "w": "Zeeland, Zuid-Holland, Noord-Holland, Friesland en Groningen liggen aan de zee.",
+   "w_en": "Which province is by the sea? Zeeland. Zuid-Holland, Noord-Holland, Friesland and Groningen are by the sea too.",
    "beeld": "🗺️",
    "foto": "A wide sandy beach with dunes and a lighthouse along the North Sea coast."
   },
   {
    "thema": "geschiedenis",
    "eindterm": "5.2.1",
+   "weet": [],
    "v": "Wat is de Randstad?",
    "o": [
     "Een gebied met vier grote steden.",
@@ -581,12 +667,16 @@
     "Een dijk in Zeeland."
    ],
    "w": "In de Randstad wonen de meeste mensen van Nederland.",
+   "w_en": "What is the Randstad? An area with four big cities. Most people in the Netherlands live there.",
    "beeld": "🗺️",
    "foto": "An aerial view of a dense urban landscape with highways, canals and several city skylines close together."
   },
   {
    "thema": "geschiedenis",
    "eindterm": "5.1.1",
+   "weet": [
+    "8-geschiedenis:zeventiende-eeuw"
+   ],
    "v": "Waarmee verdiende Nederland veel geld in de zeventiende eeuw?",
    "o": [
     "Met handel over zee.",
@@ -600,6 +690,7 @@
   {
    "thema": "staat",
    "eindterm": "7.1.4",
+   "weet": [],
    "v": "Wie kiezen de Tweede Kamer?",
    "o": [
     "Nederlanders van 18 jaar en ouder.",
@@ -607,12 +698,16 @@
     "Iedereen van 18 jaar en ouder in Nederland."
    ],
    "w": "Bij de verkiezingen kiezen de burgers de 150 mensen van de Tweede Kamer.",
+   "w_en": "Who elects the Tweede Kamer? Dutch nationals aged 18 and over. In the elections they choose the 150 members of the Tweede Kamer.",
    "beeld": "🗳️",
    "foto": "People queue to vote in a polling station set up in a school gym, with a row of voting booths. Soft daylight falls into the room."
   },
   {
    "thema": "staat",
    "eindterm": "7.2.2",
+   "weet": [
+    "7-staatsinrichting:meningsuiting"
+   ],
    "sit": "Een krant schrijft dat een minister slecht werk doet.",
    "v": "Mag dat?",
    "o": [
@@ -627,6 +722,10 @@
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [
+    "7-staatsinrichting:wetten-maken",
+    "7-staatsinrichting:machtenscheiding"
+   ],
    "v": "Wat doet de Tweede Kamer?",
    "o": [
     "De regering controleren en over wetten stemmen.",
@@ -640,6 +739,9 @@
   {
    "thema": "staat",
    "eindterm": "7.1.3",
+   "weet": [
+    "7-staatsinrichting:rechter-straf"
+   ],
    "sit": "Sven heeft ruzie met zijn buurman. Hij slaat de buurman.",
    "v": "Wie beslist over een straf voor Sven?",
    "o": [
@@ -654,6 +756,7 @@
   {
    "thema": "staat",
    "eindterm": "7.1.1",
+   "weet": [],
    "v": "Hoe heet de baas van een gemeente?",
    "o": [
     "De burgemeester.",
@@ -661,6 +764,7 @@
     "De wethouder."
    ],
    "w": "Elke gemeente heeft een burgemeester en een gemeenteraad.",
+   "w_en": "What is the head of a municipality called? The mayor (burgemeester). Every municipality has a mayor and a municipal council (gemeenteraad).",
    "beeld": "🎖️",
    "foto": "A person wearing a ceremonial chain of office stands at the entrance of a historic town hall."
   }
