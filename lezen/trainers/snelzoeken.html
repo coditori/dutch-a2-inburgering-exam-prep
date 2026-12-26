@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: snel zoeken | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=eae6774c">
-<script src="../../shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=27afd907">
+<script src="../../shared/thema.js?v=27afd907"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=eae6774c"></script>
-<script src="../../shared/srs.js?v=eae6774c"></script>
-<script src="../../shared/audio.js?v=eae6774c"></script>
-<script src="../../shared/app.js?v=eae6774c"></script>
-<script src="../lezen.js?v=eae6774c"></script>
+<script src="../../shared/woorden.js?v=27afd907"></script>
+<script src="../../shared/srs.js?v=27afd907"></script>
+<script src="../../shared/audio.js?v=27afd907"></script>
+<script src="../../shared/app.js?v=27afd907"></script>
+<script src="../lezen.js?v=27afd907"></script>
 <script>
 // Snel zoeken: vind de prijs / datum / tijd in de tekst binnen 20 seconden. Tik op het antwoord. Inhoud: snelzoeken.json
 // In de tekst staan de stukjes om op te tikken tussen [haken]; "goed" is het nummer van het goede stukje (0 = eerste).
@@ -39,7 +39,7 @@
   const items = prijs ? [...App.schud(som).slice(0, 5), ...App.schud(data.items.filter((x) => !x.o && /^Hoeveel/.test(x.v))).slice(0, 3)] : data.items;
   Lezen.ronde({
     id: 'snelzoeken', titel: 'Snel zoeken', na: data.na, items, n: 8,
-    uitleg: `Lees eerst de vraag. Zoek het antwoord in de tekst en tik erop. U hebt ${SECONDEN} seconden.`, uitlegEn: 'Read the question first. Find the answer in the text and tap it. You have 20 seconds.', groen: true,
+    uitleg: `Lees eerst de vraag. Zoek het antwoord in de tekst: u hebt ${SECONDEN} seconden. Soms moet u rekenen: dan loopt er geen tijd.`, uitlegEn: 'Read the question first. Find the answer in the text: you have 20 seconds. Sometimes you have to calculate: then there is no clock.', groen: true,
     teken(doel, item, klaar) {
       if (item.o) {
         const vraagDoel = el('div');

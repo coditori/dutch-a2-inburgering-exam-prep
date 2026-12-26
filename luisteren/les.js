@@ -86,8 +86,7 @@
       kijk.textContent = '';
       kijk.append(el('h3', { style: 'margin-top:var(--s-16)', en: 'look: the text' }, 'Kijk: de tekst'),
         el('p', { class: 'zacht klein', en: 'Play again and read along. Tap a word for help.' }, 'Luister nog een keer en lees mee. Tik op een woord voor hulp.'),
-        Luister.speler(it.regels, { opRegel: tr.opRegel, opTijd: tr.opTijd }), tr.vak,
-        el('div', { class: 'knoppen' }, knopVerder()));
+        Luister.speler(it.regels, { opRegel: tr.opRegel, opTijd: tr.opTijd }), tr.vak);
     }
     function toonVraag(k) {
       onder.textContent = '';
@@ -107,7 +106,7 @@
         // na de laatste vraag staat de tekst er meteen onder, met één knop Verder die echt verder gaat (en Probeer opnieuw blijft staan).
         // Vroeger bracht de eerste Verder alleen de tekst, op dezelfde vraag, en was "Niet goed" weg (Selam, 24 december 2026).
         if (laatste && !(stand.geteld && volg >= it.vragen.length)) {
-          if (opnieuw) onder.append(el('div', { class: 'knoppen' }, opnieuw));
+          onder.append(el('div', { class: 'knoppen' }, knopVerder(), opnieuw)); // Verder staat meteen bij de uitslag; de tekst eronder is om na te lezen
           toonKijk();
           if (nieuwAntwoord) { Lezen.inBeeld(onder); if (goed) App.goed(); }
           return;

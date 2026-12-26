@@ -777,7 +777,7 @@
     6.56,
     52.99
    ],
-   "label": [4, 14],
+   "label": [-4, 14],
    "vraag_en": "Tap the city Assen."
   },
   {
@@ -1052,7 +1052,7 @@
     3.69,
     51.65
    ],
-   "label": [-7, 4],
+   "label": [0, -9],
    "vraag_en": "Tap the Deltawerken."
   }
  ]

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=eae6774c">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=eae6774c">
-<link rel="stylesheet" href="knm/knm.css?v=eae6774c">
-<script src="shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="shared/app.css?v=27afd907">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=27afd907">
+<link rel="stylesheet" href="knm/knm.css?v=27afd907">
+<script src="shared/thema.js?v=27afd907"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=eae6774c"></script>
-<script src="shared/srs.js?v=eae6774c"></script>
-<script src="shared/audio.js?v=eae6774c"></script>
-<script src="shared/app.js?v=eae6774c"></script>
-<script src="lezen/lezen.js?v=eae6774c"></script>
-<script src="luisteren/luisteren.js?v=eae6774c"></script>
+<script src="shared/woorden.js?v=27afd907"></script>
+<script src="shared/srs.js?v=27afd907"></script>
+<script src="shared/audio.js?v=27afd907"></script>
+<script src="shared/app.js?v=27afd907"></script>
+<script src="lezen/lezen.js?v=27afd907"></script>
+<script src="luisteren/luisteren.js?v=27afd907"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -140,7 +140,7 @@
       // waarom: de zin uit de tekst waar het antwoord staat (die is ook geel), en de uitleg als de toets die heeft
       if (x.map === 'lezen' && q.v.b) na.append(el('p', { class: 'waarom' }, el('b', { en: 'in the text' }, 'In de tekst:'), ' ', App.woorden(q.v.b.replace(/^[#-] /, '').replace(/ \| /g, ': '))));
       if (q.v.w) na.append(el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom?'), ' ', App.woorden(q.v.w)));
-      if (x.map === 'lezen' && q.v.b) Lezen.markeer(links, q.v.b);
+      if (x.map === 'lezen' && q.v.b) Lezen.markeer(links, q.v.b, window.matchMedia('(max-width: 800px)').matches); // op een telefoon staat de tekst onder de vraag: niet erheen springen, de zin staat al bij de uitslag
       if (x.map === 'luisteren') { const tr = Luister.transcript(q.it.regels); links.append(tr.vak); }
       if (goed && MijnVragen.heeft(x.map, x.toets, x.nr)) na.append(el('p', {}, el('button', { class: 'knop tekst klein', en: 'remove from My questions: I know it now', onclick: (e) => { MijnVragen.zet(x.map, x.toets, x.nr, x.v, false); e.currentTarget.replaceWith(el('span', { class: 'zacht klein' }, '✔ Van de lijst gehaald')); } }, teken('kruis'), 'Ik weet het nu: haal van de lijst')));
       verder.hidden = false;

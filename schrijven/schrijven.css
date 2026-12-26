@@ -108,7 +108,7 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
 .pnt b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--vlak2); font-variant-numeric: tabular-nums; }
 .pnt.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .pnt.aan b { background: var(--accent); color: var(--op-accent); }
-.pnt > span { flex: 1 1 auto; min-width: 0; } body.en .pnt[data-en] { flex-wrap: wrap; row-gap: 0; } body.en .pnt[data-en] > span { flex-basis: calc(100% - 30px - var(--s-12)); } body.en .pnt[data-en]::after { flex: 1 1 100%; margin: 0; padding-inline-start: calc(30px + var(--s-12)); text-align: start; } /* de hulp onder de tekst, op dezelfde lijn */
+.pnt > span { flex: 1 1 auto; min-width: 0; } body.en .pnt[data-en] { flex-wrap: wrap; row-gap: 0; } body.en .pnt[data-en] > span { flex-basis: calc(100% - 30px - var(--s-12)); } body.en .pnt[data-en]::after { flex: 1 1 100%; margin: 0; padding-left: calc(30px + var(--s-12)); text-align: start; } /* links, ook bij Perzisch: niet onder het rondje */ /* de hulp onder de tekst, op dezelfde lijn */
 @media print { .blad { page-break-after: always; box-shadow: none; } .mail-balk { background: #2f5aa8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 /* "Oefen de foute" als hoofdknop op het eindscherm van een les (les.js): 48 px hoog */
 .knop.oefen-fout:not(.licht) { min-height: 48px; }

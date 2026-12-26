@@ -560,7 +560,7 @@ window.Schrijven = (() => {
     // Een punt is pas goed met een echte zin. Geen werkwoord ("Ik brood.") of bijna alleen woorden die niet bestaan ("bla bla bla")? Dan rood,
     // met wat er mist. SchrijfTips.werkwoord zegt bij twijfel (een woord dat het niet kent) dat het goed is.
     // p.samen: dit punt mag in dezelfde zin staan als een ander punt ("Wil jij ook tien euro betalen?": doe je mee, en hoeveel). Een beoordelaar telt ze allebei.
-    t.punten.forEach((p, i) => { if (p.samen && keuze[i] < 0) keuze[i] = woord[i].findIndex((x) => x); });
+    t.punten.forEach((p, i) => { if (p.samen && keuze[i] < 0) { keuze[i] = woord[i].findIndex((x) => x); if (keuze[i] >= 0) tip[i] = null; } });
     // Vindt de computer geen bekend woord, maar staat er nog een zin die voor geen punt telt? Dan is het punt niet rood: de leerling ziet die zin
     // en kijkt zelf ("In de zomer eten wij dit." is een antwoord op "Wanneer eet u dit?", ook als de lijst zomer niet kent).
     const over = delen.map((d, k) => k).filter((k) => delen[k].vrij && delen[k].a === 0 && !delen.some((e) => e.zin === delen[k].zin && e.b > delen[k].b) && !keuze.some((c) => c >= 0 && delen[c].zin === delen[k].zin));
@@ -575,10 +575,12 @@ window.Schrijven = (() => {
       zelf: keuze[i] >= 0 && wat[i] === 'ja' && !woord[i][keuze[i]] ? delen[keuze[i]].tekst : null,
       tip: overgeschreven.length && keuze[i] < 0 && opdracht.has(los(p.p || '')) && overgeschreven.some((z) => los(z) === los(p.p)) ? 'Dit is de tekst van de opdracht. Schrijf uw eigen zin.' : wat[i] === 'geen' ? `Hier mist een werkwoord: "${delen[keuze[i]].tekst}"` : wat[i] === 'vreemd' ? `Deze zin is niet goed te lezen: "${delen[keuze[i]].tekst}"` : tip[i] }));
     // "Ik kan niet komen, want ik ben ziek." telt als twee zinnen; heeft elk punt een eigen deel, dan zijn er genoeg zinnen
-    const telt = Math.max(delen.filter((d) => d.deel && d.n >= 2 && !delen.some((e) => e !== d && e.deel && e.zin === d.zin && e.a >= d.a && e.b <= d.b)).length, keuze.filter((c) => c >= 0).length);
+    const telt = Math.max(delen.filter((d) => d.deel && d.n >= 2 && zegt[d.zin] === 'ja' && !delen.some((e) => e !== d && e.deel && e.zin === d.zin && e.a >= d.a && e.b <= d.b)).length, keuze.filter((c, i) => c >= 0 && wat[i] === 'ja').length);
     uit.push({ naam: `minimaal ${t.min || t.punten.length} zinnen`, ok: telt >= (t.min || t.punten.length) });
+    if (echte.length || !overgeschreven.length) { // alleen regels van de opdracht: over hoofdletters en punten valt niets te zeggen
     uit.push({ naam: 'elke zin begint met een hoofdletter', ok: echte.length > 0 && echte.every((z) => HOOFDLETTER.test(z)) });
     uit.push({ naam: 'elke zin eindigt met een punt of een vraagteken', ok: echte.length > 0 && echte.every((z) => /[.!?]["'’”)]*$/.test(z)) });
+    }
     uit.tips = window.SchrijfTips ? window.SchrijfTips.van(zinnen) : [];
     if (achter && !o.voorgedrukt) uit.tips.unshift({ soort: 'regel', nl: ['Zet ', { b: `${achter[0].toUpperCase()}${achter.slice(1)},` }, ' en uw naam elk op een nieuwe regel.'], en: 'Put the closing and your name each on a new line.' });
     return uit;

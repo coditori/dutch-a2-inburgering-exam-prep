@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.60.0';
+  const VERSIE = '1.60.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -879,7 +879,7 @@ window.App = (() => {
   const FOUT = '.optie.fout, .uitslag.fout, input.fout';
   if (window.MutationObserver) new MutationObserver((lijst) => {
     for (const m of lijst) for (const n of (m.type === 'attributes' ? [m.target] : m.addedNodes)) {
-      if (n.nodeType === 1 && (n.matches(FOUT) || (m.type === 'childList' && n.querySelector(FOUT)))) { reeks = 0; if (toastEl && toastEl.classList.contains('pop')) toastEl.classList.remove('aan'); }
+      if (n.nodeType === 1 && (n.matches(FOUT) || (m.type === 'childList' && n.querySelector(FOUT)))) { reeks = 0; if (toastEl && toastEl.classList.contains('pop')) toastEl.classList.remove('aan'); if (vorigeTik && performance.now() - vorigeTik.t < 1500) telDag(); } // een fout antwoord is ook oefenen: de dag telt
     }
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   function goed(knop) {
@@ -1317,7 +1317,7 @@ window.App = (() => {
     (wortel || document).querySelectorAll('[data-klaar]').forEach((e) => {
       const t = KLAAR_TEKST[e.dataset.klaar]; if (!t) return;
       delete e.dataset.klaar;
-      e.prepend(el('span', { en: 'Ready for the exam:' }, 'Klaar voor het examen: '), el('span', { en: t.en }, t.nl + '. '), el('span', { en: KLAAR_DUO.en }, KLAAR_DUO.nl + ' '));
+      e.prepend(el('span', { en: 'Ready for the exam:' }, 'Klaar voor het examen:'), ' ', el('span', { en: t.en }, t.nl + '.'), ' ', el('span', { en: KLAAR_DUO.en }, KLAAR_DUO.nl), ' ');
     });
     (wortel || document).querySelectorAll('.uitleg:not(.uitleg-tekst)').forEach((doel) => {
       doel.classList.add('uitleg-tekst'); doel.hidden = true;
@@ -1550,6 +1550,11 @@ window.App = (() => {
   // Herhalen (plan 6): wat vandaag aan de beurt is. Gekende woorden, zinnen uit de lessen, en woorden die niet op de ladder staan.
   // Een woord dat u nog leert, oefent u op de ladder: dat staat hier niet. Volgorde: opfrissen, dan het laagste vak, dan de laagste
   // trede; hoogstens 3 zinnen, de nieuwste les eerst. Geeft [{ id, ids, soort, nl, nr, box, due, k, zin, les }].
+  // wat er te herhalen is, in woorden: "3 zinnen" (de zinnen van gisteren met een gat) of "5 woorden". Geeft [nl, en].
+  function herhaalTekst(lijst) {
+    const n = lijst.length, zin = n && lijst.every((k) => k.soort === 'z');
+    return zin ? [`${n} ${n === 1 ? 'zin' : 'zinnen'}`, 'review the sentences of your lesson'] : [`${n} ${n === 1 ? 'woord' : 'woorden'}`, 'review the words you know'];
+  }
   // Een ronde Herhalen die vandaag nog niet af is: { rij, goed, gedaan, totaal } of null (lezen/herhaal.html)
   function herhaalOpen() { const o = ruw('herhaal-open', null); return o && o.dag === window.SRS.vandaag() && Array.isArray(o.rij) && o.rij.length ? o : null; }
   function herhaalLijst(dag) {
@@ -1700,7 +1705,7 @@ window.App = (() => {
         // plan 6: een gehaalde les geeft de ladderwoorden erin één punt
         gehaald ? el('a', { class: 'klein les-ladder', href: WORTEL + 'index.html#woorden', en: 'The words of this lesson count on the word ladder.' }, 'De woorden van deze les tellen mee op de ladder.') : null));
   }
-  // ---------- de dagen waarop u oefende: de week met zeven rondjes en "4 dagen op rij" ----------
+  // ---------- de dagen waarop u oefende: de week met zeven rondjes en "4 dagen geoefend" ----------
   // Bewaard als een rij dagnummers (zoals SRS.vandaag). Een dag telt bij een goed antwoord, of als een les, trainer of oefenexamen bewaard wordt;
   // alleen de site openen telt niet. Eén dag overslaan breekt de rij niet: wie ziek is of nachtdienst heeft, verliest niets.
   // De eerste keer is de rij leeg: dan komen de dagen uit de datums van de lessen en oefenexamens die al bewaard zijn.
@@ -1761,7 +1766,7 @@ window.App = (() => {
       metDagen ? el('span', { class: 'moed-kop', 'aria-hidden': 'true', en: 'this week, Monday to Sunday: a tick on each day you practise' }, 'Deze week') : null,
       metDagen ? el('div', { class: 'moed-week', dir: 'ltr', role: 'img', 'aria-label': `deze week, maandag tot en met zondag: u oefende op ${Dagen.week().filter((x) => x.aan).length} dagen` },
         Dagen.week().map((x, i) => el('span', { class: 'moed-dag' + (x.aan ? ' aan' : '') + (x.vandaag ? ' vandaag' : '') + (x.straks ? ' straks' : '') }, el('i', {}, x.aan ? '✓' : ''), LETTER[i])),
-        n ? el('b', { class: 'moed-reeks', en: 'days in a row' }, `🔥 ${n} ${n === 1 ? 'dag' : 'dagen op rij'}`) : null) : null,
+        n ? el('b', { class: 'moed-reeks', en: 'days of practice; one free day is fine' }, `🔥 ${n} ${n === 1 ? 'dag' : 'dagen'} geoefend`) : null) : null,
       tel.goud + tel.zilver + tel.brons ? el('div', { class: 'moed-medailles', dir: 'ltr', 'aria-label': `uw medailles: ${tel.goud} goud, ${tel.zilver} zilver, ${tel.brons} brons` },
         ['goud', 'zilver', 'brons'].filter((m) => tel[m]).map((m) => el('span', {}, medailleTeken(m), `× ${tel[m]}`))) : null,
       // nog niet geoefend vandaag: "Oefen vandaag vijf minuten." erbij, behalve als de zin dat al zegt (0%: "vijf minuten is genoeg").
@@ -2789,6 +2794,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig };
   }
 
-  return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, kansBalk, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

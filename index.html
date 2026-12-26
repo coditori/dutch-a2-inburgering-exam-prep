@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=eae6774c">
-<script src="shared/thema.js?v=eae6774c"></script>
+<link rel="stylesheet" href="shared/app.css?v=27afd907">
+<script src="shared/thema.js?v=27afd907"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count too.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=eae6774c"></script>
-<script src="shared/srs.js?v=eae6774c"></script>
-<script src="shared/audio.js?v=eae6774c"></script>
-<script src="shared/app.js?v=eae6774c"></script>
-<script src="shared/woordspel.js?v=eae6774c"></script>
+<script src="shared/woorden.js?v=27afd907"></script>
+<script src="shared/srs.js?v=27afd907"></script>
+<script src="shared/audio.js?v=27afd907"></script>
+<script src="shared/app.js?v=27afd907"></script>
+<script src="shared/woordspel.js?v=27afd907"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -126,7 +126,7 @@
         verder,
         nieuw ? el('a', { class: 'knop licht', href: '#kies', 'data-tel': 'start.basis', en: 'I already know the basics: take a practice exam' }, 'Ik ken de basis al: doe een oefenexamen') : null,
         // Herhalen: de woorden die u kent en die vandaag aan de beurt zijn, hoogstens 10 (nooit de hele stapel: plan 6)
-        (() => { const open = App.herhaalOpen(), n = open ? open.rij.length : Math.min(10, App.herhaalLijst().length); return n ? el('a', { class: 'knop licht', href: 'lezen/herhaal.html', 'data-tel': 'start.herhaal', en: 'review the words you know' }, `Herhalen: ${n} ${n === 1 ? 'woord' : 'woorden'}`) : null; })(),
+        (() => { const open = App.herhaalOpen(), l = open ? open.rij : App.herhaalLijst().slice(0, 10), [nl, en] = App.herhaalTekst(l); return l.length ? el('a', { class: 'knop licht', href: 'lezen/herhaal.html', 'data-tel': 'start.herhaal', en }, `Herhalen: ${nl}`) : null; })(),
         App.MijnVragen.tel() ? el('a', { class: 'knop licht', href: 'mijn-vragen.html', en: 'practise the questions you saved' }, `Mijn vragen: ${App.MijnVragen.tel()}`) : null,
         nieuw ? null : el('a', { class: 'knop tekst', href: 'profiel.html', en: 'show your friends how far you are' }, teken('deel'), 'Stuur naar vrienden')),
       ookVandaag.length ? el('div', { class: 'ook-vandaag' }, el('span', { class: 'ook-kop', en: 'also today' }, 'Ook vandaag:'), ookVandaag) : null),
@@ -135,6 +135,9 @@
       // wat de ring telt, in twee woorden: per examen de lessen, of een gehaald oefenexamen (App.klaarProcent).
       // De hulp hier zegt ook wat "gedaan" in de ring is: in de ring zelf is daar geen plek voor.
       el('small', { class: 'ring-uitleg', en: 'ready for the exam: from your lessons and practice exams' }, 'lessen + examens'))));
+  // Terug op deze pagina met de pijl van de browser: zij staat er nog zoals zij was. Deed de leerling intussen iets, dan opnieuw laden.
+  const afdruk = () => { try { return Object.keys(localStorage).filter((k) => /^dutch-exam:(srs|dagen|herhaal-open|lezen|luisteren|schrijven|spreken|knm|.*-bezig)$/.test(k)).sort().map((k) => k + localStorage.getItem(k)).join('|'); } catch (e) { return ''; } }, bijOpenen = afdruk();
+  window.addEventListener('pageshow', (e) => { if (e.persisted && afdruk() !== bijOpenen) location.reload(); });
   App.uitleg(document.getElementById('vandaag')); // de uitleg in het blauwe vak staat achter de i naast de kop
 
   // ---------- klaar voor het examen: per examen dat u nog moet doen één regel ----------
