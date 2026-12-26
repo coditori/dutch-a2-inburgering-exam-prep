@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.60.1';
+  const VERSIE = '1.60.2';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1766,7 +1766,7 @@ window.App = (() => {
       metDagen ? el('span', { class: 'moed-kop', 'aria-hidden': 'true', en: 'this week, Monday to Sunday: a tick on each day you practise' }, 'Deze week') : null,
       metDagen ? el('div', { class: 'moed-week', dir: 'ltr', role: 'img', 'aria-label': `deze week, maandag tot en met zondag: u oefende op ${Dagen.week().filter((x) => x.aan).length} dagen` },
         Dagen.week().map((x, i) => el('span', { class: 'moed-dag' + (x.aan ? ' aan' : '') + (x.vandaag ? ' vandaag' : '') + (x.straks ? ' straks' : '') }, el('i', {}, x.aan ? '✓' : ''), LETTER[i])),
-        n ? el('b', { class: 'moed-reeks', en: 'days of practice; one free day is fine' }, `🔥 ${n} ${n === 1 ? 'dag' : 'dagen'} geoefend`) : null) : null,
+        n ? el('b', { class: 'moed-reeks', en: 'days of practice' }, `🔥 ${n} ${n === 1 ? 'dag' : 'dagen'} geoefend`) : null) : null,
       tel.goud + tel.zilver + tel.brons ? el('div', { class: 'moed-medailles', dir: 'ltr', 'aria-label': `uw medailles: ${tel.goud} goud, ${tel.zilver} zilver, ${tel.brons} brons` },
         ['goud', 'zilver', 'brons'].filter((m) => tel[m]).map((m) => el('span', {}, medailleTeken(m), `× ${tel[m]}`))) : null,
       // nog niet geoefend vandaag: "Oefen vandaag vijf minuten." erbij, behalve als de zin dat al zegt (0%: "vijf minuten is genoeg").

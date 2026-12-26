@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=27afd907">
-<script src="../shared/thema.js?v=27afd907"></script>
+<link rel="stylesheet" href="../shared/app.css?v=c64607f9">
+<script src="../shared/thema.js?v=c64607f9"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=27afd907"></script>
-<script src="../shared/srs.js?v=27afd907"></script>
-<script src="../shared/audio.js?v=27afd907"></script>
-<script src="../shared/app.js?v=27afd907"></script>
-<script src="../shared/woordspel.js?v=27afd907"></script>
+<script src="../shared/woorden.js?v=c64607f9"></script>
+<script src="../shared/srs.js?v=c64607f9"></script>
+<script src="../shared/audio.js?v=c64607f9"></script>
+<script src="../shared/app.js?v=c64607f9"></script>
+<script src="../shared/woordspel.js?v=c64607f9"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -64,9 +64,8 @@
     const gekend = () => { const st = App.woordStand(); return [...st.kaarten].filter(([nr, d]) => App.opLadder(App.W.lijst[nr]) && App.punten(nr, st) === 2).map(([nr, d]) => ({ id: d.ids[0], ids: d.ids, nr, soort: 'w', nl: App.W.lijst[nr][1], box: d.box, k: d.k })); };
     const kanOefenen = !n && stand.some((x) => x.bekend);
     // Niets vandaag: wanneer komt er weer iets? De eerste dag (hoogstens 60 dagen vooruit) waarop Herhalen iets heeft.
-    let over = 0, dan = 0;
-    if (!n) for (let d = 1; d <= 60 && !dan; d++) { dan = Math.min(RONDE, App.herhaalLijst(SRS.vandaag() + d).length); over = d; }
-    const woorden = (x) => `${x} ${x === 1 ? 'woord' : 'woorden'}`;
+    let over = 0, dan = 0, straks = [];
+    if (!n) for (let d = 1; d <= 60 && !dan; d++) { straks = App.herhaalLijst(SRS.vandaag() + d).slice(0, RONDE); dan = straks.length; over = d; }
     // Begin is alleen de grote knop als er iets is. Anders: de ladder (nieuwe woorden), en wat er te oefenen valt.
     const ladder = el('a', { class: n ? 'knop licht' : 'knop', href: '../index.html#woorden', en: 'learn new words' }, 'Leer nieuwe woorden');
     const leeg = !n && !dan && !stand.some((x) => x.bekend); // nog geen enkel woord gekend: geen "klaar" en geen lijst met nullen
@@ -80,7 +79,7 @@
           el('p', { en: 'Right: back in 4, 8, 16 days. Wrong: the word comes again in this round, and tomorrow. You still know it: the step stays full.' }, 'Goed: terug over 4, 8, 16 dagen. Fout: het woord komt in deze ronde nog een keer, en morgen weer. U kent het nog steeds: de trede blijft vol.')),
         // na de uitleg (die hoort bij de kop): niets vandaag? Dan wanneer er weer iets komt, of hoe het hier komt
         n ? null : dan ? el('p', { class: 'herhaal-later' }, App.teken('klok'),
-          el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${woorden(dan)}` : `Over ${over} dagen: ${woorden(dan)}`))
+          el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${App.herhaalTekst(straks)[0]}` : `Over ${over} dagen: ${App.herhaalTekst(straks)[0]}`))
           : el('p', { class: 'zacht', en: 'Learn new words first. The words you know come back here.' }, 'Leer eerst nieuwe woorden. De woorden die u kent, komen hier terug.'),
         el('div', { class: 'knoppen' },
           n ? el('button', { class: 'knop', en: 'start', onclick: () => (open ? verder(open) : start(App.herhaalLijst())) }, open ? 'Ga verder' : 'Begin') : ladder,

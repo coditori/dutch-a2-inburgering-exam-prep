@@ -559,7 +559,7 @@ window.FA = {
 "day-care centre (nursery)": "مهدکودک",
 "Days and months have a small letter in Dutch.": "در هلندی روزها و ماه‌ها با حرف کوچک نوشته می‌شوند.",
 "Days have no capital letter and no article: 'op maandag'.": "روزهای هفته حرف بزرگ و حرف تعریف ندارند: 'op maandag'.",
-"days of practice; one free day is fine": "روز تمرین؛ یک روز استراحت اشکال ندارد",
+"days of practice": "روز تمرین",
 "dear (start of a letter)": "عزیز، گرامی (شروع نامه)",
 "Dear Mr / Mrs ... (formeel)": "آقای، خانم محترم ... (formeel)",
 "debit card": "کارت بانکی",
