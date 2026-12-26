@@ -1,0 +1,202 @@
+# KORT: het antwoord in het woordspel zonder hulptaal (shared/woordspel.js), voor trede 0 en 1.
+# Wie pas begint, kan een hele uitleg nog niet lezen. Hier staat dus alleen het kleinste dat nog duidelijk is.
+# De hele uitleg (woorden/uitleg.txt) staat na het antwoord op het kaartje.
+# Formaat:  woord zoals in woorden.txt of werkwoorden-a2.tsv | plaatje | tekst     (plaatje of tekst mag leeg zijn, niet allebei)
+#   - Trede 0: hoogstens 3 woorden, en alleen woorden van trede 0 en cijfers.
+#   - Trede 1: hoogstens 5 woorden van trede 0 tot en met 2. "..." is de plek van het woord zelf.
+#   - Het woord zelf staat er niet in, en twee woorden hebben nooit hetzelfde antwoord.
+# tools/controleer.py let hierop. Na een verandering: python3 tools/bouw.py
+
+# ---------- groeten ----------
+hallo | 👋🙂 |
+goedemorgen | 🌅 | 9.00 uur
+goedemiddag | ☀️ | 15.00 uur
+goedenavond | 🌆 | 20.00 uur
+dag / doei | 👋🚪 |
+tot ziens | 👋🚗 |
+dank u wel / dank je wel | 🎁😊 |
+alstublieft / alsjeblieft | 💁☕ |
+sorry | 💥😟 |
+ja / nee | 👍👎 |
+
+# ---------- klok ----------
+het uur | | 60 minuten
+de minuut | | 60 seconden
+half | | ... 3 = 2.30 uur
+kwart voor / kwart over | | ... 3 = 2.45 uur; 3.15 uur
+hoe laat is het? | | 9.00 uur? 10.00 uur?
+
+# ---------- persoon ----------
+ik | | ... ben ziek
+jij / je | | Tom, ... bent ziek
+u | | Meneer, ... bent ziek
+hij | | Tom: ... is ziek
+zij / ze | | Anna: ... is ziek
+het | | ... is 3 uur
+wij / we | | Anna en ik
+jullie | | jij en Anna
+mijn | | van mij
+jouw / uw | | Tom, is dit ... boek?
+zijn / haar | | van Tom; van Anna
+onze / ons | | van Anna en mij
+hun | | van Anna en Tom
+hem | | Tom is ziek: ik help ...
+
+# ---------- lidwoord, ontkenning ----------
+de / het | | ... man; ... kind
+een | | ... man, ... vrouw, ... kind
+dit / dat | | het kind hier; het kind daar
+deze / die | | de man hier; de man daar
+niet | | nee: ik kom ...
+geen | | 0: ... euro
+
+# ---------- verbinden ----------
+en | | Tom + Anna
+of | | ja ... nee?
+maar | | leuk, ... te duur
+want | | ik slaap, ... ik ben moe
+omdat | | ik slaap, ... ik moe ben
+dus | | ik ben moe, ... ik slaap
+daarom | | ik ben moe, ... slaap ik
+als | | ... ik tijd heb, kom ik
+ook | | Tom komt, Anna komt ...
+
+# ---------- vraagwoord ----------
+wie | | Tom? Anna?
+wat | | een boek? een tafel?
+waar | | hier? daar?
+wanneer | | vandaag? morgen?
+waarom | | ...? Omdat ik moe ben.
+hoe | | goed? slecht?
+welke / welk | | deze? die?
+hoeveel | | 1? 2? 10?
+hoe vaak | | altijd? soms? nooit?
+hoe lang | | 5 minuten? 3 dagen?
+
+# ---------- voorzetsel ----------
+in | | ik slaap ... bed
+op | | ik zit ... de fiets
+naar | | ik ga ... de winkel
+van | | de naam ... Tom
+met | | samen ... Tom
+voor | | niet achter, niet na
+na | | later dan
+bij | | ik eet ... oma thuis
+uit | | ik kom ... Nederland
+om | | ik begin ... 9.00 uur
+tot | | van 9 ... 5 uur
+over | | veel weten ... voetbal
+tussen | | 5 is ... 1 en 10
+naast | | links of rechts van iets
+zonder | | niet met
+aan | | de tv: ... of uit
+
+# ---------- plaats, tijd ----------
+hier / daar | | deze plaats; die plaats
+er | | ... is koffie
+mee | | met mij: ga je ...?
+terug | ↩️ |
+achter | 🌥️ | de zon is ... ☁️
+morgen | | de dag na vandaag
+gisteren | | de dag voor vandaag
+altijd | | alle dagen, alle uren
+soms | | niet altijd, niet vaak
+nooit | | 0 dagen
+meestal | | bijna altijd
+nog | | ... niet klaar, straks wel
+al | | Bent u ... klaar? Snel!
+straks | | niet nu, later
+vroeg / laat | | 6.00 uur; 23.00 uur
+januari | | maand 1
+
+# ---------- hoeveel, mening ----------
+veel / weinig | | 1000 mensen; 2 mensen
+meer / minder | | van 3 naar 5; van 5 naar 3
+alle / alles | | 100 van de 100
+iets / niets | | wilt u ... eten? Nee, ...
+iemand / niemand | | Tom of Anna; 0 mensen
+te | | meer dan goed is
+heel / erg | | 1000 euro: ... duur
+graag | | Koffie? Ja, ...!
+liever / het liefst | | graag, dan ..., dan ...
+goed / slecht | | 10 van de 10; 2 van de 10
+mooi | | fijn om te zien
+lekker | | fijn om te eten
+saai | | niet interessant
+makkelijk / moeilijk | | 1 + 1; 38 x 47
+belangrijk | | u moet dit weten
+interessant | | u wilt meer weten
+
+# ---------- eigenschap ----------
+groot / klein | 🐘🐭 |
+nieuw / oud | | 1 dag; 50 jaar
+jong | 👧 | 5 jaar
+duur / goedkoop | | 1000 euro; 1 euro
+warm / koud | | de zomer; de winter
+open / dicht | 🔓🔒 |
+druk / rustig | | veel mensen; weinig mensen
+snel / langzaam | | in 1 minuut; in 1 uur
+ziek / gezond | 🤒💪 |
+moe | | u wilt slapen
+blij | | u lacht
+klaar | | niets meer te doen
+vrij | | vandaag niet werken
+gratis | | 0 euro
+lang | | veel meters, veel tijd
+
+# ---------- getal, schrijven, gegevens ----------
+een, twee, drie ... twintig | | 1 tot 20
+dertig, veertig, vijftig, honderd, duizend | | 30, 40, 50, 100, 1000
+eenentwintig | | 21
+eerste, tweede, derde | 🥇🥈🥉 |
+het nummer | | huis 12, kamer 5
+de letter | | a, b, c
+de hoofdletter | | A, niet a
+het woord | | huis, lopen, mooi
+de zin | | Ik ben Anna.
+de punt | | dit teken: .
+de gegevens | | naam, adres, telefoon
+
+# ---------- werkwoord ----------
+begrijpen | | weten wat het betekent
+bellen | 😊📞 |
+betalen | 💶➡️🏪 |
+blijven | | niet gaan
+brengen | 📦➡️🏠 |
+denken | 🤔💭 |
+doen | | werken, koken, lezen
+eten | 🍽️😋 |
+gaan | | naar een andere plaats
+geven | 👨🎁➡️👩 |
+halen | | het kind van school ...
+hebben | | het is van u
+heten | | dit is uw naam
+horen | 👂 |
+kijken | 👀📺 |
+krijgen | | iemand geeft het aan u
+komen | | naar deze plaats
+kopen | | iets krijgen voor geld
+kunnen | | te moeilijk: wij ... het niet
+leren | | nu weet u meer
+lezen | 📖 |
+liggen | 🛌 |
+lopen | 🚶 |
+luisteren | 👂🎵 |
+maken | 🧑‍🍳🎂 |
+moeten | | u kunt niet kiezen
+mogen | | iemand zegt: het is goed
+nemen | | de bus ..., niet lopen
+schrijven | ✍️ |
+slapen | 😴 |
+spreken | | Nederlands praten
+staan | 🧍 |
+vinden | | zien waar het is
+vragen | 🗣️❓ |
+wachten | | blijven tot iets komt
+weten | 🤷 | wij ... het niet
+willen | | graag hebben, graag doen
+zeggen | 🗣️ | Hallo!
+zien | 👀 |
+zijn | | ik ben, jij bent
+zitten | | op een stoel
+zullen | | ... we koffie drinken? Ja!

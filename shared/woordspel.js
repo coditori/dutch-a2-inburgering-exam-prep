@@ -94,19 +94,31 @@ window.Woordspel = (() => {
   // plaatjes lijken ook de foute niet op elkaar.
   // groeten: bij "hallo" past ook "als u iemand ziet, tot 12 uur". Een groet staat dus nooit als fout antwoord bij een andere groet.
   // Zo ook andere woorden die bijna hetzelfde betekenen: "die man of die jongen" (hem) is ook waar bij hij.
-  const GELIJK = [['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens'], ['hij', 'hem'], ['zij / ze', 'haar', 'hen'], ['ik', 'mij / me', 'mij'], ['wij / we', 'ons', 'onze / ons'], ['jij / je', 'jou', 'u'], ['want', 'omdat', 'daarom'],
-    ['deze / die', 'dit / dat', 'het'], ['de / het', 'een'], ['hier / daar', 'er'], ['altijd', 'meestal', 'vaak'], ['heel / erg', 'veel / weinig', 'meer / minder'], ['naast', 'bij']];
-  const GROEP = new Map(GELIJK.flatMap((g, i) => g.map((w) => [w, i])));
-  function fouten(nr, waarde, metBeeld, mag) {
+  const GELIJK = [['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens'], ['hij', 'hem'], ['wij / we', 'onze / ons'], ['jij / je', 'u'], 
+    ['deze / die', 'dit / dat', 'het'], ['de / het', 'een'], ['hier / daar', 'er'], ['altijd', 'meestal', 'vaak'], ['heel / erg', 'te'],
+    // het korte antwoord (woorden/kort.txt) past bij allebei. Een woord mag in meer groepen staan.
+    ['dank u wel / dank je wel', 'alstublieft / alsjeblieft'], ['en', 'maar', 'als', 'want', 'omdat', 'daarom', 'dus'], ['nieuw / oud', 'jong'], ['graag', 'leuk', 'lekker'], ['mooi', 'leuk'], ['graag', 'willen', 'houden van'],
+    ['zullen', 'willen', 'mogen', 'moeten', 'kunnen', 'gaan'], ['horen', 'luisteren'], ['zien', 'kijken'], ['praten', 'spreken', 'zeggen', 'bellen', 'vragen'], ['liggen', 'slapen', 'moe'], ['moe', 'saai'], ['halen', 'brengen'],
+    ['weten', 'begrijpen', 'kunnen', 'leren', 'doen', 'zeggen'], ['meer / minder', 'veel / weinig', 'alle / alles', 'iets / niets'], ['al', 'nog', 'weer'], ['in', 'naar', 'op', 'naast', 'bij'], ['over', 'van', 'voor'], ['de letter', 'de hoofdletter'],
+    ['geven', 'krijgen', 'brengen'], ['leuk', 'houden van'], ['jouw / uw', 'zijn / haar', 'mijn', 'het', 'de / het', 'een', 'dit / dat', 'deze / die'], ['en', 'wij / we', 'jullie', 'hun', 'onze / ons'], ['nemen', 'halen'], ['een beetje', 'heel / erg'],
+    ['willen', 'hebben', 'doen', 'weten'], ['kunnen', 'maken'], ['al', 'nog', 'nu', 'straks', 'nooit', 'vandaag', 'altijd'], ['zonder', 'in', 'bij', 'met'], ['bij', 'met'], ['mee', 'terug'], ['op', 'voor', 'achter'], ['naar', 'uit', 'in'], ['graag', 'goed / slecht'],
+    ['saai', 'interessant'], ['saai', 'leuk'], ['hoe lang', 'wanneer'], ['eerste, tweede, derde', 'een, twee, drie ... twintig'], ['de punt', 'het vraagteken'], ['tussen', 'naast']];
+  const GROEP = new Map();
+  GELIJK.forEach((g, i) => g.forEach((w) => GROEP.set(w, [...(GROEP.get(w) || []), i])));
+  const zelfdeGroep = (a, b) => (GROEP.get(a) || []).some((i) => (GROEP.get(b) || []).includes(i));
+  // plaat: het plaatje dat op het scherm staat, als dat niet het plaatje van het woord zelf is (woorden/kort.txt)
+  function fouten(nr, waarde, metBeeld, mag, plaat) {
     const r = WL[nr], uit = [], gezien = new Set([String(waarde(nr))]);
-    const goedBeeld = new Set(stukken(r[4])), opScherm = new Set(goedBeeld);
+    const goedBeeld = new Set(stukken(r[4])), opScherm = new Set(goedBeeld), platen = new Set(plaat ? stukken(plaat(nr)) : []);
     const kand = (f) => App.schud(WL.map((_, n) => n).filter((n) => n !== nr && App.opLadder(WL[n]) && f(WL[n])));
     for (const n of [...kand((x) => x[0] === r[0] && x[3] === r[3]), ...kand((x) => x[0] === r[0] && x[3] !== r[3]), ...kand((x) => x[0] !== r[0])]) {
       if (uit.length === 3) break;
-      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || (GROEP.has(r[1]) && GROEP.get(r[1]) === GROEP.get(WL[n][1]))) continue;
+      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || zelfdeGroep(r[1], WL[n][1])) continue;
       const w = waarde(n), b = stukken(WL[n][4]);
       if (!w || gezien.has(String(w)) || WL[n][2] === r[2] || b.some((x) => goedBeeld.has(x)) || (metBeeld && b.some((x) => opScherm.has(x)))) continue;
-      gezien.add(String(w)); uit.push(n);
+      const p = plaat ? stukken(plaat(n)) : [];
+      if (p.some((x) => platen.has(x))) continue;
+      gezien.add(String(w)); uit.push(n); p.forEach((x) => platen.add(x));
       if (metBeeld) b.forEach((x) => opScherm.add(x));
     }
     return uit;
@@ -143,7 +155,16 @@ window.Woordspel = (() => {
     if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: 'smooth' });
   }
   // de uitleg als vraag of antwoord: alleen de eerste betekenis
-  const kortUitleg = (n) => String(WL[n][7] || '').split(/\.?\s+Ook:\s+/)[0];
+  // Voor trede 0 en 1 staat er iets korters in woorden/kort.txt: een plaatje, een paar woorden, of allebei. Wie pas begint, kan de hele
+  // uitleg nog niet lezen; die staat na het antwoord op het kaartje.
+  // Een woord van trede 0 of 1 dat zelf een goed plaatje heeft (meneer), staat er met dat plaatje.
+  const kortVan = (n) => (W.kort && W.kort[n]) || (WL[n][0] <= 1 && zegtIets(WL[n][4]) ? [WL[n][4], ''] : null);
+  const kortBeeld = (n) => (kortVan(n) || [''])[0];
+  const kortTekst = (n) => (kortVan(n) ? kortVan(n)[1] : String(WL[n][7] || '').split(/\.?\s+Ook:\s+/)[0]);
+  // de uitleg van een van de twee noemt het andere woord ("geld geven" bij geven, "jij en Anna" bij en): die staan nooit samen in een vraag
+  const losse = (t) => new Set(String(t).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+  const noemt = (tekst, nl) => { const t = losse(tekst); return vormen(nl).some((v) => t.has(v.toLowerCase())); };
+  const kortUitleg = (n) => [kortBeeld(n), kortTekst(n)].filter(Boolean).join(' ');
   const luister = (t, label) => el('button', { type: 'button', class: 'rond', title: 'luister', 'aria-label': label || 'luister', onclick: () => zeg(t) }, teken('luid'));
 
   // het goede antwoord: plaatje, woord met geluid, betekenis, en de voorbeeldzin met geluid
@@ -157,6 +178,10 @@ window.Woordspel = (() => {
       r[6] ? el('p', { class: 'kaart-zin' }, el('span', {}, r[6]), ' ', luister(r[6], 'luister naar de zin')) : null);
   }
 
+  // de betekenis zonder wat er tussen haakjes staat: daar staat soms het Nederlandse woord ("pas om drie uur"), en dat verraadt het antwoord.
+  // Ook bij het kiezen van de foute antwoorden: "I like ... (a)" en "I like ... (b)" zijn op het scherm hetzelfde.
+  const HAAKJES = /\s*\([^)]*\)/g;
+  const zonderHaakjes = (n) => WL[n][2].replace(HAAKJES, '').trim() || WL[n][2];
   // Eén vraag. o = { soort, snel (de woordcheck: na een tik meteen door), antwoord(nr, goed) -> punten, klaar(uitkomst),
   //   fout: [nl, en] (de zin na een fout antwoord; anders "Dit woord komt zo terug"), kort: na goed alleen "Goed!" (Herhalen) }
   // uitkomst = { nr, goed, voor, na, weetNiet }
@@ -169,19 +194,20 @@ window.Woordspel = (() => {
     const metUitleg = hulpUit && !metBeeld && (s === 'A' || s === 'C') && !!kortUitleg(nr);
     const hoorWoord = s === 'B' && !metBeeld && hulpUit;
     const kort = (n) => (rijtje(n) ? WL[n][1].replace(/\s*\.\.\.\s*/g, ', ').split(/\s+\/\s+|,\s+/).slice(0, 2).join(', ') : WL[n][1]); // van een heel rijtje alleen het begin: dertig, veertig
-    const waarde = hoorWoord ? kort : s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : metUitleg ? kortUitleg : (n) => WL[n][2];
-    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : metUitleg ? (n) => !!kortUitleg(n) : null)]);
+    const waarde = hoorWoord ? kort : s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : metUitleg ? kortUitleg : zonderHaakjes;
+    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : metUitleg ? (n) => !!kortUitleg(n) && !noemt(kortTekst(n), r[1]) && !noemt(kortTekst(nr), WL[n][1]) : null, metUitleg ? kortBeeld : null)]);
+    const platen = metUitleg && s === 'A' && opties.every(kortBeeld); // alle vier een plaatje: dan naast elkaar, zoals bij de andere plaatjes
     // een lang woord past niet in een halve breedte (praktijkondersteuner): dan staan de antwoorden onder elkaar, zonder afbreken
-    const lang = (metUitleg && s === 'A') || (s === 'C' || s === 'D' || hoorWoord) && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));
+    const lang = (metUitleg && s === 'A' && !platen) || (s === 'C' || s === 'D' || hoorWoord) && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));
     zitting.gevraagd.set(nr, zitting.teller++);
     const doos = el('div', { class: 'spel-vraag' });
     let uitkomst = null;
     const melding = el('div', { class: 'spel-melding', 'aria-live': 'polite' });
     const verder = el('button', { type: 'button', class: 'knop', hidden: true, en: 'next', onclick: () => { if (uitkomst) o.klaar(uitkomst); } }, 'Verder'); // twee keer "klaar" voor één woord maakte het venster leeg
-    // de betekenis zonder wat er tussen haakjes staat: daar staat soms het Nederlandse woord ("pas om drie uur"), en dat verraadt het antwoord
-    const betekenis = (n) => { const e = el('span', { hulp: WL[n][2] }), kaal = e.textContent.replace(/\s*\([^)]*\)/g, '').trim(); if (kaal) e.textContent = kaal; return e; };
-    const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' + beeldMaat(WL[n][4]) : ''), onclick: () => kies(n) },
-      s === 'C' || s === 'D' || hoorWoord ? el('span', {}, waarde(n)) : metBeeld ? WL[n][4] : metUitleg ? el('span', { lang: 'nl' }, kortUitleg(n)) : betekenis(n)));
+    const betekenis = (n) => { const e = el('span', { hulp: WL[n][2] }), kaal = e.textContent.replace(HAAKJES, '').trim(); if (kaal) e.textContent = kaal; return e; };
+    const knoppen = opties.map((n) => el('button', { type: 'button', class: 'optie' + (metBeeld ? ' beeld' + beeldMaat(WL[n][4]) : platen ? ' beeld plaat' + beeldMaat(kortBeeld(n)) : ''), onclick: () => kies(n) },
+      s === 'C' || s === 'D' || hoorWoord ? el('span', {}, waarde(n)) : metBeeld ? WL[n][4] : metUitleg ? kortDelen(n) : betekenis(n)));
+    function kortDelen(n) { return [kortBeeld(n) ? el('span', { class: 'kort-beeld' }, kortBeeld(n)) : null, kortTekst(n) ? el('span', { class: 'kort-tekst', lang: 'nl' }, kortTekst(n)) : null].filter(Boolean); }
     const weetNiet = el('button', { type: 'button', class: 'knop licht weet-niet', en: 'I do not know', onclick: () => kies(null) }, 'Ik weet het niet');
     function kies(n) {
       if (uitkomst) return;
@@ -207,7 +233,7 @@ window.Woordspel = (() => {
       requestAnimationFrame(() => { inBeeld(verder); const rol = doos.closest('dialog.spelvenster > div'); if (rol) rol.scrollTop = rol.scrollHeight; }); // op een telefoon: Verder boven de balk met de examens; in het venster: de laatste regel boven Verder
     }
     // wat de leerling ziet, per soort
-    const vraagTekst = metBeeld ? ['Welk plaatje is goed?', 'Which picture is right?'] : ['Wat betekent dit?', 'What does it mean?'];
+    const vraagTekst = metBeeld || platen ? ['Welk plaatje is goed?', 'Which picture is right?'] : ['Wat betekent dit?', 'What does it mean?'];
     if (s === 'A') {
       doos.append(el('div', { class: 'spel-woord' }, el('span', {}, r[1]), luister(r[1])), el('p', { class: 'zacht', en: vraagTekst[1] }, vraagTekst[0]));
       setTimeout(() => zeg(r[1]), 150); // u hoort het woord ook, net als bij B (C en D niet: daar zou het geluid het antwoord geven)
@@ -223,10 +249,10 @@ window.Woordspel = (() => {
         el('p', { class: 'zacht', en: 'Which word goes in the gap?' }, 'Welk woord past in het gat?'));
     }
     if (s === 'C') {
-      doos.append(el('div', { class: 'spel-woord' }, r[4] ? el('span', { class: 'spel-beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null, metUitleg ? el('span', { class: 'spel-betekenis nl', lang: 'nl' }, kortUitleg(nr)) : el('span', { class: 'spel-betekenis', hulp: r[2] })),
+      doos.append(el('div', { class: 'spel-woord' }, r[4] && !(metUitleg && kortBeeld(nr)) ? el('span', { class: 'spel-beeld' + beeldMaat(r[4]), 'aria-hidden': 'true' }, r[4]) : null, metUitleg ? kortDelen(nr).map((x) => { x.className = x.className === 'kort-beeld' ? 'spel-beeld' + beeldMaat(kortBeeld(nr)) : 'spel-betekenis nl'; return x; }) : el('span', { class: 'spel-betekenis', hulp: r[2] })),
         el('p', { class: 'zacht', en: 'Which word is it?' }, 'Welk woord is het?'));
     }
-    doos.append(el('div', { class: 'opties' + (metBeeld ? ' beelden' : '') + (lang ? ' lang' : '') }, knoppen), weetNiet, melding, el('div', { class: 'knoppen' }, verder));
+    doos.append(el('div', { class: 'opties' + (metBeeld || platen ? ' beelden' : '') + (lang ? ' lang' : '') }, knoppen), weetNiet, melding, el('div', { class: 'knoppen' }, verder));
     return doos;
   }
 

@@ -761,6 +761,11 @@ a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: 
 .spel-vraag .opties.lang { grid-template-columns: 1fr; } /* een lang woord (praktijkondersteuner): de antwoorden onder elkaar, het woord blijft heel */
 .spel-vraag .opties.beelden .optie { min-width: 0; min-height: 84px; font-size: var(--t-45); }
 .spel-beeld { font-size: var(--t-57); line-height: 1.1; }
+/* het korte antwoord (woorden/kort.txt): plaatje boven, tekst eronder; in een lijst naast elkaar */
+.spel-vraag .optie.plaat { flex-direction: column; gap: var(--s-4); }
+.spel-vraag .optie.plaat .kort-tekst { font-size: var(--t-16); line-height: 1.35; letter-spacing: 0; }
+.spel-vraag .optie:not(.plaat) .kort-beeld { font-size: var(--t-28); line-height: 1; white-space: nowrap; }
+.spel-vraag .opties { grid-auto-rows: 1fr; } /* de vier vakken even hoog, ook als er in één meer staat */
 /* een plaatje van twee of meer emoji (📅🎉 het weekend; Woordspel.beeldMaat): kleiner en op één regel, zodat het in zijn vak past */
 .beeld.paar, .beeld.veel, .spel-beeld.paar, .spel-beeld.veel { white-space: nowrap; letter-spacing: 0; }
 .spel-vraag .opties.beelden .optie.veel { font-size: var(--t-28); }
