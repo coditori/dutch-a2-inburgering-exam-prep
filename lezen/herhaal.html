@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: herhalen | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=cb746895">
-<script src="../shared/thema.js?v=cb746895"></script>
+<link rel="stylesheet" href="../shared/app.css?v=2687fdd7">
+<script src="../shared/thema.js?v=2687fdd7"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../shared/woorden.js?v=cb746895"></script>
-<script src="../shared/srs.js?v=cb746895"></script>
-<script src="../shared/audio.js?v=cb746895"></script>
-<script src="../shared/app.js?v=cb746895"></script>
-<script src="../shared/woordspel.js?v=cb746895"></script>
+<script src="../shared/woorden.js?v=2687fdd7"></script>
+<script src="../shared/srs.js?v=2687fdd7"></script>
+<script src="../shared/audio.js?v=2687fdd7"></script>
+<script src="../shared/app.js?v=2687fdd7"></script>
+<script src="../shared/woordspel.js?v=2687fdd7"></script>
 <script>
 // Herhalen (plan 6, plans/6-woorden.md): hier blijven de woorden die u kent, en de zinnen uit de lessen. Leren doet u op de ladder.
 // Wat komt: gekende woorden die aan de beurt zijn, zinnen met een gat (hoogstens 3), en woorden die niet op de ladder staan.
@@ -72,7 +72,7 @@
     pagina.append(
       el('div', { class: 'kaart' + (leeg ? ' mv-leeg' : '') },
         leeg ? el('p', { class: 'mv-leeg-teken', 'aria-hidden': 'true' }, App.teken('opnieuw')) : null,
-        el('h3', {}, n ? `Vandaag${open ? ' nog' : ''}: ${App.herhaalTekst(open ? open.rij : lijst.slice(0, RONDE), open ? 0 : lijst.wacht)[0]}` : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
+        el('h3', {}, n ? `Vandaag${open ? ' nog' : ''}: ${App.herhaalTekst(open ? open.rij : lijst.slice(0, RONDE), lijst.wacht)[0]}` : leeg ? 'Nog geen woorden' : 'Vandaag: klaar'),
         el('div', { class: 'zacht klein uitleg' }, // achter de i naast de kop
           el('p', { en: 'Here you keep the words you know. You see a sentence with a gap, and choose the word. Do you know a word very well? Then you type it. Never more than 10 at a time.' },
             'Hier houdt u de woorden vast die u kent. U ziet een zin met een gat en kiest het woord. Kent u een woord heel goed? Dan typt u het. Nooit meer dan 10 per keer.'),
@@ -82,7 +82,7 @@
           el('span', { en: over === 1 ? 'tomorrow you have words to repeat' : 'in a few days you have words to repeat' }, over === 1 ? `Morgen: ${App.herhaalTekst(straks)[0]}` : `Over ${over} dagen: ${App.herhaalTekst(straks)[0]}`))
           : el('p', { class: 'zacht', en: 'Learn new words first. The words you know come back here.' }, 'Leer eerst nieuwe woorden. De woorden die u kent, komen hier terug.'),
         el('div', { class: 'knoppen' },
-          n ? el('button', { class: 'knop', en: 'start', onclick: () => (open ? verder(open) : start(App.herhaalLijst())) }, open ? 'Ga verder' : 'Begin') : ladder,
+          n ? el('button', { class: 'knop', en: open ? 'continue' : 'start', onclick: () => (open ? verder(open) : start(App.herhaalLijst())) }, open ? 'Ga verder' : 'Begin') : ladder,
           kanOefenen ? el('button', { class: 'knop licht', en: 'practise anyway: 10 words you know (nothing changes)', onclick: () => start(App.schud(gekend()), true) }, 'Toch nu oefenen') : null,
           n ? ladder : null)),
       ...(leeg ? [] : [el('h2', { en: 'words you know, per step' }, 'Woorden die u kent'),

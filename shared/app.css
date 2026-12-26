@@ -786,6 +786,7 @@ dialog.spelvenster > div { overflow-y: auto; scrollbar-gutter: stable both-edges
 dialog.spelvenster .spel-kop { position: sticky; top: 0; z-index: 2; background: var(--vlak); padding: var(--s-16) 0 var(--s-8); margin-bottom: var(--s-8); }
 dialog.spelvenster .knoppen:not(:has(> .knop[hidden]:only-child)) { position: sticky; bottom: calc(-1 * var(--s-16)); z-index: 2; background: var(--vlak); margin: var(--s-8) 0 calc(-1 * var(--s-16)); padding: var(--s-12) 0 var(--s-16); }
 .spel-slot { margin: var(--s-16) 0 0; }
+@media (min-width: 561px) and (max-height: 720px) { dialog.spelvenster .opties.beelden .optie { min-height: 64px; } dialog.spelvenster .spel-antwoord .kaart-antwoord { padding-block: var(--s-8); } } /* een lage laptop: alles past weer */
 dialog.spelvenster .spel-stippen { margin-top: var(--s-4); } dialog.spelvenster :is(.opties, .spel-antwoord) { max-width: none; }
 @media (max-width: 560px) {
   .spel-vraag .opties { gap: var(--s-8); } .spel-vraag .opties .optie { min-height: 52px; }
@@ -1298,9 +1299,9 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 /* hoeveel weken nog tot het examen, en wat dat per week is */
 .plan-vak { border-top: 1px solid var(--lijn); padding-top: var(--s-12); margin-top: var(--s-4); }
 .plan-vak p { margin: 0 0 var(--s-8); }
-.plan-keus { display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: var(--s-8); max-width: 480px; } /* zes even brede knoppen op één rij, ook op de smalste telefoon */
+.plan-keus { display: grid; grid-template-columns: repeat(7, minmax(44px, 1fr)); gap: var(--s-8); max-width: 520px; }
 .plan-keus .knop:not(.tekst) { padding-inline: 0; }
-@media (max-width: 350px) { .plan-keus { grid-template-columns: repeat(3, 1fr); } } /* zes van 44 px passen daar niet */
+@media (max-width: 560px) { .plan-keus { grid-template-columns: repeat(4, 1fr); } } /* telefoon: vier en drie */
 .plan-keus .knop.tekst { grid-column: 1 / -1; justify-self: start; padding-inline: 0; }
 .plan-vak .knop.plan-knop { padding-inline: 0; }
 .gr-rij { --k: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-8); min-height: 52px; border-top: 1px solid var(--lijn); }
@@ -1312,11 +1313,11 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 .gr-naam { flex: none; width: 5.6em; font-weight: var(--w-700); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gr-cijfer { flex: none; display: inline-flex; align-items: center; gap: 2px; min-width: 3.6em; font-weight: var(--w-700); font-variant-numeric: tabular-nums; }
 .gr-cijfer .medaille { width: 22px; height: 22px; vertical-align: 0; }
-.gr-stippen { flex: none; display: inline-flex; align-items: center; gap: var(--s-4); }
+.gr-stippen { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: var(--s-4); }
 .gr-stippen > i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--omtrek); box-sizing: border-box; }
 .gr-stippen > i.aan { background: var(--goed); border-color: var(--goed); }
 .gr-stippen small { margin-left: 2px; color: var(--zacht); font-size: var(--t-12); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.gr-rij.af .gr-stippen small { color: var(--goed); font-weight: var(--w-700); }
+.gr-rij.af .gr-stippen small { color: var(--goed); font-weight: var(--w-700); white-space: normal; min-width: 0; line-height: 1.3; } /* "redelijke kans (a fair chance)" mag op twee regels: anders werd de pagina breder dan de telefoon */
 html[style*="--schaal"] .gr-link { flex-wrap: wrap; row-gap: 0; } html[style*="--schaal"] .gr-link .gr-stippen { margin-inline-start: calc(36px + var(--s-8)); } @media (max-width: 560px) { html[style*="--schaal"] .gr-zwak { margin-top: 0 !important; } } /* grote letters: de stippen op een eigen regel, anders was de pagina breder dan het scherm */
 .gr-lessen { flex: 1 1 auto; min-width: 60px; display: flex; align-items: center; gap: var(--s-8); }
 .gr-lessen .balk { flex: 1; min-width: 40px; display: block; }
@@ -1399,6 +1400,7 @@ body:has(.voet) #toast { bottom: calc(var(--voet, 76px) + 12px); }
 .gr-speelt > .icoon { visibility: hidden; }
 .gr-speelt::before { content: ''; position: absolute; left: 50%; top: 50%; width: 32%; height: 32%; transform: translate(-50%, -50%); border-radius: 2px; background: currentColor; }
 .gr-plek.gr-speelt::before { width: 58%; height: 58%; }
+.gr-speelt.gr-speelt.gr-speelt::before { inset: auto; left: 50%; top: 50%; border-radius: 2px; } /* sterker dan de regel die het raakvlak van een knop groter maakt: die schoof het stopteken naar de hoek */
 #laadbalk { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000; pointer-events: none; opacity: 0; overflow: hidden; transition: opacity .2s; }
 #laadbalk.aan { opacity: 1; }
 #laadbalk i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
@@ -1604,7 +1606,7 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 .lesplan { margin-bottom: var(--s-8); }
 .lesplan .trede-nr .icoon { width: 18px; height: 18px; }
 .les-lijst { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--s-8) var(--s-12); }
-.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; align-content: center; gap: var(--s-12) var(--s-16); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
+.les-rij { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; align-content: center; gap: var(--s-12) var(--s-8); min-height: var(--m-rij); padding: var(--s-8) var(--s-16); border-radius: var(--r-12); color: var(--tekst); text-decoration: none; transition: background .15s; }
 @media (hover: hover) { .les-rij:hover { background: var(--vlak2); } }
 .les-rij:active { background: var(--vlak2); }
 .les-rij:focus-visible { outline-offset: -2px; }
@@ -1765,7 +1767,7 @@ input::placeholder, textarea::placeholder { color: var(--zacht); opacity: 1; }
   .examens { gap: var(--s-8); }
   .ook-vandaag > .ook-kop { flex: 1 0 100%; }
   .tegels > :only-child { grid-column: 1 / -1; }
-  .les-lijst { padding-inline: 0; } .les-rij { padding-inline: var(--rand); border-radius: 0; }
+  .les-lijst { padding-inline: 0; } .les-rij { padding-inline: var(--rand); border-radius: 0; column-gap: var(--s-16); } /* de naam van de les recht onder de naam van de trede, op elk scherm */
   .held-rij:has(> .ring-vak) .moed { margin-top: var(--s-32); }
   html[style*="--schaal"] .held-rij:has(> .ring-vak) .moed { margin-top: var(--s-48); } /* grote letters: de week staat onder "lessen + examens" */
   /* het blauwe vak van vandaag begint direct onder de kop */

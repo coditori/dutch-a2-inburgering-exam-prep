@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=cb746895">
-<script src="../../shared/thema.js?v=cb746895"></script>
-<link rel="stylesheet" href="../luisteren.css?v=cb746895">
+<link rel="stylesheet" href="../../shared/app.css?v=2687fdd7">
+<script src="../../shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="../luisteren.css?v=2687fdd7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=cb746895"></script>
-<script src="../../shared/srs.js?v=cb746895"></script>
-<script src="../../shared/audio.js?v=cb746895"></script>
-<script src="../../shared/app.js?v=cb746895"></script>
-<script src="../../lezen/lezen.js?v=cb746895"></script>
-<script src="../luisteren.js?v=cb746895"></script>
+<script src="../../shared/woorden.js?v=2687fdd7"></script>
+<script src="../../shared/srs.js?v=2687fdd7"></script>
+<script src="../../shared/audio.js?v=2687fdd7"></script>
+<script src="../../shared/app.js?v=2687fdd7"></script>
+<script src="../../lezen/lezen.js?v=2687fdd7"></script>
+<script src="../luisteren.js?v=2687fdd7"></script>
 <script>
 // Toets in examen-indeling: links de situatie en het geluid, rechts één vraag. 45 minuten, uitslag aan het einde.
 // toets.html?t=A laadt A.json: { items: [{ context, soort: 'gesprek' | 'voicemail' | ..., regels: [{s, t}], vragen: [{ sit, v, o }] }] }
@@ -153,7 +153,7 @@
       Lezen.vraag(rechts, q.v, { volgorde: stand.volgorde[i], gekozen: stand.antwoorden[i], toonGoed: true });
       if (q.v.som) rechts.append(App.somRegel(q.v.som));
       if (q.v.regel) rechts.append(Luister.waarHetStaat(tr, it.regels, q.v.regel));
-      if (q.v.w) rechts.append(el('div', { class: 'waarom' }, el('b', {}, 'Waarom? '), App.woorden(q.v.w)));
+      if (q.v.w) rechts.append(el('div', { class: 'waarom' }, el('b', {}, 'Waarom?'), ' ', App.woorden(q.v.w)));
     });
     const min = Math.floor(stand.sec / 60);
     const rijen = soortRijen();

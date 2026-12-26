@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luisteren: bijna hetzelfde | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=cb746895">
-<script src="../../shared/thema.js?v=cb746895"></script>
-<link rel="stylesheet" href="../luisteren.css?v=cb746895">
+<link rel="stylesheet" href="../../shared/app.css?v=2687fdd7">
+<script src="../../shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="../luisteren.css?v=2687fdd7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=cb746895"></script>
-<script src="../../shared/srs.js?v=cb746895"></script>
-<script src="../../shared/audio.js?v=cb746895"></script>
-<script src="../../shared/app.js?v=cb746895"></script>
-<script src="../../lezen/lezen.js?v=cb746895"></script>
-<script src="../luisteren.js?v=cb746895"></script>
+<script src="../../shared/woorden.js?v=2687fdd7"></script>
+<script src="../../shared/srs.js?v=2687fdd7"></script>
+<script src="../../shared/audio.js?v=2687fdd7"></script>
+<script src="../../shared/app.js?v=2687fdd7"></script>
+<script src="../../lezen/lezen.js?v=2687fdd7"></script>
+<script src="../luisteren.js?v=2687fdd7"></script>
 <script>
 // Bijna hetzelfde (minimale paren): u hoort één woord. Welk woord is het? Inhoud: paren.json
 // vormen: de twee woorden, en: Engels (achter de knop Vertaling).
@@ -51,7 +51,7 @@
         knoppen.forEach((k, j) => { k.disabled = true; if (j === welk) k.classList.add('goed'); });
         if (i !== welk) knoppen[i].classList.add('fout');
         const en = el('span', { class: 'zacht', hidden: true }, ` ${item.vormen[0]} = `, el('bdi', { hulp: item.en[0] }), `, ${item.vormen[1]} = `, el('bdi', { hulp: item.en[1] }));
-        klaar(i === welk, el('p', {}, hoor(), ' ', vet(item.vormen[0]), ' / ', vet(item.vormen[1]), ' ', regel && i !== welk ? el('span', { class: 'paar-regel' }, regel + ' ') : null,
+        klaar(i === welk, el('p', {}, hoor(), ' ', vet(item.vormen[0]), ' / ', vet(item.vormen[1]), ' ', regel && i !== welk ? el('span', { class: 'paar-regel', en: /kort/.test(regel) ? 'one is short, the other is long' : 'listen to the difference between these letters' }, regel + ' ') : null,
           el('button', { class: 'rond', title: 'vertaling', 'aria-label': 'vertaling', onclick: () => { en.hidden = !en.hidden; } }, App.teken('vertaal')), en),
           [el('span', {}, hoor(), ' ', vet(item.vormen[0]), ' / ', vet(item.vormen[1])), item.vormen[welk]]);
       } }, el('span', { class: 'l' }, 'AB'[i]), el('span', {}, w)));

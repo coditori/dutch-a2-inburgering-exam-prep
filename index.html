@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=cb746895">
-<script src="shared/thema.js?v=cb746895"></script>
+<link rel="stylesheet" href="shared/app.css?v=2687fdd7">
+<script src="shared/thema.js?v=2687fdd7"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count for half.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen voor de helft mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=cb746895"></script>
-<script src="shared/srs.js?v=cb746895"></script>
-<script src="shared/audio.js?v=cb746895"></script>
-<script src="shared/app.js?v=cb746895"></script>
-<script src="shared/woordspel.js?v=cb746895"></script>
+<script src="shared/woorden.js?v=2687fdd7"></script>
+<script src="shared/srs.js?v=2687fdd7"></script>
+<script src="shared/audio.js?v=2687fdd7"></script>
+<script src="shared/app.js?v=2687fdd7"></script>
+<script src="shared/woordspel.js?v=2687fdd7"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -131,7 +131,7 @@
         verder,
         nieuw ? el('a', { class: 'knop licht', href: '#kies', 'data-tel': 'start.basis', en: 'I already know the basics: take a practice exam' }, 'Ik ken de basis al: doe een oefenexamen') : null,
         // Herhalen: de woorden die u kent en die vandaag aan de beurt zijn, hoogstens 10 (nooit de hele stapel: plan 6)
-        (() => { const open = App.herhaalOpen(), alles = open ? null : App.herhaalLijst(), l = open ? open.rij : alles.slice(0, 10), [nl, en] = App.herhaalTekst(l, alles && alles.wacht); return l.length ? el('a', { class: 'knop licht', href: 'lezen/herhaal.html', 'data-tel': 'start.herhaal', en }, `Herhalen: ${nl}`) : null; })(),
+        (() => { const open = App.herhaalOpen(), alles = App.herhaalLijst(), l = open ? open.rij : alles.slice(0, 10), [nl, en] = App.herhaalTekst(l, alles.wacht); return l.length ? el('a', { class: 'knop licht', href: 'lezen/herhaal.html', 'data-tel': 'start.herhaal', en }, `Herhalen: ${nl}`) : null; })(),
         App.MijnVragen.tel() ? el('a', { class: 'knop licht', href: 'mijn-vragen.html', en: 'practise the questions you saved' }, `Mijn vragen: ${App.MijnVragen.tel()}`) : null,
         nieuw ? null : el('a', { class: 'knop tekst', href: 'profiel.html', en: 'show your friends how far you are' }, teken('deel'), 'Stuur naar vrienden')),
       ookVandaag.length ? el('div', { class: 'ook-vandaag' }, el('span', { class: 'ook-kop', en: 'also today' }, 'Ook vandaag:'), ookVandaag) : null),
@@ -183,7 +183,7 @@
     weken.textContent = '';
     if (kiesWeken) {
       weken.append(el('p', { en: 'In how many weeks is your exam? About right is enough.' }, 'Over hoeveel weken is uw examen? Ongeveer is genoeg.'),
-        el('div', { class: 'plan-keus' }, [2, 3, 4, 6, 8, 12].map((w) => el('button', { type: 'button', class: 'knop licht', 'aria-label': `${w} weken`, onclick: () => zet(w) }, String(w))),
+        el('div', { class: 'plan-keus' }, [1, 2, 3, 4, 6, 8, 12].map((w) => el('button', { type: 'button', class: 'knop licht', 'aria-label': `${w} ${w === 1 ? 'week' : 'weken'}`, onclick: () => zet(w) }, String(w))),
           el('button', { type: 'button', class: 'knop tekst', en: 'I do not know yet', onclick: () => zet(0) }, 'Dat weet ik nog niet')));
       return;
     }
@@ -191,13 +191,22 @@
     if (nog <= 0) { weken.append(kies('Wanneer is uw examen?', 'when is your exam? you get a plan per week')); return; }
     const lessen = MIJN.reduce((s, x) => s + x.n - x.gedaan, 0), open = MIJN.map((x) => { const k = App.klaarStand(x.map, x.toetsen, App.lees(x.map, {})); return { n: k.nodig - k.af, min: INFO[x.map][2] }; });
     const examens = open.reduce((s, x) => s + x.n, 0), examenMin = open.reduce((s, x) => s + x.n * x.min, 0);
-    const perWeek = (x) => Math.ceil(x / n), perDag = (min) => Math.max(5, Math.ceil(min / (7 * n) / 5) * 5), wat = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
-    const alles = perDag(lessen * 10 + examenMin), alleen = perDag(examenMin);
-    const regel = [lessen ? wat(perWeek(lessen), 'les', 'lessen') : '', examens ? wat(perWeek(examens), 'oefenexamen', 'oefenexamens') : ''].filter(Boolean).join(' en ');
+    const wat = (x, een, meer) => `${x} ${x === 1 ? een : meer}`;
+    if (nog < 7) { // de laatste week: geen lessen per week meer
+      weken.append(...[el('p', {}, el('b', { en: 'days until your exam' }, `Nog ${wat(nog, 'dag', 'dagen')}`)),
+        el('p', { en: 'No new lessons now. Practise your mistakes, or take one more practice exam.' }, 'Begin nu geen nieuwe lessen. Oefen uw fouten, of doe nog een oefenexamen.'), kies('Verander', 'change')]);
+      return;
+    }
+    // zo vaak: 3 per week, of (minder dan een per week) 1 per 6 weken. week = hoeveel dat er per week zijn, voor de minuten
+    const tempo = (x, een, meer) => (x >= n ? { tekst: `${wat(Math.ceil(x / n), een, meer)} per week`, week: Math.ceil(x / n) } : { tekst: `1 ${een} per ${Math.floor(n / x)} weken`, week: 1 / Math.floor(n / x) });
+    const L = lessen ? tempo(lessen, 'les', 'lessen') : { week: 0 }, E = examens ? tempo(examens, 'oefenexamen', 'oefenexamens') : { week: 0 };
+    const perDag = (min) => Math.max(5, Math.round(min / 7 / 5) * 5), eMin = examens ? E.week * examenMin / examens : 0;
+    const alles = perDag(L.week * 10 + eMin), alleen = perDag(eMin);
+    const regel = L.tekst && E.tekst && L.tekst.endsWith('per week') && E.tekst.endsWith('per week') ? `${L.tekst.replace(' per week', '')} en ${E.tekst}` : [L.tekst, E.tekst].filter(Boolean).join(' en ');
     weken.append(...[el('p', {}, el('b', { en: 'weeks until your exam' }, `Nog ${wat(n, 'week', 'weken')}`)),
-      regel ? el('p', { en: 'All lessons and the practice exams you still need, per week. And about how many minutes a day that is.' }, `Alles: ${regel} per week. Dat is ongeveer ${alles} minuten per dag.`)
+      regel ? el('p', { en: 'All lessons and the practice exams you still need, per week. And about how many minutes a day that is.' }, `Alles: ${regel}. Dat is ongeveer ${alles} minuten per dag.`)
         : el('p', { en: 'You did everything here. Now take the practice exams of DUO.' }, 'U deed hier alles. Doe nu de oefenexamens van DUO.'),
-      lessen && examens && alles > 45 ? el('p', { en: 'Less time? Do the practice exams first. After each exam you see which lessons you need.' }, `Minder tijd? Doe eerst de oefenexamens: ${perWeek(examens)} per week, ${alleen} minuten per dag. Daarna ziet u welke lessen u nodig hebt.`) : null,
+      lessen && examens && alles > 45 ? el('p', { en: 'Less time? Do the practice exams first. After each exam you see which lessons you need.' }, `Minder tijd? Doe eerst de oefenexamens: ${E.tekst.replace(/ oefenexamens?/, '')}, ongeveer ${alleen} minuten per dag. Daarna ziet u welke lessen u nodig hebt.`) : null,
       kies('Verander', 'change')].filter(Boolean));
   }
   if (MIJN.length) {

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=cb746895">
-<script src="../shared/thema.js?v=cb746895"></script>
-<link rel="stylesheet" href="knm.css?v=cb746895">
+<link rel="stylesheet" href="../shared/app.css?v=2687fdd7">
+<script src="../shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="knm.css?v=2687fdd7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=cb746895"></script>
-<script src="../shared/srs.js?v=cb746895"></script>
-<script src="../shared/audio.js?v=cb746895"></script>
-<script src="../shared/app.js?v=cb746895"></script>
-<script src="../shared/woordspel.js?v=cb746895"></script>
-<script src="../lezen/lezen.js?v=cb746895"></script>
-<script src="knm.js?v=cb746895"></script>
+<script src="../shared/woorden.js?v=2687fdd7"></script>
+<script src="../shared/srs.js?v=2687fdd7"></script>
+<script src="../shared/audio.js?v=2687fdd7"></script>
+<script src="../shared/app.js?v=2687fdd7"></script>
+<script src="../shared/woordspel.js?v=2687fdd7"></script>
+<script src="../lezen/lezen.js?v=2687fdd7"></script>
+<script src="knm.js?v=2687fdd7"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -218,7 +218,7 @@
         knoppen.append(el('button', { class: 'knop', en: 'show the answer', onclick: () => {
           achter.hidden = false; knoppen.textContent = '';
           bewaar({ goed: false }); // gelezen: wie nu op Verder boven aan tikt, sloeg dit weetje niet over
-          const kies = (ok) => { KNM.Kaarten.antwoord(id, ok); bewaar({ goed: ok }); verder(); };
+          const kies = (ok) => { KNM.Kaarten.antwoord(id, ok); App.telDag(); bewaar({ goed: ok }); verder(); }; // een weetje lezen is ook oefenen: de dag telt
           knoppen.append(el('button', { class: 'knop licht', en: 'I did not know', onclick: () => kies(false) }, '✘ Wist ik niet'), el('button', { class: 'knop', en: 'I knew it', onclick: () => kies(true) }, '✔ Wist ik'));
         } }, 'Toon het antwoord'));
       }
@@ -235,7 +235,7 @@
       const uitslag = (keuze, nieuwAntwoord) => {
         const knop = el('button', { class: 'knop', en: 'next', onclick: verder }, 'Verder');
         onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
-          el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom? '), App.woorden(s.w, nieuw)),
+          el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom?'), ' ', App.woorden(s.w, nieuw)),
           el('div', { class: 'knoppen' }, knop));
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
       };

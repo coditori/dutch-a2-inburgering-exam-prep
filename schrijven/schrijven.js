@@ -129,7 +129,8 @@ window.Schrijven = (() => {
     while (i < T.length && i < G.length && k(T[i]) === k(G[i])) i++;
     const rood = new Set([i]);
     let nl = 'Kijk naar het rode woord.', en = 'Not right yet. Look at the red word.', gat = false;
-    if (i >= T.length || (T.length < G.length && k(T[i]) === k(G[i + 1]))) { gat = true; rood.clear(); nl = 'Er mist een woord bij de rode streep.'; en = 'Not right yet. A word is missing at the red line.'; }
+    if (T[i] && /^[.,!?;:]+$/.test(T[i])) { nl = 'Zet het rode teken vast aan het woord ervoor.'; en = 'Not right yet. Put the red mark right after the word, without a space.'; }
+    else if (i >= T.length || (T.length < G.length && k(T[i]) === k(G[i + 1]))) { gat = true; rood.clear(); nl = 'Er mist een woord bij de rode streep.'; en = 'Not right yet. A word is missing at the red line.'; }
     else if (G[i + 1] && k(T[i]) === k(G[i]) + k(G[i + 1])) { nl = 'Het rode stuk is twee woorden.'; en = 'Not right yet. The red part is two words.'; }
     else if (T[i + 1] && k(T[i]) + k(T[i + 1]) === k(G[i])) { rood.add(i + 1); nl = 'Het rode stuk is één woord.'; en = 'Not right yet. The red part is one word.'; }
     else if (i >= G.length || (T.length > G.length && k(T[i + 1]) === k(G[i]))) { nl = 'Het rode woord is te veel.'; en = 'Not right yet. The red word is one too many.'; }
@@ -595,7 +596,7 @@ window.Schrijven = (() => {
     los1.map((i) => keuze[i]).sort((x, y) => delen[x].zin - delen[y].zin || delen[x].a - delen[y].a).forEach((k, n) => { keuze[los1[n]] = k; });
     const zegt = zinnen.slice(0, 40).map((z) => (window.SchrijfTips && window.SchrijfTips.werkwoord ? window.SchrijfTips.werkwoord(z) : 'ja'));
     const wat = keuze.map((c) => (c < 0 ? 'ja' : zegt[delen[c].zin]));
-    t.punten.forEach((p, i) => uit.push({ naam: `punt ${i + 1}: ${p.p || 'een zin over het plaatje'}`, ok: keuze[i] >= 0 && wat[i] === 'ja', punt: true,
+    t.punten.forEach((p, i) => uit.push({ naam: `punt ${i + 1}: ${p.p || 'een zin over het plaatje'}`, en: p.p ? p.p_en || '' : 'a sentence about the picture', ok: keuze[i] >= 0 && wat[i] === 'ja', punt: true,
       // geen woorden om op te letten (een reden, wat u doet): de computer weet niet of de zin antwoord geeft. Dan ziet de leerling welke zin telt en kijkt zelf.
       zelf: keuze[i] >= 0 && wat[i] === 'ja' && !woord[i][keuze[i]] ? delen[keuze[i]].tekst : null,
       tip: overgeschreven.length && keuze[i] < 0 && opdracht.has(los(p.p || '')) && overgeschreven.some((z) => los(z) === los(p.p)) ? 'Dit is de tekst van de opdracht. Schrijf uw eigen zin.' : wat[i] === 'geen' ? `Hier mist een werkwoord: "${delen[keuze[i]].tekst}"` : wat[i] === 'vreemd' ? `Deze zin is niet goed te lezen: "${delen[keuze[i]].tekst}"` : tip[i] }));

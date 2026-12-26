@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: bronnen van de feiten | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=cb746895">
-<script src="../shared/thema.js?v=cb746895"></script>
-<link rel="stylesheet" href="knm.css?v=cb746895">
+<link rel="stylesheet" href="../shared/app.css?v=2687fdd7">
+<script src="../shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="knm.css?v=2687fdd7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,10 +22,10 @@
 </head>
 <body>
 <main><div id="pagina" class="bronnen"><p class="zacht">Even wachten...</p></div></main>
-<script src="../shared/woorden.js?v=cb746895"></script>
-<script src="../shared/srs.js?v=cb746895"></script>
-<script src="../shared/audio.js?v=cb746895"></script>
-<script src="../shared/app.js?v=cb746895"></script>
+<script src="../shared/woorden.js?v=2687fdd7"></script>
+<script src="../shared/srs.js?v=2687fdd7"></script>
+<script src="../shared/audio.js?v=2687fdd7"></script>
+<script src="../shared/app.js?v=2687fdd7"></script>
 <script>
 // Waar komen de feiten vandaan? Per thema de belangrijkste feiten, elk met de site van de overheid of de organisatie. Inhoud: bronnen.json.
 // Het logboek van de maker (elke bron, elke datum) staat in plans/knm-bronnen-logboek.md en komt niet op de site.
@@ -41,8 +41,8 @@
     return;
   }
   pagina.textContent = '';
-  pagina.append(el('p', { en: 'We checked the facts in the lessons on official sites. Tap a site to look for yourself. Amounts and names can change.' },
-    'De feiten in de lessen komen van officiële sites. Tik op een site en kijk zelf. Een bedrag of een naam kan veranderen.'),
+  pagina.append(el('p', { en: 'We checked the facts in the lessons on official sites. Tap a site and search there for the words after it. Amounts and names can change.' },
+    'De feiten in de lessen komen van officiële sites. Tik op een site en zoek daar de woorden die erachter staan. Een bedrag of een naam kan veranderen.'),
     el('p', { class: 'zacht klein', en: 'date of the last check' }, `Laatste controle: ${data.datum}.`));
   data.themas.forEach((t) => pagina.append(el('h2', {}, t.naam), el('div', { class: 'kaart' }, t.feiten.map(([feit, site, wat, adres]) => el('div', { class: 'bron' }, el('p', {}, App.woorden(feit)),
     el('p', { class: 'klein' }, el('a', { href: adres || `https://${site.split('.').length > 2 ? '' : 'www.'}${site}`, target: '_blank', rel: 'noopener' }, site), el('span', { class: 'zacht' }, `: ${wat}`)))))));

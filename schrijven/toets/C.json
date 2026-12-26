@@ -165,7 +165,7 @@
    "punten": [
     {
      "p": "",
-     "model": "Wil je de tafels klaar maken?",
+     "model": "Wil je de tafels klaarmaken?",
      "val": [
       "tafel|bord|bestek|\\bdek|glazen"
      ]

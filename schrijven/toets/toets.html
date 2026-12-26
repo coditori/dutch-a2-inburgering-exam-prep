@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=cb746895">
-<script src="../../shared/thema.js?v=cb746895"></script>
-<link rel="stylesheet" href="../schrijven.css?v=cb746895">
+<link rel="stylesheet" href="../../shared/app.css?v=2687fdd7">
+<script src="../../shared/thema.js?v=2687fdd7"></script>
+<link rel="stylesheet" href="../schrijven.css?v=2687fdd7">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=cb746895"></script>
-<script src="../../shared/srs.js?v=cb746895"></script>
-<script src="../../shared/audio.js?v=cb746895"></script>
-<script src="../../shared/app.js?v=cb746895"></script>
-<script src="../schrijven.js?v=cb746895"></script>
-<script defer src="../tips.js?v=cb746895"></script>
+<script src="../../shared/woorden.js?v=2687fdd7"></script>
+<script src="../../shared/srs.js?v=2687fdd7"></script>
+<script src="../../shared/audio.js?v=2687fdd7"></script>
+<script src="../../shared/app.js?v=2687fdd7"></script>
+<script src="../schrijven.js?v=2687fdd7"></script>
+<script defer src="../tips.js?v=2687fdd7"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
@@ -252,8 +252,15 @@
     return App.herstelKaart({ map: 'schrijven', toets: id, poging, P: Schrijven.P, a, b, woorden: App.leerWoorden(teksten) });
   }
   // Wat kan beter? De tips bij de antwoorden die de leerling overtypte (stand.tekst), in de woorden van de controle: hoogstens vijf.
+  // De tips laden op de achtergrond: zijn ze er nog niet (een trage lijn, een lege cache), dan komt het vak erbij zodra ze er zijn.
   function beterDoen() {
-    if (!stand.tekst || !window.SchrijfTips) return null;
+    if (!stand.tekst) return null;
+    if (!window.SchrijfTips) {
+      const plek = el('div'); let keer = 0;
+      const kijk = () => { if (window.SchrijfTips) { const v = beterDoen(); if (v && plek.isConnected) plek.replaceWith(v); } else if (keer++ < 300) setTimeout(kijk, 200); };
+      setTimeout(kijk, 200);
+      return plek;
+    }
     const gezien = new Set(), tips = [];
     set.items.forEach((t, nr) => { if (stand.tekst[nr]) for (const x of Schrijven.controleer(stand.tekst[nr], t, { voorgedrukt: true }).tips) { const s = x.nl.map((y) => y.b || y).join(''); if (!gezien.has(s)) { gezien.add(s); tips.push([nr, x]); } } });
     return tips.length ? el('div', { class: 'beter-doen' }, el('h3', { en: 'what you can do better' }, 'Dit kunt u beter doen'),

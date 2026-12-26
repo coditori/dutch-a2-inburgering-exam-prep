@@ -38,6 +38,9 @@ window.Woordspel = (() => {
       if (!iets) break;
     }
     terug.slice(3).forEach(neem);
+    // woorden van deze trede die vandaag al gevraagd zijn (na opnieuw laden weet de zitting dat niet meer): eerst wat fout was. Zij gaan vóór
+    // de volgende trede, anders staat er "Trede 0" boven woorden van trede 1 en komt een fout woord niet terug
+    pool.filter((nr) => open(nr) && vandaag(nr) && !zitting.gevraagd.has(nr)).sort((x, y) => p(x) - p(y)).forEach(neem);
     if (extra.length && j >= nul.length) { const v = vers(extra); [...v.een, ...v.nul].forEach(neem); } // de trede heeft geen nieuwe woorden meer
     nul.slice(j).forEach(neem);
     inSpel.forEach(neem);
@@ -90,14 +93,17 @@ window.Woordspel = (() => {
   // antwoord (anders zijn er twee goed), en geen plaatje dat erop lijkt: geen gelijk deel (📆 naast 📅🎉). Bij een vraag met
   // plaatjes lijken ook de foute niet op elkaar.
   // groeten: bij "hallo" past ook "als u iemand ziet, tot 12 uur". Een groet staat dus nooit als fout antwoord bij een andere groet.
-  const GROETEN = new Set(['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens']);
+  // Zo ook andere woorden die bijna hetzelfde betekenen: "die man of die jongen" (hem) is ook waar bij hij.
+  const GELIJK = [['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens'], ['hij', 'hem'], ['zij / ze', 'haar', 'hen'], ['ik', 'mij / me', 'mij'], ['wij / we', 'ons', 'onze / ons'], ['jij / je', 'jou', 'u'], ['want', 'omdat', 'daarom'],
+    ['deze / die', 'dit / dat', 'het'], ['de / het', 'een'], ['hier / daar', 'er'], ['altijd', 'meestal', 'vaak'], ['heel / erg', 'veel / weinig', 'meer / minder'], ['naast', 'bij']];
+  const GROEP = new Map(GELIJK.flatMap((g, i) => g.map((w) => [w, i])));
   function fouten(nr, waarde, metBeeld, mag) {
     const r = WL[nr], uit = [], gezien = new Set([String(waarde(nr))]);
     const goedBeeld = new Set(stukken(r[4])), opScherm = new Set(goedBeeld);
     const kand = (f) => App.schud(WL.map((_, n) => n).filter((n) => n !== nr && App.opLadder(WL[n]) && f(WL[n])));
     for (const n of [...kand((x) => x[0] === r[0] && x[3] === r[3]), ...kand((x) => x[0] === r[0] && x[3] !== r[3]), ...kand((x) => x[0] !== r[0])]) {
       if (uit.length === 3) break;
-      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || (GROETEN.has(r[1]) && GROETEN.has(WL[n][1]))) continue;
+      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || (GROEP.has(r[1]) && GROEP.get(r[1]) === GROEP.get(WL[n][1]))) continue;
       const w = waarde(n), b = stukken(WL[n][4]);
       if (!w || gezien.has(String(w)) || WL[n][2] === r[2] || b.some((x) => goedBeeld.has(x)) || (metBeeld && b.some((x) => opScherm.has(x)))) continue;
       gezien.add(String(w)); uit.push(n);
@@ -198,7 +204,7 @@ window.Woordspel = (() => {
       }
       verder.hidden = false;
       if (goed) App.goed(verder); else verder.focus({ preventScroll: true });
-      requestAnimationFrame(() => inBeeld(verder)); // op een telefoon: Verder boven de balk met de examens
+      requestAnimationFrame(() => { inBeeld(verder); const rol = doos.closest('dialog.spelvenster > div'); if (rol) rol.scrollTop = rol.scrollHeight; }); // op een telefoon: Verder boven de balk met de examens; in het venster: de laatste regel boven Verder
     }
     // wat de leerling ziet, per soort
     const vraagTekst = metBeeld ? ['Welk plaatje is goed?', 'Which picture is right?'] : ['Wat betekent dit?', 'What does it mean?'];

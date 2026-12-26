@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.61.1';
+  const VERSIE = '1.61.2';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -163,7 +163,10 @@ window.App = (() => {
   function contextBij(span) {
     const blok = span.closest(BLOK) || span.parentNode;
     // zonder de vertaling die in hetzelfde stuk staat, ook als zij niet te zien is: anders kwam er Engels achter de bewaarde zin
-    const w = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, (n) => (n.parentElement.closest('[data-uitleg], [data-en-tekst], .en') && !span.contains(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+    const w = document.createTreeWalker(blok, NodeFilter.SHOW_TEXT, (n) => {
+      const hulp = n.parentElement.closest('[data-uitleg], .en'); // alleen een vertaling BINNEN dit stuk: met de hulp aan heeft de hele pagina (body) de klasse en
+      return hulp && hulp !== blok && blok.contains(hulp) && !span.contains(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    });
     let tekst = '', plek = -1;
     while (w.nextNode()) { if (plek < 0 && span.contains(w.currentNode)) plek = tekst.length; tekst += w.currentNode.data; }
     return context(tekst, Math.max(0, plek));
@@ -350,7 +353,7 @@ window.App = (() => {
   //   wat zelf al iets doet bij een tik (knop, link, vakje, woordkaart, de naam op het profiel), een vertaling, de vraag voor de chatbot (code)
   //   waar het kaartje het antwoord zou geven: het woordspel (.spel-...)
   //   een oefenexamen dat bezig is (body.geen-woorden, het papier .blad, Spreken): op het examen is er ook geen woordenboek
-  const NIET_KLIKBAAR = 'button, a, label, input, textarea, select, summary, svg, code, dialog, .w, .wkaart, .blad, .pkaart-kop, .mw-woord, .spel, [class^="spel-"], [class*=" spel-"], [data-hulp]';
+  const NIET_KLIKBAAR = 'button, a, label, input, textarea, select, summary, svg, code, dialog, .w, .wkaart, .blad, .pkaart-kop, .mw-woord, .spel, [class^="spel-"], [class*=" spel-"], .paar-woord, [data-hulp]'; // .paar-woord: een woord in stukjes (k-eu-ken): het stukje "ken" is geen woord
   function klikbaar(vak) {
     const doe = (n) => {
       const e = n.nodeType === 3 ? n.parentElement : n;
@@ -401,7 +404,8 @@ window.App = (() => {
   const MAX_NOTITIE = 500;
   // "Mijn excuses.My apologies.": vóór 1.61.0 bleef de vertaling van de vaste zinnen achter de zin hangen
   // Een hele woordenlijst van de ladder als "zin" (vier plaatjes of meer) bewaren we niet meer, en laten we niet meer zien
-  const schoneZin = (z) => ((String(z || '').match(/\p{Extended_Pictographic}/gu) || []).length > 3 ? '' : String(z || '')).replace(/([a-zà-ÿ][.?!])(?=[A-Z(][a-z]).*$/, '$1');
+  // Van de startpagina komt nooit een zin: daar staan alleen woordenlijsten (b = de pagina)
+  const schoneZin = (z, b) => (b === 'index.html' || (String(z || '').match(/\p{Extended_Pictographic}/gu) || []).length > 3 ? '' : String(z || '')).replace(/([a-zà-ÿ][.?!])(?=[A-Z(][a-z]).*$/, '$1');
   const Mijn = (() => {
     let kopie = null; // één keer lezen per pagina; een ander tabblad of het account maakt de kopie leeg
     const alle = () => { if (!kopie) { const v = ruw('mijn-woorden', {}); kopie = v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } return kopie; };
@@ -437,7 +441,7 @@ window.App = (() => {
         const a = alle();
         return Object.keys(a).filter((nl) => !a[nl].weg).map((nl) => {
           const nr = lijstNr(nl);
-          return { nl, sinds: a[nl].sinds || 0, n: a[nl].n || '', z: schoneZin(a[nl].z), v: a[nl].v || '', b: a[nl].b || '', regel: nr < 0 || W.lijst[nr][1] !== nl ? null : zoekNr(nr) };
+          return { nl, sinds: a[nl].sinds || 0, n: a[nl].n || '', z: schoneZin(a[nl].z, a[nl].b), v: a[nl].v || '', b: a[nl].b || '', regel: nr < 0 || W.lijst[nr][1] !== nl ? null : zoekNr(nr) };
         }).sort((x, y) => y.sinds - x.sinds);
       },
       tel: () => { const a = alle(); return Object.keys(a).filter((nl) => !a[nl].weg).length; },
@@ -1044,15 +1048,17 @@ window.App = (() => {
   // u de uitslag en de vragen later nog. id bovenaan: komt er van het account een nieuwere stand van de toets die open staat, dan laadt
   // die pagina opnieuw (de luisteraar 'account-gegevens'); een stand van een andere toets laat haar met rust.
   // Van vóór deze versie: één stand { id, start, ... } in de sleutel; die wordt toetsen[id]. Leeg of weg ({ weg: 1 }): geen standen.
-  function toetsStanden(map) {
+  // Een toets die opnieuw begint, laat { weg: 1, t } achter: anders komt de oude stand terug van een ander apparaat of uit een bestand,
+  // want die voegen per toets samen (shared/account.js). ook = met die weggehaalde toetsen erbij, alleen om te bewaren.
+  function toetsStanden(map, ook) {
     const v = lees(map + '-toets-bezig', null);
     if (!v || typeof v !== 'object') return {};
-    if (v.toetsen && typeof v.toetsen === 'object' && !Array.isArray(v.toetsen)) return Object.assign({}, v.toetsen);
+    if (v.toetsen && typeof v.toetsen === 'object' && !Array.isArray(v.toetsen)) return Object.fromEntries(Object.entries(v.toetsen).filter(([, s]) => ook || !isWeg(s)));
     return typeof v.id === 'string' && v.start ? { [v.id]: v } : {};
   }
   // de stand van één toets. lees(): de stand of null (nog niet begonnen). bewaar(stand): null haalt alleen deze toets eruit.
   // bewaar() leest eerst opnieuw: wat intussen (op een ander apparaat) bij een andere toets gebeurde, blijft staan. Elke stand krijgt
-  // zijn eigen t. Het account houdt van de hele sleutel de nieuwste (shared/account.js); daarom kijkt deze toets zelf na elke keer
+  // zijn eigen t. Het account voegt per toets samen (shared/account.js); daarom kijkt deze toets zelf na elke keer
   // gelijk maken ('account-gegevens'): is zijn stand daar nieuwer (verder op een ander apparaat, of daar pas begonnen), dan laadt de
   // pagina opnieuw; kwam er een oudere kopie van deze toets mee (het andere apparaat schreef later een andere toets), dan zet hij de
   // eigen stand terug.
@@ -1063,12 +1069,12 @@ window.App = (() => {
     const zelf = {
       lees() { const s = toetsStanden(map)[id]; mijn = s && typeof s === 'object' ? s : null; mijnT = tVan(mijn); was = werk(mijn); return mijn; },
       bewaar(stand) {
-        const alle = toetsStanden(map);
+        const alle = toetsStanden(map, true);
         mijnT = Math.max(Date.now(), mijnT + 1, tVan(alle[id]) + 1);
         // een nieuw antwoord op een examenvraag is ook oefenen: de dag telt. Het examen alleen openen niet (de klok bewaart ook)
         if (stand && !stand.klaar && (Object.keys(stand.antwoorden || {}).length || Object.keys(stand.gedaan || {}).length) && werk(stand) !== was) telDag();
         was = werk(stand);
-        if (stand) { stand.t = mijnT; alle[id] = stand; } else delete alle[id];
+        if (stand) { stand.t = mijnT; alle[id] = stand; } else if (alle[id]) alle[id] = { weg: 1, t: mijnT };
         mijn = stand || null;
         schrijf(map + '-toets-bezig', { id, toetsen: alle });
       },
@@ -1689,7 +1695,11 @@ window.App = (() => {
   // kent = de leerling zag de antwoorden kort geleden: dan zegt de score niets over het echte examen, en staat er wat wel helpt.
   function kansBalk(map, goed, totaal, metZin, kent) {
     if (!KANS[map]) return null;
-    if (kent) return el('p', { class: 'midden klein', en: 'You had already seen the answers. Take a different practice exam to see your chance in the real exam.' }, 'U zag de antwoorden al. Doe een ander oefenexamen: dan ziet u uw kans op het echte examen.');
+    if (kent) {
+      const gedaan = (ruw(map, {}) || {}).toets || {}, ander = (lijst(WORTEL + map + '/toets/index.json') || []).some((t) => !(gedaan[t.id] || []).length); // is er nog een ander?
+      return ander ? el('p', { class: 'midden klein', en: 'You had already seen the answers. Take a different practice exam to see your chance in the real exam.' }, 'U zag de antwoorden al. Doe een ander oefenexamen: dan ziet u uw kans op het echte examen.')
+        : el('p', { class: 'midden klein', en: 'You had already seen the answers. Take the practice exams of DUO, or this one again after 2 weeks.' }, 'U zag de antwoorden al. Doe de oefenexamens van DUO, of doe deze over 2 weken nog een keer.');
+    }
     const stap = kansStap(map, goed, totaal);
     return el('div', { class: 'kans' },
       metZin === false ? null : el('p', { class: 'midden klein', en: `DUO practice exam: with this score you have ${KANS_TEKST[stap][1]} to pass the real exam.` },
@@ -2120,7 +2130,7 @@ window.App = (() => {
     'tempo.kies': ['gewoon', 'langzaam', 'heel-langzaam'],
     'woord.open': [], 'woord.vertaal': [], 'woord.bewaar': [], 'geluid.fout': [], 'app.installeer': [],
     'dag.nieuw': ['1', '2-3', '4-7', '8-30', '31+'],
-    'start.verder': [], 'start.basis': [], 'start.herhaal': [], 'start.ook': ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'], 'start.zwak': [...EXAMENS], 'start.duo': [...EXAMENS], 'start.fouten': [...EXAMENS], 'start.plan': ['2', '3', '4', '6', '8', '12', 'weg'],
+    'start.verder': [], 'start.basis': [], 'start.herhaal': [], 'start.ook': ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'], 'start.zwak': [...EXAMENS], 'start.duo': [...EXAMENS], 'start.fouten': [...EXAMENS], 'start.plan': ['1', '2', '3', '4', '6', '8', '12', 'weg'],
     'account.in': [], 'account.fout': ['venster', 'anders'], 'account.later': [],
     'ladder.ronde': TREDEN, 'ladder.vol': TREDEN, 'ladder.check': ['gehaald', 'veel', 'niet'],
     'les.klaar': ['gehaald', 'niet'], 'les.laadfout': [], 'les.opnieuw': [], 'les.fouten': ['gehaald', 'niet'],
@@ -2869,5 +2879,5 @@ window.App = (() => {
   }
 
   return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, kansBalk, kentAntwoorden, klaarKnop, DUO_OEFEN, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, DUO_OEFEN, volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

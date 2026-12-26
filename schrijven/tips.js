@@ -1002,7 +1002,7 @@ window.SchrijfTips = (() => {
   const LIEVER_DE = set('krant sleutel dokter huisarts tandarts docent juf gemeente kat deur keuken badkamer douche verwarming container receptie lift kraan koelkast wasmachine vloer muur');
   const GEEFT_IETS = set(`heb hebt heeft hebben had hadden wil wilt willen zoek zoekt zoeken koop koopt kopen kocht maak maakt maken krijg krijgt krijgen kreeg zie ziet zien zag neem neemt nemen nam
     schrijf schrijft schreef stuur stuurt stuurde lees leest las pak pakt huur huurt vind mis bezoek bezoekt repareer verkoop verkoopt verkocht breng brengt bracht open opent sluit poets maakte leen leent draag draagt
-    geef geeft geven gaf leg legt leggen legde zet zetten`);
+    geef geeft geven gaf leg legt leggen legde zet zetten ruim ruimt ruimen wast wassen veeg veegt vegen`);
   function mist(z) {
     const I = z.I, uit = [], metLw = (n) => (LIEVER_DE.has(n) ? `${I.lidwoord.get(n)} ${n}` : `een ${n}`);
     // "Verwarming in mijn woning is kapot.", "Kinderen van mijn broer spelen buiten."
@@ -1038,7 +1038,7 @@ window.SchrijfTips = (() => {
           continue;
         }
       }
-      const na = z.l(i + 1), einde = i === z.n - 1 || !z.vast(i);
+      const na = z.l(i + 1), einde = i === z.n - 1 || !z.vast(i) || (/^(?:schoon|op|dicht|open|klaar|weg|uit|aan|af|leeg)$/.test(z.l(i + 1)) && (i + 1 === z.n - 1 || !z.vast(i + 1))); // "Ik maak keuken schoon.": het losse deel aan het einde
       // erachter: het einde, een werkwoord, een voorzetsel of een bijwoord. Niet een naam, een getal of nog een zelfstandig naamwoord (naar dokter Smit, bus 5, huis werk)
       if (!einde && (z.t[i + 1].naam || /^\d/.test(na) || (z.zn(i + 1) && !z.isWw(i + 1)) || !(z.isWw(i + 1) || VOORZETSEL.has(na) || BIJWOORD.has(na) || GRENS.has(na) || PERSOON.test(na) || BEPALER.has(na) || (MET_E.has(na) && z.mv(i + 2))))) continue;
       const vz = z.l(i - 1);
@@ -1060,7 +1060,9 @@ window.SchrijfTips = (() => {
       if (/^(?:open)$/.test(z.l(v)) && !/^(?:ik)$/.test(z.l(v - 1))) continue;
       if (!PERSOON.test(z.l(v - 1)) && !z.zn(v - 1) && !z.t[v - 1].naam) continue; // het onderwerp staat voor het werkwoord
       if (!einde && /^(?:en|of)$/.test(na)) continue;
-      uit.push({ soort: 'mist', ...HELP.mist, plek: [i, i], zet: [[i, metLw(n)]], nl: ['Schrijf ', { b: metLw(n) }, ', niet ', { b: n }, '.'] });
+      // "Ik maak kamer schoon.", "Ik doe deur dicht.": het gaat om een ding dat er al is, dus de of het
+      const goed = /^(?:schoon|op|dicht|open|klaar|weg|uit|aan|af|leeg)$/.test(na) ? `${lw} ${n}` : metLw(n);
+      uit.push({ soort: 'mist', ...HELP.mist, plek: [i, i], zet: [[i, goed]], nl: ['Schrijf ', { b: goed }, ', niet ', { b: n }, '.'] });
     }
     return uit;
   }
@@ -2384,7 +2386,7 @@ window.SchrijfTips = (() => {
       if (HUUR_IS.has(a) && /^(?:maar|want|en)$/.test(vz) && z.past(i + 1, 'hij') && z.vormVan(i + 1, 'hij', 'vt') && !z.zn(i + 1) && z.vast(i) && !z.isWw(i) | a === 'huur' && !(vz === 'en' && z.zn(i - 2)) && !PERSOON.test(c)) zeg('mist', `${lw(i)} ${a}`, i, i, [[i, `${lw(i)} ${a}`]]);
       if (/^(?:omdat|wanneer|nadat|voordat|terwijl|zodra)$/.test(vz) && z.vast(i) && (HUUR_IS.has(a) || I.enkel.has(a) || DINGEN.has(a)) && !LOS_GOED.has(a) | HUUR_IS.has(a) && !BEROEP.has(a) && !z.mv(i) && lw(i) && !z.zn(i + 1)) zeg('mist', `${lw(i)} ${a}`, i, i, [[i, `${lw(i)} ${a}`]]);
       // "doe deur dicht"
-      if (/^(?:doe|doet|doen|maak|zet|sluit|open|draai)$/.test(vz) && /^(?:deur|raam|ramen|lamp|licht|tv|verwarming|muziek|gordijnen)$/.test(a) && (/^(?:dicht|open|aan|uit|hoger|lager|zachter)$/.test(b) || (/^(?:sluit|open)$/.test(vz) && slot(i)))) { const w = z.mv(i) || /en$/.test(a) ? 'de' : lw(i) || 'de'; zeg('mist', `${w} ${a}`, i, i, [[i, `${w} ${a}`]]); }
+      if (/^(?:doe|doet|doen|maak|zet|sluit|open|draai)$/.test(vz) && /^(?:deur|raam|ramen|lamp|licht|tv|verwarming|gordijnen)$/.test(a) && (/^(?:dicht|open|aan|uit|hoger|lager|zachter)$/.test(b) || (/^(?:sluit|open)$/.test(vz) && slot(i)))) { const w = z.mv(i) || /en$/.test(a) ? 'de' : lw(i) || 'de'; zeg('mist', `${w} ${a}`, i, i, [[i, `${w} ${a}`]]); }
       // "geven wij feestje", "op zoek naar baan", "over cursus"
       if (/^(?:feestje|etentje)$/.test(a) && !BEPALER.has(vz) && !/^(?:je|jullie|u)$/.test(vz) && !MET_E.has(vz) && !BIJV.has(vz) && (PERSOON.test(vz) || BIJWOORD.has(vz) || /^(?:geef|geeft|geven|gaf|heb|hebben|heeft|organiseer|organiseren)$/.test(vz))) zeg('mist', `een ${a}`, i, i, [[i, `een ${a}`]]);
       if (vz === 'naar' && /^(?:zoek|zoeken|solliciteren|gezocht|verlang)$/.test(z.l(i - 2)) && (I.enkel.has(a) || DINGEN.has(a) || /^(?:baan|woning|kamer|huis)$/.test(a)) && (slot(i) || VOORZETSEL.has(b) || GRENS.has(b))) zeg('mist', `naar een ${a}`, i - 1, i, [[i, `een ${a}`]]);

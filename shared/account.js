@@ -72,10 +72,40 @@ window.Account = (() => {
     return uit;
   };
   const nieuwste = (x, y) => ((y && Number(y.d)) || 0) > ((x && Number(x.d)) || 0) ? y : x; // de zwakste soort van het laatste oefenexamen
-  function voegSamen(sleutel, hier, daar) { // twee teksten (JSON) -> één tekst
+  // De oefenexamens die nog lopen of ingeleverd zijn, per toets (A, B, C): een halve A hier en een halve B daar blijven allebei.
+  // Dezelfde toets op dezelfde tijd begonnen: de antwoorden van beide kanten samen. Anders de nieuwste, of (houd) die van hier.
+  // Een stand van vóór versie 1.40 ({ id, start, ... }) wordt eerst { id, toetsen }.
+  const toetsenVan = (v) => (v && v.toetsen && typeof v.toetsen === 'object' ? v.toetsen : v && typeof v.id === 'string' && v.start ? { [v.id]: v } : {});
+  const bezigSamen = (a, b, houd) => {
+    const x = toetsenVan(a), y = toetsenVan(b), uit = Object.assign({}, y, x), t = (s) => Number((s || {}).t) || 0;
+    for (const id of Object.keys(y)) {
+      if (!x[id]) continue;
+      const [oud, nieuw] = t(y[id]) > t(x[id]) ? [x[id], y[id]] : [y[id], x[id]];
+      if (!oud.weg && !nieuw.weg && oud.start && Math.abs(oud.start - nieuw.start) < 1000 && !oud.klaar === !nieuw.klaar) {
+        uit[id] = Object.assign({}, oud, nieuw);
+        for (const k of ['antwoorden', 'vlag', 'gedaan', 'punten', 'tekst']) if (oud[k] || nieuw[k]) uit[id][k] = Object.assign({}, oud[k], nieuw[k]);
+      } else uit[id] = houd && !x[id].weg ? x[id] : nieuw;
+    }
+    return Object.assign({}, a, { id: t(a) >= t(b) ? a.id : b.id, toetsen: uit, t: Math.max(t(a), t(b)) });
+  };
+  // bestand = true: "Lees uit een bestand". Dan gaat wat hier staat altijd voor, en komt het bestand erbij: de pagina belooft dat.
+  function voegSamen(sleutel, hier, daar, bestand) { // twee teksten (JSON) -> één tekst
     if (daar == null) return hier;
     if (hier == null) return daar;
     const a = json(hier, {}), b = json(daar, {});
+    if (/-toets-bezig$/.test(sleutel) && Object.keys(toetsenVan(a)).length && Object.keys(toetsenVan(b)).length) return JSON.stringify(bezigSamen(a, b, bestand));
+    if (bestand && BEZIG.includes(sleutel) && !a.weg && (a.les || a.id || a.toetsen)) return hier; // een halve les van hier blijft
+    if (bestand && sleutel === 'mijn-woorden') { // twee notities bij één woord: allebei, die van hier eerst
+      const uit = Object.assign({}, b, a);
+      for (const nl of Object.keys(b)) {
+        const x = a[nl], y = b[nl];
+        if (!x || !y) continue;
+        if (x.weg) { uit[nl] = y.weg ? x : y; continue; }
+        const nx = x.n || '', ny = y.weg ? '' : y.n || '';
+        uit[nl] = Object.assign({}, x, { n: !ny || nx.includes(ny) ? nx : ny.includes(nx) ? ny : `${nx}\n${ny}`.slice(0, 500) }, !x.z && y.z ? { z: y.z, v: y.v, b: y.b } : {});
+      }
+      return JSON.stringify(uit);
+    }
     if (EXAMENS.includes(sleutel)) {
       const uit = Object.assign({}, b, a, { lessen: besteVan(a.lessen, b.lessen), trainers: besteVan(a.trainers, b.trainers), toets: toetsenSamen(a.toets, b.toets) });
       if (a.herstel || b.herstel) uit.herstel = herstelSamen(a.herstel, b.herstel);
@@ -274,7 +304,7 @@ window.Account = (() => {
     // alles weg bij het account (niet in deze browser), en uitloggen
     async verwijder() { const g = staat.gebruiker; if (!g || !wolk) return; await wolk.wis(g.uid); zet('account-afdruk', null); zet('account-kaart', null); await wolk.loguit(); },
     // samenvoegen van twee kopieën van een sleutel, ook voor "Lees uit een bestand" (instellingen.html). null = deze sleutel hoort niet bij de voortgang
-    voegSamen: (k, hier, daar) => (SLEUTELS.includes(k) ? voegSamen(k, hier, daar) : null),
+    voegSamen: (k, hier, daar) => (SLEUTELS.includes(k) ? voegSamen(k, hier, daar, true) : null),
     // de kaart van iemand anders, voor de link profiel.html#u=...
     async kaartVan(uid) { await klaar; if (!wolk || !UID.test(uid)) return null; return wolk.kaart(uid); },
   };
