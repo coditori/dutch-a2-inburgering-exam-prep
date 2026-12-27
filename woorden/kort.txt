@@ -90,14 +90,14 @@ over | | veel weten ... voetbal
 tussen | | 5 is ... 1 en 10
 naast | | links of rechts van iets
 zonder | | niet met
-aan | | de tv: ... of uit
+aan | | geef het ... mij
 
 # ---------- plaats, tijd ----------
 hier / daar | | deze plaats; die plaats
 er | | ... is koffie
 mee | | met mij: ga je ...?
 terug | ↩️ |
-achter | 🌥️ | de zon is ... ☁️
+achter | | niet voor, maar ...
 morgen | | de dag na vandaag
 gisteren | | de dag voor vandaag
 altijd | | alle dagen, alle uren
@@ -263,7 +263,7 @@ de jas | | warme kleren voor buiten
 de maat | | hoe groot kleren zijn
 de pas | | een kaart met uw naam
 de kilo | | 1000 gram
-het pak | | een ... melk
+het pak | | doos voor melk of rijst
 de fles | | hierin zit water of wijn
 het stuk | | een ... taart
 de auto | | vier wielen, voor vijf mensen
@@ -330,7 +330,7 @@ mij | | help ..., ik ben ziek
 zich | | Tom voelt ... niet goed
 de volwassene | | 18 jaar of ouder
 misschien | | niet ja, niet nee
-groetjes | | Tot morgen! ..., Tom
+groetjes | | einde: bericht aan een vriend
 het werkwoord | | lopen, eten, slapen
 het lokaal | | hier hebt u les
 de gym | | sporten op school
@@ -1055,10 +1055,10 @@ wegslepen | | een foute auto weghalen
 wijzigen | | veranderen
 
 # ---------- de uitleg is kort, maar niet duidelijk genoeg in het spel ----------
-naartoe | | waar gaat u ...?
+naartoe | | daar ga ik morgen ...
 de tip | | klein, goed idee
 de soort | | bijvoorbeeld rode of groene appels
-de bank | | bedrijf dat uw geld bewaart
+de bank | | voor uw geld; om te zitten
 tegen | | ik vind dit plan slecht
 laten | | Kunt u dat ... zien?
 zetten | | een glas op tafel doen
@@ -1068,3 +1068,7 @@ handelen | | niet wachten, iets doen
 aannemen | | ja zeggen tegen een cadeau
 vanaf | | maandag en later
 verkeren | | in problemen of gevaar zijn
+alleen | | niets of niemand anders
+zo | | net ... groot als ik
+gelukkig | | blij; fijn dat het goed gaat
+het moment | | een tijd: nu of straks

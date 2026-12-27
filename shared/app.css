@@ -1634,6 +1634,12 @@ dialog.meldvenster .knoppen { margin-top: var(--s-16); }
 .spel-eind .wchips { margin-bottom: var(--s-12); }
 .spel-eind .knoppen { margin-top: var(--s-16); }
 .spel-zin { font-size: var(--t-22); line-height: 1.6; margin: var(--s-4) 0; }
+/* onder de zin: wat het woord betekent, anders passen er twee woorden in het gat ("Het boek is mooi" en "Het boek is interessant") */
+.spel-hint { display: flex; align-items: center; gap: var(--s-8); margin: 0 0 var(--s-8); }
+.kaart.midden > .spel-hint { justify-content: center; margin: var(--s-8) 0 var(--s-16); }
+.kaart.midden > .spel-hint > * { font-size: var(--t-22) !important; } /* Herhalen: typ het woord */
+.spel-hint .kort-beeld { font-size: var(--t-28); line-height: 1; white-space: nowrap; }
+.spel-hint .kort-tekst, .spel-hint .spel-betekenis { font-size: var(--t-16) !important; line-height: 1.35; }
 .gat-leeg { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--accent); margin: 0 var(--s-4); }
 /* stap 1 van een les: stipjes bij de woorden, en het spel voor de woorden die u nog niet kent (plan 6) */
 .wkaart .nl .stipjes { display: flex; justify-content: center; margin: var(--s-4) 0 0; color: var(--accent); } /* onder het woord: ernaast leken ze op letters ("dagoo") */

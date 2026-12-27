@@ -1,6 +1,6 @@
 # GELIJK: woorden die in het woordspel nooit samen in een vraag staan (shared/woordspel.js), want het korte antwoord van het ene past ook bij het andere.
 # Een regel is een groep, met ; tussen de woorden. Een woord mag in meer groepen staan. Schrijf het zoals in woorden.txt of werkwoorden-a2.tsv.
-# Gevonden door lezers die bij elk antwoord opschreven welke andere woorden van hetzelfde thema ook goed zijn.
+# Gevonden door lezers die bij elk antwoord opschreven welke andere woorden van hetzelfde thema, of welke andere werkwoorden, ook goed zijn.
 # tools/controleer.py let erop dat elk woord bestaat. Na een verandering: python3 tools/bouw.py
 
 # ---------- trede 0 en 1 ----------
@@ -263,3 +263,436 @@ Kan ik ... ? ; mogen ; Wat kan ... doen?
 Lees de tekst. ; Kijk naar het filmpje. ; Vertel wat u ziet. ; lezen ; kijken
 Wat kan ... doen? ; Wat moet ... doen? ; mogelijk / onmogelijk ; verplicht
 het abonnement ; de huur ; huren ; de termijn ; de premie ; de contributie ; het beltegoed ; de zorgverzekering
+
+# ---------- woorden zonder de of het, ook uit andere thema's (sinds de foute antwoorden dezelfde soort woord zijn) ----------
+ja / nee ; wel / niet
+ik ; mij
+jij / je ; u ; jullie
+u ; uzelf
+als ; wanneer
+op ; naar ; bij ; aan
+van ; uit ; vanaf
+van ; over ; ervan
+met ; mee ; samen
+voor ; vóór / uiterlijk
+voor ; per
+na ; straks ; daarna
+na ; dan ; daarna
+over ; ongeveer
+nu ; meteen ; direct ; alvast
+nu ; al ; alvast
+altijd ; alle / alles ; elke / elk
+altijd ; vaak ; steeds
+altijd ; elke / elk ; steeds
+soms ; eens
+meestal ; bijna
+nog ; toch
+straks ; eerder
+vroeg / laat ; eerder
+heel / erg ; echt
+meer / minder ; te ; extra
+alle / alles ; totaal ; allemaal
+alle / alles ; elke / elk ; iedereen ; allemaal
+leuk ; gezellig ; aardig ; fijn
+leuk ; mooi ; lekker ; fijn
+leuk ; saai ; interessant
+leuk ; lekker ; aardig ; fijn
+makkelijk / moeilijk ; handig
+belangrijk ; nodig
+belangrijk ; let op
+nieuw / oud ; tweedehands
+druk / rustig ; vol
+druk / rustig ; stil
+ziek / gezond ; arbeidsongeschikt
+blij ; gelukkig
+vrij ; gratis
+vrij ; beschikbaar
+eerste, tweede, derde ; eerst
+elke / elk ; per
+ver / dichtbij ; lang
+werkloos ; arbeidsongeschikt
+kapot ; beschadigd
+Schrijf in hele zinnen. ; Schrijf minimaal drie zinnen.
+alleen ; zelf
+vóór / uiterlijk ; eerder ; vooraf
+verplicht ; nodig
+Alvast bedankt. ; alvast
+weer ; eens ; opnieuw
+weer ; terug
+pas ; net
+hem ; mij
+uzelf ; zich ; zelf
+uzelf ; zelf ; eigen
+afwezig ; weg
+eerder ; net
+hieronder ; onder ; beneden
+onder ; beneden ; laag
+spannend ; interessant
+vooraf ; eerst
+vooraf ; alvast
+even ; tijdelijk ; kort
+even ; net
+boven ; hoog
+ongeveer ; bijna
+verschillend ; variabel
+zelf ; onafhankelijk
+natuurlijk ; gewoon
+geschikt ; handig
+flexibel ; variabel
+gewoon ; informeel
+formeel ; officieel
+de voicemail ; inspreken ; opnemen ; telefoneren
+
+beste ; fijn ; aardig ; goed / slecht
+achter ; terug
+achter ; na
+aan ; voor ; van
+even ; eens
+Waarom schrijft ... deze brief? ; Wat moet ... doen?
+Ik schrijf u omdat ... ; Ik wil de afspraak verzetten.
+
+# ---------- werkwoorden ----------
+naar ; naartoe
+fietsen ; rijden
+invullen ; schrijven
+solliciteren ; toepassen
+ruilen ; omruilen ; vervangen
+ruilen ; vervangen ; verzetten
+repareren ; herstellen ; vervangen
+repareren ; oplossen
+lid worden ; aanmelden / afmelden ; inschrijven ; aansluiten ; opgeven
+lid worden ; verenigen ; vormen
+lid worden ; aansluiten ; verenigen
+aanmelden / afmelden ; opzeggen ; annuleren
+inleveren ; doorgeven
+inleveren ; uitdelen
+het eens zijn ; accepteren ; aannemen ; aanvaarden ; goedkeuren ; goedvinden ; toelaten
+kopiëren ; printen
+melden ; vertellen ; zeggen
+overstappen ; gaan
+bezorgen ; brengen ; sturen
+bespreken ; behandelen ; onderhandelen
+bespreken ; nadenken
+bespreken ; voeren
+plannen ; organiseren ; regelen ; voorbereiden
+plannen ; opstellen
+plannen ; stemmen
+plannen ; verzetten
+overmaken ; zenden
+doorgeven ; aankondigen ; bekendmaken ; mededelen ; meedelen ; vermelden
+doorgeven ; opgeven ; vermelden
+doorgeven ; zenden
+opzeggen ; aflopen ; opgeven ; opheffen ; ophouden
+opzeggen ; aflopen ; opheffen ; annuleren
+trakteren ; schenken ; uitdelen
+trakteren ; voeren
+accepteren ; aannemen ; aanvaarden ; toegeven
+vermoorden ; doden ; schieten
+declareren ; verzekeren
+onderduiken ; verbergen ; vluchten
+onderduiken ; vestigen
+aanbieden ; bieden ; schenken ; uitdelen ; verlenen ; voorzien
+aanbieden ; verhuren ; verkopen
+aanbieden ; uitnodigen
+aanbieden ; voorstellen
+aanbieden ; verhuren ; verlenen
+aandoen ; aankleden ; aantrekken ; opzetten
+aankijken ; aanzien ; bekijken ; staren
+aankijken ; opkijken ; staren ; uitkijken
+aankijken ; bekijken ; staren ; uitkijken
+aankomen ; komen ; terugkomen ; thuiskomen
+aankondigen ; bekendmaken ; publiceren
+aankondigen ; waarschuwen
+aanpassen ; vervangen ; verzetten ; wijzigen
+aanpassen ; instellen
+aansluiten ; binden ; verbinden
+aanvragen ; vragen
+aanwijzen ; richten ; wijzen
+aanwijzen ; tonen ; vertonen
+aanwijzen ; tonen ; wijzen
+aarzelen ; afvragen ; overwegen
+achten ; menen ; vermoeden ; verwachten
+achten ; vergissen ; vermoeden
+achten ; vertrouwen ; verwachten
+achten ; overwegen
+achterblijven ; overblijven
+afkomen ; verwijderen
+aflopen ; eindigen ; opgeven ; opheffen ; ophouden
+aflopen ; ophouden ; overgaan
+aflopen ; afsluiten
+afnemen ; afpakken ; grijpen ; pakken ; stelen
+afnemen ; dalen ; zakken
+afnemen ; uittrekken
+afnemen ; afpakken ; verwijderen
+afpakken ; verwijderen ; wegslepen
+afsluiten ; verzekeren
+afvegen ; verwijderen ; drogen ; opruimen
+afvragen ; bedenken ; nadenken ; overwegen ; peinzen
+afwachten ; uitzien ; verwachten
+antwoorden ; vragen ; zeggen
+bedanken ; danken
+bedienen ; verplegen ; verzorgen ; zorgen
+bedienen ; dienen
+bedoelen ; zeggen
+bedragen ; opbrengen ; opleveren
+bedragen ; duren
+behandelen ; steunen ; verzorgen ; zorgen
+behandelen ; verplegen ; verzorgen ; zorgen
+behouden ; bewaren ; bezitten ; handhaven
+behouden ; overblijven
+bekendmaken ; verklaren ; vermelden
+bekennen ; beweren ; erkennen
+bekennen ; erkennen ; toegeven
+bekijken ; onderzoeken ; opzoeken ; uitzoeken
+bekijken ; controleren ; onderzoeken ; uitzoeken
+bekijken ; onderzoeken ; staren
+beleven ; ervaren ; meemaken
+beloven ; verzekeren
+beoordelen ; bepalen
+beoordelen ; controleren
+bepalen ; stemmen ; uitzoeken
+bereiken ; naderen
+bereiken ; reiken
+bereiken ; slagen
+bereiken ; verkrijgen
+beschermen ; bewaren
+beschermen ; redden
+beschermen ; verzekeren
+bestaan ; bevinden ; verkeren
+bestaan ; voorkomen
+besteden ; doorbrengen ; uitgeven
+besteden ; toepassen
+betalen ; huren
+betalen ; kosten
+betreffen ; inhouden
+betrekken ; bevatten
+bevallen ; genieten
+bevatten ; inhouden
+bewaren ; onthouden
+bewaren ; verbergen
+bewaren ; verzamelen
+bewegen ; schudden
+beweren ; menen ; verklaren
+bewijzen ; tonen ; vertonen
+bezitten ; verkrijgen
+bezoeken ; gaan
+bidden ; danken
+bijdragen ; steunen ; verlenen
+bijdragen ; toevoegen
+binnenkomen ; doordringen ; instappen
+binnenkomen ; ingaan
+blijken ; eruitzien ; schijnen
+blijken ; schijnen ; verschijnen
+blijven ; wachten
+bouwen ; opbouwen
+branden ; glimmen ; schijnen
+constateren ; inzien ; merken ; realiseren
+constateren ; merken ; ontdekken ; opmerken
+constateren ; ontdekken ; uitzoeken
+constateren ; merken ; ontdekken ; realiseren
+controleren ; handhaven
+delen ; uitdelen ; verdelen
+denken ; geloven
+dienen ; toepassen
+doden ; overlijden ; sterven
+doen ; kunnen ; maken
+doen ; werken
+doorgaan ; doorlopen ; vervolgen
+doorgaan ; vervolgen ; volgen
+doorgaan ; ophouden
+doorgaan ; verlengen
+draaien ; keren ; omdraaien ; omkeren
+dreigen ; waarschuwen
+drijven ; varen
+dringen ; drukken ; schuiven
+dringen ; duren
+drukken ; uitdrukken
+drukken ; printen
+duren ; verlengen
+durven ; wagen
+dwingen ; eisen ; verplichten
+dwingen ; overtuigen
+dwingen ; veroorzaken
+eisen ; hoeven
+eisen ; verlangen
+eruitzien ; uitzien
+functioneren ; uitoefenen ; uitvoeren
+functioneren ; lukken
+gaan ; reizen ; rijden
+gaan ; lopen
+gaan ; verhuizen
+gaan ; vertrekken
+gelden ; handhaven
+gelden ; ingaan
+gelden ; toepassen
+geloven ; hopen
+geloven ; vertrouwen
+genieten ; verheugen
+glijden ; schuiven
+gooien ; vliegen
+gooien ; werpen
+grijpen ; optillen ; pakken
+grijpen ; pakken ; reiken
+grijpen ; pakken ; vangen
+groeien ; opgaan ; opkomen ; oplopen ; stijgen
+groeien ; oplopen ; stijgen ; uitbreiden ; verhogen
+groeien ; ontwikkelen ; uitbreiden ; versterken
+groeien ; uitbreiden ; verhogen ; versterken
+groeten ; kennismaken ; treffen ; voorstellen
+halen ; krijgen ; ontvangen
+handelen ; uitoefenen ; uitvoeren ; verrichten
+handelen ; optreden
+handelen ; reageren
+handelen ; verkopen
+hebben ; houden
+heersen ; leiden
+herinneren ; onthouden
+herkennen ; onderscheiden
+herkennen ; verstaan
+hopen ; willen
+ingaan ; ontstaan ; verschijnen
+instellen ; neerzetten ; plaatsen ; stellen
+instellen ; invoeren
+instellen ; opzetten
+invoeren ; oprichten
+inzien ; realiseren ; snappen ; verstaan
+kennen ; weten
+keren ; omdraaien ; omkeren ; terugkeren
+kijken ; zoeken
+klagen ; protesteren
+klimmen ; opgaan ; stijgen
+klinken ; luiden
+komen ; opstaan
+krijgen ; ontvangen ; verdienen
+leiden ; richten
+lenen ; verhuren
+letten ; oppassen ; uitkijken
+leven ; wonen
+liegen ; toegeven
+liggen ; zitten
+logeren ; opzoeken
+logeren ; overblijven
+logeren ; vestigen
+lopen ; rennen
+lopen ; wandelen
+lukken ; slagen
+meebrengen ; ophalen
+meegaan ; volgen
+meevallen ; verbazen ; verwonderen
+mengen ; schudden
+merken ; opmerken ; opvallen
+merken ; opmerken ; vernemen
+missen ; verliezen
+naderen ; verschijnen
+neerleggen ; neerzetten ; plaatsen ; opruimen
+neerzetten ; parkeren ; plaatsen
+noemen ; uitspreken ; voorstellen
+noemen ; vermelden ; voorstellen
+noemen ; roepen
+oefenen ; studeren
+oefenen ; uitoefenen
+onderscheiden ; vergelijken ; verschillen
+onderscheiden ; scheiden
+ontbreken ; verdwijnen
+ontstaan ; plaatsvinden ; voorkomen
+ontstaan ; veroorzaken
+ontwikkelen ; scheppen
+opbouwen ; oprichten ; opzetten
+opbouwen ; oprichten ; vestigen
+opbouwen ; versterken
+opeten ; proeven
+ophalen ; optillen
+ophalen ; trekken
+ophalen ; verzamelen
+ophalen ; wekken
+opheffen ; optillen ; optrekken
+opkijken ; opzoeken
+opkomen ; verschijnen
+oplossen ; regelen ; zorgen
+opmerken ; vermelden
+oppassen ; verzorgen ; zorgen
+oppassen ; uitkijken ; waarschuwen
+oprichten ; vormen
+opschieten ; optrekken
+opstellen ; opzetten
+opstellen ; tekenen
+optreden ; treden
+optreden ; voorkomen
+optrekken ; trekken
+opvallen ; uitkomen ; verschijnen
+opvallen ; uitsteken
+organiseren ; vieren
+overgaan ; verdwijnen ; weggaan
+overgaan ; overlijden ; sterven
+overgaan ; slagen
+overtuigen ; vertrouwen
+overtuigen ; verzekeren
+pakken ; scheppen
+passen ; uitkomen
+plaatsen ; publiceren ; printen
+plaatsen ; steken ; stellen
+plegen ; uitvoeren ; verrichten
+proeven ; smaken
+protesteren ; weigeren
+raken ; treffen
+redden ; vluchten
+regelen ; veroorzaken ; vervullen ; zorgen
+rekenen ; tellen
+reserveren ; telefoneren
+roepen ; schreeuwen
+roepen ; telefoneren
+rusten ; vervelen
+rusten ; zwijgen
+scheiden ; uitmaken
+scheiden ; verdelen
+schelen ; uitmaken ; verschillen
+schelen ; vergelijken ; verschillen
+schenken ; vullen
+scheuren ; slopen
+scheuren ; snijden
+schilderen ; tekenen
+schrikken ; verbazen ; verwonderen
+schrikken ; vrezen
+slopen ; verwijderen
+snijden ; verdelen
+springen ; vliegen
+stappen ; treden
+stappen ; uitgaan
+steken ; uitsteken
+studeren ; volgen
+tanken ; vullen
+tegenvallen ; verbazen ; verwonderen
+toevoegen ; vullen
+treffen ; voldoen
+uitbreiden ; verlengen
+uitdrukken ; uitspreken ; vertalen
+uitdrukken ; verklaren
+uitdrukken ; uitspreken ; voorstellen
+uitgaan ; verlaten ; vluchten ; weggaan
+uitgaan ; vieren
+uitkijken ; uitzien ; verheugen ; verlangen
+uitkleden ; uittrekken
+uitkomen ; vervullen ; voldoen
+uitvoeren ; verrichten ; vervullen
+uitzoeken ; verzetten
+veranderen ; worden
+verbieden ; voorkomen
+verbieden ; weigeren
+verbinden ; verenigen ; verzamelen
+verdienen ; werken
+verdwijnen ; vluchten ; weggaan
+verheugen ; verlangen ; wensen
+verkeren ; vestigen
+verkrijgen ; voorzien ; zorgen
+vermoeden ; verwachten ; vrezen
+vernemen ; verstaan
+vervangen ; verlengen
+verwijderen ; opruimen ; wegslepen
+verzamelen ; opruimen
+verzetten ; annuleren
+verzorgen ; voeren ; zorgen
+verzorgen ; voorzien ; zorgen
+vinden ; zien
+vinden ; zoeken
+ophalen ; verkrijgen
+betrekken ; innemen
