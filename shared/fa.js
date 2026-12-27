@@ -3332,7 +3332,7 @@ window.FA = {
 "We are still looking for at least two people.": "هنوز دست‌کم دو نفر دیگر لازم داریم.",
 "We buy food in the supermarket.": "ما از سوپرمارکت غذا می‌خریم.",
 "We buy fruit in the supermarket.": "ما از سوپرمارکت میوه می‌خریم.",
-"We checked the facts in the lessons on official sites. Tap a site and search there for the words after it. Amounts and names can change.": "نکته‌های درس‌ها را در سایت‌های رسمی بررسی کرده‌ایم. روی یک سایت بزنید و کلمه‌های بعد از آن را آنجا جستجو کنید. مبلغ‌ها و نام‌ها ممکن است تغییر کنند.",
+"The facts in the lessons come from official sites. Tap a link: you see the page that says it. Amounts and names can change.": "نکته‌های درس‌ها از سایت‌های رسمی آمده‌اند. روی یک لینک بزنید: صفحه‌ای را می‌بینید که آن نکته در آن نوشته شده است. مبلغ‌ها و نام‌ها ممکن است تغییر کنند.",
 "We deliver big products, for example a washing machine or a fridge, only on Tuesday and Friday.": "محصولات بزرگ، مثلاً ماشین لباسشویی یا یخچال، را فقط سه‌شنبه و جمعه تحویل می‌دهیم.",
 "We do not deliver.": "ما ارسال نمی‌کنیم.",
 "We eat at eight o'clock in the evening.": "ما ساعت هشت شب غذا می‌خوریم.",

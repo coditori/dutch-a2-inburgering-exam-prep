@@ -46,10 +46,12 @@
 /* de uitslag van stap b en d: hoeveel u al wist, en de knop naar Weetjes herhalen */
 .komt-terug { margin-top: var(--s-12); }
 .komt-terug .knop { margin-top: var(--s-4); }
-/* bronnen.html: elk feit met daaronder de site waar het staat */
+/* bronnen.html: elk feit met daaronder de pagina waar het staat. De ruimte erboven is van de link (44 px om te tikken): zo ligt hij niet over een woord of over een andere link */
 .bronnen { overflow-wrap: anywhere; }
 .bronnen .bron { padding: var(--s-12) 0; border-bottom: 1px solid var(--lijn); }
 .bronnen .bron p { margin: 2px 0; }
+.bronnen .bron p:first-child { margin-bottom: var(--s-12); }
+.bronnen .bron .klein + .klein { margin-top: var(--s-24); }
 .bronnen .bron:last-child { border-bottom: 0; }
 .bronnen .bron a { display: inline-block; padding: var(--s-12) 0; margin: calc(-1 * var(--s-12)) 0; }
 /* de test van stap a, na het antwoord: de drie woorden met hun betekenis, de knop Vertaling ernaast (bovenaan) */
