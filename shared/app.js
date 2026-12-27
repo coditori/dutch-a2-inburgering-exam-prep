@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.65.1';
+  const VERSIE = '1.66.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -74,6 +74,18 @@ window.App = (() => {
     }
     for (const k of kinderen.flat()) if (k != null && k !== false) e.append(typeof k === 'string' && k.includes('[[') ? metPlaatjes(k) : k);
     return e;
+  }
+  // De knop Afdrukken. Op een iPhone duurt het een paar tellen voor het printvenster komt: de knop zegt meteen dat hij bezig is en doet
+  // niets bij een tweede tik. Eerst 60 ms wachten: dan staat het nieuwe woord er al voor het printen begint. Op een computer staat de
+  // pagina stil zolang het printvenster open is: daarna is de knop meteen weer gewoon.
+  function printKnop(klas, en) {
+    const woord = el('span', {}, 'Afdrukken');
+    const zet = (bezig) => { woord.textContent = bezig ? 'Even wachten' : 'Afdrukken'; zetHulp(knop, bezig ? 'one moment' : en); knop.disabled = bezig; knop.toggleAttribute('aria-busy', bezig); };
+    const knop = el('button', { type: 'button', class: 'knop licht' + (klas ? ' ' + klas : ''), en, onclick: () => {
+      zet(true);
+      setTimeout(() => { const t = Date.now(); window.print(); setTimeout(zet, Date.now() - t > 400 ? 0 : 4000, false); }, 60);
+    } }, teken('print'), woord);
+    return knop;
   }
   // Eigen plaatjes. Voor een keuken, een kamer of een tafel bestaat geen emoji; daar staat in de les "[[keuken]]".
   // Dat wordt de tekening shared/plaatjes/keuken.svg, even groot als een emoji ernaast. De rest van de tekst blijft tekst.
@@ -2889,6 +2901,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig, kans: stappen.length ? stappen[stappen.length - 1] : null };
   }
 
-  return { uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

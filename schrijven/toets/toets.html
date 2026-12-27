@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: set | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=544332b0">
-<script src="../../shared/thema.js?v=544332b0"></script>
-<link rel="stylesheet" href="../schrijven.css?v=544332b0">
+<link rel="stylesheet" href="../../shared/app.css?v=210f3d75">
+<script src="../../shared/thema.js?v=210f3d75"></script>
+<link rel="stylesheet" href="../schrijven.css?v=210f3d75">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -22,16 +22,17 @@
 </head>
 <body>
 <main><div id="pagina"></div></main>
-<script src="../../shared/woorden.js?v=544332b0"></script>
-<script src="../../shared/srs.js?v=544332b0"></script>
-<script src="../../shared/audio.js?v=544332b0"></script>
-<script src="../../shared/app.js?v=544332b0"></script>
-<script src="../schrijven.js?v=544332b0"></script>
-<script defer src="../tips.js?v=544332b0"></script>
+<script src="../../shared/woorden.js?v=210f3d75"></script>
+<script src="../../shared/srs.js?v=210f3d75"></script>
+<script src="../../shared/audio.js?v=210f3d75"></script>
+<script src="../../shared/app.js?v=210f3d75"></script>
+<script src="../schrijven.js?v=210f3d75"></script>
+<script defer src="../tips.js?v=210f3d75"></script>
 <script>
 // Een hele set zoals het echte examen en de oefenexamens van DUO: 4 opdrachten, 40 minuten, met pen en papier. toets.html?t=A laadt A.json
 // Het papier ziet eruit als bij DUO: een voorblad, elke opdracht op een eigen blad, geen lijnen. Een e-mail staat in een venster met Van,
 // Aan en Onderwerp; de aanhef en de afsluiting staan er al. Een tekst en een briefje: een leeg vak. Een formulier: vakjes.
+// De vakken zijn echt: de leerling schrijft op papier, of typt hier. Wat hij typt blijft staan en staat bij het nakijken klaar.
 // Nakijken met de beoordelingsmodellen van DUO: een formulier 7 punten (antwoord 0-3, spelling 0-2, woorden 0-2),
 // een andere opdracht 10 punten (antwoord 0-3, grammatica 0-2, spelling 0-2, woorden 0-2, samenhang 0-1).
 // Antwoord 0 (leeg, niet te lezen of niet op de opdracht) = 0 punten voor die opdracht. Met &les=S23 telt de uitslag ook voor die les.
@@ -71,13 +72,41 @@
   const PUNT_LES = { a: ['Antwoord op de opdracht', 'answer to the task', 'S19'], g: ['Grammatica', 'grammar', 'S09'], s: ['Spelling', 'spelling', 'S02'], w: ['Woorden', 'words', 'S12'], c: ['Samenhang', 'coherence', 'S14'] };
 
   // ---------- het papier ----------
+  // Typen in de vakken van het blad: stand.tekst[nr] is de eigen tekst van een opdracht (zonder aanhef en afsluiting, die staan er al),
+  // stand.form[nr][i] een vakje van een formulier, stand.namen een naam (v = het voorblad). Geen spellingcontrole en geen autocorrectie:
+  // die is er op het examen ook niet.
+  const ZONDER_HULP = { spellcheck: 'false', autocorrect: 'off', autocomplete: 'off' };
+  const groeien = []; // elk tekstvak meet zijn hoogte zodra het op de pagina staat
+  function bind(e, soort, sleutel, sleutel2) {
+    const doos = () => { const d = stand[soort] = stand[soort] || {}; return sleutel2 == null ? d : (d[sleutel] = d[sleutel] || {}); }, k = sleutel2 == null ? sleutel : sleutel2;
+    const had = sleutel2 == null ? (stand[soort] || {})[sleutel] : ((stand[soort] || {})[sleutel] || {})[sleutel2];
+    if (had) e.value = had;
+    e.addEventListener('input', () => { const d = doos(); if (e.value.trim()) d[k] = e.value; else delete d[k]; bewaar(); });
+    return e;
+  }
+  const groeit = (e) => { groeien.push(Schrijven.groeiVak(e)); return e; };
+  const papierVak = (nr, klas) => groeit(bind(el('textarea', { ...ZONDER_HULP, class: 'papier-vak' + klas, rows: '1', autocapitalize: 'sentences', placeholder: 'Typ hier, of schrijf op papier', 'aria-label': `uw tekst bij opdracht ${nr + 1}` }), 'tekst', nr));
+  const naamVak = (sleutel, klas, plek) => bind(el('input', { ...ZONDER_HULP, type: 'text', class: 'papier-naam' + klas, autocapitalize: 'words', placeholder: plek, 'aria-label': 'uw naam' }), 'namen', sleutel);
+  function formVak(nr, v, i) {
+    if (v.soort === 'keuze') {
+      return el('div', { class: 'f-keuze', role: 'radiogroup', 'aria-label': v.label }, v.opties.map((o) => {
+        const e = el('input', { type: 'radio', name: `f${nr}-${i}`, value: o, checked: (((stand.form || {})[nr] || {})[i]) === o });
+        e.addEventListener('change', () => { const d = stand.form = stand.form || {}; (d[nr] = d[nr] || {})[i] = o; bewaar(); });
+        return el('label', {}, e, el('span', {}, o)); }));
+    }
+    if (v.soort === 'open') return groeit(bind(el('textarea', { ...ZONDER_HULP, class: 'f-vak', rows: '1', autocapitalize: 'sentences', 'aria-label': v.label }), 'form', nr, i));
+    const mail = /mail/i.test(v.label);
+    return bind(el('input', { ...ZONDER_HULP, type: 'text', class: 'f-vak', 'aria-label': v.label, autocapitalize: mail ? 'off' : 'words', inputmode: mail ? 'email' : /telefoon/i.test(v.label) ? 'tel' : null }), 'form', nr, i);
+  }
+  const metLabel = (v, x) => `${v.label}${/[:?]$/.test(v.label) ? '' : ':'} ${x}`; // sommige labels eindigen zelf al op : of ?
+  const getypt = () => Object.values(stand.tekst || {}).some((x) => x.trim()) || Object.values(stand.form || {}).some((x) => Object.keys(x).length > 0);
+
   function blad(t, nr) {
     const vak = el('div', { class: 'taak blad' }, el('p', { class: 'zacht klein' }, `Opdracht ${nr + 1}`), el('h3', {}, t.kop), el('p', {}, t.situatie));
     if (t.plaatjes) vak.append(...Schrijven.plaatjes(t.plaatjes));
     if (t.soort === 'formulier') {
       vak.append(el('p', {}, el('b', {}, 'Vul het formulier in. Sommige gegevens moet u zelf bedenken.')),
-        el('div', { class: 'formulier-papier' }, t.velden.map((v) => el('div', { class: 'f-rij' + (v.soort === 'open' ? ' open' : '') }, el('span', { class: 'f-label' }, v.label),
-          v.soort === 'keuze' ? el('div', { class: 'f-keuze' }, v.opties.map((o) => el('span', {}, '☐ ', o))) : el('span', { class: 'f-vak' })))));
+        el('div', { class: 'formulier-papier' }, t.velden.map((v, i) => el('div', { class: 'f-rij' + (v.soort === 'open' ? ' open' : '') }, el('span', { class: 'f-label' }, v.label), formVak(nr, v, i)))));
       return vak;
     }
     // "Denk aan:" alleen bij een tekst. Niet als null meegeven: append() zet dat als het woord "null" op het blad (e-mail)
@@ -90,10 +119,10 @@
         el('div', { class: 'mail-rij' }, el('span', {}, 'Van:'), 'kandidaat@mail.nl'),
         el('div', { class: 'mail-rij' }, el('span', {}, 'Aan:'), t.aan || ''),
         el('div', { class: 'mail-rij' }, el('span', {}, 'Onderwerp:'), t.onderwerp || t.kop),
-        el('div', { class: 'mail-tekst' }, el('p', {}, t.aanhef), el('div', { class: 'leeg-vak' }), el('p', {}, t.afsluiting), el('p', { class: 'zacht' }, '...'))));
+        el('div', { class: 'mail-tekst' }, el('p', {}, t.aanhef), papierVak(nr, ''), el('p', {}, t.afsluiting), naamVak(nr, '', 'uw naam'))));
     } else {
       if (t.begin) vak.append(el('p', {}, el('b', {}, t.begin)));
-      vak.append(el('div', { class: 'schrijfpapier' }, t.aanhef ? el('p', {}, t.aanhef) : null, el('div', { class: 'leeg-vak' + (t.aanhef ? '' : ' hoog') }), t.afsluiting ? el('p', {}, t.afsluiting) : null));
+      vak.append(el('div', { class: 'schrijfpapier' }, t.aanhef ? el('p', {}, t.aanhef) : null, papierVak(nr, t.aanhef ? '' : ' hoog'), t.afsluiting ? el('p', {}, t.afsluiting) : null));
     }
     return vak;
   }
@@ -113,7 +142,7 @@
 
   // Klaar met schrijven? Eerst één vraag: één verkeerde tik mag een examen van 40 minuten niet beëindigen.
   async function klaarMetSchrijven() {
-    if (!(await App.bevestig({ titel: 'Bent u klaar?', titelEn: 'Are you done?', tekst: 'Leg uw papier klaar. U kijkt nu zelf uw antwoorden na.', en: 'Have your paper ready. Now you check your own answers.',
+    if (!(await App.bevestig({ titel: 'Bent u klaar?', titelEn: 'Are you done?', ...(getypt() ? { tekst: 'U kijkt nu zelf uw antwoorden na.', en: 'Now you check your own answers.' } : { tekst: 'Leg uw papier klaar. U kijkt nu zelf uw antwoorden na.', en: 'Have your paper ready. Now you check your own answers.' }),
       ja: 'Ja, nakijken', jaEn: 'yes, check my work', nee: 'Nee, terug', neeEn: 'no, back', rustig: true }))) return;
     stand.minuten = Math.round((Date.now() - stand.start) / 60000); stand.klaar = true; stand.punten = stand.punten || {};
     bewaar(); nakijken();
@@ -125,16 +154,18 @@
     klok = App.examenKlok({ kop, minuten: MINUTEN, start: stand.start });
     // eerst wat u moet doen; de knop "Ik ben klaar" staat pas na de laatste opdracht
     pagina.append(el('div', { class: 'kaart niet-print papier-eerst' }, el('span', { class: 'papier-teken', 'aria-hidden': 'true' }, App.teken('schrijven')),
-      el('div', {}, el('h3', { en: 'write on paper' }, 'Schrijf op papier'), el('p', { en: 'Take paper and a pen. Write your answers on your paper. Done? Tap the button at the bottom of this page.' }, 'Pak papier en een pen. Schrijf uw antwoorden op uw papier. Klaar? Tik op de knop onder aan deze pagina.'),
-        el('button', { class: 'knop licht klein', en: 'print the tasks', onclick: () => window.print() }, App.teken('print'), 'Afdrukken'))));
+      el('div', {}, el('h3', { en: 'write on paper, or type here' }, 'Schrijf op papier of typ hier'), el('p', { en: 'In the exam you write on paper with a pen. No paper? Type in the boxes. Done? Tap the button at the bottom of this page.' }, 'Op het examen schrijft u met een pen op papier. Geen papier? Typ in de vakken. Klaar? Tik op de knop onder aan deze pagina.'),
+        App.printKnop('klein', 'print the tasks'))));
     const klaarKnop = el('div', { class: 'knoppen niet-print' }, el('button', { class: 'knop', en: 'I am done: check my work', onclick: klaarMetSchrijven }, 'Ik ben klaar: nakijken'));
+    groeien.length = 0;
     pagina.append(
       // het voorblad, zoals bij DUO
       el('div', { class: 'taak blad voorblad' }, el('h3', {}, `Schrijven A2: ${set.titel}`),
         el('p', {}, `U beantwoordt ${set.items.length} opdrachten. Elke opdracht staat op een eigen blad.`),
         el('p', {}, el('b', {}, 'Vul de opgave in met de blauwe pen.')),
-        el('p', { class: 'naamregel' }, 'Naam: ')),
+        el('p', { class: 'naamregel' }, 'Naam: ', naamVak('v', ' lijn', ''))),
       ...set.items.map(blad), el('div', {}, klaarKnop)); // in een eigen vak: anders blijft de knop onder in beeld, en dat was juist verwarrend
+    groeien.forEach((groei) => groei()); // tekst van eerder: het vak is meteen hoog genoeg
     window.scrollTo(0, 0);
   }
 
@@ -177,7 +208,8 @@
           } }, 'Bewaar de uitslag'),
           el('button', { class: 'knop licht', en: 'again', onclick: () => { stand = null; bewaar(); welkom(); } }, 'Nog een keer')));
     }
-    pagina.append(el('h2', { en: 'check your work' }, 'Nakijken'), el('p', { en: 'Put your paper next to the screen. Compare with the model answer and choose the points, as an examiner of DUO does. Be honest.' },
+    pagina.append(el('h2', { en: 'check your work' }, 'Nakijken'), getypt() ? el('p', { en: 'Compare your text with the model answer and choose the points, as an examiner of DUO does. Be honest.' },
+      'Vergelijk uw tekst met het voorbeeld en kies de punten, zoals een beoordelaar van DUO dat doet. Wees eerlijk.') : el('p', { en: 'Put your paper next to the screen. Compare with the model answer and choose the points, as an examiner of DUO does. Be honest.' },
       'Leg uw papier naast het scherm. Vergelijk met het voorbeeld en kies de punten, zoals een beoordelaar van DUO dat doet. Wees eerlijk.'),
       el('p', { class: 'zacht klein', en: 'In the exam: answer 0 (empty, unreadable or not about the task) = 0 points for that whole task.' }, 'Let op: geeft u 0 punten voor het antwoord, dan krijgt de hele opdracht 0 punten. Zo doet DUO het ook.'),
       el('div', { class: 'knoppen niet-print' }, el('button', { class: 'knop licht', en: 'back to the tasks', onclick: () => { stand.klaar = false; bewaar(); werk(); } }, 'Terug naar de opdrachten')));
@@ -185,14 +217,17 @@
       const p = stand.punten[nr] = stand.punten[nr] || {};
       const vak = el('div', { class: 'taak' }, el('h3', {}, `Opdracht ${nr + 1}: ${t.kop}`), el('p', {}, App.woorden(t.situatie)));
       if (t.soort === 'formulier') {
-        vak.append(el('p', { class: 'zacht' }, 'Voorbeeld:'), el('div', { class: 'brief' }, App.kopieerKnop(() => t.velden.map((v) => `${v.label}: ${v.model}`).join('\n'), 'voorbeeld'), Schrijven.regels(t.velden.map((v) => `${v.label}: ${v.model}`).join('\n'))));
+        const eigen = (stand.form || {})[nr] || {};
+        if (Object.keys(eigen).length) vak.append(el('p', { class: 'zacht', en: 'your answer' }, 'Uw antwoord:'), el('div', { class: 'eigen-form' }, t.velden.map((v, i) => el('p', {}, metLabel(v, ''), el('b', {}, eigen[i] || 'leeg')))));
+        vak.append(el('p', { class: 'zacht' }, 'Voorbeeld:'), el('div', { class: 'brief' }, App.kopieerKnop(() => t.velden.map((v) => metLabel(v, v.model)).join('\n'), 'voorbeeld'), Schrijven.regels(t.velden.map((v) => metLabel(v, v.model)).join('\n'))));
       } else {
         if (t.punten[0].p) vak.append(el('ul', {}, t.punten.map((x, i) => el('li', {}, el('span', { class: Schrijven.kleur(i) }, x.p)))));
         vak.append(el('p', { class: 'zacht' }, 'Voorbeeld (uw antwoord mag anders zijn):'), Schrijven.modelKaart(t, true));
-        const typ = el('details', {}, el('summary', { en: 'optional: type your answer for an automatic check of the points' }, 'Typ uw antwoord over: de computer kijkt of alle punten erin staan'));
         // wat de leerling overtypte blijft staan, met de controle: ook na opnieuw laden en na "Terug naar de opdrachten"
         stand.tekst = stand.tekst || {};
         const had = stand.tekst[nr];
+        const typ = el('details', {}, had ? el('summary', { en: 'your text: the computer checks whether all points are there' }, 'Uw tekst: de computer kijkt of alle punten erin staan')
+          : el('summary', { en: 'optional: type your answer for an automatic check of the points' }, 'Typ uw antwoord over: de computer kijkt of alle punten erin staan'));
         if (had) typ.open = true;
         Schrijven.schrijfvak(typ, t, { voorgedrukt: true, bewaard: had, nagekeken: !!had, opInvoer: (v) => { if (v.trim()) stand.tekst[nr] = v; else delete stand.tekst[nr]; bewaar(); } });
         vak.append(typ);

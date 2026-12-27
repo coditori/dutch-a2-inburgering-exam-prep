@@ -75,7 +75,9 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
   .kop, .knoppen, .stappen, .niet-print, .voet, #wpop { display: none !important; }
   body { background: #fff; color: #000; font-size: 13pt; }
   main { max-width: none; padding: 0; }
-  .taak { border: 0; page-break-after: always; padding: 0; }
+  .taak { border: 0; margin: 0; padding: 0; box-shadow: none; }
+  li, tr, .zin-rij, .f-rij, .mailvenster, .schrijfpapier, .brief { break-inside: avoid; } h2, h3 { break-after: avoid; } /* geen regel doormidden op twee bladen */
+  .taak + .taak { break-before: page; } /* elke opdracht op een eigen blad, zonder een leeg blad aan het eind */
   .schrijfvak, .controle, .modelvak, .vertaal-rij, .nog-eens > summary, .plaatje-uitleg, .plaatje-knop .icoon { display: none !important; }
   .plaatjes .plaatje-knop { border: 0; box-shadow: none; background: none; }
   .w { color: #000 !important; border: 0 !important; font-weight: inherit !important; }
@@ -89,17 +91,24 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
 .mail-rij { overflow-wrap: anywhere; }
 .mail-tekst { padding: var(--s-12) var(--s-16); }
 .mail-tekst p { margin: var(--s-4) 0; }
-.leeg-vak { min-height: 9em; }
+.papier-vak, .papier-naam, .f-vak { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; resize: none; }
+.papier-vak { min-height: 9em; padding-bottom: 1.2em; line-height: 1.6; overflow-y: hidden; } /* ook na een lange tekst lucht voor de afsluiting */
+.papier-vak::placeholder, .papier-naam::placeholder { color: #5c667a; opacity: 1; }
+.papier-naam { min-height: 44px; }
+.papier-naam.lijn { display: inline-block; width: min(100%, 18em); border-bottom: 1px solid #8a94a6; }
+.mailvenster:focus-within, .schrijfpapier:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; } /* het hele vak is het veld */
+.papier-vak:focus, .papier-naam:focus { outline: none; } .papier-naam.lijn:focus { border-bottom: 2px solid var(--accent); }
+.eigen-form { margin: var(--s-8) 0 var(--s-16); padding: var(--s-8) var(--s-16); border: 1px solid var(--lijn); border-radius: var(--r-12); overflow-wrap: anywhere; } .eigen-form p { margin: var(--s-4) 0; }
 .schrijfpapier { max-width: 640px; border: 1.5px solid #4a5468; border-radius: var(--r-4); padding: var(--s-12) var(--s-16); margin: var(--s-12) 0; background: #fff; color: #1d2330; }
-.schrijfpapier .leeg-vak.hoog { min-height: 13em; }
+.schrijfpapier .papier-vak.hoog { min-height: 13em; }
 .formulier-papier { max-width: 640px; border: 1.5px solid #4a5468; background: #fff; color: #1d2330; }
 .f-rij { display: grid; grid-template-columns: minmax(9.75em, 38%) minmax(0, 1fr); border-bottom: 1px solid #b9c0cc; }
 .f-rij:last-child { border-bottom: 0; }
-.f-label { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; padding: var(--s-8) var(--s-12); border-right: 1px solid #b9c0cc; background: #f1f3f7; }
-.f-vak { min-height: 2.4em; }
+.f-label { display: flex; align-items: center; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; padding: var(--s-8) var(--s-12); border-right: 1px solid #b9c0cc; background: #f1f3f7; }
+.f-vak { min-height: max(44px, 2.4em); padding: var(--s-8) var(--s-12); } .f-vak:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (max-width: 560px) { html[style*="--schaal"] .f-rij { grid-template-columns: minmax(0, 1fr); } html[style*="--schaal"] .f-label { border-right: 0; border-bottom: 1px solid #b9c0cc; } }
 .f-rij.open { grid-template-columns: 1fr; } .f-rij.open .f-label { border-right: 0; border-bottom: 1px solid #b9c0cc; } .f-rij.open .f-vak { min-height: 4.8em; }
-.f-keuze { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-8) var(--s-12); }
+.f-keuze { display: flex; flex-direction: column; padding: 0 var(--s-12); } .f-keuze label { display: flex; align-items: center; gap: var(--s-8); min-height: 44px; cursor: pointer; } .f-keuze input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #2f5aa8; }
 .voorblad .naamregel { margin-top: var(--s-24); }
 .beoordeling { margin-top: var(--s-16); border-top: 1px solid var(--lijn); padding-top: var(--s-8); }
 .beoordeling h4 { margin: var(--s-12) 0 var(--s-4); }
@@ -109,7 +118,7 @@ body.en.fa .controle li.let[data-fa]::after, body.en.fa .controle li.let [data-f
 .pnt.aan { border-color: var(--accent); background: var(--accent-zacht); color: var(--op-accent-zacht); }
 .pnt.aan b { background: var(--accent); color: var(--op-accent); }
 .pnt > span { flex: 1 1 auto; min-width: 0; } body.en .pnt[data-en] { flex-wrap: wrap; row-gap: 0; } body.en .pnt[data-en] > span { flex-basis: calc(100% - 30px - var(--s-12)); } body.en .pnt[data-en]::after { flex: 1 1 100%; margin: 0; padding-left: calc(30px + var(--s-12)); text-align: start; } /* links, ook bij Perzisch: niet onder het rondje */ /* de hulp onder de tekst, op dezelfde lijn */
-@media print { .blad { page-break-after: always; box-shadow: none; } .mail-balk { background: #2f5aa8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { .papier-vak, .papier-naam, .f-vak { background: none !important; } .papier-vak::placeholder, .papier-naam::placeholder { color: transparent !important; } .mail-balk { background: #2f5aa8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 /* "Oefen de foute" als hoofdknop op het eindscherm van een les (les.js): 48 px hoog */
 .knop.oefen-fout:not(.licht) { min-height: 48px; }
 
