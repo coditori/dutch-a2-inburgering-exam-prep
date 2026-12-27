@@ -94,17 +94,9 @@ window.Woordspel = (() => {
   // plaatjes lijken ook de foute niet op elkaar.
   // groeten: bij "hallo" past ook "als u iemand ziet, tot 12 uur". Een groet staat dus nooit als fout antwoord bij een andere groet.
   // Zo ook andere woorden die bijna hetzelfde betekenen: "die man of die jongen" (hem) is ook waar bij hij.
-  const GELIJK = [['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'dag / doei', 'tot ziens'], ['hij', 'hem'], ['wij / we', 'onze / ons'], ['jij / je', 'u'], 
-    ['deze / die', 'dit / dat', 'het'], ['de / het', 'een'], ['hier / daar', 'er'], ['altijd', 'meestal', 'vaak'], ['heel / erg', 'te'],
-    // het korte antwoord (woorden/kort.txt) past bij allebei. Een woord mag in meer groepen staan.
-    ['dank u wel / dank je wel', 'alstublieft / alsjeblieft'], ['en', 'maar', 'als', 'want', 'omdat', 'daarom', 'dus'], ['nieuw / oud', 'jong'], ['graag', 'leuk', 'lekker'], ['mooi', 'leuk'], ['graag', 'willen', 'houden van'],
-    ['zullen', 'willen', 'mogen', 'moeten', 'kunnen', 'gaan'], ['horen', 'luisteren'], ['zien', 'kijken'], ['praten', 'spreken', 'zeggen', 'bellen', 'vragen'], ['liggen', 'slapen', 'moe'], ['moe', 'saai'], ['halen', 'brengen'],
-    ['weten', 'begrijpen', 'kunnen', 'leren', 'doen', 'zeggen'], ['meer / minder', 'veel / weinig', 'alle / alles', 'iets / niets'], ['al', 'nog', 'weer'], ['in', 'naar', 'op', 'naast', 'bij'], ['over', 'van', 'voor'], ['de letter', 'de hoofdletter'],
-    ['geven', 'krijgen', 'brengen'], ['leuk', 'houden van'], ['jouw / uw', 'zijn / haar', 'mijn', 'het', 'de / het', 'een', 'dit / dat', 'deze / die'], ['en', 'wij / we', 'jullie', 'hun', 'onze / ons'], ['nemen', 'halen'], ['een beetje', 'heel / erg'],
-    ['willen', 'hebben', 'doen', 'weten'], ['kunnen', 'maken'], ['al', 'nog', 'nu', 'straks', 'nooit', 'vandaag', 'altijd'], ['zonder', 'in', 'bij', 'met'], ['bij', 'met'], ['mee', 'terug'], ['op', 'voor', 'achter'], ['naar', 'uit', 'in'], ['graag', 'goed / slecht'],
-    ['saai', 'interessant'], ['saai', 'leuk'], ['hoe lang', 'wanneer'], ['eerste, tweede, derde', 'een, twee, drie ... twintig'], ['de punt', 'het vraagteken'], ['tussen', 'naast']];
+  // Welke woorden dat zijn staat in woorden/gelijk.txt (een woord mag in meer groepen staan); W.gelijk = per groep de nummers.
   const GROEP = new Map();
-  GELIJK.forEach((g, i) => g.forEach((w) => GROEP.set(w, [...(GROEP.get(w) || []), i])));
+  (W.gelijk || []).forEach((g, i) => g.forEach((nr) => GROEP.set(nr, [...(GROEP.get(nr) || []), i])));
   const zelfdeGroep = (a, b) => (GROEP.get(a) || []).some((i) => (GROEP.get(b) || []).includes(i));
   // plaat: het plaatje dat op het scherm staat, als dat niet het plaatje van het woord zelf is (woorden/kort.txt)
   function fouten(nr, waarde, metBeeld, mag, plaat) {
@@ -113,7 +105,7 @@ window.Woordspel = (() => {
     const kand = (f) => App.schud(WL.map((_, n) => n).filter((n) => n !== nr && App.opLadder(WL[n]) && f(WL[n])));
     for (const n of [...kand((x) => x[0] === r[0] && x[3] === r[3]), ...kand((x) => x[0] === r[0] && x[3] !== r[3]), ...kand((x) => x[0] !== r[0])]) {
       if (uit.length === 3) break;
-      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || zelfdeGroep(r[1], WL[n][1])) continue;
+      if ((metBeeld && !zegtIets(WL[n][4])) || (mag && !mag(n)) || zelfdeGroep(nr, n)) continue;
       const w = waarde(n), b = stukken(WL[n][4]);
       if (!w || gezien.has(String(w)) || WL[n][2] === r[2] || b.some((x) => goedBeeld.has(x)) || (metBeeld && b.some((x) => opScherm.has(x)))) continue;
       const p = plaat ? stukken(plaat(n)) : [];
@@ -155,8 +147,8 @@ window.Woordspel = (() => {
     if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: 'smooth' });
   }
   // de uitleg als vraag of antwoord: alleen de eerste betekenis
-  // Voor trede 0 en 1 staat er iets korters in woorden/kort.txt: een plaatje, een paar woorden, of allebei. Wie pas begint, kan de hele
-  // uitleg nog niet lezen; die staat na het antwoord op het kaartje.
+  // Is die langer dan vijf woorden, dan staat er iets korters in woorden/kort.txt: een paar woorden, bij trede 0 en 1 ook een plaatje. Vier lange
+  // zinnen lezen voor een woord is te veel, en wie pas begint kan ze nog niet lezen. De hele uitleg staat na het antwoord op het kaartje.
   // Een woord van trede 0 of 1 dat zelf een goed plaatje heeft (meneer), staat er met dat plaatje.
   const kortVan = (n) => (W.kort && W.kort[n]) || (WL[n][0] <= 1 && zegtIets(WL[n][4]) ? [WL[n][4], ''] : null);
   const kortBeeld = (n) => (kortVan(n) || [''])[0];
@@ -195,7 +187,7 @@ window.Woordspel = (() => {
     const hoorWoord = s === 'B' && !metBeeld && hulpUit;
     const kort = (n) => (rijtje(n) ? WL[n][1].replace(/\s*\.\.\.\s*/g, ', ').split(/\s+\/\s+|,\s+/).slice(0, 2).join(', ') : WL[n][1]); // van een heel rijtje alleen het begin: dertig, veertig
     const waarde = hoorWoord ? kort : s === 'D' ? (n) => (n === nr ? gat.vorm : vormen(WL[n][1])[0]) : s === 'C' ? (n) => WL[n][1] : metBeeld ? (n) => WL[n][4] : metUitleg ? kortUitleg : zonderHaakjes;
-    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : metUitleg ? (n) => !!kortUitleg(n) && !noemt(kortTekst(n), r[1]) && !noemt(kortTekst(nr), WL[n][1]) : null, metUitleg ? kortBeeld : null)]);
+    const opties = App.schud([nr, ...fouten(nr, waarde, metBeeld, hoorWoord ? (n) => !rijtje(n) : metUitleg ? (n) => !!kortUitleg(n) && kortUitleg(n) !== kortUitleg(nr) && !noemt(kortTekst(n), r[1]) && !noemt(kortTekst(nr), WL[n][1]) : null, metUitleg ? kortBeeld : null)]);
     const platen = metUitleg && s === 'A' && opties.every(kortBeeld); // alle vier een plaatje: dan naast elkaar, zoals bij de andere plaatjes
     // een lang woord past niet in een halve breedte (praktijkondersteuner): dan staan de antwoorden onder elkaar, zonder afbreken
     const lang = (metUitleg && s === 'A' && !platen) || (s === 'C' || s === 'D' || hoorWoord) && opties.some((n) => String(waarde(n)).split(/\s+/).some((x) => x.length > 12));

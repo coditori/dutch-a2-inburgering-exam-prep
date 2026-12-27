@@ -160,7 +160,7 @@ meteen | nu, zonder te wachten
 direct | nu, zonder te wachten
 opnieuw | nog een keer
 samen | met een ander, niet alleen
-eerst | voor al het andere
+eerst | vóór alle andere dingen
 daarna | na dat moment
 hardop | zo dat andere mensen u horen
 echt | het is waar, het is geen grap
@@ -201,7 +201,7 @@ verschillend | niet hetzelfde
 hetzelfde | er is geen verschil
 veilig | er is geen gevaar
 tijdelijk | voor een korte tijd, niet voor altijd
-beter | meer goed dan eerst. Ook: niet meer ziek
+beter | niet meer ziek. Ook: goed, en eerst niet zo goed
 aanwezig | u bent er
 automatisch | het gaat vanzelf, u hoeft niets te doen
 gezellig | fijn met andere mensen
@@ -268,8 +268,8 @@ de maand | ongeveer 30 dagen. Een jaar heeft er twaalf
 het jaar | twaalf maanden
 het weekend | zaterdag en zondag
 de ochtend / 's ochtends | het begin van de dag, tot 12 uur
-de middag / 's middags | van 12 tot 6 uur
-de avond / 's avonds | van 6 tot 12 uur
+de middag / 's middags | van 12.00 tot 18.00 uur
+de avond / 's avonds | van 18.00 tot 24.00 uur
 de nacht / 's nachts | de tijd dat mensen slapen
 maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag | de zeven dagen van de week
 januari ... december | de twaalf maanden van het jaar
@@ -984,13 +984,13 @@ beloven | zeggen dat u iets echt gaat doen
 beoordelen | zeggen hoe goed iets is
 bepalen | kiezen hoe het wordt
 beperken | zorgen dat het niet te veel wordt
-bereiken | ergens komen. Ook: iemand aan de telefoon krijgen
+bereiken | eindelijk op een plek komen. Ook: iemand aan de telefoon krijgen
 beschermen | zorgen dat er niets ergs gebeurt
 bestaan | er zijn
 besteden | geld of tijd gebruiken
 bestellen | zeggen wat u wilt eten of kopen
 betalen | geld geven voor iets
-betekenen | dit wil een woord zeggen
+betekenen | wat een woord wil zeggen
 betreffen | gaan over
 betrekken | iemand laten meedoen
 bevallen | een baby krijgen. Ook: u vindt het fijn
@@ -1003,14 +1003,14 @@ bewijzen | laten zien dat iets waar is
 bezitten | hebben, het is van u
 bezoeken | naar iemand of naar een plaats toe gaan
 bidden | praten met God
-bieden | geven. Ook: zeggen hoeveel u wilt betalen
-bijdragen | een deel geven of doen
+bieden | zeggen hoeveel u wilt betalen. Ook: geven
+bijdragen | helpen met geld of werk
 binden | vastmaken met een touw
 binnenkomen | een huis of een kamer in gaan
 blijken | later ziet u dat het zo is
 blijven | niet weggaan. Ook: niet veranderen
 bouwen | een huis of iets anders maken, van stenen of hout
-branden | in vuur staan. Ook: een lamp die licht geeft
+branden | wat vuur doet. Ook: een lamp die licht geeft
 breken | in stukken gaan
 brengen | iets of iemand ergens naartoe doen
 buigen | uw hoofd en rug naar beneden doen. Ook: zorgen dat iets niet meer recht is
@@ -1106,7 +1106,7 @@ krijgen | iemand geeft het aan u
 kruipen | op handen en knieën gaan, zoals een baby
 kunnen | weten hoe het moet. Ook: het is mogelijk
 lachen | blij zijn en geluid maken: haha
-laten | zeggen dat het mag. Ook: een ander doet het: uw haar ... knippen
+laten | goedvinden dat iets gebeurt. Ook: een ander doet het: uw haar ... knippen
 leggen | iets plat op een plek doen
 leiden | de baas zijn van een groep
 lenen | iets gebruiken en later teruggeven. Ook: iets geven en later terugkrijgen
@@ -1148,13 +1148,13 @@ oefenen | iets vaak doen om het beter te kunnen
 omdraaien | naar de andere kant draaien
 omkeren | teruggaan. Ook: de onderkant boven doen
 onderhandelen | samen praten over een prijs of over regels
-onderscheiden | het verschil zien
+onderscheiden | zien: dit is anders
 onderzoeken | goed kijken hoe het zit
 ontbreken | er niet zijn, terwijl het er wel moet zijn
 ontdekken | iets vinden dat u nog niet kende
 onthouden | niet vergeten
 ontmoeten | iemand zien en met hem praten
-ontstaan | beginnen te zijn
+ontstaan | er was niets, nu wel
 ontvangen | krijgen
 ontwikkelen | iets nieuws maken. Ook: steeds beter worden
 opbellen | met iemand praten via de telefoon
@@ -1211,7 +1211,7 @@ realiseren | opeens weten dat iets zo is. Ook: zorgen dat het er komt
 redden | iemand uit het gevaar halen
 regelen | zorgen dat iets goed komt
 regenen | er valt water uit de lucht
-reiken | tot aan iets komen
+reiken | met uw hand erbij kunnen
 reizen | naar een andere stad of een ander land gaan
 rekenen | werken met getallen
 rennen | heel snel lopen
@@ -1271,7 +1271,7 @@ terugkomen | weer naar deze plaats komen
 thuiskomen | in uw eigen huis komen
 tikken | zacht en kort met uw vinger tegen iets komen
 toegeven | zeggen: ja, het is waar
-toelaten | zeggen dat het mag. Ook: iemand binnen laten
+toelaten | iemand naar binnen laten gaan. Ook: zeggen dat het mag
 toepassen | gebruiken wat u weet
 toevoegen | erbij doen
 tonen | laten zien
@@ -1285,13 +1285,13 @@ uitdelen | iedereen iets geven
 uitdrukken | in woorden zeggen
 uitgaan | in de avond naar een café of een feest gaan
 uitgeven | geld gebruiken om iets te kopen
-uitkijken | goed kijken voor gevaar. Ook: blij zijn met iets dat nog komt
+uitkijken | goed om u heen kijken. Ook: blij zijn met iets dat nog komt
 uitkleden | kleren uitdoen
 uitkomen | goed passen: morgen kan ik wel
 uitleggen | vertellen hoe iets is of werkt
 uitmaken | het maakt niet uit: alles is goed. Ook: stoppen met uw vriend
 uitnodigen | vragen of iemand komt
-uitoefenen | een beroep doen
+uitoefenen | werken als dokter of kok
 uitspreken | een woord goed zeggen
 uitstappen | uit een bus, een trein of een auto gaan
 uitsteken | verder naar buiten komen dan de rest
@@ -1329,11 +1329,11 @@ verlenen | geven, bijvoorbeeld hulp of een vergunning
 verliezen | niet meer hebben. Ook: niet winnen
 vermelden | schrijven of zeggen: uw naam
 vermoeden | denken dat iets zo is, maar het niet zeker weten
-vernemen | horen of lezen
-veroorzaken | hierdoor gebeurt het
+vernemen | nieuws horen of lezen
+veroorzaken | maken dat iets gebeurt
 verplegen | zorgen voor zieke mensen
 verplichten | zeggen dat iemand het moet doen
-verrichten | doen
+verrichten | een taak of werk doen
 verschijnen | ergens komen, zodat mensen u zien
 verschillen | niet hetzelfde zijn
 verstaan | horen wat iemand zegt en het begrijpen
@@ -1507,3 +1507,38 @@ printen | een tekst van de computer op papier zetten
 verlengen | zorgen dat iets langer mag duren
 wegslepen | een auto meenemen die ergens niet mag staan
 wijzigen | iets anders maken, bijvoorbeeld een datum of een adres
+
+# ---------- zinnen uit een opdracht, een brief of een gesprek: wat iemand ermee bedoelt ----------
+Kies het goede antwoord. | zeg a, b of c
+Lees de tekst. | kijk wat er geschreven is
+Luister naar het gesprek. | hoor wat twee mensen zeggen
+Kijk naar het filmpje. | er komt een video
+Vertel ook waarom. | zeg er ook omdat bij
+Vertel wat u ziet. | wat staat op de foto?
+Schrijf in hele zinnen. | fout: ziek; goed: ik ben ziek
+Schrijf minimaal drie zinnen. | 3 of meer, niet 2
+Vul het formulier in. | schrijf uw naam en adres
+Bedenk zelf ... | uw eigen idee
+Stel een nieuwe datum voor. | vraag: kan het dinsdag ook?
+Wat is het doel van de tekst? | waarom is dit geschreven?
+Wat moet ... doen? | wat is verplicht voor Tom?
+Wat kan ... doen? | welke keuze heeft Tom?
+Wat betekent ...? | welk woord is hetzelfde?
+Waarom schrijft ... deze brief? | wat wil Tom van u?
+Voor wie is deze tekst? | wie moet dit lezen?
+Beste meneer / Beste mevrouw ... | begin: brief aan de gemeente
+Hallo ... / Hoi ... | begin: brief aan een vriend
+Met vriendelijke groet, | einde: brief aan de gemeente
+Groetjes, | einde: brief aan een vriend
+Ik schrijf u omdat ... | begin: waarom ik dit stuur
+Ik kan niet komen. | sorry, morgen ben ik weg
+Ik wil de afspraak verzetten. | kan het ook op dinsdag?
+Kan ik ... ? | mag dit van u?
+Alvast bedankt. | dank u, nu al
+Ik vind ... leuk. | voetbal? Dat doe ik graag
+Ik hou (niet) van ... | soep? Lekker! Of: niet lekker
+Ik ga het liefst ... | liever met de trein
+Ik denk dat ... | niet zeker, maar misschien
+Ik zie een man / een vrouw. | op de foto staat iemand
+Op het plaatje zie ik ... | dit staat op de foto
+Kunt u dat herhalen? | wat zegt u? Nog eens!

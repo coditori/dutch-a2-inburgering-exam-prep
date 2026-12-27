@@ -1,0 +1,265 @@
+# GELIJK: woorden die in het woordspel nooit samen in een vraag staan (shared/woordspel.js), want het korte antwoord van het ene past ook bij het andere.
+# Een regel is een groep, met ; tussen de woorden. Een woord mag in meer groepen staan. Schrijf het zoals in woorden.txt of werkwoorden-a2.tsv.
+# Gevonden door lezers die bij elk antwoord opschreven welke andere woorden van hetzelfde thema ook goed zijn.
+# tools/controleer.py let erop dat elk woord bestaat. Na een verandering: python3 tools/bouw.py
+
+# ---------- trede 0 en 1 ----------
+hallo ; goedemorgen ; goedemiddag ; goedenavond ; dag / doei ; tot ziens
+hij ; hem
+wij / we ; onze / ons
+jij / je ; u
+deze / die ; dit / dat ; het
+de / het ; een
+hier / daar ; er
+altijd ; meestal ; vaak
+heel / erg ; te
+dank u wel / dank je wel ; alstublieft / alsjeblieft
+en ; maar ; als ; want ; omdat ; daarom ; dus
+nieuw / oud ; jong
+graag ; leuk ; lekker
+mooi ; leuk
+graag ; willen ; houden van
+zullen ; willen ; mogen ; moeten ; kunnen ; gaan
+horen ; luisteren
+zien ; kijken
+praten ; spreken ; zeggen ; bellen ; vragen
+liggen ; slapen ; moe
+moe ; saai
+halen ; brengen
+weten ; begrijpen ; kunnen ; leren ; doen ; zeggen
+meer / minder ; veel / weinig ; alle / alles ; iets / niets
+al ; nog ; weer
+in ; naar ; op ; naast ; bij
+over ; van ; voor
+de letter ; de hoofdletter
+geven ; krijgen ; brengen
+leuk ; houden van
+jouw / uw ; zijn / haar ; mijn ; het ; de / het ; een ; dit / dat ; deze / die
+en ; wij / we ; jullie ; hun ; onze / ons
+nemen ; halen
+een beetje ; heel / erg
+willen ; hebben ; doen ; weten
+kunnen ; maken
+al ; nog ; nu ; straks ; nooit ; vandaag ; altijd
+zonder ; in ; bij ; met
+bij ; met
+mee ; terug
+op ; voor ; achter
+naar ; uit ; in
+graag ; goed / slecht
+saai ; interessant
+saai ; leuk
+hoe lang ; wanneer
+eerste, tweede, derde ; een, twee, drie ... twintig
+de punt ; het vraagteken
+tussen ; naast
+
+# ---------- trede 2 en hoger ----------
+de rekening ; de herinnering ; de boete ; de belasting ; de schuld ; het bedrag ; de jaarafrekening ; de kosten ; de prijs ; het tarief
+strafbaar ; de straf ; de misdaad ; de boete ; de corruptie ; het eergerelateerd geweld ; de seksuele intimidatie ; de meisjesbesnijdenis ; verboden
+de minister ; de minister-president ; de staatssecretaris ; de regering ; het kabinet ; het rijk ; de overheid ; de koning
+de kinderopvang ; het kinderdagverblijf ; de peuterspeelzaal ; de peuteropvang ; de buitenschoolse opvang ; de gastouder ; de oppas ; de voorschoolse educatie
+de schuld ; de lening ; de hypotheek ; de borg ; het statiegeld ; de rente ; lenen
+het paspoort ; de identiteitskaart ; het identiteitsbewijs ; het rijbewijs ; de verblijfsvergunning ; de pas ; de identificatieplicht
+de zak ; de container ; de tas ; het afval ; het grofvuil ; het gft-afval ; de milieustraat
+de reparatie ; repareren ; het onderhoud ; de monteur ; de werkzaamheden ; het gereedschap ; de klus
+de computer ; de telefoon / de mobiel ; het scherm ; de televisie / de tv ; het internet ; typen ; de e-mail
+de bestelling ; het pakje ; het pakket ; de post ; de bezorging ; bezorgen ; de brief
+het verzet ; de geallieerden ; het leger ; de soldaat ; de oorlog ; de bezetting ; de bevrijding
+de informatie ; de folder ; het bericht ; de mededeling ; de advertentie ; het briefje ; de tekst
+praten ; spreken ; zeggen ; vertellen ; uitleggen ; het gesprek ; de vergadering
+geven ; bieden ; aanbieden ; schenken ; verlenen ; uitdelen ; verdelen
+het kantoor ; het bedrijf ; de fabriek ; het werk ; de baan ; de computer
+de woonhuisverzekering ; de opstalverzekering ; de inboedelverzekering ; de aansprakelijkheidsverzekering ; de WA-verzekering ; de verzekering
+lekken ; de lekkage ; de kraan ; de douche ; de overstroming ; de waterleiding
+het programma ; de film ; het nieuws ; de video ; de televisie / de tv ; de radio
+de activiteit ; de sport ; het feest ; dansen ; de vrije tijd ; de muziek
+de rechtsstaat ; de grondwet ; de wet / de regel ; het recht ; de norm ; officieel
+met vriendelijke groet ; de afsluiting ; groetjes ; de handtekening ; de aanhef ; beste
+de kamer ; de woonkamer ; de badkamer ; de slaapkamer ; de keuken ; het lokaal
+de markt ; de winkel ; de supermarkt ; de kraam ; de kleding / de kleren ; de boodschappen
+de bijeenkomst ; de vergadering ; het buurthuis ; de vereniging ; het gesprek ; bespreken
+bevallen ; de bevalling ; de geboorte ; geboren ; zwanger ; het geboortekaartje
+de sport ; de gym ; de gymzaal ; de training ; de trainer ; voetballen
+telefoneren ; opbellen ; bellen ; de telefoon / de mobiel ; opnemen ; de voicemail
+ziek / gezond ; de griep ; de koorts ; verkouden ; beter ; de pijn
+het diploma ; het certificaat ; het rapport ; het ervaringscertificaat ; het resultaat ; de uitslag
+het team ; de groep ; de organisatie ; de partij ; de vereniging ; samen
+de vertrouwenspersoon ; de psycholoog ; de bedrijfsarts ; de vakbond ; de ondernemingsraad
+de dokter / de huisarts ; de specialist ; de praktijkondersteuner ; de huisartsenpost ; het spreekuur
+de kraamhulp ; de kraamzorg ; de kraamverzorgende ; de verloskundige ; het consultatiebureau
+de zorgverzekering ; de basisverzekering ; de zorgverzekeraar ; de verzekering ; de premie
+de afhaalautomaat ; de apotheek ; de drogist ; het recept ; het medicijn
+het loket ; de balie ; de receptie ; het gemeentehuis ; de klantenservice
+aankomen ; thuiskomen ; terugkomen ; het station ; het perron / het spoor
+de slaaf ; de slavernij ; de vrijwilliger ; het vrijwilligerswerk ; de plantage
+de democratie ; de verkiezingen ; het referendum ; het parlement ; stemmen
+de kinderbijslag ; het kindgebonden budget ; de toeslag ; de uitkering ; de bijstand
+de studiefinanciering ; de beurs ; het collegegeld ; de lening ; de student
+bijzonder ; speciaal ; gewoon ; ander ; verschillend
+de kast ; de wasmachine ; de kleedkamer ; het kluisje ; het magazijn
+het product ; de winkel ; de pen ; het ding ; de spullen
+de feestdag ; de vrijheid ; vrij ; vrij nemen / vrij zijn ; de vakantie
+rijden ; de auto ; de chauffeur ; het rijbewijs ; de bus
+controleren ; de controle ; het onderzoek ; onderzoeken ; bekijken
+betalen ; de betaling ; overmaken ; de kassa ; kopen
+antwoorden ; reageren ; beantwoorden ; de vraag / het antwoord ; vragen
+trouwen ; de bruiloft ; het huwelijk ; het geregistreerd partnerschap ; het samenlevingscontract
+veranderen ; de verandering ; wijzigen ; aanpassen ; de verbouwing
+schoonmaken ; wassen ; schoon ; afvegen ; de douche
+de taak ; de opdracht ; de eis ; verplicht ; verantwoordelijk
+het minimumloon ; het loon / het salaris ; het inkomen ; bruto ; netto
+het contract ; het arbeidscontract ; de arbeidsovereenkomst ; de cao
+de collega ; de medewerker ; de werkgever / de werknemer ; het team
+de spoedeisende hulp ; de huisartsenpost ; het ziekenhuis ; het ongeluk
+het uittreksel ; de vergunning ; het formulier ; de gegevens
+het vlees / de vis ; de kip ; het ei ; de kaas
+dragen ; houden ; meenemen ; de tas
+de huur ; huren ; de verhuurder / de huurder ; de sociale huurwoning
+het pakje ; het pakket ; de doos ; het pak
+de duin ; de dijk ; de berg ; het strand
+eergerelateerd ; de eerwraak ; het eergerelateerd geweld ; het geweld
+de gemeenteraad ; de burgemeester ; de gemeente ; de commissaris
+het gezag ; de opvoeding ; de ouders ; de baas / de chef
+de lente, de zomer, de herfst, de winter ; het seizoen ; het jaar ; januari ... december
+de ochtend / 's ochtends ; vroeg / laat ; goedemorgen ; het ontbijt
+pas ; vanaf ; eerst ; vroeg / laat
+naartoe ; de richting ; rechtdoor ; links / rechts
+hetzelfde ; gelijk ; de soort ; de kopie
+de spoed ; snel / langzaam ; meteen ; direct
+verkopen ; de verkoper ; de vrijmarkt ; de advertentie
+studeren ; de student ; de universiteit ; leren
+stelen ; afpakken ; de misdaad ; de politie
+de hulp ; helpen ; steunen ; verlenen
+koken ; het gas ; de pan ; de keuken
+vieren ; het feest ; de verjaardag ; trakteren
+kennismaken ; ontmoeten ; voorstellen ; bezoeken
+slapen ; het bed ; de slaapkamer ; de nacht / 's nachts
+het gebouw ; het huis ; de woning ; de schuur / het schuurtje
+de ervaring ; het talent ; de vaardigheid ; het niveau
+het cv ; de loonstrook ; de jaaropgave ; de arbeidsovereenkomst
+het gevaar ; het risico ; het ongeluk ; veilig
+de reden ; de motivatie ; waarom ; omdat
+de baas / de chef ; de leidinggevende ; de directeur
+de tip ; het advies ; het idee
+de bank ; de rekening ; het saldo
+bestellen ; kiezen ; de bestelling
+de gastarbeider ; de arbeidsmigrant ; de vluchteling
+de plantage ; de kolonie ; de driehoekshandel
+onafhankelijk ; de vrijheid ; vrij
+de leerplicht ; de kwalificatieplicht ; de leerplichtambtenaar
+bijvoorbeeld ; zoals ; behalve
+fietsen ; de fiets ; de brommer
+de klacht ; klagen ; het bezwaar
+kopiëren ; de kopie ; herhalen
+reizen ; de reiziger ; de vakantie
+verboden ; niet ; geen
+de planning ; het rooster ; plannen
+allemaal ; alle / alles ; iedereen
+het eigen risico ; de eigen bijdrage
+de rijst ; het ei
+zetten ; leggen
+tikken ; typen
+verhuizen ; de verhuizing
+scheiden ; de scheiding
+afspreken ; de afspraak
+regenen ; de regen
+uitnodigen ; de uitnodiging
+het ontslag ; werkloos
+zwemmen ; het zwembad
+de norm ; de waarde
+de verloskundige ; de kraamhulp ; de kraamverzorgende ; de kraamzorg ; de gynaecoloog
+de vergunning ; de verblijfsvergunning ; de machtiging ; het rijbewijs
+het geld ; de pinpas ; de pas
+de psycholoog ; de dokter / de huisarts ; de praktijkondersteuner
+de afdeling ; de polikliniek ; de spoedeisende hulp
+de trein ; de bus ; de auto
+even ; de seconde ; het kwartier
+het huis ; de woning ; de buurt / de wijk
+de ombudsman ; de advocaat ; het bezwaar
+het recht ; de wet / de regel ; de vergunning
+de naturalisatie ; de inburgering ; de ceremonie
+het gemeentehuis ; de gemeente ; het loket
+de brief ; de rekening ; de herinnering
+het eten ; het avondeten ; vegetarisch
+de soep ; het toetje ; de rijst
+de mensen ; de familie ; het gezin
+bedoelen ; betekenen
+verdienen ; ontvangen
+de aanbieding ; de korting
+het pak ; de fles
+de jas ; de kleding / de kleren
+een paar ; het getal
+fijn ; aardig
+de website ; online
+het einde ; de rest
+de deeltijd ; vrij nemen / vrij zijn
+accepteren ; de toestemming
+het uitzendbureau ; het re-integratiebedrijf
+het sollicitatiegesprek ; de sollicitatie
+solliciteren ; de sollicitatie
+het re-integratiebedrijf ; de bedrijfsarts
+de taak ; het werk
+vrij nemen / vrij zijn ; de staking
+vast ; gelijk
+de pijn ; de hoofdpijn
+het recept ; het herhaalrecept
+de wijkverpleging ; de mantelzorg
+de specialist ; de gynaecoloog
+de verwijsbrief ; de verwijzing
+de polikliniek ; de specialist
+de mondhygiënist ; de tandarts
+de praktijkondersteuner ; de tolk
+steeds ; opnieuw
+de voicemail ; inspreken
+het beroep ; de functie
+het moment ; kort
+de grammatica ; de spelling
+de set ; de samenhang
+precies ; genoeg
+de hulp ; de vrijwilliger
+het lid ; lid worden
+ver / dichtbij ; de weg
+de school ; de basisschool
+de seksualiteit ; de seksuele voorlichting
+de opleiding ; de stage
+de leerling / de cursist ; de student
+de lift ; de trap
+de politie ; de wijkagent
+het wijkteam ; de wijkagent
+de Belastingdienst ; de gemeente
+de overheid ; de wet / de regel
+de termijn ; de betaling
+de instantie ; de overheid
+de servicekosten ; de borg
+de woningcorporatie ; de verhuurder / de huurder
+de bewoner ; de verhuurder / de huurder
+de verwarming ; het gas
+het gas ; de energie
+kapot ; de storing
+de naam ; de voornaam / de achternaam
+de plaats ; het adres
+de handtekening ; de voornaam / de achternaam
+de woonplaats ; de plaats
+echt ; eerlijk
+de stad ; het centrum
+de groente ; de salade
+het toetje ; het fruit
+het menu ; het restaurant
+de aardappel ; de groente
+de vakantie ; de vrije tijd
+de buren ; de buurman / de buurvrouw
+de vader / de moeder ; de ouders
+Vertel wat u ziet. ; Ik zie een man / een vrouw. ; Op het plaatje zie ik ... ; het plaatje
+Stel een nieuwe datum voor. ; Ik wil de afspraak verzetten. ; Ik kan niet komen.
+Wat is het doel van de tekst? ; Waarom schrijft ... deze brief? ; Ik schrijf u omdat ... ; Voor wie is deze tekst?
+Beste meneer / Beste mevrouw ... ; Hallo ... / Hoi ... ; beste ; hallo ; de aanhef ; Ik schrijf u omdat ...
+Met vriendelijke groet, ; Groetjes, ; met vriendelijke groet ; groetjes ; de afsluiting
+Alvast bedankt. ; bedankt ; dank u wel / dank je wel
+Ik vind ... leuk. ; Ik hou (niet) van ... ; houden van ; leuk ; graag ; Ik ga het liefst ... ; liever / het liefst
+Ik denk dat ... ; misschien ; denken
+Vul het formulier in. ; het formulier ; invullen
+Kan ik ... ? ; mogen ; Wat kan ... doen?
+Lees de tekst. ; Kijk naar het filmpje. ; Vertel wat u ziet. ; lezen ; kijken
+Wat kan ... doen? ; Wat moet ... doen? ; mogelijk / onmogelijk ; verplicht
+het abonnement ; de huur ; huren ; de termijn ; de premie ; de contributie ; het beltegoed ; de zorgverzekering
