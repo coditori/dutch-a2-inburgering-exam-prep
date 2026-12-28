@@ -86,7 +86,11 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
 
 // Een les, een toets en een trainer hebben elk één bestand nodig. Dat halen we hier al op, tegelijk met de scripts, en al als de leerling
 // een link aanwijst of aanraakt: het is er dan als de pagina zich tekent. App.json (shared/app.js) neemt het hier over.
+// Het nummer komt uit het adres, en dat kan iedereen maken (toets.html?t=//andere-site/x). Daarom haalt dit alleen bestanden van de site
+// zelf op; bij elk ander adres krijgt de pagina een fout en zegt zij dat de les of toets niet bestaat. Test: node tools/test_eigen_site.js
 (() => {
+  const WORTEL = new URL('../', document.currentScript.src).href; // de hoofdmap van de site
+  const eigen = (u) => u.startsWith(WORTEL); // u: een heel adres uit new URL(...).href, dus zonder ../ erin
   const V = new URL(document.currentScript.src).searchParams.get('v'); // de versie van de site (tools/cachebreker.py); lokaal is die er niet
   const EERSTE_LES = { lezen: 'L01', luisteren: 'U01', schrijven: 'S01', spreken: 'P01' };
   const SOORT = [
@@ -99,12 +103,12 @@ window.TEKST_SCHAAL = { klein: 0.9, gewoon: 1, groot: 1.15, extra: 1.3 };
     [/\/spreken\/patronen\.html$/, () => 'patronen.json'],
   ];
   const bestandVan = (adres) => {
-    for (const [r, f] of SOORT) { const m = r.exec(adres.pathname), b = m && f(m, adres.searchParams); if (m) return b && /^[\w/-]+\.json$/.test(b) ? new URL(b, adres).href.split(/[?#]/)[0] : null; }
+    for (const [r, f] of SOORT) { const m = r.exec(adres.pathname), b = m && f(m, adres.searchParams); if (m) { const u = b && /^[\w/-]+\.json$/.test(b) ? new URL(b, adres).href : ''; return eigen(u) ? u : null; } }
     return null;
   };
   const klaar = {}; // adres -> Promise<de data>
   const haal = (u) => {
-    const p = fetch(V ? `${u}?v=${V}` : u, V ? {} : { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u + ' niet gevonden'); return r.json(); });
+    const p = !eigen(u) ? Promise.reject(new Error('niet van deze site')) : fetch(V ? `${u}?v=${V}` : u, V ? {} : { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u + ' niet gevonden'); return r.json(); });
     p.catch(() => {}); // de pagina die erom vraagt, krijgt de fout zelf
     return p;
   };
