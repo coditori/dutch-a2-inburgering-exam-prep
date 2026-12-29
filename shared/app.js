@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.66.4';
+  const VERSIE = '1.66.5';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -400,8 +400,9 @@ window.App = (() => {
   }
   // Een woord voor een smalle kaart: breekt het af, dan tussen de delen (huur-woning), niet op een lettergreep (huurwo-ning).
   // Een zacht streepje is alleen te zien aan het eind van een regel. Een deel dat zelf niet op een kaart past: de browser breekt af.
-  function afbreek(tekst) {
-    const uit = String(tekst).replace(TOKEN, (w) => { const d = delen(w); return d && d.every((x) => x.length <= 13) ? d.join('\u00AD') : w; });
+  // hoogstens = zo lang mag een deel zijn (letters): op het kaartje van een woord is meer plek dan op een kleine kaart.
+  function afbreek(tekst, hoogstens = 13) {
+    const uit = String(tekst).replace(TOKEN, (w) => { const d = delen(w); return d && d.every((x) => x.length <= hoogstens) ? d.join('\u00AD') : w; });
     return uit === String(tekst) ? uit : el('span', { class: 'per-deel' }, uit);
   }
   // De regel "zieken + huis" voor elk samengesteld woord in een tekst ("de huisarts / de tandarts" geeft er twee). Niets te splitsen: null.
@@ -563,7 +564,7 @@ window.App = (() => {
         el('div', { class: 'wpop-kop' },
           r.beeld ? el('span', { class: 'beeld', 'aria-hidden': 'true' }, r.beeld) : null,
           // onder het woord alleen een vorm (heeft geslapen), geen thema: "mening" onder "leuk" leest als een vertaling
-          el('div', { class: 'wpop-woord' }, el('b', {}, metLidwoord(r.nl)), r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null)),
+          el('div', { class: 'wpop-woord' }, el('b', {}, metLidwoord(r.nl).map((x) => (typeof x === 'string' ? afbreek(x, 20) : x))), r.extra ? el('span', { class: 'klein zacht', lang: 'nl' }, r.extra) : null)),
         vormRegel(doel.textContent, nr),
         r.uitleg ? el('p', { class: 'wpop-uitleg', lang: 'nl' }, uitlegBij(doel.textContent, r)) : null, // wat het betekent, in makkelijk Nederlands (woorden/uitleg.txt)
         en,
@@ -571,7 +572,7 @@ window.App = (() => {
     };
     pop = el('div', { id: 'wpop', role: 'dialog', 'aria-label': 'woord: ' + doel.textContent }, b.hoofd.map(rij));
     if (b.ook.length) {
-      const ook = el('button', { type: 'button', class: 'wpop-ook', 'aria-expanded': 'false', onclick: stil(() => { ook.replaceWith(...b.ook.map(rij)); plaats(); }) },
+      const ook = el('button', { type: 'button', class: 'wpop-ook', 'aria-expanded': 'false', onclick: stil(() => { ook.replaceWith(...b.ook.map(rij)); schik(); plaats(); }) },
         el('span', { class: 'wpop-ook-tekst' }, el('span', { en: 'also' }, 'Ook'), ': ', el('span', { lang: 'nl' }, b.ook.map((n) => W.lijst[n][1]).join(', '))), teken('open'));
       pop.append(ook);
     }
@@ -589,6 +590,19 @@ window.App = (() => {
     document.body.append(pop);
     popDoel = doel; doel.classList.add('open');
     tel('woord.open');
+    // Past het woord niet op één regel naast zijn plaatjes (een lang woord, drie plaatjes, grote letters)? Dan staan de plaatjes erboven,
+    // naast elkaar, en krijgt het woord de hele breedte. Passen de plaatjes zelf niet naast elkaar, dan worden ze kleiner (veel, heel-veel).
+    function schik() {
+      for (const kop of pop.querySelectorAll('.wpop-kop')) {
+        const beeld = kop.querySelector('.beeld'), woord = kop.querySelector('.wpop-woord b');
+        if (!beeld || kop.dataset.klaar) continue;
+        kop.dataset.klaar = 1;
+        if (woord.offsetHeight < 1.5 * parseFloat(getComputedStyle(woord).lineHeight) && woord.scrollWidth <= woord.clientWidth) continue;
+        kop.classList.add('onder');
+        if (kop.parentElement.classList.contains('wpop-top')) kop.parentElement.classList.add('onder');
+        for (const maat of ['veel', 'heel-veel']) if (beeld.scrollWidth > beeld.clientWidth) beeld.classList.add(maat);
+      }
+    }
     function plaats() { // opnieuw na "Ook": het kaartje is dan hoger
       if (!pop || window.matchMedia('(max-width: 560px)').matches) return; // telefoon: het blad onderaan (shared/app.css)
       const r = doel.getBoundingClientRect(), hoog = pop.offsetHeight;
@@ -596,7 +610,7 @@ window.App = (() => {
       pop.style.top = (window.scrollY + (boven ? r.top - 6 - hoog : r.bottom + 6)) + 'px';
       pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8)) + 'px';
     }
-    plaats();
+    schik(); plaats();
   }
   document.addEventListener('click', (e) => {
     if (pop && pop.contains(e.target)) return;

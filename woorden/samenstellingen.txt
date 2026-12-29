@@ -118,3 +118,24 @@ woningcorporatie | woning corporatie
 woonhuisverzekering | woonhuis verzekering
 zwembad | zwem bad
 bijstand | bij stand
+
+# ---------- lange woorden: zo breken ze op het kaartje af tussen de delen ----------
+afhaalautomaat | afhaal automaat
+arbeidsmigrant | arbeids migrant
+arbeidsovereenkomst | arbeids overeenkomst
+beoordelingsgesprek | beoordelings gesprek
+driehoekshandel | driehoeks handel
+energieleverancier | energie leverancier
+gezinshereniging | gezins hereniging
+jaarafrekening | jaar afrekening
+kraamverzorgende | kraam verzorgende
+kwalificatieplicht | kwalificatie plicht
+meisjesbesnijdenis | meisjes besnijdenis
+motorrijtuigenbelasting | motorrijtuigen belasting
+ondernemingsplan | ondernemings plan
+opstalverzekering | opstal verzekering
+praktijkondersteuner | praktijk ondersteuner
+staatssecretaris | staats secretaris
+vertrouwenspersoon | vertrouwens persoon
+wijkverpleging | wijk verpleging
+zorgverzekeraar | zorg verzekeraar

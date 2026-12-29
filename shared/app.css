@@ -845,7 +845,8 @@ body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration
 /* de bovenste regel van het kaartje: het woord of zijn losse delen, en rechts het kruis. Hij blijft staan als het blad op een telefoon rolt. */
 .wpop-top { position: sticky; top: calc(-1 * var(--s-16)); z-index: 1; display: flex; align-items: center; gap: var(--s-8); margin: calc(-1 * var(--s-16)) calc(-1 * var(--s-16)) 0; padding: var(--s-16) var(--s-16) var(--s-12); background: var(--vlak); border-radius: inherit; }
 .wpop-top > :first-child { flex: 1 1 auto; min-width: 0; }
-.wpop-top .delen-woord span { overflow-wrap: anywhere; } /* aansprakelijkheids: niet onder het kruis */
+.wpop-top .delen-woord span { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; } /* aansprakelijkheids: niet onder het kruis */
+.wpop-woord .per-deel { -webkit-hyphens: auto; hyphens: auto; } /* past een deel zelf niet, dan toch op een lettergreep */
 .wpop-top.lijn { margin-bottom: var(--s-12); border-bottom: 1px solid var(--lijn); border-end-start-radius: 0; border-end-end-radius: 0; }
 .mw-woord .delen { margin: var(--s-4) 0 2px; }
 
@@ -853,7 +854,15 @@ body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration
 #wpop { min-width: 240px; padding: var(--s-16); animation: op .16s ease both; }
 #wpop .rij { display: flex; flex-direction: column; gap: var(--s-12); }
 .wpop-kop { display: flex; align-items: center; gap: var(--s-12); }
-.wpop-kop .beeld { font-size: var(--t-45); line-height: 1; }
+.wpop-kop .beeld { flex: none; max-width: 100%; font-size: var(--t-45); line-height: 1; white-space: nowrap; }
+/* het woord past niet op een regel naast zijn plaatjes (schik in app.js): de plaatjes erboven, naast elkaar, en het woord over de hele breedte */
+.wpop-kop.onder { flex-direction: column; align-items: flex-start; gap: var(--s-8); }
+.wpop-top.onder { flex-wrap: wrap; }
+.wpop-top.onder .wpop-kop { display: contents; }
+.wpop-top.onder .beeld { flex: 1 1 0; min-width: 0; }
+.wpop-top.onder .sluit { order: 1; }
+.wpop-top.onder .wpop-woord { order: 2; flex: 1 0 100%; }
+#wpop .beeld.veel { font-size: var(--t-36); } #wpop .beeld.heel-veel { font-size: var(--t-28); }
 .wpop-woord { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .wpop-woord b { font-size: var(--t-22); overflow-wrap: break-word; }
 .wpop-vorm { margin: var(--s-8) 0 0; color: var(--zacht); } /* zakken = meervoud */
