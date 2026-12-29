@@ -3,11 +3,14 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.66.2';
+  const VERSIE = '1.66.3';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
   const WORTEL = new URL('../', document.currentScript.src).href; // de hoofdmap van de site
+  // De site op een eigen computer (tools/dienst.py): dit apparaat zelf, of een adres op het thuisnetwerk. Alleen daar stuurt een pagina
+  // iets naar het logboek (?log=1) of naar de spraakserver (spreken/spreken.js). Op de echte site kan een link dat dus niet aanzetten.
+  const LOKAAL = /^(localhost|127(\.\d+){3}|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/i.test(location.hostname);
   const EXAMENS = ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'];
   // De les of het oefenexamen waar u mee bezig bent: '<examen>-bezig' en '<examen>-toets-bezig' (één per examen). Ze gaan mee naar het
   // account (shared/account.js): op een ander apparaat gaat u verder waar u was. schrijf() geeft elke stand t (wanneer); van twee
@@ -1078,11 +1081,13 @@ window.App = (() => {
   // eigen stand terug.
   function toetsStand(map, id) {
     let mijn = null, mijnT = 0; // de stand die deze pagina las of schreef, en zijn t
+    let gewist = false; // uitgelogd of alles gewist in een ander tabblad: deze pagina schrijft haar oude stand niet terug, ook niet bij het sluiten
     const werk = (s) => JSON.stringify([(s || {}).antwoorden || {}, (s || {}).gedaan || {}]); // wat de leerling deed: alleen iets nieuws telt als oefenen
     let was = null;
     const zelf = {
       lees() { const s = toetsStanden(map)[id]; mijn = s && typeof s === 'object' ? s : null; mijnT = tVan(mijn); was = werk(mijn); return mijn; },
       bewaar(stand) {
+        if (gewist) return;
         const alle = toetsStanden(map, true);
         mijnT = Math.max(Date.now(), mijnT + 1, tVan(alle[id]) + 1);
         // een nieuw antwoord op een examenvraag is ook oefenen: de dag telt. Het examen alleen openen niet (de klok bewaart ook)
@@ -1096,7 +1101,8 @@ window.App = (() => {
     // Dezelfde toets open in een tweede tabblad: wat de leerling daar antwoordt, komt meteen hier bij. Anders schreef het laatste tabblad
     // zijn eigen, oude kopie over de antwoorden van het andere heen (Femke, 24 december 2026). Daar ingeleverd: hier opnieuw laden.
     window.addEventListener('storage', (e) => {
-      if (e.key !== `dutch-exam:${map}-toets-bezig` || !mijn) return;
+      if (e.key !== null && e.key !== `dutch-exam:${map}-toets-bezig` || !mijn) return;
+      if (e.newValue == null) { gewist = true; location.reload(); return; }
       const s = toetsStanden(map)[id];
       if (!s || tVan(s) <= mijnT) return;
       if (s.start !== mijn.start && Math.abs(s.start - mijn.start) > 3600000 || s.klaar || mijn.klaar) { location.reload(); return; }
@@ -2104,8 +2110,9 @@ window.App = (() => {
 
   // ---------- een logboek, om te testen op een telefoon ----------
   // Met ?log=1 in het adres (en daarna in dit tabblad) stuurt de pagina wat er gebeurt naar tools/dienst.py (/_log): de stand
-  // van het geluid, de microfoon, elk geluid. Zo is op de computer te zien wat een telefoon deed. De echte site heeft geen /_log.
-  const LOGBOEK = (() => {
+  // van het geluid, de microfoon, elk geluid. Zo is op de computer te zien wat een telefoon deed. Er staat ook in wat de herkenning
+  // hoorde: daarom alleen op een eigen computer (LOKAAL), nooit op de echte site.
+  const LOGBOEK = LOKAAL && (() => {
     try { if (/[?&]log=1(&|$)/.test(location.search)) sessionStorage.setItem('dutch-exam:log', '1'); return sessionStorage.getItem('dutch-exam:log') === '1'; } catch (e) { return false; }
   })();
   const logBegin = performance.now();
@@ -2912,6 +2919,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig, kans: stappen.length ? stappen[stappen.length - 1] : null };
   }
 
-  return { printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { LOKAAL, printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

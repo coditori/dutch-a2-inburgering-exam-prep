@@ -13,7 +13,7 @@ window.Account = (() => {
   // Niet: de andere instellingen, en uw eigen gegevens voor het formulier (naam, adres).
   const EXAMENS = ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'];
   const BEZIG = EXAMENS.flatMap((x) => [x + '-bezig', x + '-toets-bezig']); // per examen de les (bij KNM het thema) en het oefenexamen
-  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'mijn-vragen', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
+  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'mijn-vragen', 'spreken-terug', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
   const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const lees = (k) => { try { return localStorage.getItem(VOOR + k); } catch (e) { return null; } };
   const zet = (k, v) => { try { if (v == null) localStorage.removeItem(VOOR + k); else localStorage.setItem(VOOR + k, v); } catch (e) { /* geen opslag */ } };
@@ -89,7 +89,8 @@ window.Account = (() => {
     }
     return Object.assign({}, a, { id: t(a) >= t(b) ? a.id : b.id, toetsen: uit, t: Math.max(t(a), t(b)) });
   };
-  // Mijn vragen (App.MijnVragen): is y nieuwer dan x? Eerst t (de laatste verandering; een vraag van vóór 1.66.2 heeft er geen), dan d (de dag).
+  // Mijn vragen (App.MijnVragen) en de vragen van Spreken die terugkomen (Spreken.terug): is y nieuwer dan x? Eerst t (de laatste
+  // verandering; een vraag van vóór 1.66.2, bij Spreken 1.66.3, heeft er geen), dan d (de dag).
   // Helemaal gelijk: op de tekst. Zo kiezen twee apparaten altijd dezelfde, en schrijven ze niet om de beurt hun eigen versie terug.
   const vraagNieuwer = (y, x) => {
     const n = (v, k) => Number((v || {})[k]) || 0;
@@ -143,8 +144,9 @@ window.Account = (() => {
       }
       return JSON.stringify(uit);
     }
-    if (sleutel === 'mijn-vragen') { // per vraag de regel die het laatst veranderd is (bewaard, of van de lijst gehaald: { weg: 1, t })
+    if (sleutel === 'mijn-vragen' || sleutel === 'spreken-terug') { // per vraag de regel die het laatst veranderd is (bewaard, of van de lijst gehaald: { weg: 1, t })
       const uit = Object.assign({}, b, a);
+      if (bestand) return JSON.stringify(uit); // alleen spreken-terug komt hier: wat hier staat gaat voor, ook een vraag die al klaar is
       for (const k of Object.keys(b)) if (!a[k] || vraagNieuwer(b[k], a[k])) uit[k] = b[k];
       return JSON.stringify(uit);
     }
@@ -159,9 +161,11 @@ window.Account = (() => {
   const afdruk = (o) => JSON.stringify(SLEUTELS.map((k) => o[k] || '')); // om te zien of er iets veranderd is
 
   // ---------- waar het account staat: Firebase, of (demo) deze browser ----------
-  // Elke soort heeft: start(cb), login(), loguit(), haal(uid), bewaar(uid, gegevens, kaart), wis(uid), kaart(uid)
+  // Elke soort heeft: start(cb), aan(), login(), loguit(), haal(uid), bewaar(uid, gegevens, kaart), wis(uid), kaart(uid)
+  // aan() = is deze browser nog ingelogd? Dat staat in de opslag, dus elk tabblad weet het meteen als u in een ander tabblad uitlogt.
   const demoWolk = () => ({
     start(cb) { this.cb = cb; cb(lees('demo-in') ? { uid: 'demo', naam: 'Sara Demo', email: 'sara@voorbeeld.nl' } : null); },
+    aan: () => !!lees('demo-in'),
     async login() { zet('demo-in', '1'); this.start(this.cb); },
     async loguit() { zet('demo-in', null); this.start(this.cb); },
     async haal() { return json(lees('demo-wolk'), null); },
@@ -181,6 +185,7 @@ window.Account = (() => {
     return {
       // De code van Firebase laadt alleen als dat nodig is: was deze browser ingelogd (lees('account-in')), dan nu; anders pas bij login().
       start(cb) { this.cb = cb; if (lees('account-in')) this.luister().catch(() => cb(null)); else cb(null); },
+      aan: () => !!lees('account-in'),
       async luister() {
         if (this.luistert) return; this.luistert = true;
         (await laad()).auth().onAuthStateChanged((u) => { zet('account-in', u ? '1' : null); this.cb(u ? { uid: u.uid, naam: u.displayName || '', email: u.email || '' } : null); });
@@ -204,14 +209,30 @@ window.Account = (() => {
 
   // ---------- gelijk maken: ophalen, samenvoegen, in de browser zetten, terugsturen ----------
   let wolk = null, bezig = null;
+  let dicht = false; // het account wordt nu verwijderd: niet gelijk maken, want dat zet alles er weer neer
+  const vergeet = () => { for (const k of ['account-afdruk', 'account-kaart']) zet(k, null); }; // wat deze browser het laatst bij het account zag
   let tik = 0, eerste = 0, laatste = 0; // de wachttijd na nieuwe voortgang (verderop), en wanneer het laatst gelijk gemaakt
   async function maakGelijk() {
     const g = staat.gebruiker;
-    if (!g || !wolk) return;
+    if (!g || !wolk || dicht) return;
+    // Uitgelogd in een ander tabblad: de browser is dan al leeg. Dit tabblad haalt de voortgang niet meer op, anders stond zij er weer.
+    const uitgelogd = () => { if (wolk.aan()) return false; staat.gebruiker = null; zetStatus('uit'); return true; };
+    if (uitgelogd()) return;
     zetStatus('bezig');
     try {
       // Na "Wis alle voortgang" (App.wis) telt alleen wat in de browser staat: anders komt het gewiste terug van het account.
-      const daar = lees('account-wis') ? {} : ((await wolk.haal(g.uid)) || {});
+      const wissen = !!lees('account-wis'), bijAccount = wissen ? null : await wolk.haal(g.uid);
+      if (uitgelogd()) return; // terwijl we wachtten
+      // Deze browser bewaarde al bij dit account (account-afdruk), en nu is daar niets meer: de leerling heeft het op een ander apparaat
+      // verwijderd. Dan niet alles er weer neerzetten, ook de kaart met de link niet, maar hier ook uitloggen. Wat in de browser staat, blijft.
+      if (!wissen && !bijAccount && lees('account-afdruk') != null) {
+        vergeet();
+        await wolk.loguit();
+        staat.gebruiker = null;
+        zetStatus('uit');
+        return;
+      }
+      const daar = bijAccount || {};
       const hier = alles(); // pas na het ophalen: een antwoord dat u gaf terwijl we wachtten, gaat zo niet verloren
       const samen = {};
       for (const k of SLEUTELS) {
@@ -298,6 +319,7 @@ window.Account = (() => {
     async login() {
       if (!wolk) return;
       zetStatus('bezig');
+      vergeet(); // zelf ingelogd: een leeg account is dan een nieuw account, en geen verwijderd account (maakGelijk)
       const tel = (naam, code) => { if (window.App && window.App.tel) window.App.tel(naam, code); };
       try { await wolk.login(); tel('account.in'); } catch (e) {
         const code = (e && e.code) || '';
@@ -311,6 +333,7 @@ window.Account = (() => {
     async loguit(toch) {
       if (!wolk || !staat.gebruiker) return true;
       await sync();
+      if (!staat.gebruiker) return true; // intussen al uitgelogd, in een ander tabblad
       if (staat.status !== 'bewaard' && !toch) return false;
       uitloggen = true;
       try {
@@ -324,7 +347,21 @@ window.Account = (() => {
       return true;
     },
     // alles weg bij het account (niet in deze browser), en uitloggen
-    async verwijder() { const g = staat.gebruiker; if (!g || !wolk) return; await wolk.wis(g.uid); zet('account-afdruk', null); zet('account-kaart', null); await wolk.loguit(); },
+    // Eerst een ronde die nog loopt laten eindigen; daarna geen nieuwe. Een ander apparaat, of een ander tabblad, dat nog ingelogd is, merkt
+    // het bij de volgende keer gelijk maken en logt zelf uit (maakGelijk). Daarom gaat account-afdruk hier pas na het uitloggen weg.
+    async verwijder() {
+      const g = staat.gebruiker;
+      if (!g || !wolk) return;
+      dicht = true;
+      try {
+        await bezig;
+        await wolk.wis(g.uid);
+        await wolk.loguit();
+        staat.gebruiker = null;
+        vergeet();
+      } finally { dicht = false; }
+      zetStatus('uit');
+    },
     // samenvoegen van twee kopieën van een sleutel, ook voor "Lees uit een bestand" (instellingen.html). null = deze sleutel hoort niet bij de voortgang
     // ouder = het bestand is van een eerdere dag dan wat hier staat: dan blijft elke kaart zoals hij hier is (een fout van vandaag blijft een fout)
     voegSamen: (k, hier, daar, ouder) => {

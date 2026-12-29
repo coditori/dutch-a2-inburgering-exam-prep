@@ -184,7 +184,7 @@ window.FA = {
 "all points: a good answer": "همه نکته‌ها: یک جواب خوب",
 "All products have a guarantee of two years.": "همهٔ محصولات دو سال گارانتی دارند.",
 "All right!": "همه درست!",
-"All scores, lessons, tests, word cards and your own form details will be deleted. Your settings and My words stay. This cannot be undone.": "همهٔ نمره‌ها، درس‌ها، آزمون‌ها، کارت‌های کلمه و اطلاعات خودتان برای فرم‌ها پاک می‌شوند. تنظیمات و «کلمه‌های من» می‌مانند. این کار برگشت ندارد.",
+"All scores, lessons, tests, word cards, My questions and your own form details will be deleted. Your settings and My words stay. This cannot be undone.": "همهٔ نمره‌ها، درس‌ها، آزمون‌ها، کارت‌های کلمه، «سؤال‌های من» و اطلاعات خودتان برای فرم‌ها پاک می‌شوند. تنظیمات و «کلمه‌های من» می‌مانند. این کار برگشت ندارد.",
 "All sentences are done.": "همه جمله‌ها تمام شد.",
 "all three parts, very clear and very good": "هر سه قسمت، خیلی واضح و خیلی خوب",
 "all three parts: a good answer": "هر سه قسمت: جواب خوب",

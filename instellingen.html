@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instellingen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=373b11fa">
-<script src="shared/thema.js?v=373b11fa"></script>
+<link rel="stylesheet" href="shared/app.css?v=209b2fae">
+<script src="shared/thema.js?v=209b2fae"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -117,10 +117,10 @@
   </div>
   <p class="zacht klein midden" id="versie"></p>
 </main>
-<script src="shared/woorden.js?v=373b11fa"></script>
-<script src="shared/srs.js?v=373b11fa"></script>
-<script src="shared/audio.js?v=373b11fa"></script>
-<script src="shared/app.js?v=373b11fa"></script>
+<script src="shared/woorden.js?v=209b2fae"></script>
+<script src="shared/srs.js?v=209b2fae"></script>
+<script src="shared/audio.js?v=209b2fae"></script>
+<script src="shared/app.js?v=209b2fae"></script>
 <script>
 // Instellingen voor alle examens. Alles staat in localStorage onder "dutch-exam:...".
 (() => {
@@ -266,8 +266,8 @@
   });
 
   document.getElementById('wis').addEventListener('click', async () => {
-    if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen en Mijn woorden blijven. Dit kan niet terug.',
-      en: 'All scores, lessons, tests, word cards and your own form details will be deleted. Your settings and My words stay. This cannot be undone.', ja: 'Wis voortgang' })) return;
+    if (!await App.bevestig({ titel: 'Alle voortgang wissen?', tekst: 'Alle scores, lessen, toetsen, woordkaarten, Mijn vragen en uw eigen gegevens voor de formulieren worden gewist. Uw instellingen en Mijn woorden blijven. Dit kan niet terug.',
+      en: 'All scores, lessons, tests, word cards, My questions and your own form details will be deleted. Your settings and My words stay. This cannot be undone.', ja: 'Wis voortgang' })) return;
     App.tel('instel.opnieuw', 'alles');
     App.wis(); stand(); zeg('goed', '✔ Uw voortgang is gewist. Mijn woorden staat er nog.');
   });

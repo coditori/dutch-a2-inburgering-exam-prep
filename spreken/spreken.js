@@ -5,6 +5,8 @@ window.Spreken = (() => {
   //   1. via de testserver van de site (tools/dienst.py stuurt /_stt/ door): zo werkt het ook op een telefoon, op hetzelfde https-adres
   //   2. rechtstreeks: http://127.0.0.1:8787 (de site op deze computer)
   // Antwoordt geen van beide: de spraakherkenning van de browser, anders controleert de leerling zelf.
+  // Alleen als de site zelf op een eigen computer draait (App.LOKAAL). De echte site zoekt geen spraakserver: anders ging een opname
+  // naar elk programma dat op dit apparaat op dat adres antwoordt.
   const STT_ADRESSEN = [App.WORTEL + '_stt', 'http://127.0.0.1:8787'];
   let STT = STT_ADRESSEN[1]; // het adres dat antwoordde (server() zet het)
   const DAGEN = [1, 2, 4, 8, 16];
@@ -17,17 +19,20 @@ window.Spreken = (() => {
   const json = (pad) => App.json(pad); // een les, een toets of een lijst
 
   // ---------- vragen die fout gingen komen terug (zelfde dagen als de woorddozen) ----------
+  // Ze gaan mee naar het account (shared/account.js). t = de laatste verandering: per vraag wint de nieuwste. Een vraag die vijf keer
+  // goed was, blijft staan als { weg: 1, t }: zo komt zij niet terug van een ander apparaat.
   const terug = {
     alle: () => App.lees('spreken-terug', {}),
-    fout(id) { const k = terug.alle(); k[id] = { box: 0, due: SRS.vandaag() + 1 }; App.schrijf('spreken-terug', k); },
+    t: (oud) => Math.max(Date.now(), (Number((oud || {}).t) || 0) + 1), // altijd nieuwer dan wat er stond, ook als een andere klok voorliep
+    fout(id) { const k = terug.alle(); k[id] = { box: 0, due: SRS.vandaag() + 1, t: terug.t(k[id]) }; App.schrijf('spreken-terug', k); },
     goed(id) {
       const k = terug.alle();
-      if (!k[id]) return;
-      k[id].box++;
-      if (k[id].box >= DAGEN.length) delete k[id]; else k[id].due = SRS.vandaag() + DAGEN[k[id].box];
+      if (!k[id] || k[id].weg) return;
+      const box = k[id].box + 1, t = terug.t(k[id]);
+      k[id] = box >= DAGEN.length ? { weg: 1, t } : { box, due: SRS.vandaag() + DAGEN[box], t };
       App.schrijf('spreken-terug', k);
     },
-    nu() { const k = terug.alle(), t = SRS.vandaag(); return Object.keys(k).filter((id) => k[id].due <= t); },
+    nu() { const k = terug.alle(), t = SRS.vandaag(); return Object.keys(k).filter((id) => !k[id].weg && k[id].due <= t); },
   };
 
   // ---------- geluid ----------
@@ -54,7 +59,7 @@ window.Spreken = (() => {
 
   // ---------- spraak -> tekst ----------
   // ?stt=uit in het adres (om te testen): doe alsof er geen spraakserver is, dan luistert de herkenning van de browser.
-  let serverAan = /[?&]stt=uit(&|$)/.test(location.search) ? Promise.resolve(false) : null;
+  let serverAan = !App.LOKAAL || /[?&]stt=uit(&|$)/.test(location.search) ? Promise.resolve(false) : null;
   function server() {
     if (serverAan === null) {
       serverAan = (async () => {

@@ -1440,7 +1440,7 @@ body:has(.voet) #toast { bottom: calc(var(--voet, 76px) + 12px); }
   #accounttip .kaart.acc { padding: var(--s-12) var(--s-16); gap: var(--s-8) var(--s-12); }
   #accounttip .acc .ex-icoon { width: 36px; height: 36px; }
   #accounttip .acc h3 { font-size: var(--t-16); }
-  #accounttip .acc .knoppen { flex: 1 1 100%; flex-wrap: nowrap; }
+  #accounttip .acc .knoppen { flex: 1 1 100%; flex-wrap: wrap; }
   #accounttip .acc .knoppen .knop:first-child { flex: 1 1 auto; white-space: nowrap; }
   #accounttip .acc .knoppen .knop.tekst { flex: none; }
 }
