@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Profiel | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=cc1e117d">
-<script src="shared/thema.js?v=cc1e117d"></script>
+<link rel="stylesheet" href="shared/app.css?v=7d64be55">
+<script src="shared/thema.js?v=7d64be55"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=cc1e117d"></script>
-<script src="shared/srs.js?v=cc1e117d"></script>
-<script src="shared/audio.js?v=cc1e117d"></script>
-<script src="shared/app.js?v=cc1e117d"></script>
+<script src="shared/woorden.js?v=7d64be55"></script>
+<script src="shared/srs.js?v=7d64be55"></script>
+<script src="shared/audio.js?v=7d64be55"></script>
+<script src="shared/app.js?v=7d64be55"></script>
 <script>
 // Het profiel: uw naam, uw lessen en uw cijfers op één kaart. U deelt de kaart met een link.
 // Niet ingelogd: de naam staat in deze browser, en de link heeft de kaart zelf (achter #p=): de kaart van dat moment.
@@ -95,21 +95,26 @@
         el('h3', { en: 'keep your progress' }, 'Bewaar uw voortgang'),
         s.fout ? el('p', { class: 'uitslag fout klein', en: s.fout === 'venster' ? 'The browser stopped the Google window. Allow pop-ups for this site and try again.' : 'Logging in did not work. Try again.' },
           s.fout === 'venster' ? 'De browser hield het venster van Google tegen. Sta pop-ups toe voor deze site en probeer het opnieuw.' : 'Inloggen is niet gelukt. Probeer het opnieuw.') : null),
-      el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'));
+      el('button', { type: 'button', class: 'knop', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'),
+      s.apparaten ? el('a', { class: 'knop licht', href: 'inloggen.html', en: 'without Google' }, 'Zonder Google') : null);
     const [tekst, en] = STATUS[s.status] || STATUS.bezig;
     return el('div', { class: 'kaart acc' },
-      el('span', { class: 'avatar', 'aria-hidden': 'true' }, (g.naam || g.email || '?').slice(0, 1)),
+      el('span', { class: 'avatar', 'aria-hidden': 'true' }, (g.naam || g.email || (App.lees('profiel', {}) || {}).naam || '').slice(0, 1) || teken('mens')),
       el('div', {},
-        el('h3', {}, g.naam || g.email),
+        g.naam || g.email ? el('h3', {}, g.naam || g.email) : el('h3', { en: 'your account' }, 'Uw account'),
         g.naam && g.email ? el('p', { class: 'zacht klein' }, g.email) : null,
         el('span', { class: 'acc-status ' + s.status, role: 'status', en }, tekst)),
       el('div', { class: 'knoppen', style: 'margin:0' },
         s.status === 'fout' ? el('button', { type: 'button', class: 'knop licht klein', en: 'try again', onclick: () => A.sync() }, 'Opnieuw') : null,
+        s.apparaten || g.los ? el('a', { class: 'knop licht klein', href: 'inloggen.html', en: 'devices' }, 'Apparaten') : null,
         el('button', { type: 'button', class: 'knop rand klein', en: 'log out', onclick: logUit }, 'Log uit')));
   }
   // Uitloggen maakt deze browser leeg: de voortgang staat bij het account en komt terug als u weer inlogt.
   async function logUit() {
     const A = window.Account;
+    // zonder Google is er geen wachtwoord: wie uitlogt zonder herstelcode en zonder ander apparaat, komt niet meer terug
+    if (A.staat.gebruiker && A.staat.gebruiker.los && !await App.bevestig({ titel: 'Hebt u uw herstelcode?', titelEn: 'Do you have your recovery code?', tekst: 'U komt alleen terug met uw herstelcode, of met een ander apparaat. De code staat bij Apparaten.',
+      en: 'You can only come back with your recovery code, or with another device. The code is at Devices.', ja: 'Log uit', jaEn: 'log out' })) return;
     if (!await A.loguit()) {
       if (!await App.bevestig({ titel: 'Niet alles is bewaard', tekst: 'Er is geen verbinding met uw account. Logt u nu uit, dan bent u de voortgang van vandaag in deze browser kwijt.',
         en: 'There is no connection with your account. If you log out now, you lose today\'s progress in this browser.', ja: 'Toch uitloggen' })) return;

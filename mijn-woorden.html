@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn woorden | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=cc1e117d">
-<script src="shared/thema.js?v=cc1e117d"></script>
+<link rel="stylesheet" href="shared/app.css?v=7d64be55">
+<script src="shared/thema.js?v=7d64be55"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <main id="pagina"></main>
-<script src="shared/woorden.js?v=cc1e117d"></script>
-<script src="shared/srs.js?v=cc1e117d"></script>
-<script src="shared/audio.js?v=cc1e117d"></script>
-<script src="shared/app.js?v=cc1e117d"></script>
-<script src="shared/woordspel.js?v=cc1e117d"></script>
+<script src="shared/woorden.js?v=7d64be55"></script>
+<script src="shared/srs.js?v=7d64be55"></script>
+<script src="shared/audio.js?v=7d64be55"></script>
+<script src="shared/app.js?v=7d64be55"></script>
+<script src="shared/woordspel.js?v=7d64be55"></script>
 <script>
 // Mijn woorden: de woorden die de leerling zelf bewaarde (de knop Bewaar bij een woord in een tekst of op een woordkaart).
 // Per woord: de of het in kleur, luisteren, de vertaling, een voorbeeldzin en een eigen notitie.
@@ -220,8 +220,8 @@
     const s = App.account(); // tot shared/account.js klaar is: wat deze browser nog weet
     accountDoel.textContent = '';
     if (!s.geladen && !s.beschikbaar) return;
-    if (s.gebruiker) accountDoel.append(teken('mens'), el('span', { en: 'your words and notes are kept with your Google account' },
-      s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan alleen op dit apparaat.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : 'Uw woorden en notities staan bij uw Google-account.'));
+    if (s.gebruiker) accountDoel.append(teken('mens'), el('span', { en: s.gebruiker.los ? 'your words and notes are kept with your account' : 'your words and notes are kept with your Google account' },
+      s.status === 'fout' ? 'Bewaren bij uw account lukte niet. Uw woorden staan alleen op dit apparaat.' : s.status === 'bezig' ? 'Bewaren bij uw account ...' : s.gebruiker.los ? 'Uw woorden en notities staan bij uw account.' : 'Uw woorden en notities staan bij uw Google-account.'));
     else if (s.beschikbaar) accountDoel.append(teken('mens'), el('span', { en: 'your words are in this browser only. Log in with Google to keep them and see them on your phone too' }, 'Uw woorden staan alleen in deze browser.'),
       el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'));
     else accountDoel.append(teken('info'), el('span', { en: 'your words are kept on this device only' }, 'Uw woorden staan alleen op dit apparaat.'));

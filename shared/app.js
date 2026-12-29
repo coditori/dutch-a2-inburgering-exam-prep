@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.66.5';
+  const VERSIE = '1.67.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1312,7 +1312,7 @@ window.App = (() => {
   // wis('lezen') = alles van één examen, wis('herhalen') = de woordkaarten, wis() = alle voortgang.
   // De instellingen (thema, Engels, slot) en de lijst Mijn woorden blijven altijd; uw eigen gegevens voor het formulier blijven bij wis('schrijven').
   // 'account-in' = deze browser is ingelogd (shared/account.js); de demo-sleutels zijn het nep-account van { "demo": true }
-  const BLIJFT = ['instellingen', 'en', 'thema', 'hulptaal', 'hulpvraag', 'stem', 'tempo', 'mijn-woorden', 'profiel', 'account-in', 'account-kan', 'demo-in', 'demo-wolk', 'demo-kaart'];
+  const BLIJFT = ['instellingen', 'en', 'thema', 'hulptaal', 'hulpvraag', 'stem', 'tempo', 'mijn-woorden', 'profiel', 'account-in', 'account-bij', 'account-kan', 'account-apparaten', 'demo-in', 'demo-wolk', 'demo-kaart'];
   BLIJFT.push('tekst', 'tellen'); // de grootte van de tekst is ook een instelling, en of deze browser meetelt (Privacy)
   function wis(wat) {
     const VOOR = 'dutch-exam:';
@@ -1479,7 +1479,7 @@ window.App = (() => {
     const A = window.Account;
     if (A && A.staat.geladen) return A.staat;
     const in_ = ruw('account-in', null) || ruw('demo-in', null);
-    return { geladen: false, beschikbaar: !!ruw('account-kan', null), gebruiker: in_ ? { naam: '' } : null, status: 'uit', fout: '' };
+    return { geladen: false, beschikbaar: !!ruw('account-kan', null), apparaten: !!ruw('account-apparaten', null), gebruiker: in_ ? { naam: '' } : null, status: 'uit', fout: '' };
   }
   function inloggen() { // ook als u klikt voordat account.js er is
     if (window.Account && window.Account.staat.geladen) return window.Account.login();
@@ -1517,7 +1517,7 @@ window.App = (() => {
       if (!k) return;
       k.classList.toggle('in', !!g); k.textContent = '';
       k.classList.toggle('tip', !g && s.beschikbaar); // een stip: u kunt inloggen
-      k.append(g ? ((ruw('profiel', {}) || {}).naam || g.naam || g.email || '?').trim().slice(0, 1).toUpperCase() : teken('mens'));
+      k.append((g && ((ruw('profiel', {}) || {}).naam || g.naam || g.email || '').trim().slice(0, 1).toUpperCase()) || teken('mens')); // zonder Google en zonder naam: het poppetje
     };
     document.addEventListener('account', zetProfiel);
     zetProfiel(); // meteen, met wat deze browser nog weet: de knop verandert dan niet als account.js klaar is

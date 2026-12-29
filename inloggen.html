@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="nl" data-tel="1c6b311a-826a-4897-86c6-1fb743652682">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inloggen | Taal Klim</title>
+<link rel="stylesheet" href="shared/app.css?v=7d64be55">
+<script src="shared/thema.js?v=7d64be55"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Inloggen | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/inloggen.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="pagina" class="inlog"></main>
+<script src="shared/woorden.js?v=7d64be55"></script>
+<script src="shared/srs.js?v=7d64be55"></script>
+<script src="shared/audio.js?v=7d64be55"></script>
+<script src="shared/app.js?v=7d64be55"></script>
+<script src="shared/apparaten.js?v=7d64be55"></script>
+<script src="shared/qr.js?v=7d64be55"></script>
+<script>
+// Inloggen zonder Google, en uw apparaten (shared/apparaten.js).
+//   niet ingelogd      een ander apparaat laten zeggen dat u het bent (met een QR-code), een nieuw account, of de herstelcode
+//   ingelogd           een ander apparaat erbij (typ zijn code), de lijst van uw apparaten, en de herstelcode
+//   #k=CODE            de link uit de QR-code: een ander apparaat wil erin. Er gebeurt niets zonder een tik op Ja.
+//   #h=CODE            de link met de herstelcode: de code staat al in het veld. Ook hier gebeurt niets zonder een tik.
+(async () => {
+  const { el, teken } = App, A = window.Apparaten;
+  const kop = App.kop('Inloggen', 'profiel.html');
+  if (kop.querySelector('.deel')) kop.querySelector('.deel').remove(); // deze pagina is van u: er valt niets te delen
+  const pagina = document.getElementById('pagina');
+  const toon = (...delen) => { pagina.replaceChildren(...delen.flat().filter(Boolean)); window.scrollTo(0, 0); };
+  const kaart = (...delen) => el('section', { class: 'kaart' }, delen.flat());
+  const fout = (nl, hulp) => el('p', Object.assign({ class: 'uitslag fout', role: 'alert' }, hulp), nl);
+  const goed = (nl, hulp) => el('p', Object.assign({ class: 'uitslag goed', role: 'status' }, hulp), nl);
+  const GEEN_LIJN = ['Er is geen verbinding. Probeer het nog een keer.', { en: 'There is no connection. Try again.' }];
+  const naarStart = () => el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: 'index.html', en: 'go to the start page' }, 'Naar de startpagina'));
+
+  // een knop die iets bij Firebase doet: één tik telt één keer; gaat het mis, dan staat dat eronder en kan het opnieuw
+  function doeKnop(tekst, hulp, doe, klas) {
+    const k = el('button', Object.assign({ type: 'button', class: klas || 'knop', onclick: async () => {
+      if (k.disabled) return;
+      k.disabled = true; k.setAttribute('aria-busy', 'true');
+      const oud = k.closest('.kaart, main').querySelector('.uitslag.fout'); if (oud) oud.remove();
+      try { await doe(); } catch (e) { App.log('inloggen: fout', (e && (e.code || e.message)) || e); if (k.isConnected) k.parentElement.before(fout(...GEEN_LIJN)); }
+      k.disabled = false; k.removeAttribute('aria-busy');
+    } }, hulp), tekst);
+    return k;
+  }
+  // een veld voor een code, met een knop. lengte = 8 of 16 tekens; doe(code) geeft false als de code niet bestaat
+  function codeVeld(naam, lengte, knop, hulp, doe, waarde, klas) {
+    const veld = el('input', { type: 'text', class: 'codeveld', 'aria-label': naam, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', enterkeyhint: 'go', placeholder: A.inGroepen('A'.repeat(lengte)).replace(/A/g, '-'), value: waarde ? A.inGroepen(waarde) : '' });
+    const k = doeKnop(knop, hulp, async () => {
+      const c = A.schoon(veld.value);
+      if (A.isCode(c, lengte) && await doe(c) !== false) return;
+      k.parentElement.before(lengte === 8 ? fout('Deze code werkt niet (meer). Kijk nog een keer op het andere apparaat.', { en: 'This code does not work (any more). Look at the other device again.' })
+        : fout('Deze code is niet goed. Kijk nog een keer.', { en: 'This code is not right. Look again.' }));
+      veld.focus();
+    }, klas);
+    veld.addEventListener('input', () => { if (veld.selectionStart !== veld.value.length) return; veld.value = A.inGroepen(A.schoon(veld.value).slice(0, lengte)); });
+    veld.addEventListener('keydown', (e) => { if (e.key === 'Enter') k.click(); });
+    return [veld, el('div', { class: 'knoppen' }, k)];
+  }
+
+  // ---------- niet ingelogd ----------
+  // oranje = dit doet u nu: het andere apparaat, of de code als u met de link van uw herstelcode kwam
+  function keuzes(herstelcode) {
+    const s = App.account();
+    const met = kaart(el('h2', { en: 'with another device' }, 'Met een ander apparaat'),
+      el('p', { en: 'Is your progress on another phone or laptop? Then it comes here too.' }, 'Staat uw voortgang op een andere telefoon of laptop? Dan komt die ook hier.'),
+      el('div', { class: 'knoppen' }, doeKnop('Laat de code zien', { en: 'show the code' }, wachten, herstelcode ? 'knop licht' : 'knop')));
+    const herstel = kaart(el('h2', { en: 'with your recovery code' }, 'Met uw herstelcode'),
+      herstelcode ? el('p', { en: 'Is this your own code? Then log in. The progress on this device goes to that account too.' }, 'Is dit uw eigen code? Log dan in. De voortgang op dit apparaat gaat ook naar dat account.') : null,
+      codeVeld('herstelcode', 16, 'Log in', { en: 'log in' }, async (c) => { if (!await A.herstel(c)) return false; App.tel('account.in'); history.replaceState(null, '', location.pathname); klaar(); }, herstelcode, herstelcode ? 'knop' : 'knop licht'));
+    const nieuw = kaart(el('h2', { en: 'new: an account without Google' }, 'Nieuw: een account zonder Google'),
+      el('p', { en: 'You do not give a name or an e-mail address. You get a code to come back with.' }, 'U geeft geen naam en geen e-mailadres. U krijgt een code om terug te komen.'),
+      el('div', { class: 'knoppen' }, doeKnop('Maak een account', { en: 'make an account' }, async () => { await A.maak(); App.tel('account.in'); ingelogd(goed('✔ Uw account is klaar. Bewaar nu de code.', { en: 'Your account is ready. Now save the code.' })); }, 'knop licht')));
+    toon(herstelcode ? [herstel, met, nieuw] : [met, herstel, nieuw],
+      el('p', { class: 'midden' }, el('button', { type: 'button', class: 'knop tekst', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google')));
+  }
+  const klaar = () => toon(kaart(goed('✔ U bent ingelogd. Uw voortgang staat nu ook hier.', { en: 'You are logged in. Your progress is here now too.' }), naarStart()));
+
+  // ---------- dit apparaat wil erin: de QR-code, het nummer en de code ----------
+  let vraag = null;
+  async function wachten() {
+    if (vraag) vraag.stop();
+    vraag = await A.vraag((wat) => {
+      vraag = null;
+      if (wat === 'ja') { App.tel('account.in'); klaar(); return; }
+      toon(kaart(wat === 'nee' ? fout('Op het andere apparaat is Nee gekozen.', { en: 'The other device chose No.' }) : wat === 'tijd' ? fout(`De code werkte ${A.MINUTEN} minuten. Maak een nieuwe.`, { en: 'The code has expired. Make a new one.' }) : fout(...GEEN_LIJN),
+        el('div', { class: 'knoppen' }, doeKnop('Nieuwe code', { en: 'new code' }, wachten), el('button', { type: 'button', class: 'knop licht', en: 'back', onclick: () => keuzes() }, 'Terug'))));
+    });
+    const v = vraag;
+    toon(kaart(el('h2', { en: 'take your other device' }, 'Pak uw andere apparaat'),
+      el('ol', { class: 'inlog-stappen' },
+        el('li', { en: 'Point the camera at this square.' }, 'Richt de camera op dit vierkant.'),
+        el('li', { en: 'Do you see this number there? Tap Yes.' }, 'Ziet u daar dit nummer? Tik op Ja.')),
+      el('div', { class: 'inlog-code' }, QR.svg(v.link), el('b', { class: 'inlog-nummer', 'aria-label': 'nummer ' + v.nummer }, String(v.nummer))),
+      el('p', { class: 'inlog-wacht', role: 'status' }, el('i', { 'aria-hidden': 'true' }), el('span', { en: 'waiting for your other device' }, 'Wachten op uw andere apparaat')),
+      el('div', { class: 'knoppen' },
+        el('button', { type: 'button', class: 'knop licht', en: 'send the link', onclick: () => App.deel(v.link) }, teken('deel'), 'Stuur de link'),
+        el('button', { type: 'button', class: 'knop tekst', en: 'cancel', onclick: () => { v.stop(); vraag = null; keuzes(); } }, 'Stop'))),
+    kaart(el('h2', { en: 'no camera?' }, 'Geen camera?'),
+      el('p', { en: 'Open Profile on your other device, then Devices. Type this code there:' }, 'Open op uw andere apparaat Profiel, en dan Apparaten. Typ daar deze code:'),
+      el('p', { class: 'codetekst' }, A.inGroepen(v.code))));
+  }
+  window.addEventListener('pagehide', (e) => { if (vraag && !e.persisted) vraag.stop(); });
+
+  // ---------- een ander apparaat wil erin: ja of nee ----------
+  async function beslis(c) {
+    const v = await A.lees(c);
+    if (!v) return false;
+    if (v.zelf) { toon(kaart(fout('Dit is hetzelfde apparaat. Open de link op uw andere apparaat.', { en: 'This is the same device. Open the link on your other device.' }), el('div', { class: 'knoppen' }, el('button', { type: 'button', class: 'knop licht', en: 'back', onclick: begin }, 'Terug')))); return true; }
+    const heeft = !!window.Account.staat.gebruiker;
+    toon(kaart(el('h2', { en: 'Is this you?' }, 'Bent u dit?'),
+      el('p', { en: 'This device wants to log in to your account:' }, 'Dit apparaat wil inloggen bij uw account:'),
+      el('p', { class: 'inlog-naam' }, teken('mens'), v.naam),
+      el('p', { en: 'Do you see this number there?' }, 'Ziet u daar dit nummer?'),
+      el('b', { class: 'inlog-nummer' }, String(v.nummer)),
+      heeft ? null : el('p', { class: 'zacht', en: 'You have no account here yet. With Yes we make one. Your progress is then on both devices.' }, 'U hebt hier nog geen account. Met Ja maken wij er een. Uw voortgang staat dan op allebei.'),
+      el('div', { class: 'knoppen' },
+        doeKnop('Ja, dit ben ik', { en: 'yes, this is me' }, async () => {
+          if (!await A.ja(v)) { toon(kaart(fout('Dat duurde te lang. Maak op het andere apparaat een nieuwe code.', { en: 'That took too long. Make a new code on the other device.' }), naarStart())); return; }
+          history.replaceState(null, '', location.pathname);
+          ingelogd(goed('✔ Klaar. Kijk op uw andere apparaat.', { en: 'Done. Look at your other device.' }));
+        }),
+        doeKnop('Nee', { en: 'no' }, async () => { await A.nee(v); history.replaceState(null, '', location.pathname); toon(kaart(goed('✔ Goed. Het andere apparaat komt er niet in.', { en: 'Good. The other device does not get in.' }), naarStart())); }, 'knop licht')),
+      el('p', { class: 'zacht klein', en: 'Did someone else send you this? Choose No.' }, 'Kreeg u dit van iemand anders? Kies Nee.')));
+    return true;
+  }
+
+  // ---------- ingelogd: een apparaat erbij, de lijst en de herstelcode ----------
+  const datum = (t) => (t ? new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  async function ingelogd(melding) {
+    const g = window.Account.staat.gebruiker;
+    const lijstVak = el('div', { class: 'app-lijst' }), codeVak = el('div', {});
+    const code = !g.los ? null : kaart(el('h2', { en: 'your recovery code' }, 'Uw herstelcode'),
+      el('p', { en: 'Save this code well. Did you lose your devices? You can only come back with this code.' }, 'Bewaar deze code goed. Bent u uw apparaten kwijt? Dan komt u alleen met deze code terug.'), codeVak);
+    const erbij = kaart(el('h2', { en: 'log in another device' }, 'Een ander apparaat inloggen'),
+      el('p', { en: 'On the other device: open Profile, then Without Google, then Show the code. Type that code here.' }, 'Op het andere apparaat: open Profiel, Zonder Google, Laat de code zien. Typ die code hier.'),
+      codeVeld('code van het andere apparaat', 8, 'Verder', { en: 'next' }, beslis, null, 'knop licht'));
+    const lijst = kaart(el('h2', { en: 'your devices' }, 'Uw apparaten'), g.los ? null : el('p', { class: 'zacht', en: 'On this device you are logged in with Google.' }, 'Op dit apparaat bent u ingelogd met Google.'), lijstVak);
+    toon(melding ? kaart(melding) : null, melding && code ? [code, erbij] : [erbij, code], lijst);
+    if (g.los) toonCode(codeVak, false);
+    toonLijst(lijstVak);
+  }
+  async function toonCode(vak, nieuw) {
+    try {
+      const c = await A.code(nieuw);
+      vak.replaceChildren(el('p', { class: 'codetekst' }, A.inGroepen(c)),
+        el('div', { class: 'knoppen' }, App.kopieerKnop(() => `${A.inGroepen(c)}\n${A.link('h', c)}`, 'eigen', 'Kopieer', 'copy'),
+          el('button', { type: 'button', class: 'knop tekst', en: 'new code', onclick: async () => {
+            if (await App.bevestig({ titel: 'Een nieuwe code?', titelEn: 'a new code?', tekst: 'De oude code werkt dan niet meer.', en: 'The old code stops working.', ja: 'Nieuwe code', jaEn: 'new code', rustig: true })) toonCode(vak, true);
+          } }, 'Nieuwe code')));
+    } catch (e) { vak.replaceChildren(fout(...GEEN_LIJN)); }
+  }
+  async function toonLijst(vak) {
+    const g = window.Account.staat.gebruiker;
+    let rij; try { rij = await A.lijst(); } catch (e) { vak.replaceChildren(fout(...GEEN_LIJN)); return; }
+    if (!rij.length) { vak.replaceChildren(el('p', { class: 'zacht', en: 'no other device yet' }, 'Nog geen ander apparaat.')); return; }
+    vak.replaceChildren(...rij.map((x) => el('div', { class: 'app-rij' },
+      el('div', {}, el('b', {}, x.naam), el('span', { class: 'klein zacht', en: x.dit ? 'this device' : 'since' }, x.dit ? 'dit apparaat' : `sinds ${datum(x.sinds)}`)),
+      x.dit ? null : el('button', { type: 'button', class: 'knop licht klein', en: 'remove', onclick: async () => {
+        if (!await App.bevestig({ titel: `${x.naam} weghalen?`, titelEn: 'remove this device?', tekst: g.los ? 'Dit apparaat wordt uitgelogd. U krijgt ook een nieuwe herstelcode.' : 'Dit apparaat wordt uitgelogd.', en: g.los ? 'This device will be logged out. You also get a new recovery code.' : 'This device will be logged out.', ja: 'Haal weg', jaEn: 'remove' })) return;
+        try { await A.weg(x.id); ingelogd(g.los ? goed('✔ Weggehaald. Bewaar uw nieuwe herstelcode.', { en: 'Removed. Save your new recovery code.' }) : goed('✔ Weggehaald.', { en: 'removed' })); } catch (e) { vak.prepend(fout(...GEEN_LIJN)); }
+      } }, 'Haal weg'))));
+  }
+
+  // ---------- begin ----------
+  for (let i = 0; i < 100 && !window.Account; i++) await new Promise((af) => setTimeout(af, 50)); // account.js laadt na de pagina
+  async function begin() {
+    if (vraag) { vraag.stop(); vraag = null; }
+    const w = window.Account && await window.Account.wolk();
+    if (!w) { toon(kaart(el('p', { en: 'Logging in is not possible here.' }, 'Inloggen kan hier niet.'), naarStart())); return; }
+    const m = /^#([kh])=(.+)$/.exec(location.hash), c = m ? A.schoon(m[2]) : '', g = window.Account.staat.gebruiker;
+    if (m && m[1] === 'k') {
+      let gelukt = false, lijn = true;
+      try { gelukt = await beslis(c); } catch (e) { lijn = false; }
+      if (!gelukt) toon(kaart(lijn ? fout('Deze code werkt niet meer. Maak op het andere apparaat een nieuwe.', { en: 'This code no longer works. Make a new one on the other device.' }) : fout(...GEEN_LIJN),
+        el('div', { class: 'knoppen' }, lijn ? el('a', { class: 'knop', href: 'index.html', en: 'go to the start page' }, 'Naar de startpagina') : doeKnop('Opnieuw', { en: 'try again' }, begin))));
+    } else if (g) ingelogd();
+    else keuzes(m && A.isCode(c, 16) ? c : null);
+  }
+  window.addEventListener('hashchange', begin);
+  // ingelogd of uitgelogd op een andere manier (Google, een ander tabblad, van de lijst gehaald): de pagina opnieuw. Niet terwijl deze pagina zelf bezig is.
+  let was;
+  document.addEventListener('account', () => {
+    const g = window.Account.staat.gebruiker, nu = g ? g.uid : null;
+    if (was === undefined || nu === was) { was = nu; return; }
+    was = nu;
+    if (!pagina.querySelector('[aria-busy]') && !vraag && !location.hash) setTimeout(() => { if (!pagina.querySelector('.uitslag.goed')) begin(); }, 100);
+  });
+  await begin();
+  was = window.Account && window.Account.staat.gebruiker ? window.Account.staat.gebruiker.uid : null;
+})();
+</script>
+</body>
+</html>

@@ -4,9 +4,13 @@
 // shared/config.json staat NIET in git (.gitignore). Het voorbeeld is shared/config.voorbeeld.json; de uitleg staat in docs/inloggen.md.
 //   { "firebase": { ...de gegevens van uw Firebase-project... } }   -> echt inloggen met Google
 //   { "demo": true }                                                -> alleen om de schermen te bekijken: een nep-account in deze browser
+//   "apparaten": true erbij                                         -> de knoppen voor inloggen zonder Google staan op de site (inloggen.html)
 //
 // Bezoekers die niet inloggen, halen niets op bij Google: de code van Firebase laadt pas bij "Log in", bij iemand die al ingelogd was,
 // of bij het openen van een profiel-link met #u=.
+//
+// Zonder Google (shared/apparaten.js, inloggen.html): elk apparaat krijgt een eigen nummer bij Firebase, zonder naam of e-mailadres. Een
+// account heeft een lijst van apparaten die erbij mogen. account-bij = bij welk account dit apparaat hoort (a_...).
 window.Account = (() => {
   const VOOR = 'dutch-exam:';
   // Dit gaat naar het account, ook de les en het oefenexamen waar u mee bezig bent (BEZIG): zo gaat u op een ander apparaat verder waar u was.
@@ -21,7 +25,7 @@ window.Account = (() => {
 
   // status: 'uit' (niet ingelogd) | 'bezig' | 'bewaard' | 'fout'
   // geladen: false zolang we nog niet weten of er een account is en of de leerling is ingelogd (de pagina toont dan een grijs vak)
-  const staat = { geladen: false, beschikbaar: false, demo: false, gebruiker: null, status: 'uit', fout: '' };
+  const staat = { geladen: false, beschikbaar: false, demo: false, gebruiker: null, status: 'uit', fout: '', apparaten: false };
   const meld = () => document.dispatchEvent(new CustomEvent('account'));
   const zetStatus = (status, fout) => { staat.status = status; staat.fout = fout || ''; meld(); };
 
@@ -168,17 +172,22 @@ window.Account = (() => {
     aan: () => !!lees('demo-in'),
     async login() { zet('demo-in', '1'); this.start(this.cb); },
     async loguit() { zet('demo-in', null); this.start(this.cb); },
+    async opLijst() { return true; },
     async haal() { return json(lees('demo-wolk'), null); },
     async bewaar(uid, gegevens, kaart) { zet('demo-wolk', JSON.stringify(gegevens)); zet('demo-kaart', JSON.stringify(kaart)); },
     async wis() { zet('demo-wolk', null); zet('demo-kaart', null); },
     async kaart(uid) { return uid === 'demo' ? json(lees('demo-kaart'), null) : null; },
   });
   const script = (src) => new Promise((goed, fout) => { const s = document.createElement('script'); s.src = src; s.onload = goed; s.onerror = () => fout(new Error('laden mislukt: ' + src)); document.head.append(s); });
-  const firebaseWolk = (config) => {
+  const firebaseWolk = (config, emulator) => {
     let geladen = null;
     const laad = () => (geladen = geladen || (async () => {
       for (const deel of ['app', 'auth', 'firestore']) await script(`${FIREBASE}firebase-${deel}-compat.js`);
       window.firebase.initializeApp(config);
+      if (emulator && window.App.LOKAAL) { // testen zonder echt Firebase: { "firebase": {...}, "emulator": { "auth": "http://127.0.0.1:9099", "firestore": 8080 } }
+        window.firebase.auth().useEmulator(emulator.auth, { disableWarnings: true });
+        window.firebase.firestore().useEmulator('127.0.0.1', emulator.firestore);
+      }
       return window.firebase;
     })());
     const db = async () => (await laad()).firestore();
@@ -188,21 +197,50 @@ window.Account = (() => {
       aan: () => !!lees('account-in'),
       async luister() {
         if (this.luistert) return; this.luistert = true;
-        (await laad()).auth().onAuthStateChanged((u) => { zet('account-in', u ? '1' : null); this.cb(u ? { uid: u.uid, naam: u.displayName || '', email: u.email || '' } : null); });
+        (await laad()).auth().onAuthStateChanged((u) => this.meld(u));
       },
+      // Een apparaat zonder Google telt pas als ingelogd als het bij een account hoort. los = zonder Google, ik = het nummer van dit apparaat.
+      meld(u) {
+        const bij = u && u.isAnonymous ? lees('account-bij') : null, in_ = !!u && (!u.isAnonymous || !!bij);
+        zet('account-in', in_ ? '1' : null);
+        this.cb(in_ ? { uid: bij || u.uid, los: !!bij, ik: u.uid, naam: u.displayName || '', email: u.email || '' } : null);
+      },
+      db, laad,
+      async wie() { // het nummer van dit apparaat bij Firebase; is het er nog niet, dan krijgt het er een
+        const auth = (await laad()).auth();
+        await new Promise((af) => { const stop = auth.onAuthStateChanged(() => { af(); setTimeout(() => stop()); }); }); // tot Firebase weet of u ingelogd was
+        await this.luister();
+        if (!auth.currentUser) { zet('account-bij', null); await auth.signInAnonymously(); }
+        return auth.currentUser.uid;
+      },
+      async hoortBij(id) { zet('account-bij', id); this.meld((await laad()).auth().currentUser); },
+      async opLijst(g) { return (await (await db()).doc(`gebruikers/${g.uid}/apparaten/${g.ik}`).get()).exists; },
       async login() {
         const fb = await laad();
         await this.luister();
+        zet('account-bij', null);
         await fb.auth().signInWithPopup(new fb.auth.GoogleAuthProvider());
       },
-      async loguit() { await (await laad()).auth().signOut(); },
+      async loguit() {
+        const auth = (await laad()).auth(), u = auth.currentUser, bij = lees('account-bij');
+        if (u && u.isAnonymous && bij) await (await db()).doc(`gebruikers/${bij}/apparaten/${u.uid}`).delete().catch(() => { /* geen verbinding: het blijft op de lijst staan */ });
+        await auth.signOut();
+        zet('account-bij', null);
+      },
       // gebruikers/{uid}: alleen voor de leerling zelf. profielen/{uid}: de kaart, voor iedereen met de link. Zie docs/inloggen.md voor de regels.
       async haal(uid) { const d = await (await db()).doc('gebruikers/' + uid).get(); return d.exists ? (d.data().gegevens || {}) : null; },
       async bewaar(uid, gegevens, kaart) {
         const d = await db(), nu = Date.now();
         await Promise.all([d.doc('gebruikers/' + uid).set({ v: 1, gegevens, bijgewerkt: nu }), d.doc('profielen/' + uid).set({ v: 1, kaart: JSON.stringify(kaart), bijgewerkt: nu })]);
       },
-      async wis(uid) { const d = await db(); await Promise.all([d.doc('gebruikers/' + uid).delete(), d.doc('profielen/' + uid).delete()]); },
+      async wis(uid) { // alles in één keer: de voortgang, de kaart, de lijst van apparaten en de herstelcode
+        const d = await db(), acc = d.doc('gebruikers/' + uid), weg = d.batch();
+        const [lijst, code] = await Promise.all([acc.collection('apparaten').get(), acc.collection('prive').doc('herstel').get()]).catch(() => [null, null]); // de regels bij Firebase zijn nog van vóór 1.67.0
+        if (lijst) lijst.forEach((x) => weg.delete(x.ref));
+        if (code && code.exists) { weg.delete(d.doc('herstel/' + code.data().code)); weg.delete(code.ref); }
+        weg.delete(d.doc('profielen/' + uid)); weg.delete(acc);
+        await weg.commit();
+      },
       async kaart(uid) { const d = await (await db()).doc('profielen/' + uid).get(); return d.exists ? json(d.data().kaart, null) : null; },
     };
   };
@@ -211,6 +249,8 @@ window.Account = (() => {
   let wolk = null, bezig = null;
   let dicht = false; // het account wordt nu verwijderd: niet gelijk maken, want dat zet alles er weer neer
   const vergeet = () => { for (const k of ['account-afdruk', 'account-kaart']) zet(k, null); }; // wat deze browser het laatst bij het account zag
+  // hier uitloggen omdat het op een ander apparaat zo besloten is. Wat in de browser staat, blijft.
+  const hierUit = async () => { vergeet(); await wolk.loguit(); staat.gebruiker = null; zetStatus('uit'); };
   let tik = 0, eerste = 0, laatste = 0; // de wachttijd na nieuwe voortgang (verderop), en wanneer het laatst gelijk gemaakt
   async function maakGelijk() {
     const g = staat.gebruiker;
@@ -225,13 +265,7 @@ window.Account = (() => {
       if (uitgelogd()) return; // terwijl we wachtten
       // Deze browser bewaarde al bij dit account (account-afdruk), en nu is daar niets meer: de leerling heeft het op een ander apparaat
       // verwijderd. Dan niet alles er weer neerzetten, ook de kaart met de link niet, maar hier ook uitloggen. Wat in de browser staat, blijft.
-      if (!wissen && !bijAccount && lees('account-afdruk') != null) {
-        vergeet();
-        await wolk.loguit();
-        staat.gebruiker = null;
-        zetStatus('uit');
-        return;
-      }
+      if (!wissen && !bijAccount && lees('account-afdruk') != null) { await hierUit(); return; }
       const daar = bijAccount || {};
       const hier = alles(); // pas na het ophalen: een antwoord dat u gaf terwijl we wachtten, gaat zo niet verloren
       const samen = {};
@@ -253,7 +287,11 @@ window.Account = (() => {
       zet('account-wis', null); zet('account-naam', null); zet('account-afdruk', afdruk(samen)); zet('account-kaart', JSON.stringify(kaart));
       zetStatus('bewaard');
       if (anders) document.dispatchEvent(new CustomEvent('account-gegevens')); // de pagina kan zich opnieuw tekenen
-    } catch (e) { zetStatus('fout', String((e && e.message) || e)); }
+    } catch (e) {
+      // Zonder Google en de toegang geweigerd: staat dit apparaat nog op de lijst? Zo niet, dan haalde een ander apparaat het eraf.
+      if (g.los && e && e.code === 'permission-denied' && !(await wolk.opLijst(g).catch(() => true))) await hierUit();
+      else zetStatus('fout', String((e && e.message) || e));
+    }
     laatste = Date.now();
   }
   const sync = () => { clearTimeout(tik); eerste = 0; laatste = Date.now(); return (bezig = (bezig || Promise.resolve()).then(maakGelijk)); };
@@ -264,14 +302,15 @@ window.Account = (() => {
     const tekst = await fetch(window.App.WORTEL + 'shared/config.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
     const config = json(tekst, null);
     if (!config || !(config.demo || (config.firebase && config.firebase.apiKey))) return;
-    staat.beschikbaar = true; staat.demo = !!config.demo;
+    staat.beschikbaar = true; staat.demo = !!config.demo; staat.apparaten = !!config.apparaten && !config.demo;
+    zet('account-apparaten', staat.apparaten ? '1' : null); // voor de volgende pagina: staan de knoppen er meteen?
     // Resten van het demo-account horen niet bij een echte site: weg ermee, ook de naam die het demo-account op de kaart zette.
     if (!config.demo && (lees('demo-wolk') != null || lees('demo-kaart') != null || lees('demo-in') != null)) {
       // De demo-naam kan ook al bij het echte account bewaard zijn: 'account-naam' zegt tegen maakGelijk dat de naam van het account moet komen.
       if (json(lees('profiel'), {}).naam === 'Sara') { zet('profiel', null); zet('account-naam', '1'); }
       for (const k of ['demo-wolk', 'demo-kaart', 'demo-in', 'account-afdruk', 'account-kaart']) zet(k, null);
     }
-    wolk = config.demo ? demoWolk() : firebaseWolk(config.firebase);
+    wolk = config.demo ? demoWolk() : firebaseWolk(config.firebase, config.emulator);
     await new Promise((af) => wolk.start((g) => {
       const was = staat.gebruiker && staat.gebruiker.uid;
       staat.gebruiker = g;
@@ -327,6 +366,9 @@ window.Account = (() => {
         zetStatus('uit', code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' ? '' : code === 'auth/popup-blocked' ? 'venster' : String((e && e.message) || e));
       }
     },
+    // voor shared/apparaten.js: de weg naar Firebase (null = die is er niet), en "dit apparaat hoort nu bij account id": meteen gelijk maken
+    async wolk() { await klaar; return staat.demo ? null : wolk; },
+    async hoortBij(id) { vergeet(); await wolk.hoortBij(id); await sync(); return staat.status === 'bewaard'; },
     // Uitloggen: eerst alles bewaren bij het account, dan de browser leeg (voortgang én naam).
     // Zo ziet de volgende persoon op deze computer niets van u, en komt uw voortgang niet in het account van een ander.
     // Lukt het bewaren niet (geen verbinding), dan gebeurt er niets en is het antwoord false; met loguit(true) gaat het toch door.
