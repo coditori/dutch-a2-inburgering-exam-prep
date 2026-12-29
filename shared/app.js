@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.66.3';
+  const VERSIE = '1.66.4';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -530,6 +530,7 @@ window.App = (() => {
   // Het woord met de of het, het plaatje, en drie knoppen: luister, vertaling, bewaar.
   // De vertaling: staat de hulp aan (Engels of Perzisch, knop in de kop), dan staat ze er meteen. Hulp uit: pas na een klik op Vertaling.
   // Een samengesteld woord (ziekenhuis, fietsenwinkel) heeft bovenaan de losse delen: zieken + huis.
+  // Sluiten: het kruis rechtsboven, een klik naast het kaartje, nog een klik op het woord, of Escape.
   // Breed scherm: het kaartje staat bij het woord (eronder, of erboven als daar geen plek is). Telefoon: een blad onder aan het scherm.
   // Het kaartje toont de betekenis die bij de zin past. Heeft het woord nog een betekenis, dan staat eronder "Ook: het weer";
   // een klik daarop zet de andere betekenissen eronder, net zo als de eerste. Bewaar bewaart de betekenis met de zin erbij.
@@ -574,8 +575,10 @@ window.App = (() => {
         el('span', { class: 'wpop-ook-tekst' }, el('span', { en: 'also' }, 'Ook'), ': ', el('span', { lang: 'nl' }, b.ook.map((n) => W.lijst[n][1]).join(', '))), teken('open'));
       pop.append(ook);
     }
+    // bovenaan: het woord (of zijn losse delen), met het kruis om te sluiten. Deze regel blijft staan als een lang kaartje rolt.
     const losseDelen = delenRegel(doel.textContent);
-    if (losseDelen) pop.prepend(losseDelen);
+    pop.prepend(el('div', { class: 'wpop-top' + (losseDelen ? ' lijn' : '') }, losseDelen || pop.querySelector('.wpop-kop'),
+      el('button', { type: 'button', class: 'rond sluit', title: 'sluiten', 'aria-label': 'sluiten', onclick: stil(sluitPop) }, teken('kruis'))));
     // onderaan: de weg naar de lijst, zodra er iets op staat
     const naarLijst = el('a', { class: 'wpop-lijst', href: WORTEL + 'mijn-woorden.html' });
     const zetLijst = () => { const n = Mijn.tel(); naarLijst.hidden = !n; naarLijst.textContent = ''; naarLijst.append(el('span', { en: 'my words' }, `Mijn woorden: ${n}`), teken('pijl')); };

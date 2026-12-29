@@ -842,7 +842,11 @@ body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration
 .delen-woord { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-8); }
 .delen-woord span { padding: 2px var(--s-12); border-radius: var(--r-8); background: var(--accent-zacht); color: var(--op-accent-zacht); font-weight: var(--w-600); }
 .delen-woord i { color: var(--zacht); font-style: normal; font-weight: var(--w-700); }
-#wpop > .delen { margin-bottom: var(--s-12); padding-bottom: var(--s-12); border-bottom: 1px solid var(--lijn); }
+/* de bovenste regel van het kaartje: het woord of zijn losse delen, en rechts het kruis. Hij blijft staan als het blad op een telefoon rolt. */
+.wpop-top { position: sticky; top: calc(-1 * var(--s-16)); z-index: 1; display: flex; align-items: center; gap: var(--s-8); margin: calc(-1 * var(--s-16)) calc(-1 * var(--s-16)) 0; padding: var(--s-16) var(--s-16) var(--s-12); background: var(--vlak); border-radius: inherit; }
+.wpop-top > :first-child { flex: 1 1 auto; min-width: 0; }
+.wpop-top .delen-woord span { overflow-wrap: anywhere; } /* aansprakelijkheids: niet onder het kruis */
+.wpop-top.lijn { margin-bottom: var(--s-12); border-bottom: 1px solid var(--lijn); border-end-start-radius: 0; border-end-end-radius: 0; }
 .mw-woord .delen { margin: var(--s-4) 0 2px; }
 
 /* het kaartje bij een woord */
@@ -851,7 +855,7 @@ body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration
 .wpop-kop { display: flex; align-items: center; gap: var(--s-12); }
 .wpop-kop .beeld { font-size: var(--t-45); line-height: 1; }
 .wpop-woord { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
-.wpop-woord b { font-size: var(--t-22); }
+.wpop-woord b { font-size: var(--t-22); overflow-wrap: break-word; }
 .wpop-vorm { margin: var(--s-8) 0 0; color: var(--zacht); } /* zakken = meervoud */
 .wpop-vorm b { color: var(--tekst); }
 /* wat het woord betekent, in makkelijk Nederlands (woorden/uitleg.txt) */
@@ -871,6 +875,7 @@ body:not(.geen-woorden) .w.bewaard { text-decoration: underline; text-decoration
   #wpop .rond { width: calc(48px * var(--schaal, 1)); height: calc(48px * var(--schaal, 1)); }
   #wpop .knop.bewaarknop { min-height: 48px; padding-inline: var(--s-24); font-size: var(--t-16); }
 }
+@media (max-width: 360px) { #wpop .knop.bewaarknop { padding-inline: calc(var(--s-24) - (var(--schaal, 1) - 1) * 45px); } } /* smalle telefoon met grote letters: Bewaar past naast de andere knoppen */
 
 /* melding met een knop ("Ongedaan maken", "Bekijk"): rustig van kleur, en de knop is te klikken */
 #toast.met-knop { display: flex; align-items: center; gap: var(--s-8); padding: var(--s-8) var(--s-8) var(--s-8) var(--s-16); background: var(--tekst); color: var(--bg); }
