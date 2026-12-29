@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mijn vragen | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=4ff9e2ae">
-<link rel="stylesheet" href="luisteren/luisteren.css?v=4ff9e2ae">
-<link rel="stylesheet" href="knm/knm.css?v=4ff9e2ae">
-<script src="shared/thema.js?v=4ff9e2ae"></script>
+<link rel="stylesheet" href="shared/app.css?v=373b11fa">
+<link rel="stylesheet" href="luisteren/luisteren.css?v=373b11fa">
+<link rel="stylesheet" href="knm/knm.css?v=373b11fa">
+<script src="shared/thema.js?v=373b11fa"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -23,12 +23,12 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="shared/woorden.js?v=4ff9e2ae"></script>
-<script src="shared/srs.js?v=4ff9e2ae"></script>
-<script src="shared/audio.js?v=4ff9e2ae"></script>
-<script src="shared/app.js?v=4ff9e2ae"></script>
-<script src="lezen/lezen.js?v=4ff9e2ae"></script>
-<script src="luisteren/luisteren.js?v=4ff9e2ae"></script>
+<script src="shared/woorden.js?v=373b11fa"></script>
+<script src="shared/srs.js?v=373b11fa"></script>
+<script src="shared/audio.js?v=373b11fa"></script>
+<script src="shared/app.js?v=373b11fa"></script>
+<script src="lezen/lezen.js?v=373b11fa"></script>
+<script src="luisteren/luisteren.js?v=373b11fa"></script>
 <script>
 // Mijn vragen: de vragen die de leerling na een oefenexamen bewaarde (App.MijnVragen), uit alle examens samen in één lijst.
 // Per examen filteren, één vraag oefenen of alle vragen achter elkaar, en een vraag van de lijst halen.
@@ -75,25 +75,46 @@
   const lijst = () => Object.values(MijnVragen.alle()).filter((x) => NAAM[x.map]).sort((a, b) => (b.d || 0) - (a.d || 0) || a.map.localeCompare(b.map) || a.toets.localeCompare(b.toets) || a.nr - b.nr);
   const zichtbaar = () => lijst().filter((x) => filter === 'alle' || x.map === filter);
 
+  // ---------- waar de lijst bewaard wordt (net als bij Mijn woorden) ----------
+  const waar = el('p', { class: 'mw-account' });
+  let bijAccount = false; // de regel zegt al hoe het bij het account staat
+  const toonWaar = () => {
+    const s = App.account(); // tot shared/account.js klaar is: wat deze browser nog weet
+    if (s.gebruiker && s.status === 'bezig' && bijAccount) return; // elke minuut even gelijk maken: de regel wisselt niet, en de pagina verspringt niet
+    bijAccount = !!s.gebruiker;
+    waar.textContent = '';
+    if (!s.geladen && !s.beschikbaar) return;
+    if (s.gebruiker) waar.append(teken('mens'), s.status === 'fout' ? el('span', { en: 'Your questions are kept on this device only.' }, 'Bewaren bij uw account lukte niet. Uw vragen staan alleen op dit apparaat.')
+      : s.status === 'bezig' ? el('span', { en: 'one moment' }, 'Bewaren bij uw account ...') : el('span', { en: 'your questions are kept with your Google account' }, 'Uw vragen staan bij uw Google-account.'));
+    else if (s.beschikbaar) waar.append(teken('mens'), el('span', { en: 'your questions are in this browser only. Log in with Google to keep them and see them on your phone too' }, 'Uw vragen staan alleen in deze browser.'),
+      el('button', { type: 'button', class: 'knop licht klein', disabled: s.status === 'bezig', en: 'log in with Google', onclick: () => App.inloggen() }, 'Log in met Google'));
+    else waar.append(teken('info'), el('span', { en: 'Your questions are kept on this device only.' }, 'Uw vragen staan alleen op dit apparaat.'));
+  };
+
   // ---------- de lijst ----------
-  async function toonLijst() {
-    window.scrollTo(0, 0);
-    Spraak.stop(); Luister.stop();
-    const alle = lijst();
-    pagina.textContent = '';
-    const main = el('main');
-    pagina.append(main);
+  // beurt: een lijst die nog bezig is (zij wacht op de toetsen), stopt als er intussen iets anders op het scherm komt.
+  // opScherm: welke vragen er op het scherm staan, of null als de lijst er niet staat (oefenen, de uitslag).
+  let beurt = 0, opScherm = null;
+  const afdruk = () => JSON.stringify(lijst().map((x) => [x.map, x.toets, x.nr, x.v, x.sit]));
+  // stil = er kwam iets van het account: eerst de nieuwe lijst klaarmaken, dan in één keer wisselen. U blijft waar u was op de pagina.
+  async function toonLijst(stil) {
+    const deze = ++beurt, nu = afdruk(), alle = lijst(), main = el('main');
+    const zet = () => { const y = window.scrollY; opScherm = nu; pagina.replaceChildren(main); if (stil) window.scrollTo({ top: y, behavior: 'instant' }); };
+    if (!stil) { window.scrollTo(0, 0); Spraak.stop(); Luister.stop(); zet(); }
+    toonWaar();
     main.append(el('div', { class: 'mw-kop' }, el('h2', {}, 'Mijn vragen'), el('span', { class: 'zacht' }, `${alle.length} ${alle.length === 1 ? 'vraag' : 'vragen'}`)));
     if (!alle.length) {
       main.append(el('div', { class: 'kaart mv-leeg' },
         el('p', { class: 'mv-leeg-teken', 'aria-hidden': 'true' }, teken('bewaar')),
         el('h3', { en: 'no questions saved yet' }, 'Nog geen vragen bewaard'),
         el('p', { en: 'Take a practice exam first. Then you can practise your wrong questions again here.' }, 'Maak eerst een oefenexamen. Daarna oefent u hier uw foute vragen nog een keer.'),
-        el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: 'index.html#kies', en: 'choose a practice exam' }, 'Kies een oefenexamen'))));
+        el('div', { class: 'knoppen' }, el('a', { class: 'knop', href: 'index.html#kies', en: 'choose a practice exam' }, 'Kies een oefenexamen'))), waar);
+      if (stil) zet();
       return;
     }
     // filter per examen, met het aantal
     const tel = (m) => alle.filter((x) => x.map === m).length;
+    if (!tel(filter)) filter = 'alle'; // de laatste vraag van dit examen ging van de lijst
     main.append(el('div', { class: 'mw-filters mv-filters', role: 'group', 'aria-label': 'filter per examen' },
       ['alle', 'lezen', 'luisteren', 'knm'].filter((m) => m === 'alle' || tel(m)).map((m) => el('button', { type: 'button', class: `mv-chip k-${m}` + (filter === m ? ' aan' : ''), 'aria-pressed': String(filter === m),
         onclick: () => { filter = m; toonLijst(); } }, m === 'alle' ? null : el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(m)), m === 'alle' ? 'Alle' : NAAM[m], el('b', {}, String(m === 'alle' ? alle.length : tel(m)))))));
@@ -105,6 +126,7 @@
       const kaart = el('div', { class: `kaart mv-kaart k-${x.map}` });
       vak.append(kaart);
       const q = await vraagVan(x);
+      if (deze !== beurt) return;
       const veranderd = !q || q.v.v !== x.v;
       kaart.append(
         el('div', { class: 'mv-kaart-kop' }, el('span', { class: 'mv-icoon', 'aria-hidden': 'true' }, teken(x.map)),
@@ -114,11 +136,13 @@
           veranderd ? null : el('button', { class: 'knop licht klein', 'data-tel': 'vragen.oefen', 'data-tel-code': 'een', en: 'practise this question', onclick: () => oefen([x], 0, []) }, 'Oefen'),
           el('button', { class: 'knop tekst klein', 'data-tel': 'vragen.weg', en: 'remove from My questions', onclick: () => { MijnVragen.zet(x.map, x.toets, x.nr, x.v, false); toonLijst(); } }, teken('kruis'), 'Haal van de lijst')));
     }
-    main.append(el('p', { class: 'zacht klein', en: 'Your questions are kept on this device only.' }, 'Uw vragen staan alleen op dit apparaat.'));
+    main.append(waar);
+    if (stil) zet();
   }
 
   // ---------- oefenen: de vragen een voor een, met het goede antwoord en de uitleg ----------
   async function oefen(rij, i, uitslag) {
+    beurt++; opScherm = null; // de lijst is weg: wat van het account komt, stoort het oefenen niet
     window.scrollTo(0, 0);
     Spraak.stop(); Luister.stop();
     pagina.textContent = '';
@@ -158,7 +182,7 @@
     }
     blok = Lezen.vraag(vraagDoel, q.v, { volgorde, op });
     rechts.append(kop, vraagDoel, na, el('div', { class: 'knoppen' }, verder, herstel ? el('a', { class: 'knop tekst klein', href: uitslagAdres }, 'Stop')
-      : el('button', { class: 'knop tekst klein', onclick: toonLijst }, 'Stop')));
+      : el('button', { class: 'knop tekst klein', onclick: () => toonLijst() }, 'Stop')));
     pagina.append(el('div', { class: 'examen' + (x.map === 'knm' ? ' knm-examen' : x.map === 'lezen' ? ' vraag-eerst' : '') }, links, rechts));
   }
 
@@ -181,7 +205,7 @@
       el('div', { class: 'groot' }, `${goed} / ${uitslag.length}`),
       el('p', { en: goed === uitslag.length ? 'All right!' : 'The questions you got wrong stay on your list.' }, goed === uitslag.length ? 'Alles goed!' : 'De vragen die u fout had, blijven op uw lijst.'),
       el('div', { class: 'knoppen', style: 'justify-content:center' },
-        el('button', { class: 'knop', en: 'back to My questions', onclick: toonLijst }, 'Naar Mijn vragen'),
+        el('button', { class: 'knop', en: 'back to My questions', onclick: () => toonLijst() }, 'Naar Mijn vragen'),
         el('a', { class: 'knop licht', href: 'index.html' }, 'Naar de startpagina')))));
   }
 
@@ -198,8 +222,12 @@
     oefen(nu.length ? nu : rij, 0, []);
   }
 
-  document.addEventListener('mijn-vragen', () => {});
-  if (herstel) begin(); else toonLijst();
+  if (herstel) begin(); else {
+    document.addEventListener('account', toonWaar);
+    // het account bracht andere vragen (een ander apparaat, net ingelogd, uitgelogd): alleen als de lijst in beeld is en er iets anders op staat
+    document.addEventListener('account-gegevens', () => { if (opScherm !== null && afdruk() !== opScherm) toonLijst(true); });
+    toonLijst();
+  }
 })();
 </script>
 </body>

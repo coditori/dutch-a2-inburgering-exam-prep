@@ -3976,6 +3976,8 @@ window.FA = {
 "Your progress is saved in this browser on this device. On another phone or computer you start empty. Take it with you: save it to a file here, and open that file there.": "پیشرفت شما در همین مرورگر و همین دستگاه ذخیره می‌شود. در گوشی یا رایانهٔ دیگر از صفر شروع می‌کنید. آن را با خود ببرید: اینجا در یک فایل ذخیره کنید و آنجا همان فایل را باز کنید.",
 "Your questions are kept in this browser.": "سؤال‌های شما در این مرورگر نگه داشته می‌شود.",
 "Your questions are kept on this device only.": "سؤال‌های شما فقط روی همین دستگاه ذخیره می‌شوند.",
+"your questions are in this browser only. Log in with Google to keep them and see them on your phone too": "سؤال‌های شما فقط در این مرورگر است. با گوگل وارد شوید تا بمانند و روی تلفن‌تان هم دیده شوند",
+"your questions are kept with your Google account": "سؤال‌های شما در حساب گوگل شما نگه داشته می‌شود",
 "your recording": "صدای ضبط‌شده شما",
 "Your residence permit is about to expire.": "اجازهٔ اقامت شما به زودی منقضی می‌شود.",
 "Your sister calls the GP and wants to know what is wrong with you. May the GP tell her? Only if you agree. The GP has a duty of confidentiality (beroepsgeheim) and tells others something only with your permission.": "خواهرتان به huisarts زنگ می‌زند و می‌خواهد بداند شما چه بیماری‌ای دارید. آیا huisarts می‌تواند بگوید؟ فقط اگر شما موافق باشید. huisarts باید راز بیمار را نگه دارد (beroepsgeheim) و فقط با اجازهٔ شما به کس دیگری چیزی می‌گوید.",

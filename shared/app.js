@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.66.1';
+  const VERSIE = '1.66.2';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -2131,7 +2131,8 @@ window.App = (() => {
   // (telAdres), alleen de naam van een andere site waar de leerling vandaan kwam, het label (telLabel) en de naam van de handeling.
   // Nooit: wat na # staat (de naam op een profielkaart), de titel, getypte tekst (behalve in een melding, hieronder), iets van het
   // Google-account, een antwoord.
-  // Niet meetellen: Instellingen > Privacy, of één keer ?tel=uit in het adres (de eigen telefoon en laptop); ?tel=aan zet het terug.
+  // Niet meetellen: Instellingen > Privacy, of één keer ?tel=uit in het adres (de eigen telefoon en laptop). Weer aan gaat alleen met
+  // de schakelaar bij Privacy: een link zet tellen nooit aan, want iedereen kan iemand een link sturen.
   // Een melding (Meld een probleem, de vlag in de kop) is het enige dat getypte tekst meeneemt: alleen als de leerling zelf op
   // Verstuur tikt, schoongemaakt (meldSchoon: geen e-mailadres, geen reeks van 6 of meer cijfers, hoogstens 300 tekens), met de
   // versie, de hulptaal, de grootte van het venster en app of web als gegevens erbij. Ook als tellen uit staat: dan gaat alleen die
@@ -2182,9 +2183,9 @@ window.App = (() => {
   }
   let telStand = (() => {
     try {
-      const m = location.search.match(/[?&]tel=(uit|aan|proef)(&|$)/);
+      const m = location.search.match(/[?&]tel=(uit|proef)(&|$)/);
       if (m && m[1] === 'proef') sessionStorage.setItem('dutch-exam:tel-proef', '1');
-      else if (m) schrijf('tellen', m[1] === 'aan');
+      else if (m) schrijf('tellen', false);
       if (ruw('tellen', true) === false) return null;
     } catch (e) { return null; } // geen opslag: niet tellen
     return telDoel();
@@ -2216,7 +2217,8 @@ window.App = (() => {
   // melding (mag weg) = { doel, data }: een melding van de leerling zelf (meldProbleem). Die gaat naar doel, ook als tellen uit staat,
   // met data (de gegevens van Umami bij een gebeurtenis), en telt niet mee voor de grens van 60.
   function telStuur(naam, melding) {
-    const doel = melding ? melding.doel : telStand;
+    // telAan() elke keer: ook deze pagina stopt als tellen intussen uit ging in een ander tabblad, of als de knop Terug haar weer opende
+    const doel = melding ? melding.doel : telAan() && telStand;
     if (!doel || (!melding && ++telAantal > 60)) return; // een lus in een pagina mag de maand van Umami niet opmaken
     try {
       const payload = { website: doel.id, hostname: location.hostname, url: telAdres(), screen: `${window.screen.width}x${window.screen.height}`,
@@ -2343,27 +2345,36 @@ window.App = (() => {
   // Uit elk examen samen in één lijst. Sleutel "map|toets|nummer"; v = de tekst van de vraag, zodat de pagina ziet of de vraag nog dezelfde is.
   // sit = de situatie bij een KNM-vraag ('' als er geen is): met v samen vindt de pagina de vraag terug, ook op een ander nummer.
   // Lezen en Luisteren geven geen sit (undefined): dan staat er ook geen sit in de lijst.
-  // Alleen in deze browser (net als de voortgang zonder account).
+  // Bewaard in deze browser; ingelogd met Google ook bij het account (shared/account.js). d = de dag van bewaren, t = de laatste
+  // verandering: per vraag wint de nieuwste. Een vraag die van de lijst ging, blijft staan als { weg: 1, t }: zo komt zij niet terug van
+  // een ander apparaat. Een vraag van vóór 1.66.2 heeft geen t: dat is de oudste. metWeg() = alles, alle() = alleen wat op de lijst staat.
   const MijnVragen = {
-    alle() { const v = ruw('mijn-vragen', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
+    metWeg() { const v = ruw('mijn-vragen', {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
+    alle() { return Object.fromEntries(Object.entries(this.metWeg()).filter(([, x]) => x && !isWeg(x))); },
     sleutel: (map, toets, nr) => `${map}|${toets}|${nr}`,
     heeft(map, toets, nr) { return !!this.alle()[this.sleutel(map, toets, nr)]; },
+    // de regel die op de plek van oud komt: altijd nieuwer, ook als de klok van een ander apparaat voorliep
+    regel: (oud, x) => Object.assign(x, { t: Math.max(Date.now(), tVan(oud) + 1) }),
+    vraag: (map, toets, nr, v, sit) => Object.assign({ map, toets, nr, v }, sit === undefined ? {} : { sit }, { d: window.SRS.vandaag() }),
     zet(map, toets, nr, v, aan, sit) {
-      const a = this.alle(), k = this.sleutel(map, toets, nr);
-      if (aan) a[k] = Object.assign({ map, toets, nr, v }, sit === undefined ? {} : { sit }, { d: window.SRS.vandaag() }); else delete a[k];
+      if (!aan && !this.heeft(map, toets, nr)) return; // stond er niet op
+      const a = this.metWeg(), k = this.sleutel(map, toets, nr);
+      a[k] = this.regel(a[k], aan ? this.vraag(map, toets, nr, v, sit) : { weg: 1 });
       schrijf('mijn-vragen', a);
       document.dispatchEvent(new CustomEvent('mijn-vragen'));
     },
     // meer vragen tegelijk (de foute vragen, of de gemarkeerde): lijst = [[nr, vraagtekst, sit], ...] (sit alleen bij KNM); geeft hoeveel er nieuw bij kwamen
     zetVeel(map, toets, lijst) {
-      const a = this.alle(); let nieuw = 0;
-      for (const [nr, v, sit] of lijst) { const k = this.sleutel(map, toets, nr); if (!a[k]) { a[k] = Object.assign({ map, toets, nr, v }, sit === undefined ? {} : { sit }, { d: window.SRS.vandaag() }); nieuw++; } }
+      const a = this.metWeg(); let nieuw = 0;
+      for (const [nr, v, sit] of lijst) { const k = this.sleutel(map, toets, nr); if (!a[k] || isWeg(a[k])) { a[k] = this.regel(a[k], this.vraag(map, toets, nr, v, sit)); nieuw++; } }
       schrijf('mijn-vragen', a);
       document.dispatchEvent(new CustomEvent('mijn-vragen'));
       return nieuw;
     },
     tel() { return Object.keys(this.alle()).length; },
   };
+  // er kwam iets van het account: de knoppen met een bladwijzer op deze pagina kijken opnieuw
+  document.addEventListener('account-gegevens', () => document.dispatchEvent(new CustomEvent('mijn-vragen')));
   // de bladwijzer bij een vraag na het oefenexamen: bewaar de vraag in Mijn vragen, of haal hem eraf (sit: zie MijnVragen)
   function bewaarVraagKnop(map, toets, nr, v, sit) {
     const k = el('button', { type: 'button', class: 'knop licht klein bewaar-vraag' });

@@ -13,7 +13,7 @@ window.Account = (() => {
   // Niet: de andere instellingen, en uw eigen gegevens voor het formulier (naam, adres).
   const EXAMENS = ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'];
   const BEZIG = EXAMENS.flatMap((x) => [x + '-bezig', x + '-toets-bezig']); // per examen de les (bij KNM het thema) en het oefenexamen
-  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
+  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'mijn-vragen', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
   const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const lees = (k) => { try { return localStorage.getItem(VOOR + k); } catch (e) { return null; } };
   const zet = (k, v) => { try { if (v == null) localStorage.removeItem(VOOR + k); else localStorage.setItem(VOOR + k, v); } catch (e) { /* geen opslag */ } };
@@ -89,9 +89,25 @@ window.Account = (() => {
     }
     return Object.assign({}, a, { id: t(a) >= t(b) ? a.id : b.id, toetsen: uit, t: Math.max(t(a), t(b)) });
   };
+  // Mijn vragen (App.MijnVragen): is y nieuwer dan x? Eerst t (de laatste verandering; een vraag van vóór 1.66.2 heeft er geen), dan d (de dag).
+  // Helemaal gelijk: op de tekst. Zo kiezen twee apparaten altijd dezelfde, en schrijven ze niet om de beurt hun eigen versie terug.
+  const vraagNieuwer = (y, x) => {
+    const n = (v, k) => Number((v || {})[k]) || 0;
+    return (n(y, 't') - n(x, 't') || n(y, 'd') - n(x, 'd') || (JSON.stringify(y) > JSON.stringify(x) ? 1 : -1)) > 0;
+  };
   // bestand = true: "Lees uit een bestand". Dan gaat wat hier staat altijd voor, en komt het bestand erbij: de pagina belooft dat.
   function voegSamen(sleutel, hier, daar, bestand) { // twee teksten (JSON) -> één tekst
     if (daar == null) return hier;
+    // Wat hier op de lijst staat, blijft, en de vragen van het bestand komen erbij. Die krijgen de tijd van nu: anders haalt een latere
+    // { weg } bij het account ze er bij het volgende gelijk maken weer af.
+    if (bestand && sleutel === 'mijn-vragen') {
+      const a = json(hier, {}), b = json(daar, {}), uit = Object.assign({}, b, a);
+      for (const k of Object.keys(b)) {
+        const x = a[k], y = b[k];
+        if (y && !y.weg && (!x || x.weg)) uit[k] = Object.assign({}, y, { t: Math.max(Date.now(), (Number((x || {}).t) || 0) + 1, Number(y.t) || 0) });
+      }
+      return JSON.stringify(uit);
+    }
     if (hier == null) return daar;
     const a = json(hier, {}), b = json(daar, {});
     if (/-toets-bezig$/.test(sleutel) && Object.keys(toetsenVan(a)).length && Object.keys(toetsenVan(b)).length) return JSON.stringify(bezigSamen(a, b, bestand));
@@ -125,6 +141,11 @@ window.Account = (() => {
         const ander = uit[nl] === a[nl] ? b[nl] : a[nl];
         if (uit[nl] && ander && !uit[nl].z && ander.z) uit[nl] = Object.assign({}, uit[nl], { z: ander.z, v: ander.v, b: ander.b });
       }
+      return JSON.stringify(uit);
+    }
+    if (sleutel === 'mijn-vragen') { // per vraag de regel die het laatst veranderd is (bewaard, of van de lijst gehaald: { weg: 1, t })
+      const uit = Object.assign({}, b, a);
+      for (const k of Object.keys(b)) if (!a[k] || vraagNieuwer(b[k], a[k])) uit[k] = b[k];
       return JSON.stringify(uit);
     }
     // de les of het examen waar u mee bezig bent: de nieuwste stand (t, gezet door App.schrijf; zonder t = de oudste). Ook "weg"
