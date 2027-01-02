@@ -41,7 +41,7 @@
     pagina.append(el('div', { class: 'kaart' },
       el('h3', { en: 'what you practise' }, 'Dit oefent u'),
       el('p', { en: les.en || '' }, App.woorden(les.uitleg || '', nieuw)),
-      les.patroon ? el('p', { class: 'patroon' }, les.patroon) : null));
+      les.patroon ? el('p', { class: 'patroon' }, les.patroon) : null, App.gramLinks(les.id)));
     if (les.woorden && les.woorden.length) {
       pagina.append(el('h2', { en: 'new words' }, 'Nieuwe woorden'),
         el('div', { class: 'wkaarten' }, les.woorden.map((w) => {

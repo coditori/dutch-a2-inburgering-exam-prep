@@ -1,0 +1,173 @@
+{
+ "items": [
+  {
+   "id": "P05",
+   "n": "Ik vind ... leuk en ik hou van ...",
+   "n_en": "I like ... and I love ...",
+   "t": "Ik vind voetbal leuk. Ik hou van sport. Met niet: Ik hou niet van voetbal.",
+   "t_en": "Ik vind voetbal leuk. Ik hou van sport. With niet: Ik hou niet van voetbal.",
+   "vraag": {
+    "soort": "zeg",
+    "tekst": "Ik hou niet van voetbal.",
+    "en": "I don't like football."
+   }
+  },
+  {
+   "id": "P07",
+   "n": "... omdat het ... is en ik denk dat ...",
+   "n_en": "... because it is ... and I think that ...",
+   "t": "Na omdat en dat staat het werkwoord aan het einde: omdat het gezond is.",
+   "t_en": "After omdat and dat the verb goes to the end: omdat het gezond is.",
+   "vraag": {
+    "soort": "zeg",
+    "tekst": "Ik vind fietsen leuk omdat het gezond is.",
+    "en": "I like cycling because it is healthy."
+   }
+  },
+  {
+   "id": "P09",
+   "n": "Waar? en Wanneer?",
+   "n_en": "Where? and When?",
+   "t": "Waar? In, bij of naar. Wanneer? Op, om of in.",
+   "t_en": "Where? In, bij or naar. When? Op, om or in.",
+   "vraag": {
+    "soort": "zeg",
+    "vraag": "Wanneer doet u boodschappen?",
+    "model": [
+     "Ik doe boodschappen op zaterdag."
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "n": "Waarom? Hoe? Hoe vaak?",
+   "n_en": "Why? How? How often?",
+   "t": "Waarom? Omdat. Hoe? Met de bus. Hoe vaak? Twee keer per week.",
+   "t_en": "Why? Omdat. How? Met de bus. How often? Twee keer per week.",
+   "vraag": {
+    "soort": "zeg",
+    "vraag": "Waarom gaat u met de fiets?",
+    "model": [
+     "Ik ga met de fiets omdat het gezond is."
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "n": "Boodschappen, weekend en het weer",
+   "n_en": "Shopping, the weekend and the weather",
+   "t": "Elke vraag heeft twee delen. Geef bij elk deel een zin.",
+   "t_en": "Every question has two parts. Give a sentence for each part.",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 1,
+    "vraag": "Waar doet u meestal boodschappen? Vertel ook wanneer u boodschappen doet.",
+    "model": [
+     "Ik doe meestal boodschappen bij de supermarkt.",
+     "Ik doe boodschappen op zaterdag in de ochtend."
+    ]
+   }
+  },
+  {
+   "id": "P17",
+   "n": "Eén plaatje: wie, waar, wat",
+   "n_en": "One picture: who, where, what",
+   "t": "Eén plaatje: waar is de persoon, en wat doet hij of zij?",
+   "t_en": "One picture: where is the person, and what does he or she do?",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 2,
+    "sit": "Dit is Maria.",
+    "vraag": "Vertel waar Maria is. Vertel ook wat zij doet.",
+    "model": [
+     "Maria is in de keuken.",
+     "Zij kookt soep."
+    ],
+    "beelden": [
+     "👩‍🍳🍲🔥"
+    ]
+   }
+  },
+  {
+   "id": "P20",
+   "n": "Eén plaatje: noem drie dingen",
+   "n_en": "One picture: name three things",
+   "t": "Drie dingen zijn drie zinnen. Weet u niets meer? Zeg: Ik denk dat zij blij zijn.",
+   "t_en": "Three things are three sentences. Nothing left to say? Say: Ik denk dat zij blij zijn.",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 2,
+    "sit": "Dit zijn Eva en Daan.",
+    "vraag": "Vertel wat over Eva en Daan. Noem drie dingen.",
+    "model": [
+     "Eva en Daan zitten in de tuin.",
+     "Zij drinken koffie.",
+     "Ik denk dat zij vrienden zijn."
+    ],
+    "beelden": [
+     "👩‍🦱👨‍🦱☕🌳"
+    ]
+   }
+  },
+  {
+   "id": "P21",
+   "n": "Twee plaatjes: kies en zeg waarom",
+   "n_en": "Two pictures: choose and say why",
+   "t": "Kies één plaatje: Ik reis liever met de trein. Zeg dan waarom.",
+   "t_en": "Choose one picture: Ik reis liever met de trein. Then say why.",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 3,
+    "sit": "U gaat naar uw familie.",
+    "vraag": "Hoe reist u liever? Vertel ook waarom.",
+    "model": [
+     "Ik reis liever met de trein.",
+     "In de trein kan ik lezen."
+    ],
+    "beelden": [
+     "🚄",
+     "🚗"
+    ]
+   }
+  },
+  {
+   "id": "P24",
+   "n": "Drie plaatjes: spullen",
+   "n_en": "Three pictures: things",
+   "t": "Drie plaatjes: zeg bij elk plaatje een zin. Vergeet het tweede deel van de vraag niet.",
+   "t_en": "Three pictures: say a sentence for each picture. Do not forget the second part of the question.",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 4,
+    "sit": "Tom eet dit op zijn werk.",
+    "vraag": "Vertel wat Tom eet. Vertel ook wanneer u dit eet.",
+    "model": [
+     "Tom eet brood.",
+     "Hij eet ook kaas.",
+     "En hij eet een appel. Ik eet dit bij de lunch."
+    ],
+    "beelden": [
+     "🥖",
+     "🧀",
+     "🍎"
+    ]
+   }
+  },
+  {
+   "id": "P26",
+   "n": "Alles door elkaar: acht vragen",
+   "n_en": "Everything mixed: eight questions",
+   "t": "Zeg altijd iets, ook als het kort is. Niets zeggen is nul punten.",
+   "t_en": "Always say something, even if it is short. Saying nothing is zero points.",
+   "vraag": {
+    "soort": "zeg",
+    "deel": 1,
+    "vraag": "Ik was vandaag te laat op een afspraak. Bent u wel eens te laat? Vertel ook wat u dan doet.",
+    "model": [
+     "Ja, ik ben soms te laat.",
+     "Dan bel ik en zeg ik sorry."
+    ]
+   }
+  }
+ ]
+}

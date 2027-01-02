@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schrijven: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=792fa1cf">
-<script src="../shared/thema.js?v=792fa1cf"></script>
-<link rel="stylesheet" href="schrijven.css?v=792fa1cf">
+<link rel="stylesheet" href="../shared/app.css?v=5078c1df">
+<script src="../shared/thema.js?v=5078c1df"></script>
+<link rel="stylesheet" href="schrijven.css?v=5078c1df">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,6 +25,8 @@
   <div class="kaart" id="vandaag"></div>
   <h2 data-en="lessons" id="lessen">Lessen</h2>
   <div id="ladder"></div>
+  <h2 data-en="quick recap, before a practice exam" id="herhalen">Snel herhalen</h2>
+  <div class="tegels" id="snel"></div>
   <h2 data-en="practice exams: 4 tasks, 40 minutes, pen and paper. You can do them at any time." id="examens">Oefenexamens</h2>
   <p class="zacht klein toets-info">4 opdrachten | 40 min | pen en papier</p>
   <div id="toetsen"></div>
@@ -42,11 +44,11 @@
   </div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="schrijven"><span data-en="Also: write both e-mail frames by hand from memory. You check your own work, so be strict.">En: schrijf de twee kaders uit het hoofd met de hand. U kijkt zelf na, dus wees streng.</span></p>
 </main>
-<script src="../shared/woorden.js?v=792fa1cf"></script>
-<script src="../shared/srs.js?v=792fa1cf"></script>
-<script src="../shared/audio.js?v=792fa1cf"></script>
-<script src="../shared/app.js?v=792fa1cf"></script>
-<script src="schrijven.js?v=792fa1cf"></script>
+<script src="../shared/woorden.js?v=5078c1df"></script>
+<script src="../shared/srs.js?v=5078c1df"></script>
+<script src="../shared/audio.js?v=5078c1df"></script>
+<script src="../shared/app.js?v=5078c1df"></script>
+<script src="schrijven.js?v=5078c1df"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -77,6 +79,7 @@
   document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
       return { label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Schrijven.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+  document.getElementById('snel').append(...App.snelTegels('schrijven')); // vóór een oefenexamen: nog één keer het belangrijkste
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();
 })();

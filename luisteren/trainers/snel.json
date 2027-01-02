@@ -1,0 +1,105 @@
+{
+ "trede": 5,
+ "items": [
+  {
+   "id": "U05",
+   "q": [
+    1,
+    0
+   ],
+   "t": "U hoort eerst het kleine getal: vijfenveertig is 45.",
+   "t_en": "You hear the small number first: vijfenveertig is 45.",
+   "o": [
+    "45",
+    "54",
+    "55"
+   ]
+  },
+  {
+   "id": "U06",
+   "q": [
+    1,
+    0
+   ],
+   "t": "Half vier is 3.30 uur, niet 4.30 uur.",
+   "t_en": "Half vier is 3.30, not 4.30."
+  },
+  {
+   "id": "U08",
+   "q": [
+    2,
+    0
+   ],
+   "t": "Na euro hoort u nog een getal: drie euro tachtig is € 3,80.",
+   "t_en": "After euro you hear one more number: drie euro tachtig is € 3,80.",
+   "o": [
+    "€ 3,80",
+    "€ 3,18",
+    "€ 8,30"
+   ]
+  },
+  {
+   "id": "U09",
+   "q": [
+    5,
+    0
+   ],
+   "t": "Veertien is 14, veertig is 40. Luister naar het einde van het woord.",
+   "t_en": "Veertien is 14, veertig is 40. Listen to the end of the word."
+  },
+  {
+   "id": "U13",
+   "q": [
+    4,
+    0
+   ],
+   "t": "Niet en geen zijn kort. Luister er altijd naar.",
+   "t_en": "Niet and geen are short. Always listen for them."
+  },
+  {
+   "id": "U14",
+   "q": [
+    8,
+    0
+   ],
+   "t": "Lees eerst de vraag: zoekt u wie, waar, wanneer of hoeveel?",
+   "t_en": "Read the question first: do you look for who, where, when or how much?"
+  },
+  {
+   "id": "U17",
+   "q": [
+    4,
+    0
+   ],
+   "t": "Waar zijn ze? Eén woord is vaak genoeg: lenen is de bibliotheek, spoor is het station.",
+   "t_en": "Where are they? One word is often enough: lenen is the library, spoor is the station."
+  },
+  {
+   "id": "U19",
+   "q": [
+    3,
+    0
+   ],
+   "t": "Hoort u nee of sorry? Dan komt daarna wat wel kan.",
+   "t_en": "Do you hear nee or sorry? Then you hear what is possible after that."
+  },
+  {
+   "id": "U20",
+   "q": [
+    3,
+    0
+   ],
+   "t": "Luister tot het einde. De eerste dag die u hoort, is vaak niet het antwoord.",
+   "t_en": "Listen until the end. The first day that you hear is often not the answer."
+  },
+  {
+   "id": "U28",
+   "q": [
+    0,
+    2
+   ],
+   "t": "Mensen veranderen van idee. Het laatste dat zij zeggen, is het antwoord.",
+   "t_en": "People change their mind. The last thing they say is the answer."
+  }
+ ]
+}

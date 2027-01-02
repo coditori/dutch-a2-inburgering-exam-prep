@@ -1,0 +1,154 @@
+{
+ "trede": 5,
+ "namen": [
+  "KVK",
+  "WW-uitkering",
+  "UWV",
+  "DUO",
+  "SVB",
+  "vmbo",
+  "havo",
+  "vwo",
+  "mbo",
+  "Juridisch",
+  "Nederlanders",
+  "Haag",
+  "Watersnoodramp",
+  "Deltawerken",
+  "Keti",
+  "Koti",
+  "Wereldoorlog",
+  "Anne",
+  "Frank"
+ ],
+ "items": [
+  {
+   "id": "1-gezondheid",
+   "q": [
+    0
+   ],
+   "t": "Ziek? Bel eerst uw huisarts. Voor een specialist in het ziekenhuis hebt u een verwijsbrief nodig.",
+   "t_en": "Ill? First call your GP. For a specialist in the hospital you need a referral letter."
+  },
+  {
+   "id": "1-gezondheid",
+   "q": [
+    1
+   ],
+   "t": "112 belt u alleen als er snel hulp moet komen. Hoeft de politie niet snel te komen? 0900 - 8844.",
+   "t_en": "Call 112 only when help must come fast. Do the police not have to come fast? 0900 - 8844."
+  },
+  {
+   "id": "2-wonen",
+   "q": [
+    0
+   ],
+   "t": "Voor een sociale huurwoning schrijft u zich in bij een woningcorporatie. Daarna tekent u een huurcontract.",
+   "t_en": "For social housing you register with a housing association. After that you sign a rental contract."
+  },
+  {
+   "id": "2-wonen",
+   "q": [
+    3
+   ],
+   "t": "Verdient u weinig? Vraag huurtoeslag aan bij Dienst Toeslagen.",
+   "t_en": "Do you earn little? Apply for rent allowance at Dienst Toeslagen."
+  },
+  {
+   "id": "3-werk",
+   "q": [
+    3
+   ],
+   "t": "Bruto is vóór de belasting. Netto krijgt u op uw rekening.",
+   "t_en": "Bruto is before tax. Netto is what you get in your account."
+  },
+  {
+   "id": "3-werk",
+   "q": [
+    7
+   ],
+   "t": "Geen werk meer? Een WW-uitkering vraagt u aan bij het UWV. U moet solliciteren.",
+   "t_en": "No job any more? You apply for a WW benefit at the UWV. You must apply for jobs."
+  },
+  {
+   "id": "4-onderwijs",
+   "q": [
+    0
+   ],
+   "t": "Vanaf 5 jaar moet een kind naar school. De meeste kinderen gaan al met 4 jaar.",
+   "t_en": "From the age of 5 a child must go to school. Most children already go at 4."
+  },
+  {
+   "id": "4-onderwijs",
+   "q": [
+    5
+   ],
+   "t": "Studiefinanciering vraagt u aan bij DUO, kinderbijslag bij de SVB.",
+   "t_en": "You apply for student finance at DUO, and for child benefit at the SVB."
+  },
+  {
+   "id": "5-instanties",
+   "q": [
+    0
+   ],
+   "t": "Een paspoort, een rijbewijs, een nieuw adres of de aangifte van een baby: dat regelt u bij de gemeente.",
+   "t_en": "A passport, a driving licence, a new address or registering a baby: you arrange that at the municipality."
+  },
+  {
+   "id": "5-instanties",
+   "q": [
+    4
+   ],
+   "t": "Vanaf 14 jaar moet u een identiteitsbewijs kunnen laten zien.",
+   "t_en": "From the age of 14 you must be able to show an ID."
+  },
+  {
+   "id": "6-omgangsvormen",
+   "q": [
+    0
+   ],
+   "t": "27 april: Koningsdag. 4 mei: Dodenherdenking, twee minuten stil. 5 mei: Bevrijdingsdag.",
+   "t_en": "27 April: King's Day. 4 May: Remembrance Day, two minutes of silence. 5 May: Liberation Day."
+  },
+  {
+   "id": "6-omgangsvormen",
+   "q": [
+    3
+   ],
+   "t": "Komt u te laat of kunt u niet? Bel op tijd, ook als het maar 10 minuten is.",
+   "t_en": "Are you late or can you not come? Call in time, even if it is only 10 minutes."
+  },
+  {
+   "id": "7-staatsinrichting",
+   "q": [
+    0
+   ],
+   "t": "Vanaf 18 jaar mag u stemmen. Het is niet verplicht.",
+   "t_en": "From the age of 18 you may vote. It is not mandatory."
+  },
+  {
+   "id": "7-staatsinrichting",
+   "q": [
+    2
+   ],
+   "t": "Iedereen in Nederland wordt gelijk behandeld. Discriminatie is verboden.",
+   "t_en": "Everyone in the Netherlands is treated equally. Discrimination is forbidden."
+  },
+  {
+   "id": "8-geschiedenis",
+   "q": [
+    1
+   ],
+   "t": "De hoofdstad is Amsterdam, maar de regering zit in Den Haag.",
+   "t_en": "The capital is Amsterdam, but the government is in The Hague."
+  },
+  {
+   "id": "8-geschiedenis",
+   "q": [
+    8
+   ],
+   "t": "De Tweede Wereldoorlog: van 10 mei 1940 tot 5 mei 1945. Anne Frank zat toen ondergedoken in Amsterdam.",
+   "t_en": "The Second World War: from 10 May 1940 to 5 May 1945. Anne Frank was in hiding in Amsterdam then."
+  }
+ ]
+}

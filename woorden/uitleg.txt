@@ -1781,3 +1781,15 @@ de zaterdagnacht | zaterdag: de uren dat iedereen slaapt
 de zondagochtend | zondag: de uren tot 12 uur
 de zondagmiddag | zondag: de uren van 12 tot 6 uur
 de zondagavond | zondag: de uren na 6 uur
+het meisje | een kind: later een vrouw
+de jongen | een kind: later een man
+de klok | een ding met de tijd
+het toilet / de wc | een kleine kamer in huis
+het midden | niet links, niet rechts
+de volgorde | eerst dit, dan dat
+de komma | een teken in een zin
+erbij | samen met iets anders
+jou | met jou: niet met mij
+hen | met hen: met die mensen
+best | beter dan alle andere
+minst | minder dan alle andere

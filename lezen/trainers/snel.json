@@ -1,0 +1,116 @@
+{
+ "trede": 5,
+ "items": [
+  {
+   "id": "L07",
+   "q": [
+    1,
+    0
+   ],
+   "t": "Zoek altijd niet en geen. Die kleine woorden veranderen het antwoord.",
+   "t_en": "Always look for niet and geen. These small words change the answer."
+  },
+  {
+   "id": "L10",
+   "q": [
+    2,
+    0
+   ],
+   "t": "Wanneer en hoe laat: zoek een dag of een tijd. Hoeveel: zoek een getal. Niets is ook een antwoord.",
+   "t_en": "Wanneer and hoe laat: look for a day or a time. Hoeveel: look for a number. Nothing (niets) is an answer too."
+  },
+  {
+   "id": "L18",
+   "q": [
+    1,
+    0
+   ],
+   "t": "Niet om 9.00 uur, maar om 11.00 uur: het antwoord staat na maar.",
+   "t_en": "Not at 9.00, but at 11.00: the answer comes after maar."
+  },
+  {
+   "id": "L19",
+   "q": [
+    0,
+    0
+   ],
+   "t": "Bij openingstijden zoekt u eerst de dag. Kijk dan pas naar de tijd.",
+   "t_en": "With opening hours you first look for the day. Only then look at the time.",
+   "toon": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "L23",
+   "q": [
+    0,
+    2
+   ],
+   "t": "Tot en met zaterdag: op zaterdag kan het ook nog, op zondag niet meer.",
+   "t_en": "Tot en met zaterdag: on Saturday it is still possible, on Sunday no longer."
+  },
+  {
+   "id": "L25",
+   "q": [
+    0,
+    0
+   ],
+   "t": "Uiterlijk 8 maart: op 8 maart mag het nog, op 9 maart is het te laat.",
+   "t_en": "Uiterlijk 8 maart: on 8 March it is still fine, on 9 March it is too late.",
+   "toon": [
+    "Op dinsdag 12 maart is de ouderavond.",
+    "U kunt een tijd kiezen op de website van de school. Doe dit uiterlijk vrijdag 8 maart."
+   ]
+  },
+  {
+   "id": "L29",
+   "q": [
+    0,
+    0
+   ],
+   "t": "Kunt u niet op die dag? Zoek in de brief wat u dan moet doen. Vaak is dat: bellen.",
+   "t_en": "Can you not make it on that day? Look in the letter what to do then. Often that is: call."
+  },
+  {
+   "id": "L30",
+   "q": [
+    0,
+    1
+   ],
+   "t": "Minstens een 6: een 6 is genoeg, een 5 niet.",
+   "t_en": "Minstens een 6: a 6 is enough, a 5 is not.",
+   "toon": [
+    "Hebt u voor elk onderdeel minstens een 6? Dan krijgt u een certificaat.",
+    6
+   ]
+  },
+  {
+   "id": "L34",
+   "q": [
+    0,
+    0
+   ],
+   "t": "Is het werk geschikt voor iemand? Lees alles wat de baas vraagt, ook de dagen en de tijden.",
+   "t_en": "Is the job suitable for someone? Read everything the boss asks, also the days and the times.",
+   "toon": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "L38",
+   "q": [
+    0,
+    1
+   ],
+   "t": "Behalve zondag: op alle dagen, maar niet op zondag.",
+   "t_en": "Behalve zondag: on all days, but not on Sunday.",
+   "toon": [
+    "Gooi ze niet weg, maar breng ze naar de winkel. Dat kan elke dag behalve zondag."
+   ]
+  }
+ ]
+}

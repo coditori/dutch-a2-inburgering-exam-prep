@@ -1,0 +1,97 @@
+{
+ "trede": 5,
+ "namen": [
+  "ui",
+  "eu",
+  "ij",
+  "ei",
+  "ou",
+  "au",
+  "sch",
+  "uu",
+  "oe",
+  "va-KAN-tie"
+ ],
+ "items": [
+  {
+   "id": "P05",
+   "q": [
+    8
+   ],
+   "t": "Ik vind voetbal leuk. Ik hou van sport. Met niet: Ik hou niet van voetbal.",
+   "t_en": "Ik vind voetbal leuk. Ik hou van sport. With niet: Ik hou niet van voetbal."
+  },
+  {
+   "id": "P07",
+   "q": [
+    0
+   ],
+   "t": "Na omdat en dat staat het werkwoord aan het einde: omdat het gezond is.",
+   "t_en": "After omdat and dat the verb goes to the end: omdat het gezond is."
+  },
+  {
+   "id": "P09",
+   "q": [
+    5
+   ],
+   "t": "Waar? In, bij of naar. Wanneer? Op, om of in.",
+   "t_en": "Where? In, bij or naar. When? Op, om or in."
+  },
+  {
+   "id": "P11",
+   "q": [
+    1
+   ],
+   "t": "Waarom? Omdat. Hoe? Met de bus. Hoe vaak? Twee keer per week.",
+   "t_en": "Why? Omdat. How? Met de bus. How often? Twee keer per week."
+  },
+  {
+   "id": "P13",
+   "q": [
+    0
+   ],
+   "t": "Elke vraag heeft twee delen. Geef bij elk deel een zin.",
+   "t_en": "Every question has two parts. Give a sentence for each part."
+  },
+  {
+   "id": "P17",
+   "q": [
+    0
+   ],
+   "t": "Eén plaatje: waar is de persoon, en wat doet hij of zij?",
+   "t_en": "One picture: where is the person, and what does he or she do?"
+  },
+  {
+   "id": "P20",
+   "q": [
+    0
+   ],
+   "t": "Drie dingen zijn drie zinnen. Weet u niets meer? Zeg: Ik denk dat zij blij zijn.",
+   "t_en": "Three things are three sentences. Nothing left to say? Say: Ik denk dat zij blij zijn."
+  },
+  {
+   "id": "P21",
+   "q": [
+    0
+   ],
+   "t": "Kies één plaatje: Ik reis liever met de trein. Zeg dan waarom.",
+   "t_en": "Choose one picture: Ik reis liever met de trein. Then say why."
+  },
+  {
+   "id": "P24",
+   "q": [
+    1
+   ],
+   "t": "Drie plaatjes: zeg bij elk plaatje een zin. Vergeet het tweede deel van de vraag niet.",
+   "t_en": "Three pictures: say a sentence for each picture. Do not forget the second part of the question."
+  },
+  {
+   "id": "P26",
+   "q": [
+    1
+   ],
+   "t": "Zeg altijd iets, ook als het kort is. Niets zeggen is nul punten.",
+   "t_en": "Always say something, even if it is short. Saying nothing is zero points."
+  }
+ ]
+}

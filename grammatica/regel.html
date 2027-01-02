@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl" data-tel="1c6b311a-826a-4897-86c6-1fb743652682">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammatica: regel | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=5078c1df">
+<script src="../shared/thema.js?v=5078c1df"></script>
+<link rel="stylesheet" href="../schrijven/schrijven.css?v=5078c1df">
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Grammatica: regel | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/grammatica/regel.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main><div id="pagina"></div></main>
+<script src="../shared/woorden.js?v=5078c1df"></script>
+<script src="../shared/srs.js?v=5078c1df"></script>
+<script src="../shared/audio.js?v=5078c1df"></script>
+<script src="../shared/app.js?v=5078c1df"></script>
+<script src="../lezen/lezen.js?v=5078c1df"></script>
+<script src="../schrijven/schrijven.js?v=5078c1df"></script>
+<script src="../shared/snel.js?v=5078c1df"></script>
+<script>
+// Eén regel van Grammatica: de regel, een schema, voorbeelden met geluid, wat vaak fout gaat, en vijf vragen. Inhoud: regels.json
+(async () => {
+  const { el, teken } = App, doel = document.getElementById('pagina');
+  const { regels } = await App.json('regels.json');
+  const id = new URLSearchParams(location.search).get('r') || regels[0].id, nr = regels.findIndex((r) => r.id === id);
+  if (nr < 0) { App.bestaatNiet(doel, false, 'index.html'); return; }
+  const r = regels[nr], volgende = regels[nr + 1];
+  App.kop('Grammatica', 'index.html');
+  document.title = `Grammatica: ${r.titel}`;
+
+  // "Ik {woon} in Utrecht.": het stuk tussen { } is geel
+  const metGeel = (nl) => el('span', { class: 'zin' }, nl.split(/[{}]/).map((s, i) => (i % 2 ? el('span', { class: 'gatwoord' }, s) : s)));
+  const zeg = (nl) => App.luisterKnop(() => Spraak.zeg(nl.replace(/[{}]/g, '')), 'luister naar de zin');
+  // het schema: rijen met cellen; kleur = de kolom waar het om gaat (geel)
+  const schema = (t) => el('div', { class: 'gramvak' }, el('table', { class: 'gramtabel' },
+    t.kop ? el('thead', {}, el('tr', {}, t.kop.map((c) => el('th', {}, c)))) : null,
+    el('tbody', {}, t.rijen.map((rij) => el('tr', {}, rij.map((c, i) => el('td', i === t.kleur ? { class: 'geel' } : {}, c)))))));
+
+  function regel() {
+    Spraak.stop();
+    doel.textContent = '';
+    const P = (App.lees('grammatica', {}).regels || {})[r.id];
+    // de lessen waar u deze regel nog meer oefent: L07 Niet en geen
+    const MAP = { L: 'lezen', U: 'luisteren', S: 'schrijven', P: 'spreken' };
+    const lessen = (r.lessen || []).map((x) => { const m = MAP[x[0]], l = (App.lijst(`../${m}/lessons/index.json`) || []).find((y) => y.id === x); return l && { m, l }; }).filter(Boolean);
+    doel.append(...[
+      el('div', { class: 'kaart' },
+        el('h2', { class: 'gramkop', en: r.titel_en }, r.titel),
+        el('p', { class: 'gramkern', en: r.kern_en }, r.kern),
+        r.tabel ? schema(r.tabel) : null,
+        (r.uitleg || []).map((u) => el('p', { en: u.en }, u.nl))),
+      el('h2', { en: 'examples' }, 'Voorbeelden'),
+      el('div', { class: 'kaart' }, r.zinnen.map((z) => el('div', { class: 'gramzin' }, zeg(z.nl), el('p', { en: z.en }, metGeel(z.nl))))),
+      r.letop ? el('div', { class: 'kaart letop' }, el('h3', { en: 'watch out' }, 'Let op'),
+        el('p', {}, el('span', { class: 'mis', 'aria-label': 'fout' }, '✘'), ' ', el('s', { class: 'zin' }, r.letop.niet)),
+        el('p', {}, el('span', { class: 'ok', 'aria-label': 'goed' }, '✔'), ' ', el('b', { class: 'zin' }, r.letop.zo), ' ', zeg(r.letop.zo))) : null,
+      lessen.length ? el('h2', { en: 'practise more in these lessons' }, 'Meer oefenen') : null,
+      lessen.length ? el('div', { class: 'kaart les-lijst gramlessen' }, lessen.map(({ m, l }) => el('a', { class: 'les-rij extra', href: `../${m}/les.html?les=${l.id}` },
+        el('span', { class: 'les-stip', 'aria-hidden': 'true' }, teken(m)), el('span', { class: 'les-naam' }, el('small', {}, l.id), el('b', l.titel_en ? { en: l.titel_en } : {}, l.titel))))) : null,
+      el('div', { class: 'knoppen' }, el('button', { type: 'button', class: 'knop', en: 'practise: 5 questions', onclick: oefen }, 'Oefen: 5 vragen', P ? el('span', { class: 'knop-stap' }, `${P.beste} / ${P.totaal}`) : null))].filter(Boolean));
+    window.scrollTo(0, 0);
+  }
+
+  function oefen() {
+    Snel.ronde(doel, { rij: r.vragen.map((v) => ({ vraag: v })), metZin: true, stop: regel, eind(goed) {
+      const n = goed.filter(Boolean).length, al = App.lees('grammatica', {}), oud = (al.regels || {})[r.id] || { beste: 0, keer: 0 };
+      al.regels = Object.assign({}, al.regels, { [r.id]: { beste: Math.max(oud.beste, n), totaal: goed.length, keer: oud.keer + 1, datum: new Date().toISOString().slice(0, 10) } });
+      App.schrijf('grammatica', al);
+      App.tel('trainer.klaar');
+      const gehaald = n / goed.length >= 0.8;
+      doel.textContent = '';
+      doel.append(el('div', { class: 'kaart midden' }, el('div', { class: 'groot' }, `${n} / ${goed.length}`),
+        el('p', { class: 'uitslag' + (gehaald ? ' goed' : ''), en: gehaald ? 'You know this rule.' : 'Read the rule again and try once more.' }, gehaald ? '✔ U kent deze regel.' : 'Lees de regel nog een keer en probeer het opnieuw.'),
+        el('p', { en: r.kern_en }, r.kern),
+        el('div', { class: 'knoppen', style: 'justify-content:center' },
+          gehaald && volgende ? el('a', { class: 'knop', href: `regel.html?r=${volgende.id}`, en: volgende.titel_en }, `Volgende: ${volgende.titel}`) : null,
+          el('button', { type: 'button', class: gehaald && volgende ? 'knop licht' : 'knop', en: 'the rule again', onclick: regel }, 'Terug naar de regel'),
+          el('a', { class: 'knop licht', href: 'index.html', en: 'all rules' }, 'Alle regels'))));
+      if (gehaald && !App.lesGehaald(oud)) App.confetti(18);
+    } });
+  }
+  regel();
+})();
+</script>
+</body>
+</html>

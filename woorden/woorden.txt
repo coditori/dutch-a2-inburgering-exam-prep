@@ -226,7 +226,7 @@
 2 | links / rechts | left / right | vervoer
 2 | rechtdoor | straight ahead | vervoer
 2 | ver / dichtbij | far / nearby | vervoer
-2 | de stad | city | plaats
+2 | de stad | city | plaats | steden
 2 | het dorp | village | plaats
 2 | het centrum | centre | plaats
 2 | het park | park | plaats
@@ -528,6 +528,20 @@
 5 | vooraf | beforehand | tijd
 5 | de waterleiding | water pipe | wonen
 5 | zwaar | heavy | eigenschap
+
+# Uit Grammatica en Snel herhalen (1.69.0)
+2 | het meisje | girl | familie | meisjes
+2 | de jongen | boy | familie | jongens
+5 | de klok | clock | tijd | klokken
+5 | het toilet / de wc | toilet | wonen | toiletten
+5 | het midden | middle | plaats
+5 | de volgorde | order: what comes first and what comes next | schrijven
+5 | de komma | comma | schrijven | komma's
+5 | erbij | with it, added to it | algemeen
+5 | jou | you: after a verb or a word like met | persoon
+5 | hen | them: after a verb or a word like met | persoon
+5 | best | best: good, better, best | algemeen
+5 | minst | least: little, less, least | algemeen
 
 # ---------- UIT DE LESSEN (automatisch toegevoegd door tools/bouw.py) ----------
 1 | de baby | baby | familie | baby's

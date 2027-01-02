@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spreken: lessen en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=792fa1cf">
-<script src="../shared/thema.js?v=792fa1cf"></script>
-<link rel="stylesheet" href="../spreken/spreken.css?v=792fa1cf">
+<link rel="stylesheet" href="../shared/app.css?v=5078c1df">
+<script src="../shared/thema.js?v=5078c1df"></script>
+<link rel="stylesheet" href="../spreken/spreken.css?v=5078c1df">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,6 +25,8 @@
   <div class="kaart" id="vandaag"></div>
   <h2 data-en="lessons" id="lessen">Lessen</h2>
   <div id="ladder"></div>
+  <h2 data-en="quick recap, before a practice exam" id="herhalen">Snel herhalen</h2>
+  <div class="tegels" id="snel"></div>
   <h2 data-en="practice exams: 16 questions, 35 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
   <p class="zacht klein toets-info">16 vragen | 35 min</p>
   <div id="toetsen"></div>
@@ -36,11 +38,11 @@
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="spreken"><span data-en="Always answer both parts of the question. You check your own work, so be strict.">Geef altijd antwoord op alle delen van de vraag. U kijkt zelf na, dus wees streng.</span></p>
   <p class="klein"><a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> (Chrome of Firefox)</p>
 </main>
-<script src="../shared/woorden.js?v=792fa1cf"></script>
-<script src="../shared/srs.js?v=792fa1cf"></script>
-<script src="../shared/audio.js?v=792fa1cf"></script>
-<script src="../shared/app.js?v=792fa1cf"></script>
-<script src="../spreken/spreken.js?v=792fa1cf"></script>
+<script src="../shared/woorden.js?v=5078c1df"></script>
+<script src="../shared/srs.js?v=5078c1df"></script>
+<script src="../shared/audio.js?v=5078c1df"></script>
+<script src="../shared/app.js?v=5078c1df"></script>
+<script src="../spreken/spreken.js?v=5078c1df"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -67,6 +69,7 @@
   document.getElementById('ladder').append(App.lesPlan([1, 2, 3, 4].map((t) => ({ nr: t, naam: TREDE[t].replace(/^Trede \d+: /, ''), en: TREDE_EN[t],
     items: lessen.filter((l) => l.trede === t).map((l) => { const r = P.lessen[l.id];
       return { label: l.id, titel: l.titel, en: l.titel_en, href: `les.html?les=${l.id}`, score: r ? `${r.beste}/${r.totaal}` : null, klaar: Spreken.gehaald(l.id), nu: !!eerste && eerste.id === l.id }; }) }))));
+  document.getElementById('snel').append(...App.snelTegels('spreken')); // vóór een oefenexamen: nog één keer het belangrijkste
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();
   // De spraakserver: alleen te zien als hij op uw eigen computer draait (voor wie de site zelf draait). Leerlingen zien hier

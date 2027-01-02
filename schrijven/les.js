@@ -76,7 +76,7 @@
   function toonBegin() {
     // les.kop (mag weg) = een andere kop dan "De regel"; les.zinnen = de zinnen waar de uitleg over gaat, elk met een luisterknop
     if (les.uitleg) pagina.append(el('div', { class: 'kaart' }, el('h3', { en: les.kop ? les.kop.en : 'the rule' }, les.kop ? les.kop.nl : 'De regel'), les.uitleg.map((u) => el('p', { en: u.en || '' }, App.woorden(u.nl, nieuw))),
-      les.zinnen ? el('ul', { class: 'les-zinnen' }, les.zinnen.map((z) => el('li', {}, el('span', { class: 'zin' }, App.woorden(z, nieuw)), App.luisterKnop(() => Spraak.zeg(z), 'luister naar de zin')))) : null));
+      les.zinnen ? el('ul', { class: 'les-zinnen' }, les.zinnen.map((z) => el('li', {}, el('span', { class: 'zin' }, App.woorden(z, nieuw)), App.luisterKnop(() => Spraak.zeg(z), 'luister naar de zin')))) : null, App.gramLinks(les.id)));
     if ((les.woorden || []).length) {
       pagina.append(el('h2', { en: 'new words' }, 'Nieuwe woorden'),
         el('p', { class: 'zacht', en: 'Click a card for a sentence.' }, 'Tik op een kaart: u ziet een zin.'),

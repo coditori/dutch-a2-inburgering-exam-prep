@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl" data-tel="1c6b311a-826a-4897-86c6-1fb743652682">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammatica: alle regels | Taal Klim</title>
+<link rel="stylesheet" href="../shared/app.css?v=5078c1df">
+<script src="../shared/thema.js?v=5078c1df"></script>
+<meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:site_name" content="Taal Klim">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Grammatica: alle regels | Taal Klim">
+<meta property="og:description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
+<meta property="og:url" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/grammatica/index.html">
+<meta property="og:image" content="https://ariogrey.com/dutch-a2-inburgering-exam-prep/shared/deelkaart.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taal Klim: oefen voor het inburgeringsexamen A2">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <div class="kaart" id="vandaag"></div>
+  <h2 data-en="all rules" id="regels">Alle regels</h2>
+  <div id="ladder"></div>
+</main>
+<script src="../shared/woorden.js?v=5078c1df"></script>
+<script src="../shared/srs.js?v=5078c1df"></script>
+<script src="../shared/audio.js?v=5078c1df"></script>
+<script src="../shared/app.js?v=5078c1df"></script>
+<script>
+// Grammatica: alle regels van A2 bij elkaar. Inhoud: regels.json; de lijst (index.json) maakt tools/bouw.py.
+(() => {
+  const { el } = App;
+  App.kop('Grammatica', '../index.html');
+  const regels = App.lijst('index.json') || [], groepen = App.lijst('groepen.json') || [];
+  const P = App.lees('grammatica', {}).regels || {}, gedaan = (r) => App.lesGehaald(P[r.id]);
+  const eerste = regels.find((r) => !gedaan(r)), n = regels.filter(gedaan).length;
+  document.getElementById('vandaag').append(
+    ...App.sectieKop('grammatica'),
+    el('p', { en: 'rules done (4 of the 5 questions right)' }, `${n} van ${regels.length} regels geoefend.`),
+    el('div', { class: 'knoppen' },
+      eerste ? el('a', { class: 'knop', href: `regel.html?r=${eerste.id}`, en: eerste.titel_en }, eerste.titel) : null,
+      el('a', { class: eerste ? 'knop licht' : 'knop', href: 'snel.html', en: 'quick recap of the most important rules' }, 'Snel herhalen')));
+  document.getElementById('ladder').append(App.lesPlan(groepen.map((g, i) => ({ nr: i + 1, naam: g.titel, en: g.titel_en,
+    items: regels.filter((r) => r.groep === g.id).map((r) => ({ titel: r.titel, en: r.titel_en, href: `regel.html?r=${r.id}`, klaar: gedaan(r), nu: !!eerste && eerste.id === r.id,
+      score: P[r.id] ? `${P[r.id].beste}/${P[r.id].totaal}` : null })) }))));
+  App.uitleg();
+})();
+</script>
+</body>
+</html>

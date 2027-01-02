@@ -1,0 +1,3637 @@
+{
+ "trede": 5,
+ "namen": [
+  "ge",
+  "el",
+  "er",
+  "st",
+  "ch",
+  "je"
+ ],
+ "snel": [
+  "werkwoord-nu",
+  "kan-moet-wil",
+  "morgen-werk-ik",
+  "vraag",
+  "niet-geen",
+  "want-omdat",
+  "de-het",
+  "heb-gewerkt",
+  "op-om-in",
+  "u-jij"
+ ],
+ "groepen": [
+  {
+   "id": "werkwoord",
+   "titel": "Het werkwoord",
+   "titel_en": "the verb"
+  },
+  {
+   "id": "zin",
+   "titel": "De zin",
+   "titel_en": "the sentence: what goes where"
+  },
+  {
+   "id": "woord",
+   "titel": "De, het en een",
+   "titel_en": "the and a, one and more"
+  },
+  {
+   "id": "tijd",
+   "titel": "Vroeger en straks",
+   "titel_en": "the past and the future"
+  },
+  {
+   "id": "klein",
+   "titel": "Kleine woorden",
+   "titel_en": "small words"
+  }
+ ],
+ "regels": [
+  {
+   "id": "werkwoord-nu",
+   "groep": "werkwoord",
+   "titel": "Ik werk, jij werkt, wij werken",
+   "titel_en": "the verb in the present",
+   "kern": "Bij ik: het korte werkwoord. Bij één andere persoon: met een t erbij. Bij meer dan één: het hele werkwoord.",
+   "kern_en": "With ik: the short verb. With one other person: add a t. With more than one: the whole verb.",
+   "uitleg": [
+    {
+     "nl": "Komt jij na het werkwoord? Dan geen t: Werk jij morgen?",
+     "en": "Does jij come after the verb? Then no t: Werk jij morgen?"
+    },
+    {
+     "nl": "De letters veranderen soms: wonen, ik woon. Zitten, ik zit. Reizen, ik reis.",
+     "en": "The letters sometimes change: wonen, ik woon. Zitten, ik zit. Reizen, ik reis."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "ik",
+      "werk"
+     ],
+     [
+      "jij, u, hij, zij",
+      "werkt"
+     ],
+     [
+      "wij, jullie, zij",
+      "werken"
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {woon} in Utrecht.",
+     "en": "I live in Utrecht."
+    },
+    {
+     "nl": "Mijn zus {woont} in Amsterdam.",
+     "en": "My sister lives in Amsterdam."
+    },
+    {
+     "nl": "{Woon} jij in de stad?",
+     "en": "Do you live in the city?"
+    },
+    {
+     "nl": "Mijn kinderen {wonen} thuis.",
+     "en": "My children live at home."
+    }
+   ],
+   "letop": {
+    "niet": "Hij werk in een winkel.",
+    "zo": "Hij werkt in een winkel."
+   },
+   "vragen": [
+    {
+     "zin": "Mijn broer {werkt} in een winkel.",
+     "niet": [
+      "werk",
+      "werken"
+     ],
+     "w": "Mijn broer: dat is hij. Dan komt er een t bij: werkt.",
+     "w_en": "Mijn broer: that is hij (he). Then you add a t: werkt."
+    },
+    {
+     "zin": "Ik {woon} in een klein huis.",
+     "niet": [
+      "woont",
+      "wonen"
+     ],
+     "w": "Bij ik komt er geen t bij: ik woon.",
+     "w_en": "With ik there is no t: ik woon."
+    },
+    {
+     "zin": "De kinderen {spelen} in de tuin.",
+     "niet": [
+      "speelt",
+      "speel"
+     ],
+     "w": "De kinderen: dat is meer dan één. Dan het hele werkwoord: spelen.",
+     "w_en": "De kinderen: that is more than one. Then the whole verb: spelen."
+    },
+    {
+     "zin": "{Drink} jij koffie of thee?",
+     "niet": [
+      "Drinkt",
+      "Drinken"
+     ],
+     "w": "Jij staat na het werkwoord. Dan is er geen t: drink jij.",
+     "w_en": "Jij comes after the verb. Then there is no t: drink jij."
+    },
+    {
+     "zin": "Wat {doet} u in het weekend?",
+     "niet": [
+      "doe",
+      "doen"
+     ],
+     "w": "Bij u blijft de t staan, ook in een vraag: doet u.",
+     "w_en": "With u the t stays, also in a question: doet u."
+    }
+   ],
+   "lessen": [
+    "S08",
+    "S01"
+   ]
+  },
+  {
+   "id": "zijn-hebben",
+   "groep": "werkwoord",
+   "titel": "Ik ben, ik heb",
+   "titel_en": "to be and to have",
+   "kern": "Zijn en hebben zijn anders dan andere werkwoorden. Leer ze uit uw hoofd.",
+   "kern_en": "Zijn (to be) and hebben (to have) are different from other verbs. Learn them by heart.",
+   "uitleg": [
+    {
+     "nl": "U heeft is ook goed.",
+     "en": "U heeft is also right."
+    },
+    {
+     "nl": "Staat jij na het werkwoord? Dan geen t: Ben jij ziek? Heb jij tijd?",
+     "en": "Is jij after the verb? Then no t: Ben jij ziek? Heb jij tijd?"
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "",
+     "zijn",
+     "hebben"
+    ],
+    "rijen": [
+     [
+      "ik",
+      "ben",
+      "heb"
+     ],
+     [
+      "jij, u",
+      "bent",
+      "hebt"
+     ],
+     [
+      "hij, zij",
+      "is",
+      "heeft"
+     ],
+     [
+      "wij, jullie, zij",
+      "zijn",
+      "hebben"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {ben} moe.",
+     "en": "I am tired."
+    },
+    {
+     "nl": "U {bent} te laat.",
+     "en": "You are late."
+    },
+    {
+     "nl": "Hij {heeft} een afspraak.",
+     "en": "He has an appointment."
+    },
+    {
+     "nl": "Wij {hebben} twee kinderen.",
+     "en": "We have two children."
+    }
+   ],
+   "letop": {
+    "niet": "Hij heb een vraag.",
+    "zo": "Hij heeft een vraag."
+   },
+   "vragen": [
+    {
+     "zin": "Mijn dochter {is} ziek.",
+     "niet": [
+      "ben",
+      "zijn"
+     ],
+     "w": "Mijn dochter: dat is zij, één persoon. Zij is.",
+     "w_en": "Mijn dochter: that is zij, one person. Zij is."
+    },
+    {
+     "zin": "Hij {heeft} vandaag geen tijd.",
+     "niet": [
+      "heb",
+      "hebben"
+     ],
+     "w": "Bij hij en zij is het heeft.",
+     "w_en": "With hij and zij (she) it is heeft."
+    },
+    {
+     "zin": "{Heb} jij een fiets?",
+     "niet": [
+      "Hebt",
+      "Heeft"
+     ],
+     "w": "Jij staat na het werkwoord: heb jij, zonder t.",
+     "w_en": "Jij comes after the verb: heb jij, without a t."
+    },
+    {
+     "zin": "De winkels {zijn} op zondag dicht.",
+     "niet": [
+      "is",
+      "bent"
+     ],
+     "w": "De winkels: dat is meer dan één. Dan is het zijn.",
+     "w_en": "De winkels is more than one. Then it is zijn."
+    },
+    {
+     "zin": "U {bent} te laat voor de les.",
+     "niet": [
+      "ben",
+      "is"
+     ],
+     "w": "Bij u is het bent.",
+     "w_en": "With u it is bent."
+    }
+   ],
+   "lessen": [
+    "L08",
+    "S05"
+   ]
+  },
+  {
+   "id": "kan-moet-wil",
+   "groep": "werkwoord",
+   "titel": "Ik kan morgen niet komen",
+   "titel_en": "can, must, want, may: the second verb goes to the end",
+   "kern": "Na kan, moet, wil, mag en ga komt vaak nog een werkwoord. Dat hele werkwoord staat aan het einde van de zin.",
+   "kern_en": "After kan, moet, wil, mag and ga there is often another verb. That whole verb goes to the end of the sentence.",
+   "uitleg": [
+    {
+     "nl": "Bij hij en zij komt er geen t bij: hij kan, zij wil, hij mag. Maar: hij gaat.",
+     "en": "With hij and zij (she) you add no t: hij kan, zij wil, hij mag. But: hij gaat."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "",
+     "kunnen",
+     "moeten",
+     "willen",
+     "mogen"
+    ],
+    "rijen": [
+     [
+      "ik",
+      "kan",
+      "moet",
+      "wil",
+      "mag"
+     ],
+     [
+      "jij, u",
+      "kunt",
+      "moet",
+      "wilt",
+      "mag"
+     ],
+     [
+      "hij, zij",
+      "kan",
+      "moet",
+      "wil",
+      "mag"
+     ],
+     [
+      "wij, jullie, zij",
+      "kunnen",
+      "moeten",
+      "willen",
+      "mogen"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {kan} morgen niet {komen}.",
+     "en": "I cannot come tomorrow."
+    },
+    {
+     "nl": "U {moet} bij de kassa {betalen}.",
+     "en": "You have to pay at the checkout."
+    },
+    {
+     "nl": "Zij {wil} Nederlands {leren}.",
+     "en": "She wants to learn Dutch."
+    },
+    {
+     "nl": "{Mag} ik hier {parkeren}?",
+     "en": "May I park here?"
+    }
+   ],
+   "letop": {
+    "niet": "Ik moet betalen de rekening.",
+    "zo": "Ik moet de rekening betalen."
+   },
+   "vragen": [
+    {
+     "zin": "Ik kan vandaag niet {werken}.",
+     "niet": [
+      "werk",
+      "werkt"
+     ],
+     "w": "Na kan komt het hele werkwoord: werken.",
+     "w_en": "After kan comes the whole verb: werken."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Ik moet de huisarts bellen.",
+      "Ik moet bellen de huisarts.",
+      "Ik moet de huisarts bel."
+     ],
+     "w": "Het hele werkwoord staat aan het einde: bellen.",
+     "w_en": "The whole verb goes to the end: bellen."
+    },
+    {
+     "maak": "Wij willen een huis kopen.",
+     "w": "Willen staat op plaats 2, kopen staat aan het einde.",
+     "w_en": "Willen is in second position, kopen goes to the end."
+    },
+    {
+     "zin": "Hij {kan} goed koken.",
+     "niet": [
+      "kunt",
+      "kunnen"
+     ],
+     "w": "Bij hij is het kan, zonder t.",
+     "w_en": "With hij it is kan, without a t."
+    },
+    {
+     "maak": "Mag ik u iets vragen?",
+     "w": "In een vraag staat mag eerst. Vragen staat aan het einde.",
+     "w_en": "In a question mag comes first. Vragen goes to the end."
+    }
+   ],
+   "lessen": [
+    "S11",
+    "S12"
+   ]
+  },
+  {
+   "id": "twee-delen",
+   "groep": "werkwoord",
+   "titel": "Ik neem mijn boek mee",
+   "titel_en": "verbs in two parts",
+   "kern": "Sommige werkwoorden hebben twee delen: mee en nemen. Het eerste deel gaat naar het einde van de zin.",
+   "kern_en": "Some verbs have two parts: mee and nemen. The first part goes to the end of the sentence.",
+   "uitleg": [
+    {
+     "nl": "Met kan, moet of wil staat het werkwoord weer aan elkaar, aan het einde: Ik wil mijn boek meenemen.",
+     "en": "With kan, moet or wil the verb is one word again, at the end: Ik wil mijn boek meenemen."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "meenemen",
+      "Ik neem mijn tas mee."
+     ],
+     [
+      "invullen",
+      "U vult het formulier in."
+     ],
+     [
+      "opstaan",
+      "Wij staan om zeven uur op."
+     ],
+     [
+      "schoonmaken",
+      "Hij maakt het huis schoon."
+     ],
+     [
+      "doorgaan",
+      "De les gaat niet door."
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {neem} mijn pasje {mee}.",
+     "en": "I take my card with me."
+    },
+    {
+     "nl": "De les {gaat} vandaag niet {door}.",
+     "en": "The lesson is cancelled today."
+    },
+    {
+     "nl": "U {vult} het formulier {in}.",
+     "en": "You fill in the form."
+    },
+    {
+     "nl": "U moet het formulier {invullen}.",
+     "en": "You have to fill in the form."
+    }
+   ],
+   "letop": {
+    "niet": "Ik meeneem mijn boek.",
+    "zo": "Ik neem mijn boek mee."
+   },
+   "vragen": [
+    {
+     "zin": "Ik neem mijn identiteitsbewijs {mee}.",
+     "niet": [
+      "op",
+      "door"
+     ],
+     "w": "Het werkwoord is meenemen. Mee gaat naar het einde.",
+     "w_en": "The verb is meenemen. Mee goes to the end."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Ik sta om zeven uur op.",
+      "Ik opsta om zeven uur.",
+      "Ik om zeven uur opsta."
+     ],
+     "w": "Het werkwoord is opstaan. Sta staat op plaats 2, op staat aan het einde.",
+     "w_en": "The verb is opstaan. Sta is in second position, op goes to the end."
+    },
+    {
+     "maak": "Wij maken het huis schoon.",
+     "w": "Schoonmaken: maken staat op plaats 2, schoon staat aan het einde.",
+     "w_en": "Schoonmaken: maken is in second position, schoon goes to the end."
+    },
+    {
+     "zin": "Ik kan het formulier niet {invullen}.",
+     "niet": [
+      "vul in",
+      "vullen"
+     ],
+     "w": "Na kan staat het werkwoord aan elkaar, aan het einde: invullen.",
+     "w_en": "After kan the verb is one word, at the end: invullen."
+    },
+    {
+     "zin": "De les {gaat} morgen niet door.",
+     "niet": [
+      "doorgaat",
+      "doorgaan"
+     ],
+     "w": "Het werkwoord is doorgaan. Gaat staat op plaats 2, door staat aan het einde.",
+     "w_en": "The verb is doorgaan. Gaat is in second position, door goes to the end."
+    }
+   ],
+   "lessen": [
+    "L20",
+    "S19"
+   ]
+  },
+  {
+   "id": "doe-dit",
+   "groep": "werkwoord",
+   "titel": "Bel de huisarts",
+   "titel_en": "telling someone what to do",
+   "kern": "Zegt u wat iemand moet doen? Begin met het korte werkwoord: Bel. Wacht. Kom.",
+   "kern_en": "Do you say what someone must do? Start with the short verb: Bel. Wacht. Kom.",
+   "uitleg": [
+    {
+     "nl": "Een vraag is vriendelijker: Wilt u even wachten?",
+     "en": "A question is friendlier: Wilt u even wachten?"
+    },
+    {
+     "nl": "Mag iets niet? Zet er dan niet bij: Parkeer hier niet.",
+     "en": "Is something not allowed? Then add niet: Parkeer hier niet."
+    }
+   ],
+   "zinnen": [
+    {
+     "nl": "{Bel} de huisarts.",
+     "en": "Call the doctor."
+    },
+    {
+     "nl": "{Neem} uw pasje mee.",
+     "en": "Take your card with you."
+    },
+    {
+     "nl": "{Wacht} hier even.",
+     "en": "Wait here a moment."
+    },
+    {
+     "nl": "{Vul} het formulier in.",
+     "en": "Fill in the form."
+    }
+   ],
+   "letop": {
+    "niet": "Bellen de huisarts.",
+    "zo": "Bel de huisarts."
+   },
+   "vragen": [
+    {
+     "zin": "{Kom} om tien uur naar de balie.",
+     "niet": [
+      "Komen",
+      "Gekomen"
+     ],
+     "w": "U zegt wat iemand moet doen. Dan het korte werkwoord: kom.",
+     "w_en": "You say what someone must do. Then the short verb: kom."
+    },
+    {
+     "zin": "{Neem} uw identiteitsbewijs mee.",
+     "niet": [
+      "Nemen",
+      "Genomen"
+     ],
+     "w": "Het korte werkwoord staat vooraan: neem.",
+     "w_en": "The short verb comes first: neem."
+    },
+    {
+     "v": "U wilt dat iemand wacht. Wat is vriendelijk?",
+     "o": [
+      "Wilt u even wachten?",
+      "Wachten!",
+      "U wacht nu."
+     ],
+     "w": "Een vraag met wilt u is vriendelijk.",
+     "w_en": "A question with wilt u is friendly."
+    },
+    {
+     "v": "U leest: Maak thuis het huiswerk van les 6. Wat moet u doen?",
+     "o": [
+      "thuis het huiswerk maken",
+      "het huiswerk op school maken",
+      "les 6 nog een keer volgen"
+     ],
+     "w": "De zin begint met maak: dat moet u doen.",
+     "w_en": "The sentence starts with maak: that is what you must do."
+    },
+    {
+     "maak": "Vergeet je sleutel niet!",
+     "w": "Het werkwoord staat vooraan. Niet staat aan het einde.",
+     "w_en": "The verb comes first. Niet goes to the end."
+    }
+   ],
+   "lessen": [
+    "L11",
+    "L13",
+    "S19"
+   ]
+  },
+  {
+   "id": "zich",
+   "groep": "werkwoord",
+   "titel": "Ik meld me, u meldt zich",
+   "titel_en": "verbs with me, je, zich, ons",
+   "kern": "Bij sommige werkwoorden hoort nog een klein woord: me, je, zich of ons.",
+   "kern_en": "Some verbs need an extra small word: me, je, zich or ons.",
+   "uitleg": [
+    {
+     "nl": "U ziet dit vaak in brieven: zich melden, zich aanmelden, zich inschrijven, zich voelen.",
+     "en": "You often see this in letters: zich melden (to report), zich aanmelden (to sign up), zich inschrijven (to register), zich voelen (to feel)."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "ik",
+      "meld me"
+     ],
+     [
+      "jij",
+      "meldt je"
+     ],
+     [
+      "u, hij, zij",
+      "meldt zich"
+     ],
+     [
+      "wij",
+      "melden ons"
+     ],
+     [
+      "jullie",
+      "melden je"
+     ],
+     [
+      "zij",
+      "melden zich"
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {voel me} niet goed.",
+     "en": "I do not feel well."
+    },
+    {
+     "nl": "U {meldt zich} eerst bij de balie.",
+     "en": "You first report to the desk."
+    },
+    {
+     "nl": "Zij {schrijft zich} in voor de cursus.",
+     "en": "She registers for the course."
+    },
+    {
+     "nl": "Wij {melden ons} aan voor het feest.",
+     "en": "We sign up for the party."
+    }
+   ],
+   "letop": {
+    "niet": "Ik voel niet goed.",
+    "zo": "Ik voel me niet goed."
+   },
+   "vragen": [
+    {
+     "zin": "Ik voel {me} niet goed.",
+     "niet": [
+      "zich",
+      "mijn"
+     ],
+     "w": "Bij ik hoort me.",
+     "w_en": "With ik you use me."
+    },
+    {
+     "zin": "U kunt {zich} aanmelden op de website.",
+     "niet": [
+      "uw",
+      "zijn"
+     ],
+     "w": "Bij u hoort zich.",
+     "w_en": "With u you use zich."
+    },
+    {
+     "zin": "Hij meldt {zich} ziek.",
+     "niet": [
+      "hij",
+      "zijn"
+     ],
+     "w": "Bij hij hoort zich.",
+     "w_en": "With hij you use zich."
+    },
+    {
+     "zin": "Wij schrijven {ons} in voor de cursus.",
+     "niet": [
+      "zich",
+      "onze"
+     ],
+     "w": "Bij wij hoort ons.",
+     "w_en": "With wij you use ons."
+    },
+    {
+     "zin": "Voel jij {je} vandaag beter?",
+     "niet": [
+      "zich",
+      "me"
+     ],
+     "w": "Bij jij hoort je.",
+     "w_en": "With jij you use je."
+    }
+   ],
+   "lessen": [
+    "L15",
+    "L24",
+    "L26"
+   ]
+  },
+  {
+   "id": "wordt",
+   "groep": "werkwoord",
+   "titel": "Het pakje wordt gebracht",
+   "titel_en": "something is done: you do not say by whom",
+   "kern": "Wordt of worden met een woord als gebracht of gebeld: iemand doet het, maar er staat vaak niet wie.",
+   "kern_en": "Wordt or worden with a word like gebracht or gebeld: someone does it, but often it does not say who.",
+   "uitleg": [
+    {
+     "nl": "Is het klaar? Dan staat er is of zijn: Het pakje is gebracht.",
+     "en": "Is it done? Then you see is or zijn: Het pakje is gebracht."
+    },
+    {
+     "nl": "Lees goed wie het doet. U wordt gebeld: u belt dus niet zelf.",
+     "en": "Read carefully who does it. U wordt gebeld: so you do not call yourself."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "Nu of straks",
+      "Het pakje wordt gebracht."
+     ],
+     [
+      "Klaar",
+      "Het pakje is gebracht."
+     ],
+     [
+      "Nu of straks",
+      "De containers worden opgehaald."
+     ],
+     [
+      "Klaar",
+      "De containers zijn opgehaald."
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "U {wordt} morgen {gebeld}.",
+     "en": "You will be called tomorrow."
+    },
+    {
+     "nl": "De container {wordt} dinsdag {opgehaald}.",
+     "en": "The container will be collected on Tuesday."
+    },
+    {
+     "nl": "De boeken {worden} bij u thuis {bezorgd}.",
+     "en": "The books are delivered to your home."
+    },
+    {
+     "nl": "De rekening {is} al {betaald}.",
+     "en": "The bill has already been paid."
+    }
+   ],
+   "vragen": [
+    {
+     "zin": "U {wordt} morgen gebeld door de assistente.",
+     "niet": [
+      "hebt",
+      "gaat"
+     ],
+     "w": "De assistente belt. Dan is het: u wordt gebeld.",
+     "w_en": "The assistant calls. Then it is: u wordt gebeld."
+    },
+    {
+     "v": "U leest: U wordt gebeld. Wie belt?",
+     "o": [
+      "iemand anders belt u",
+      "u belt zelf",
+      "niemand belt"
+     ],
+     "w": "Wordt gebeld: iemand anders doet het.",
+     "w_en": "Wordt gebeld: someone else does it."
+    },
+    {
+     "zin": "De containers {worden} op dinsdag opgehaald.",
+     "niet": [
+      "wordt",
+      "hebben"
+     ],
+     "w": "De containers: dat is meer dan één. Dan is het worden.",
+     "w_en": "De containers is more than one. Then it is worden."
+    },
+    {
+     "v": "Welke zin zegt dat het al klaar is?",
+     "o": [
+      "Het pakje is gebracht.",
+      "Het pakje wordt gebracht.",
+      "Het pakje wordt morgen gebracht."
+     ],
+     "w": "Is gebracht: het is klaar. Wordt gebracht: het gebeurt nu of straks.",
+     "w_en": "Is gebracht: it is done. Wordt gebracht: it happens now or later."
+    },
+    {
+     "maak": "De fiets wordt morgen gemaakt.",
+     "w": "Wordt staat op plaats 2, gemaakt staat aan het einde.",
+     "w_en": "Wordt is in second position, gemaakt goes to the end."
+    }
+   ],
+   "lessen": [
+    "L17",
+    "L27"
+   ]
+  },
+  {
+   "id": "plaats-2",
+   "groep": "zin",
+   "titel": "Het werkwoord op plaats 2",
+   "titel_en": "the verb is in second position",
+   "kern": "In een gewone zin staat het werkwoord op plaats 2. Eerst wie of wat, dan het werkwoord, dan de rest.",
+   "kern_en": "In a normal sentence the verb is in second position. First who or what, then the verb, then the rest.",
+   "uitleg": [
+    {
+     "nl": "Plaats 1 kan meer dan één woord zijn: Mijn oude buurman woont hier.",
+     "en": "Position 1 can be more than one word: Mijn oude buurman woont hier."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "1",
+     "2",
+     ""
+    ],
+    "rijen": [
+     [
+      "Ik",
+      "werk",
+      "in een winkel."
+     ],
+     [
+      "Mijn zoon",
+      "gaat",
+      "naar school."
+     ],
+     [
+      "De oude man",
+      "zit",
+      "in de tuin."
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {werk} in een winkel.",
+     "en": "I work in a shop."
+    },
+    {
+     "nl": "Mijn zoon {gaat} naar school.",
+     "en": "My son goes to school."
+    },
+    {
+     "nl": "De assistente van de dokter {belt} u morgen.",
+     "en": "The doctor's assistant calls you tomorrow."
+    },
+    {
+     "nl": "Mijn vader en moeder {wonen} in een dorp.",
+     "en": "My father and mother live in a village."
+    }
+   ],
+   "letop": {
+    "niet": "Ik in een winkel werk.",
+    "zo": "Ik werk in een winkel."
+   },
+   "vragen": [
+    {
+     "maak": "Mijn buurman heeft een hond.",
+     "w": "Mijn buurman is plaats 1. Dan komt het werkwoord: heeft.",
+     "w_en": "Mijn buurman is position 1. Then comes the verb: heeft."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "De trein komt om negen uur.",
+      "De trein om negen uur komt.",
+      "De om negen uur trein komt."
+     ],
+     "w": "De trein is plaats 1. Komt staat op plaats 2.",
+     "w_en": "De trein is position 1. Komt is in second position."
+    },
+    {
+     "v": "Mijn vader drinkt elke ochtend koffie. Wat is het werkwoord?",
+     "o": [
+      "drinkt",
+      "ochtend",
+      "koffie"
+     ],
+     "w": "Het werkwoord zegt wat iemand doet: drinkt.",
+     "w_en": "The verb says what someone does: drinkt."
+    },
+    {
+     "maak": "De winkel is op zondag dicht.",
+     "w": "De winkel is plaats 1. Is staat op plaats 2.",
+     "w_en": "De winkel is position 1. Is is in second position."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Onze buren wonen hier al tien jaar.",
+      "Onze buren hier al tien jaar wonen.",
+      "Onze wonen buren hier al tien jaar."
+     ],
+     "w": "Onze buren is plaats 1. Dan komt meteen het werkwoord: wonen.",
+     "w_en": "Onze buren is position 1. Then the verb comes at once: wonen."
+    }
+   ],
+   "lessen": [
+    "S08"
+   ]
+  },
+  {
+   "id": "morgen-werk-ik",
+   "groep": "zin",
+   "titel": "Morgen werk ik",
+   "titel_en": "starting with a time or a place",
+   "kern": "Begint de zin met een tijd of een plaats? Dan komt eerst het werkwoord en dan pas ik.",
+   "kern_en": "Does the sentence start with a time or a place? Then the verb comes first and only then ik.",
+   "uitleg": [
+    {
+     "nl": "Zo blijft het werkwoord op plaats 2. Ook na eerst, daarna en dan: Daarna ga ik naar huis.",
+     "en": "This way the verb stays in second position. Also after eerst, daarna and dan: Daarna ga ik naar huis."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "1",
+     "2",
+     ""
+    ],
+    "rijen": [
+     [
+      "Ik",
+      "werk",
+      "morgen."
+     ],
+     [
+      "Morgen",
+      "werk",
+      "ik."
+     ],
+     [
+      "Wij",
+      "eten",
+      "om zes uur."
+     ],
+     [
+      "Om zes uur",
+      "eten",
+      "wij."
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Morgen {werk ik} niet.",
+     "en": "I do not work tomorrow."
+    },
+    {
+     "nl": "Op maandag {heb ik} les.",
+     "en": "On Monday I have a lesson."
+    },
+    {
+     "nl": "In Nederland {regent het} vaak.",
+     "en": "In the Netherlands it often rains."
+    },
+    {
+     "nl": "Daarna {gaan wij} naar huis.",
+     "en": "After that we go home."
+    }
+   ],
+   "letop": {
+    "niet": "Morgen ik werk niet.",
+    "zo": "Morgen werk ik niet."
+   },
+   "vragen": [
+    {
+     "zin": "Vandaag {ben ik} vrij.",
+     "niet": [
+      "ik ben"
+     ],
+     "w": "Vandaag is plaats 1. Dan komt het werkwoord: ben ik.",
+     "w_en": "Vandaag is position 1. Then comes the verb: ben ik."
+    },
+    {
+     "maak": "Om negen uur begint de les.",
+     "w": "Om negen uur is plaats 1. Begint staat op plaats 2.",
+     "w_en": "Om negen uur is position 1. Begint is in second position."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Gisteren was ik ziek.",
+      "Gisteren ik was ziek.",
+      "Gisteren ziek ik was."
+     ],
+     "w": "Gisteren is plaats 1, was staat op plaats 2.",
+     "w_en": "Gisteren is position 1, was is in second position."
+    },
+    {
+     "zin": "Eerst {bel ik} de huisarts.",
+     "niet": [
+      "ik bel"
+     ],
+     "w": "Na eerst komt het werkwoord: bel ik.",
+     "w_en": "After eerst comes the verb: bel ik."
+    },
+    {
+     "maak": "In het weekend slaap ik lang.",
+     "w": "In het weekend is plaats 1. Slaap staat op plaats 2.",
+     "w_en": "In het weekend is position 1. Slaap is in second position."
+    }
+   ],
+   "lessen": [
+    "S09",
+    "S15",
+    "P10"
+   ]
+  },
+  {
+   "id": "vraag",
+   "groep": "zin",
+   "titel": "Waar woont u?",
+   "titel_en": "asking a question",
+   "kern": "Een vraag begint met een vraagwoord of met het werkwoord. Na het vraagwoord komt eerst het werkwoord en dan pas wie.",
+   "kern_en": "A question starts with a question word or with the verb. After the question word comes first the verb and only then the person.",
+   "uitleg": [
+    {
+     "nl": "Na een vraag komt altijd een vraagteken.",
+     "en": "After a question there is always a question mark."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "wie",
+      "een persoon"
+     ],
+     [
+      "wat",
+      "een ding"
+     ],
+     [
+      "waar",
+      "een plaats"
+     ],
+     [
+      "wanneer",
+      "een dag of een tijd"
+     ],
+     [
+      "hoe laat",
+      "een tijd"
+     ],
+     [
+      "waarom",
+      "een reden"
+     ],
+     [
+      "hoeveel",
+      "een getal of een prijs"
+     ],
+     [
+      "welke, welk",
+      "kiezen"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "{Waar} woont u?",
+     "en": "Where do you live?"
+    },
+    {
+     "nl": "{Hoe laat} begint de les?",
+     "en": "What time does the lesson start?"
+    },
+    {
+     "nl": "{Komt} u morgen?",
+     "en": "Are you coming tomorrow?"
+    },
+    {
+     "nl": "{Waarom} bent u te laat?",
+     "en": "Why are you late?"
+    }
+   ],
+   "letop": {
+    "niet": "Waar u woont?",
+    "zo": "Waar woont u?"
+   },
+   "vragen": [
+    {
+     "zin": "{Hoeveel} kost dit brood?",
+     "niet": [
+      "Hoe laat",
+      "Waar"
+     ],
+     "w": "U vraagt naar een prijs: hoeveel.",
+     "w_en": "You ask for a price: hoeveel."
+    },
+    {
+     "v": "Het antwoord is: Omdat ik ziek ben. Wat was de vraag?",
+     "o": [
+      "Waarom komt u niet?",
+      "Wanneer komt u?",
+      "Wie komt er?"
+     ],
+     "w": "Omdat geeft een reden. De vraag begint dan met waarom.",
+     "w_en": "Omdat gives a reason. Then the question starts with waarom."
+    },
+    {
+     "maak": "Hoe laat begint de les?",
+     "w": "Eerst het vraagwoord, dan het werkwoord: begint.",
+     "w_en": "First the question word, then the verb: begint."
+    },
+    {
+     "v": "Welke vraag is goed?",
+     "o": [
+      "Waar werkt u?",
+      "Waar u werkt?",
+      "U waar werkt?"
+     ],
+     "w": "Na waar komt het werkwoord en dan u.",
+     "w_en": "After waar comes the verb and then u."
+    },
+    {
+     "v": "U komt morgen. Maak er een vraag van.",
+     "o": [
+      "Komt u morgen?",
+      "Morgen u komt?",
+      "U morgen komt?"
+     ],
+     "w": "Zonder vraagwoord staat het werkwoord vooraan: komt u.",
+     "w_en": "Without a question word the verb comes first: komt u."
+    }
+   ],
+   "lessen": [
+    "S10",
+    "S04",
+    "L09",
+    "L10",
+    "P09",
+    "P11"
+   ]
+  },
+  {
+   "id": "niet-geen",
+   "groep": "zin",
+   "titel": "Niet of geen",
+   "titel_en": "not or no",
+   "kern": "Kunt u zeggen: een auto? Dan is het geen: geen auto. Anders is het niet.",
+   "kern_en": "Can you say een auto (a car)? Then use geen: geen auto. Otherwise use niet.",
+   "uitleg": [
+    {
+     "nl": "Ook geen bij tijd en geld, en bij meer dan één: geen tijd, geen geld, geen kinderen.",
+     "en": "Also geen with time and money, and with more than one: geen tijd, geen geld, geen kinderen."
+    },
+    {
+     "nl": "Staat er de, het of mijn? Dan is het niet: Ik heb mijn sleutel niet.",
+     "en": "Is there de, het or mijn? Then it is niet: Ik heb mijn sleutel niet."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "een auto",
+      "geen auto"
+     ],
+     [
+      "tijd",
+      "geen tijd"
+     ],
+     [
+      "Ik werk.",
+      "Ik werk niet."
+     ],
+     [
+      "Ik ben ziek.",
+      "Ik ben niet ziek."
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik heb {geen} auto.",
+     "en": "I do not have a car."
+    },
+    {
+     "nl": "Zij heeft vandaag {geen} tijd.",
+     "en": "She has no time today."
+    },
+    {
+     "nl": "Ik kan morgen {niet} komen.",
+     "en": "I cannot come tomorrow."
+    },
+    {
+     "nl": "De winkel is {niet} open.",
+     "en": "The shop is not open."
+    }
+   ],
+   "letop": {
+    "niet": "Ik heb niet een auto.",
+    "zo": "Ik heb geen auto."
+   },
+   "vragen": [
+    {
+     "zin": "Tom heeft {geen} fiets.",
+     "niet": [
+      "niet"
+     ],
+     "w": "U kunt zeggen: een fiets. Dan is het geen fiets.",
+     "w_en": "You can say een fiets (a bike). Then it is geen fiets."
+    },
+    {
+     "zin": "Ik ben {niet} ziek.",
+     "niet": [
+      "geen"
+     ],
+     "w": "U kunt niet zeggen: een ziek. Dan is het niet.",
+     "w_en": "You cannot say een ziek. Then it is niet."
+    },
+    {
+     "zin": "Wij hebben {geen} kinderen.",
+     "niet": [
+      "niet"
+     ],
+     "w": "Bij meer dan één is het ook geen: geen kinderen.",
+     "w_en": "With more than one it is also geen: geen kinderen."
+    },
+    {
+     "zin": "Ik ken de nieuwe buurvrouw {niet}.",
+     "niet": [
+      "geen"
+     ],
+     "w": "Er staat de buurvrouw. Bij de, het en mijn is het niet.",
+     "w_en": "It says de buurvrouw. With de, het and mijn it is niet."
+    },
+    {
+     "maak": "Ik werk vandaag niet.",
+     "w": "Niet staat hier aan het einde.",
+     "w_en": "Here niet goes to the end."
+    }
+   ],
+   "lessen": [
+    "S13",
+    "L07",
+    "U13",
+    "U21"
+   ]
+  },
+  {
+   "id": "en-maar-of",
+   "groep": "zin",
+   "titel": "En, maar, of, dus",
+   "titel_en": "and, but, or, so",
+   "kern": "Met en, maar, of en dus maakt u van twee zinnen één zin. De woorden blijven op hun gewone plaats.",
+   "kern_en": "With en, maar, of and dus you make one sentence out of two. The words stay in their normal place.",
+   "uitleg": [
+    {
+     "nl": "Na maar komt vaak het antwoord dat u zoekt: niet om negen uur, maar om elf uur.",
+     "en": "After maar you often find the answer you are looking for: niet om negen uur, maar om elf uur."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "en",
+      "nog iets erbij"
+     ],
+     [
+      "maar",
+      "het is anders"
+     ],
+     [
+      "of",
+      "u kunt kiezen"
+     ],
+     [
+      "dus",
+      "daarom"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik werk {en} ik leer Nederlands.",
+     "en": "I work and I learn Dutch."
+    },
+    {
+     "nl": "Ik wil komen, {maar} ik heb geen tijd.",
+     "en": "I want to come, but I have no time."
+    },
+    {
+     "nl": "Wilt u koffie {of} thee?",
+     "en": "Would you like coffee or tea?"
+    },
+    {
+     "nl": "Ik ben ziek, {dus} ik blijf thuis.",
+     "en": "I am ill, so I stay at home."
+    }
+   ],
+   "vragen": [
+    {
+     "zin": "Ik wil een huis kopen, {maar} ik heb geen geld.",
+     "niet": [
+      "of",
+      "dus"
+     ],
+     "w": "Het tweede is anders dan u wilt: maar.",
+     "w_en": "The second part is different from what you want: maar."
+    },
+    {
+     "zin": "Komt u maandag {of} dinsdag?",
+     "niet": [
+      "maar",
+      "dus"
+     ],
+     "w": "U kunt kiezen uit twee dagen: of.",
+     "w_en": "You can choose between two days: of."
+    },
+    {
+     "zin": "De bus is te laat, {dus} ik bel mijn baas.",
+     "niet": [
+      "of",
+      "want"
+     ],
+     "w": "De bus is te laat. Daarom belt u: dus.",
+     "w_en": "The bus is late. That is why you call: dus."
+    },
+    {
+     "zin": "Ik koop brood {en} kaas.",
+     "niet": [
+      "maar",
+      "dus"
+     ],
+     "w": "U koopt twee dingen: en.",
+     "w_en": "You buy two things: en."
+    },
+    {
+     "maak": "Ik wil komen, maar ik moet werken.",
+     "ook": [
+      "Ik moet komen, maar ik wil werken."
+     ],
+     "w": "Na maar blijft de volgorde gewoon: ik moet werken.",
+     "w_en": "After maar the order stays normal: ik moet werken."
+    }
+   ],
+   "lessen": [
+    "L04",
+    "U21",
+    "L18"
+   ]
+  },
+  {
+   "id": "want-omdat",
+   "groep": "zin",
+   "titel": "Want en omdat",
+   "titel_en": "because: two words, two orders",
+   "kern": "Na want blijft het werkwoord op plaats 2. Na omdat gaat het werkwoord naar het einde.",
+   "kern_en": "After want the verb stays in second position. After omdat the verb goes to the end.",
+   "uitleg": [
+    {
+     "nl": "Twee werkwoorden? Dan staan ze samen aan het einde: omdat ik vandaag moet werken.",
+     "en": "Two verbs? Then they are together at the end: omdat ik vandaag moet werken."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "want",
+      "ik ben ziek"
+     ],
+     [
+      "omdat",
+      "ik ziek ben"
+     ],
+     [
+      "want",
+      "ik moet vandaag werken"
+     ],
+     [
+      "omdat",
+      "ik vandaag moet werken"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik kom niet, want ik {ben} ziek.",
+     "en": "I am not coming, because I am ill."
+    },
+    {
+     "nl": "Ik kom niet, omdat ik ziek {ben}.",
+     "en": "I am not coming, because I am ill."
+    },
+    {
+     "nl": "Ik fiets graag omdat het gezond {is}.",
+     "en": "I like cycling because it is healthy."
+    },
+    {
+     "nl": "Zij belt, want zij {heeft} een vraag.",
+     "en": "She calls, because she has a question."
+    }
+   ],
+   "letop": {
+    "niet": "Ik kom niet omdat ik ben ziek.",
+    "zo": "Ik kom niet omdat ik ziek ben."
+   },
+   "vragen": [
+    {
+     "zin": "Ik blijf thuis, {want} ik ben moe.",
+     "niet": [
+      "omdat"
+     ],
+     "w": "Ben staat op plaats 2. Dan is het want.",
+     "w_en": "Ben is in second position. Then it is want."
+    },
+    {
+     "zin": "Ik blijf thuis, {omdat} ik moe ben.",
+     "niet": [
+      "want"
+     ],
+     "w": "Ben staat aan het einde. Dan is het omdat.",
+     "w_en": "Ben is at the end. Then it is omdat."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Ik bel u omdat ik een vraag heb.",
+      "Ik bel u omdat ik heb een vraag.",
+      "Ik bel u omdat heb ik een vraag."
+     ],
+     "w": "Na omdat staat het werkwoord aan het einde: heb.",
+     "w_en": "After omdat the verb goes to the end: heb."
+    },
+    {
+     "maak": "Ik fiets omdat het gezond is.",
+     "w": "Na omdat staat is aan het einde.",
+     "w_en": "After omdat, is goes to the end."
+    },
+    {
+     "maak": "Hij komt niet, want hij moet werken.",
+     "w": "Na want blijft de volgorde gewoon: hij moet werken.",
+     "w_en": "After want the order stays normal: hij moet werken."
+    }
+   ],
+   "lessen": [
+    "S14",
+    "P07",
+    "P11"
+   ]
+  },
+  {
+   "id": "als-dat",
+   "groep": "zin",
+   "titel": "Als het regent, blijf ik thuis",
+   "titel_en": "if, that: the verb goes to the end",
+   "kern": "Ook na als en dat staat het werkwoord aan het einde.",
+   "kern_en": "Also after als (if, when) and dat (that) the verb goes to the end.",
+   "uitleg": [
+    {
+     "nl": "Begint de zin met als? Dan komt na de komma eerst het werkwoord: Als het regent, blijf ik thuis.",
+     "en": "Does the sentence start with als? Then after the comma the verb comes first: Als het regent, blijf ik thuis."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "als",
+      "het regent"
+     ],
+     [
+      "als",
+      "u niet kunt komen"
+     ],
+     [
+      "dat",
+      "hij in een winkel werkt"
+     ],
+     [
+      "dat",
+      "de les leuk is"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Als het {regent}, blijf ik thuis.",
+     "en": "If it rains, I stay at home."
+    },
+    {
+     "nl": "Bel ons als u niet {kunt komen}.",
+     "en": "Call us if you cannot come."
+    },
+    {
+     "nl": "Ik denk dat hij in een winkel {werkt}.",
+     "en": "I think that he works in a shop."
+    },
+    {
+     "nl": "Ik vind dat de les leuk {is}.",
+     "en": "I think that the lesson is nice."
+    }
+   ],
+   "letop": {
+    "niet": "Ik denk dat hij werkt in een winkel.",
+    "zo": "Ik denk dat hij in een winkel werkt."
+   },
+   "vragen": [
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Ik denk dat zij moe is.",
+      "Ik denk dat zij is moe.",
+      "Ik denk dat is zij moe."
+     ],
+     "w": "Na dat staat het werkwoord aan het einde: is.",
+     "w_en": "After dat the verb goes to the end: is."
+    },
+    {
+     "maak": "Ik denk dat hij koffie drinkt.",
+     "w": "Na dat staat drinkt aan het einde.",
+     "w_en": "After dat, drinkt goes to the end."
+    },
+    {
+     "zin": "Als u ziek bent, {belt u} de huisarts.",
+     "niet": [
+      "u belt"
+     ],
+     "w": "De zin begint met als. Na de komma komt eerst het werkwoord.",
+     "w_en": "The sentence starts with als. After the comma the verb comes first."
+    },
+    {
+     "zin": "Bel ons {als} u later komt.",
+     "niet": [
+      "dat",
+      "want"
+     ],
+     "w": "Misschien komt u later. Alleen dan belt u: als.",
+     "w_en": "Maybe you will come later. Only then you call: als."
+    },
+    {
+     "zin": "Ik vind {dat} de huur te hoog is.",
+     "niet": [
+      "als",
+      "want"
+     ],
+     "w": "Na ik vind en ik denk komt dat.",
+     "w_en": "After ik vind and ik denk comes dat."
+    }
+   ],
+   "lessen": [
+    "P07",
+    "P19",
+    "P20"
+   ]
+  },
+  {
+   "id": "om-te",
+   "groep": "zin",
+   "titel": "Ik bel om een afspraak te maken",
+   "titel_en": "om ... te: what for",
+   "kern": "Waarvoor doet u iets? Gebruik om. Aan het einde staat te met het hele werkwoord.",
+   "kern_en": "What is the purpose? Use om. At the end comes te with the whole verb.",
+   "uitleg": [
+    {
+     "nl": "Soms is er alleen te: U hoeft niet te betalen. Ik probeer op tijd te komen.",
+     "en": "Sometimes there is only te: U hoeft niet te betalen. Ik probeer op tijd te komen."
+    }
+   ],
+   "zinnen": [
+    {
+     "nl": "Ik ga naar de markt {om} fruit {te kopen}.",
+     "en": "I go to the market to buy fruit."
+    },
+    {
+     "nl": "Zij belt {om} een afspraak {te maken}.",
+     "en": "She calls to make an appointment."
+    },
+    {
+     "nl": "U hoeft niet {te betalen}.",
+     "en": "You do not have to pay."
+    },
+    {
+     "nl": "Ik probeer op tijd {te komen}.",
+     "en": "I try to come on time."
+    }
+   ],
+   "letop": {
+    "niet": "Ik bel voor een afspraak maken.",
+    "zo": "Ik bel om een afspraak te maken."
+   },
+   "vragen": [
+    {
+     "zin": "Ik bel om een afspraak {te maken}.",
+     "niet": [
+      "maken",
+      "maak"
+     ],
+     "w": "Na om staat aan het einde te met het hele werkwoord.",
+     "w_en": "After om, te with the whole verb goes to the end."
+    },
+    {
+     "zin": "U hoeft niet {te betalen}.",
+     "niet": [
+      "betalen",
+      "betaalt"
+     ],
+     "w": "Bij hoeven hoort te: te betalen.",
+     "w_en": "With hoeven you use te: te betalen."
+    },
+    {
+     "zin": "Ik ga naar de winkel {om} brood te kopen.",
+     "niet": [
+      "voor",
+      "dat"
+     ],
+     "w": "Waarvoor gaat u? Om brood te kopen.",
+     "w_en": "What do you go for? Om brood te kopen."
+    },
+    {
+     "maak": "Ik leer Nederlands om werk te vinden.",
+     "w": "Om staat in het midden, te vinden staat aan het einde.",
+     "w_en": "Om is in the middle, te vinden goes to the end."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Hij komt om de verwarming te repareren.",
+      "Hij komt om de verwarming repareren.",
+      "Hij komt om te repareren de verwarming."
+     ],
+     "w": "Te met het hele werkwoord staat aan het einde.",
+     "w_en": "Te with the whole verb goes to the end."
+    }
+   ],
+   "lessen": [
+    "L29"
+   ]
+  },
+  {
+   "id": "die-dat",
+   "groep": "zin",
+   "titel": "De man die hier woont",
+   "titel_en": "who, which, that",
+   "kern": "Die en dat zeggen meer over een persoon of een ding. Een de-woord krijgt die, een het-woord krijgt dat.",
+   "kern_en": "Die and dat say more about a person or a thing. A de word gets die, a het word gets dat.",
+   "uitleg": [
+    {
+     "nl": "Het werkwoord staat weer aan het einde: de man die hier woont.",
+     "en": "The verb goes to the end again: de man die hier woont."
+    },
+    {
+     "nl": "Meer dan één is altijd die: de mensen die hier wonen.",
+     "en": "More than one is always die: de mensen die hier wonen."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "de man",
+      "die hier woont"
+     ],
+     [
+      "het huis",
+      "dat te koop is"
+     ],
+     [
+      "de mensen",
+      "die hier werken"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "De man {die} hier woont, is mijn buurman.",
+     "en": "The man who lives here is my neighbour."
+    },
+    {
+     "nl": "Het huis {dat} te koop is, is klein.",
+     "en": "The house that is for sale is small."
+    },
+    {
+     "nl": "Dit is de brief {die} ik gisteren kreeg.",
+     "en": "This is the letter that I got yesterday."
+    },
+    {
+     "nl": "Mensen {die} ziek zijn, bellen de huisarts.",
+     "en": "People who are ill call the doctor."
+    }
+   ],
+   "vragen": [
+    {
+     "zin": "De vrouw {die} daar staat, is mijn docent.",
+     "niet": [
+      "dat"
+     ],
+     "w": "Het is de vrouw. Dan is het die.",
+     "w_en": "It is de vrouw. Then it is die."
+    },
+    {
+     "zin": "Het boek {dat} op de tafel ligt, is van mij.",
+     "niet": [
+      "die"
+     ],
+     "w": "Het is het boek. Dan is het dat.",
+     "w_en": "It is het boek. Then it is dat."
+    },
+    {
+     "zin": "De kinderen {die} hier spelen, wonen in onze straat.",
+     "niet": [
+      "dat"
+     ],
+     "w": "Meer dan één is altijd die.",
+     "w_en": "More than one is always die."
+    },
+    {
+     "v": "Mensen die ziek zijn, bellen de huisarts. Wie bellen de huisarts?",
+     "o": [
+      "alleen de zieke mensen",
+      "alle mensen",
+      "de huisarts zelf"
+     ],
+     "w": "Die ziek zijn zegt welke mensen het zijn.",
+     "w_en": "Die ziek zijn says which people."
+    },
+    {
+     "v": "Welke zin is goed?",
+     "o": [
+      "Dit is de jas die ik zoek.",
+      "Dit is de jas dat ik zoek.",
+      "Dit is de jas die zoek ik."
+     ],
+     "w": "Het is de jas, dus die. Het werkwoord staat aan het einde: zoek.",
+     "w_en": "It is de jas, so die. The verb goes to the end: zoek."
+    }
+   ],
+   "lessen": [
+    "L37",
+    "L38"
+   ]
+  },
+  {
+   "id": "de-het",
+   "groep": "woord",
+   "titel": "De winkel, het huis",
+   "titel_en": "the: de or het",
+   "kern": "Bij een ding of een mens hoort de of het. Leer dat samen met het woord: de winkel, het huis.",
+   "kern_en": "Words for things and people have de or het. Learn it together with the word: de winkel, het huis.",
+   "uitleg": [
+    {
+     "nl": "Meer dan één is altijd de: het huis, de huizen.",
+     "en": "More than one is always de: het huis, de huizen."
+    },
+    {
+     "nl": "Een klein ding met je is altijd het: het kopje, het briefje.",
+     "en": "A small thing with je is always het: het kopje, het briefje."
+    },
+    {
+     "nl": "Mensen zijn bijna altijd de: de dokter, de vrouw. Maar: het kind, het meisje.",
+     "en": "People are almost always de: de dokter, de vrouw. But: het kind, het meisje."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "de",
+     "het"
+    ],
+    "rijen": [
+     [
+      "de winkel",
+      "het huis"
+     ],
+     [
+      "de dokter",
+      "het kind"
+     ],
+     [
+      "de huizen",
+      "het kopje"
+     ],
+     [
+      "de trein",
+      "het station"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "{De} winkel is open.",
+     "en": "The shop is open."
+    },
+    {
+     "nl": "{Het} huis is klein.",
+     "en": "The house is small."
+    },
+    {
+     "nl": "{De} huizen zijn duur.",
+     "en": "The houses are expensive."
+    },
+    {
+     "nl": "{Het} briefje ligt op de tafel.",
+     "en": "The note is on the table."
+    }
+   ],
+   "letop": {
+    "niet": "Het kinderen zijn buiten.",
+    "zo": "De kinderen zijn buiten."
+   },
+   "vragen": [
+    {
+     "zin": "{Het} huis heeft een tuin.",
+     "niet": [
+      "De"
+     ],
+     "w": "Het is: het huis. Leer het samen met het woord.",
+     "w_en": "It is het huis. Learn it together with the word."
+    },
+    {
+     "zin": "{De} kinderen zijn op school.",
+     "niet": [
+      "Het"
+     ],
+     "w": "Het kind, maar de kinderen: meer dan één is altijd de.",
+     "w_en": "Het kind, but de kinderen: more than one is always de."
+    },
+    {
+     "zin": "{Het} briefje ligt op de tafel.",
+     "niet": [
+      "De"
+     ],
+     "w": "Een klein ding met je is altijd het.",
+     "w_en": "A small thing with je is always het."
+    },
+    {
+     "zin": "{De} docent is ziek.",
+     "niet": [
+      "Het"
+     ],
+     "w": "Mensen zijn bijna altijd de.",
+     "w_en": "People are almost always de."
+    },
+    {
+     "zin": "{Het} kind slaapt.",
+     "niet": [
+      "De"
+     ],
+     "w": "Let op: het is het kind. Leer dit uit uw hoofd.",
+     "w_en": "Watch out: it is het kind. Learn this by heart."
+    }
+   ],
+   "lessen": [
+    "L01",
+    "S01"
+   ]
+  },
+  {
+   "id": "deze-dit",
+   "groep": "woord",
+   "titel": "Deze jas, dit boek",
+   "titel_en": "this, these, that, those",
+   "kern": "Bij de: deze hier, die daar. Bij het: dit hier, dat daar.",
+   "kern_en": "With de: deze here, die over there. With het: dit here, dat over there.",
+   "uitleg": [
+    {
+     "nl": "Meer dan één is deze of die: deze boeken, die boeken. Maar: Dit zijn mijn boeken.",
+     "en": "More than one is deze or die: deze boeken, die boeken. But: Dit zijn mijn boeken."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "",
+     "hier",
+     "daar"
+    ],
+    "rijen": [
+     [
+      "de jas",
+      "deze jas",
+      "die jas"
+     ],
+     [
+      "het boek",
+      "dit boek",
+      "dat boek"
+     ],
+     [
+      "de schoenen",
+      "deze schoenen",
+      "die schoenen"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "{Deze} jas is mooi.",
+     "en": "This coat is nice."
+    },
+    {
+     "nl": "{Dit} formulier is voor u.",
+     "en": "This form is for you."
+    },
+    {
+     "nl": "{Die} man is mijn buurman.",
+     "en": "That man is my neighbour."
+    },
+    {
+     "nl": "{Dat} huis is te duur.",
+     "en": "That house is too expensive."
+    }
+   ],
+   "letop": {
+    "niet": "Dit jas is te klein.",
+    "zo": "Deze jas is te klein."
+   },
+   "vragen": [
+    {
+     "zin": "{Deze} trein gaat naar Utrecht.",
+     "niet": [
+      "Dit"
+     ],
+     "w": "Het is de trein. Dan is het deze.",
+     "w_en": "It is de trein. Then it is deze."
+    },
+    {
+     "zin": "{Dit} formulier is voor u.",
+     "niet": [
+      "Deze"
+     ],
+     "w": "Het is het formulier. Dan is het dit.",
+     "w_en": "It is het formulier. Then it is dit."
+    },
+    {
+     "zin": "Hoeveel kosten {die} schoenen daar?",
+     "niet": [
+      "dat"
+     ],
+     "w": "Meer dan één, en daar: die.",
+     "w_en": "More than one, and over there: die."
+    },
+    {
+     "zin": "Ik vind {dat} huis daar mooi.",
+     "niet": [
+      "die"
+     ],
+     "w": "Het is het huis, en het staat daar: dat.",
+     "w_en": "It is het huis, and it is over there: dat."
+    },
+    {
+     "zin": "{Deze} boeken zijn gratis.",
+     "niet": [
+      "Dit"
+     ],
+     "w": "Het boek, maar de boeken: dan is het deze.",
+     "w_en": "Het boek, but de boeken: then it is deze."
+    }
+   ],
+   "lessen": [
+    "L22",
+    "L23"
+   ]
+  },
+  {
+   "id": "meervoud",
+   "groep": "woord",
+   "titel": "Eén boek, twee boeken",
+   "titel_en": "more than one",
+   "kern": "Meer dan één? Meestal komt er en bij: boeken. Soms komt er een s bij: tafels.",
+   "kern_en": "More than one? Usually you add en: boeken. Sometimes you add an s: tafels.",
+   "uitleg": [
+    {
+     "nl": "Na el, er en je komt meestal een s: tafels, kamers, kopjes. Ook: jongens.",
+     "en": "After el, er and je you usually add an s: tafels, kamers, kopjes. Also: jongens."
+    },
+    {
+     "nl": "De letters veranderen soms: huis, huizen. Brief, brieven. Man, mannen.",
+     "en": "The letters sometimes change: huis, huizen. Brief, brieven. Man, mannen."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "één",
+     "twee of meer"
+    ],
+    "rijen": [
+     [
+      "het boek",
+      "de boeken"
+     ],
+     [
+      "de tafel",
+      "de tafels"
+     ],
+     [
+      "het huis",
+      "de huizen"
+     ],
+     [
+      "de brief",
+      "de brieven"
+     ],
+     [
+      "het kind",
+      "de kinderen"
+     ],
+     [
+      "de stad",
+      "de steden"
+     ],
+     [
+      "de foto",
+      "de foto's"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik heb twee {kinderen}.",
+     "en": "I have two children."
+    },
+    {
+     "nl": "De {winkels} zijn open.",
+     "en": "The shops are open."
+    },
+    {
+     "nl": "Er zijn veel {huizen} te koop.",
+     "en": "There are many houses for sale."
+    },
+    {
+     "nl": "Ik koop vier {broden}.",
+     "en": "I buy four loaves of bread."
+    }
+   ],
+   "letop": {
+    "niet": "Ik heb twee kinds.",
+    "zo": "Ik heb twee kinderen."
+   },
+   "vragen": [
+    {
+     "zin": "Ik heb drie {kinderen}.",
+     "niet": [
+      "kinds",
+      "kinden"
+     ],
+     "w": "Eén kind, twee kinderen. Leer dit uit uw hoofd.",
+     "w_en": "Eén kind, twee kinderen. Learn this by heart."
+    },
+    {
+     "zin": "Dit huis heeft vier {kamers}.",
+     "niet": [
+      "kameren",
+      "kamer"
+     ],
+     "w": "Kamer eindigt op er. Dan komt er een s bij.",
+     "w_en": "Kamer ends in er. Then you add an s."
+    },
+    {
+     "zin": "Er liggen twee {brieven} op de tafel.",
+     "niet": [
+      "briefen",
+      "briefs"
+     ],
+     "w": "Brief, brieven: de f wordt een v.",
+     "w_en": "Brief, brieven: the f becomes a v."
+    },
+    {
+     "zin": "De {huizen} in de stad zijn duur.",
+     "niet": [
+      "huisen",
+      "huis"
+     ],
+     "w": "Huis, huizen: de s wordt een z.",
+     "w_en": "Huis, huizen: the s becomes a z."
+    },
+    {
+     "zin": "In het restaurant staan tien {tafels}.",
+     "niet": [
+      "tafelen",
+      "tafel"
+     ],
+     "w": "Tafel eindigt op el. Dan komt er een s bij.",
+     "w_en": "Tafel ends in el. Then you add an s."
+    }
+   ],
+   "lessen": [
+    "L02"
+   ]
+  },
+  {
+   "id": "klein-kleine",
+   "groep": "woord",
+   "titel": "Een kleine tuin, een klein huis",
+   "titel_en": "with e or without e",
+   "kern": "Staat een woord als klein of mooi vóór een ding? Dan komt er meestal een e bij: een kleine tuin. Geen e na een of geen bij een het-woord: een klein huis.",
+   "kern_en": "Is a word like klein or mooi in front of a thing? Then you usually add an e: een kleine tuin. No e after een or geen with a het word: een klein huis.",
+   "uitleg": [
+    {
+     "nl": "Komt er geen ding na het woord? Dan geen e: De tuin is klein.",
+     "en": "Is there no thing after the word? Then no e: De tuin is klein."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "",
+     "de of het",
+     "een"
+    ],
+    "rijen": [
+     [
+      "de tuin",
+      "de kleine tuin",
+      "een kleine tuin"
+     ],
+     [
+      "het huis",
+      "het kleine huis",
+      "een klein huis"
+     ],
+     [
+      "de huizen",
+      "de kleine huizen",
+      "kleine huizen"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik zoek een {grote} kamer.",
+     "en": "I am looking for a big room."
+    },
+    {
+     "nl": "Wij hebben een {klein} huis.",
+     "en": "We have a small house."
+    },
+    {
+     "nl": "Het {kleine} huis is van mijn oma.",
+     "en": "The small house is my grandma's."
+    },
+    {
+     "nl": "De tuin is {mooi}.",
+     "en": "The garden is beautiful."
+    }
+   ],
+   "letop": {
+    "niet": "Ik heb een kleine huis.",
+    "zo": "Ik heb een klein huis."
+   },
+   "vragen": [
+    {
+     "zin": "Zij koopt een {nieuwe} jas.",
+     "niet": [
+      "nieuw"
+     ],
+     "w": "Het is de jas. Dan komt er een e bij.",
+     "w_en": "It is de jas. Then you add an e."
+    },
+    {
+     "zin": "Ik woon in een {groot} huis.",
+     "niet": [
+      "grote"
+     ],
+     "w": "Het is het huis, en er staat een. Dan geen e.",
+     "w_en": "It is het huis, and it says een. Then no e."
+    },
+    {
+     "zin": "Het {nieuwe} boek is duur.",
+     "niet": [
+      "nieuw"
+     ],
+     "w": "Er staat het, niet een. Dan komt er een e bij.",
+     "w_en": "It says het, not een. Then you add an e."
+    },
+    {
+     "zin": "De koffie is {warm}.",
+     "niet": [
+      "warme"
+     ],
+     "w": "Na warm komt er geen ding meer. Dan geen e.",
+     "w_en": "No thing comes after warm. Then no e."
+    },
+    {
+     "zin": "{Kleine} kinderen betalen niets.",
+     "niet": [
+      "Klein"
+     ],
+     "w": "Kinderen: meer dan één. Dan komt er een e bij.",
+     "w_en": "Kinderen: more than one. Then you add an e."
+    }
+   ],
+   "lessen": [
+    "L06",
+    "L22"
+   ]
+  },
+  {
+   "id": "groter",
+   "groep": "woord",
+   "titel": "Groot, groter, het grootst",
+   "titel_en": "comparing: bigger, biggest",
+   "kern": "Zegt u dat iets meer is dan iets anders? Dan eindigt het woord op er, en daarna komt dan: groter dan. Is iets het meest van alles? Dan eindigt het op st: het grootst.",
+   "kern_en": "Do you say that something is more than something else? Then the word ends in er, followed by dan: groter dan. Is something the most of all? Then it ends in st: het grootst.",
+   "uitleg": [
+    {
+     "nl": "Is het gelijk? Dan is het even en als: even oud als ik.",
+     "en": "Is it the same? Then it is even and als: even oud als ik."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "groot",
+      "groter",
+      "het grootst"
+     ],
+     [
+      "klein",
+      "kleiner",
+      "het kleinst"
+     ],
+     [
+      "duur",
+      "duurder",
+      "het duurst"
+     ],
+     [
+      "goed",
+      "beter",
+      "het best"
+     ],
+     [
+      "veel",
+      "meer",
+      "het meest"
+     ],
+     [
+      "weinig",
+      "minder",
+      "het minst"
+     ],
+     [
+      "graag",
+      "liever",
+      "het liefst"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "De trein is {sneller} dan de bus.",
+     "en": "The train is faster than the bus."
+    },
+    {
+     "nl": "Op de markt is fruit {goedkoper}.",
+     "en": "Fruit is cheaper at the market."
+    },
+    {
+     "nl": "Ik ga {liever} met de fiets.",
+     "en": "I prefer to go by bike."
+    },
+    {
+     "nl": "Amsterdam is de {grootste} stad van Nederland.",
+     "en": "Amsterdam is the biggest city in the Netherlands."
+    }
+   ],
+   "letop": {
+    "niet": "Mijn huis is meer groot dan uw huis.",
+    "zo": "Mijn huis is groter dan uw huis."
+   },
+   "vragen": [
+    {
+     "zin": "De bus is {goedkoper} dan de trein.",
+     "niet": [
+      "goedkoop",
+      "goedkoopst"
+     ],
+     "w": "U kijkt naar twee dingen: de bus en de trein. Dan eindigt het woord op er: goedkoper.",
+     "w_en": "You look at two things: the bus and the train. Then the word ends in er: goedkoper."
+    },
+    {
+     "zin": "Vandaag is het warmer {dan} gisteren.",
+     "niet": [
+      "als",
+      "dat"
+     ],
+     "w": "Na warmer, groter en beter komt dan.",
+     "w_en": "After warmer, groter and beter comes dan."
+    },
+    {
+     "zin": "Deze jas is goed, maar die jas is {beter}.",
+     "niet": [
+      "goeder",
+      "best"
+     ],
+     "w": "Goed, beter, het best. Leer dit uit uw hoofd.",
+     "w_en": "Goed, beter, het best. Learn this by heart."
+    },
+    {
+     "zin": "Ik drink {liever} thee dan koffie.",
+     "niet": [
+      "graag",
+      "liefst"
+     ],
+     "w": "Graag, liever, het liefst. Er staat dan, dus liever.",
+     "w_en": "Graag, liever, het liefst. It says dan, so liever."
+    },
+    {
+     "zin": "In welke winkel is het brood het {goedkoopst}?",
+     "niet": [
+      "goedkoper",
+      "goedkoop"
+     ],
+     "w": "U zoekt de laagste prijs van alle winkels: het goedkoopst.",
+     "w_en": "You look for the lowest price of all shops: het goedkoopst."
+    }
+   ],
+   "lessen": [
+    "P06",
+    "P15",
+    "P21"
+   ]
+  },
+  {
+   "id": "heb-gewerkt",
+   "groep": "tijd",
+   "titel": "Ik heb gewerkt",
+   "titel_en": "the past: it is done",
+   "kern": "Is iets klaar of al gebeurd? Dan staat er vaak heb of heeft, en aan het einde een woord met ge: gewerkt.",
+   "kern_en": "Is something done or has it already happened? Then you often see heb or heeft, and at the end a word with ge: gewerkt.",
+   "uitleg": [
+    {
+     "nl": "Haal en weg van het hele werkwoord. Is het einde nu k, f, s, p, t of ch? Dan een t: werken, gewerkt. Anders een d: wonen, gewoond. Reizen, gereisd.",
+     "en": "Take en off the whole verb. Does it now end in k, f, s, p, t or ch? Then a t: werken, gewerkt. Otherwise a d: wonen, gewoond. Reizen, gereisd."
+    },
+    {
+     "nl": "Soms is er geen ge: betaald, vergeten, verhuisd.",
+     "en": "Sometimes there is no ge: betaald, vergeten, verhuisd."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "werken",
+      "gewerkt"
+     ],
+     [
+      "maken",
+      "gemaakt"
+     ],
+     [
+      "wonen",
+      "gewoond"
+     ],
+     [
+      "leren",
+      "geleerd"
+     ],
+     [
+      "betalen",
+      "betaald"
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {heb} gisteren {gewerkt}.",
+     "en": "I worked yesterday."
+    },
+    {
+     "nl": "Zij {heeft} de rekening {betaald}.",
+     "en": "She has paid the bill."
+    },
+    {
+     "nl": "Wij {hebben} Nederlands {geleerd}.",
+     "en": "We have learned Dutch."
+    },
+    {
+     "nl": "{Hebt} u een afspraak {gemaakt}?",
+     "en": "Have you made an appointment?"
+    }
+   ],
+   "letop": {
+    "niet": "Ik heb werken.",
+    "zo": "Ik heb gewerkt."
+   },
+   "vragen": [
+    {
+     "zin": "Ik heb de hele dag {gewerkt}.",
+     "niet": [
+      "werken",
+      "werkt"
+     ],
+     "w": "Na heb komt aan het einde een woord met ge: gewerkt.",
+     "w_en": "After heb comes a word with ge at the end: gewerkt."
+    },
+    {
+     "zin": "Wij {hebben} vijf jaar in Rotterdam gewoond.",
+     "niet": [
+      "zijn",
+      "worden"
+     ],
+     "w": "Bij gewoond hoort hebben.",
+     "w_en": "With gewoond you use hebben."
+    },
+    {
+     "zin": "Hebt u de rekening al {betaald}?",
+     "niet": [
+      "gebetaald",
+      "betalen"
+     ],
+     "w": "Bij betalen komt er geen ge bij: betaald.",
+     "w_en": "With betalen you do not add ge: betaald."
+    },
+    {
+     "maak": "Ik heb een afspraak gemaakt.",
+     "w": "Heb staat op plaats 2, gemaakt staat aan het einde.",
+     "w_en": "Heb is in second position, gemaakt goes to the end."
+    },
+    {
+     "v": "Welke zin gaat over vroeger?",
+     "o": [
+      "Tom heeft in Utrecht gewoond.",
+      "Tom woont in Utrecht.",
+      "Tom wil in Utrecht wonen."
+     ],
+     "w": "Heeft gewoond: het is voorbij.",
+     "w_en": "Heeft gewoond: it is over."
+    }
+   ],
+   "lessen": [
+    "L28",
+    "L31"
+   ]
+  },
+  {
+   "id": "ben-gegaan",
+   "groep": "tijd",
+   "titel": "Ik ben gegaan",
+   "titel_en": "the past with ben, is, zijn",
+   "kern": "Gaat iemand ergens naartoe, of verandert er iets? Dan is het ben, is of zijn: Ik ben naar huis gegaan.",
+   "kern_en": "Does someone go somewhere, or does something change? Then use ben, is or zijn: Ik ben naar huis gegaan.",
+   "uitleg": [
+    {
+     "nl": "Leer deze woorden met zijn: gegaan, gekomen, gebleven, geweest, begonnen, verhuisd, geboren.",
+     "en": "Learn these words with zijn: gegaan (gone), gekomen (come), gebleven (stayed), geweest (been), begonnen (started), verhuisd (moved), geboren (born)."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "gaan",
+      "ik ben gegaan"
+     ],
+     [
+      "komen",
+      "hij is gekomen"
+     ],
+     [
+      "blijven",
+      "wij zijn gebleven"
+     ],
+     [
+      "zijn",
+      "ik ben geweest"
+     ],
+     [
+      "beginnen",
+      "de les is begonnen"
+     ],
+     [
+      "verhuizen",
+      "zij zijn verhuisd"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {ben} naar de markt {gegaan}.",
+     "en": "I went to the market."
+    },
+    {
+     "nl": "Hij {is} gisteren {verhuisd}.",
+     "en": "He moved house yesterday."
+    },
+    {
+     "nl": "Wij {zijn} thuis {gebleven}.",
+     "en": "We stayed at home."
+    },
+    {
+     "nl": "De les {is} al {begonnen}.",
+     "en": "The lesson has already started."
+    }
+   ],
+   "letop": {
+    "niet": "Ik heb naar huis gegaan.",
+    "zo": "Ik ben naar huis gegaan."
+   },
+   "vragen": [
+    {
+     "zin": "Ik {ben} met de trein gekomen.",
+     "niet": [
+      "heb",
+      "word"
+     ],
+     "w": "Bij gekomen hoort ben.",
+     "w_en": "With gekomen you use ben."
+    },
+    {
+     "zin": "Zij {is} naar Nederland verhuisd.",
+     "niet": [
+      "heeft",
+      "wordt"
+     ],
+     "w": "Verhuizen: er verandert iets. Dan is het is.",
+     "w_en": "Verhuizen: something changes. Then it is is."
+    },
+    {
+     "zin": "Wij {hebben} een brood gekocht.",
+     "niet": [
+      "zijn",
+      "worden"
+     ],
+     "w": "U gaat hier niet ergens naartoe: bij gekocht hoort hebben.",
+     "w_en": "You do not go anywhere here: with gekocht you use hebben."
+    },
+    {
+     "zin": "Bent u al bij de huisarts {geweest}?",
+     "niet": [
+      "zijn",
+      "was"
+     ],
+     "w": "Bij zijn is het woord geweest.",
+     "w_en": "For zijn the word is geweest."
+    },
+    {
+     "maak": "De kinderen zijn naar school gegaan.",
+     "w": "Zijn staat op plaats 2, gegaan staat aan het einde.",
+     "w_en": "Zijn is in second position, gegaan goes to the end."
+    }
+   ],
+   "lessen": [
+    "P14"
+   ]
+  },
+  {
+   "id": "gedaan-gekocht",
+   "groep": "tijd",
+   "titel": "Gedaan, gekocht, gezien",
+   "titel_en": "past words to learn by heart",
+   "kern": "Veel woorden met ge zijn anders dan u denkt. Leer ze uit uw hoofd.",
+   "kern_en": "Many words with ge are different from what you expect. Learn them by heart.",
+   "tabel": {
+    "rijen": [
+     [
+      "doen",
+      "gedaan"
+     ],
+     [
+      "kopen",
+      "gekocht"
+     ],
+     [
+      "zien",
+      "gezien"
+     ],
+     [
+      "eten",
+      "gegeten"
+     ],
+     [
+      "drinken",
+      "gedronken"
+     ],
+     [
+      "krijgen",
+      "gekregen"
+     ],
+     [
+      "schrijven",
+      "geschreven"
+     ],
+     [
+      "lezen",
+      "gelezen"
+     ],
+     [
+      "brengen",
+      "gebracht"
+     ],
+     [
+      "nemen",
+      "genomen"
+     ],
+     [
+      "spreken",
+      "gesproken"
+     ],
+     [
+      "vergeten",
+      "vergeten"
+     ]
+    ],
+    "kleur": 1
+   },
+   "zinnen": [
+    {
+     "nl": "Ik heb een brief {gekregen}.",
+     "en": "I got a letter."
+    },
+    {
+     "nl": "Hebt u mijn e-mail {gelezen}?",
+     "en": "Have you read my e-mail?"
+    },
+    {
+     "nl": "Zij heeft een nieuwe jas {gekocht}.",
+     "en": "She bought a new coat."
+    },
+    {
+     "nl": "Ik ben mijn sleutel {vergeten}.",
+     "en": "I forgot my key."
+    }
+   ],
+   "vragen": [
+    {
+     "zin": "Ik heb een brood {gekocht}.",
+     "niet": [
+      "gekoopt",
+      "kopen"
+     ],
+     "w": "Kopen, gekocht. Leer dit uit uw hoofd.",
+     "w_en": "Kopen, gekocht. Learn this by heart."
+    },
+    {
+     "zin": "Wat hebt u in het weekend {gedaan}?",
+     "niet": [
+      "gedoet",
+      "doen"
+     ],
+     "w": "Doen, gedaan. Dit woord hebt u vaak nodig.",
+     "w_en": "Doen, gedaan. You need this word often."
+    },
+    {
+     "zin": "Hij heeft een e-mail {geschreven}.",
+     "niet": [
+      "geschrijft",
+      "schrijven"
+     ],
+     "w": "Schrijven, geschreven: aan het einde staat en.",
+     "w_en": "Schrijven, geschreven: it ends in en."
+    },
+    {
+     "zin": "Wij hebben soep {gegeten}.",
+     "niet": [
+      "geëet",
+      "eten"
+     ],
+     "w": "Eten, gegeten. Leer dit uit uw hoofd.",
+     "w_en": "Eten, gegeten. Learn this by heart."
+    },
+    {
+     "zin": "U hebt een brief van de gemeente {gekregen}.",
+     "niet": [
+      "gekrijgt",
+      "krijgen"
+     ],
+     "w": "Krijgen, gekregen. U ziet dit vaak in brieven.",
+     "w_en": "Krijgen, gekregen. You often see this in letters."
+    }
+   ],
+   "lessen": [
+    "P19",
+    "L34"
+   ]
+  },
+  {
+   "id": "was-had",
+   "groep": "tijd",
+   "titel": "Ik was, ik had",
+   "titel_en": "was, had, lived: about the past",
+   "kern": "Over vroeger leest u vaak was en waren, had en hadden. Veel andere werkwoorden krijgen te of de: werkte, woonde.",
+   "kern_en": "About the past you often read was and waren, had and hadden. Many other verbs get te or de: werkte, woonde.",
+   "uitleg": [
+    {
+     "nl": "Leer ook deze: gaan, ging. Komen, kwam. Kunnen, kon. Moeten, moest. Willen, wilde.",
+     "en": "Learn these too: gaan, ging (went). Komen, kwam (came). Kunnen, kon (could). Moeten, moest (had to). Willen, wilde (wanted)."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "",
+     "nu",
+     "vroeger"
+    ],
+    "rijen": [
+     [
+      "ik",
+      "ben",
+      "was"
+     ],
+     [
+      "u, hij, zij",
+      "bent, is",
+      "was"
+     ],
+     [
+      "wij, jullie, zij",
+      "zijn",
+      "waren"
+     ],
+     [
+      "ik",
+      "heb",
+      "had"
+     ],
+     [
+      "u, hij, zij",
+      "hebt, heeft",
+      "had"
+     ],
+     [
+      "wij, jullie, zij",
+      "hebben",
+      "hadden"
+     ],
+     [
+      "ik",
+      "werk",
+      "werkte"
+     ],
+     [
+      "ik",
+      "woon",
+      "woonde"
+     ]
+    ],
+    "kleur": 2
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {was} gisteren ziek.",
+     "en": "I was ill yesterday."
+    },
+    {
+     "nl": "Wij {hadden} geen tijd.",
+     "en": "We had no time."
+    },
+    {
+     "nl": "Vroeger {woonde} ik in een dorp.",
+     "en": "I used to live in a village."
+    },
+    {
+     "nl": "De bus {kwam} te laat.",
+     "en": "The bus came late."
+    }
+   ],
+   "letop": {
+    "niet": "Ik ben gisteren ziek.",
+    "zo": "Ik was gisteren ziek."
+   },
+   "vragen": [
+    {
+     "zin": "Gisteren {was} de winkel dicht.",
+     "niet": [
+      "is",
+      "waren"
+     ],
+     "w": "Gisteren is voorbij. De winkel is één: was.",
+     "w_en": "Gisteren is over. The shop is one: was."
+    },
+    {
+     "zin": "De kinderen {waren} gisteren moe.",
+     "niet": [
+      "was",
+      "zijn"
+     ],
+     "w": "Gisteren, en meer dan één: waren.",
+     "w_en": "Yesterday, and more than one: waren."
+    },
+    {
+     "zin": "Vroeger {had} hij een auto.",
+     "niet": [
+      "heeft",
+      "hadden"
+     ],
+     "w": "Vroeger, en hij is één persoon: had.",
+     "w_en": "In the past, and he is one person: had."
+    },
+    {
+     "zin": "Anna {kwam} gisteren niet naar de les.",
+     "niet": [
+      "komt",
+      "kwamen"
+     ],
+     "w": "Gisteren is voorbij: komen wordt kwam.",
+     "w_en": "Gisteren is over: komen becomes kwam."
+    },
+    {
+     "v": "Tom zegt: Ik werkte in een fabriek. Werkt Tom daar nu?",
+     "o": [
+      "Nee, dat was vroeger.",
+      "Ja, hij werkt daar nu.",
+      "Nee, hij begint morgen."
+     ],
+     "w": "Werkte is vroeger. Werkt is nu.",
+     "w_en": "Werkte is the past. Werkt is now."
+    }
+   ],
+   "lessen": [
+    "L38"
+   ]
+  },
+  {
+   "id": "straks",
+   "groep": "tijd",
+   "titel": "Ik ga morgen werken",
+   "titel_en": "the future: later, tomorrow",
+   "kern": "Gaat het over straks of morgen? Zeg de tijd erbij: Morgen werk ik. Of gebruik ga: Ik ga morgen werken.",
+   "kern_en": "Is it about later or tomorrow? Add the time: Morgen werk ik. Or use ga: Ik ga morgen werken.",
+   "uitleg": [
+    {
+     "nl": "In brieven ziet u ook zal en zullen: Wij zullen u bellen.",
+     "en": "In letters you also see zal and zullen: Wij zullen u bellen."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "ik",
+      "ga",
+      "zal"
+     ],
+     [
+      "jij, u",
+      "gaat",
+      "zult"
+     ],
+     [
+      "hij, zij",
+      "gaat",
+      "zal"
+     ],
+     [
+      "wij, jullie, zij",
+      "gaan",
+      "zullen"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik {ga} morgen {zwemmen}.",
+     "en": "I am going swimming tomorrow."
+    },
+    {
+     "nl": "Volgende week {heb} ik vrij.",
+     "en": "Next week I have time off."
+    },
+    {
+     "nl": "Wij {gaan} in mei {verhuizen}.",
+     "en": "We are going to move in May."
+    },
+    {
+     "nl": "De dokter {zal} u vandaag {bellen}.",
+     "en": "The doctor will call you today."
+    }
+   ],
+   "vragen": [
+    {
+     "zin": "Ik {ga} morgen de huisarts bellen.",
+     "niet": [
+      "ben",
+      "heb"
+     ],
+     "w": "Het is morgen, en aan het einde staat bellen: ga.",
+     "w_en": "It is tomorrow, and it ends with bellen: ga."
+    },
+    {
+     "zin": "Wij gaan in de zomer {verhuizen}.",
+     "niet": [
+      "verhuist",
+      "verhuisd"
+     ],
+     "w": "Na gaan komt het hele werkwoord: verhuizen.",
+     "w_en": "After gaan comes the whole verb: verhuizen."
+    },
+    {
+     "v": "Welke zin gaat over straks?",
+     "o": [
+      "Ik ga de dokter bellen.",
+      "Ik heb de dokter gebeld.",
+      "Ik belde de dokter."
+     ],
+     "w": "Ga bellen: dat is straks. Heb gebeld en belde: dat is voorbij.",
+     "w_en": "Ga bellen: that is later. Heb gebeld and belde: that is over."
+    },
+    {
+     "zin": "Volgende week {heb} ik een afspraak.",
+     "niet": [
+      "had",
+      "hebben"
+     ],
+     "w": "De tijd zegt al dat het straks is. Dan is heb genoeg.",
+     "w_en": "The time already says that it is later. Then heb is enough."
+    },
+    {
+     "maak": "Morgen ga ik boodschappen doen.",
+     "w": "Morgen is plaats 1. Ga staat op plaats 2, doen staat aan het einde.",
+     "w_en": "Morgen is position 1. Ga is in second position, doen goes to the end."
+    }
+   ],
+   "lessen": [
+    "S11",
+    "S09"
+   ]
+  },
+  {
+   "id": "ik-mij-mijn",
+   "groep": "klein",
+   "titel": "Ik, mij, mijn",
+   "titel_en": "I, me, my",
+   "kern": "Ik: wie doet het? Mij: voor wie of met wie? Mijn: van wie is het?",
+   "kern_en": "Ik: who does it? Mij: for whom or with whom? Mijn: whose is it?",
+   "uitleg": [
+    {
+     "nl": "Ons bij een het-woord, onze bij een de-woord: ons huis, onze tuin. Meer dan één is altijd onze: onze kinderen.",
+     "en": "Ons with a het word, onze with a de word: ons huis, onze tuin. More than one is always onze: onze kinderen."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "wie",
+     "voor wie",
+     "van wie"
+    ],
+    "rijen": [
+     [
+      "ik",
+      "mij, me",
+      "mijn"
+     ],
+     [
+      "jij, je",
+      "jou, je",
+      "jouw, je"
+     ],
+     [
+      "u",
+      "u",
+      "uw"
+     ],
+     [
+      "hij",
+      "hem",
+      "zijn"
+     ],
+     [
+      "zij, ze",
+      "haar",
+      "haar"
+     ],
+     [
+      "wij, we",
+      "ons",
+      "ons, onze"
+     ],
+     [
+      "jullie",
+      "jullie",
+      "jullie"
+     ],
+     [
+      "zij, ze",
+      "hen, ze",
+      "hun"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Kunt u {mij} helpen?",
+     "en": "Can you help me?"
+    },
+    {
+     "nl": "Dit is {mijn} sleutel.",
+     "en": "This is my key."
+    },
+    {
+     "nl": "Ik bel {hem} morgen.",
+     "en": "I will call him tomorrow."
+    },
+    {
+     "nl": "{Onze} kinderen gaan naar school.",
+     "en": "Our children go to school."
+    }
+   ],
+   "letop": {
+    "niet": "Kunt u ik helpen?",
+    "zo": "Kunt u mij helpen?"
+   },
+   "vragen": [
+    {
+     "zin": "Kunt u {mij} morgen bellen?",
+     "niet": [
+      "ik",
+      "mijn"
+     ],
+     "w": "U doet het: u belt. Wie belt u? Mij.",
+     "w_en": "You do it: you call. Whom do you call? Mij."
+    },
+    {
+     "zin": "Anna zoekt {haar} tas.",
+     "niet": [
+      "zij",
+      "hem"
+     ],
+     "w": "Van wie is de tas? Van Anna: haar tas.",
+     "w_en": "Whose bag is it? Anna's: haar tas."
+    },
+    {
+     "zin": "Dit is Tom. Ik werk met {hem}.",
+     "niet": [
+      "hij",
+      "zijn"
+     ],
+     "w": "Na met komt hem, niet hij.",
+     "w_en": "After met comes hem, not hij."
+    },
+    {
+     "zin": "Is dit {uw} jas, mevrouw?",
+     "niet": [
+      "u",
+      "jij"
+     ],
+     "w": "Van wie is de jas? Uw, met een w.",
+     "w_en": "Whose coat is it? Uw, with a w."
+    },
+    {
+     "zin": "Wij verkopen {ons} huis.",
+     "niet": [
+      "onze",
+      "wij"
+     ],
+     "w": "Het is het huis. Dan is het ons huis.",
+     "w_en": "It is het huis. Then it is ons huis."
+    }
+   ],
+   "lessen": [
+    "L08",
+    "S05"
+   ]
+  },
+  {
+   "id": "op-om-in",
+   "groep": "klein",
+   "titel": "Op maandag, om negen uur",
+   "titel_en": "on, at, in: small words for time",
+   "kern": "Op bij een dag. Om bij een tijd op de klok. In bij een maand, een jaar of een seizoen.",
+   "kern_en": "Op with a day. Om with a time on the clock. In with a month, a year or a season.",
+   "uitleg": [
+    {
+     "nl": "Van en tot horen bij elkaar: van negen tot vijf uur. Tot en met vrijdag: vrijdag hoort er ook bij.",
+     "en": "Van and tot go together: van negen tot vijf uur. Tot en met vrijdag: Friday is included."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "op",
+      "op maandag, op 5 mei"
+     ],
+     [
+      "om",
+      "om negen uur, om half tien"
+     ],
+     [
+      "in",
+      "in mei, in de zomer, in het weekend"
+     ],
+     [
+      "voor",
+      "voor vijf uur: niet later"
+     ],
+     [
+      "na",
+      "na vijf uur: niet eerder"
+     ],
+     [
+      "vanaf",
+      "vanaf maandag: maandag en daarna"
+     ],
+     [
+      "over",
+      "over tien minuten: straks"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "De les is {op} dinsdag.",
+     "en": "The lesson is on Tuesday."
+    },
+    {
+     "nl": "Ik kom {om} half tien.",
+     "en": "I will come at half past nine."
+    },
+    {
+     "nl": "Wij verhuizen {in} mei.",
+     "en": "We move in May."
+    },
+    {
+     "nl": "De winkel is open {van} negen {tot} zes uur.",
+     "en": "The shop is open from nine to six."
+    }
+   ],
+   "letop": {
+    "niet": "De afspraak is op tien uur.",
+    "zo": "De afspraak is om tien uur."
+   },
+   "vragen": [
+    {
+     "zin": "Ik heb {om} tien uur een afspraak.",
+     "niet": [
+      "op",
+      "in"
+     ],
+     "w": "Tien uur is een tijd op de klok: om.",
+     "w_en": "Tien uur is a time on the clock: om."
+    },
+    {
+     "zin": "De toets is {op} vrijdag.",
+     "niet": [
+      "om",
+      "in"
+     ],
+     "w": "Vrijdag is een dag: op.",
+     "w_en": "Vrijdag is a day: op."
+    },
+    {
+     "zin": "Mijn verjaardag is {in} maart.",
+     "niet": [
+      "op",
+      "om"
+     ],
+     "w": "Maart is een maand: in.",
+     "w_en": "Maart is a month: in."
+    },
+    {
+     "zin": "Wij zijn {in} het weekend vrij.",
+     "niet": [
+      "om",
+      "op"
+     ],
+     "w": "Het is altijd: in het weekend.",
+     "w_en": "It is always: in het weekend."
+    },
+    {
+     "zin": "Het kantoor is open van negen {tot} vijf uur.",
+     "niet": [
+      "om",
+      "op"
+     ],
+     "w": "Van en tot horen bij elkaar.",
+     "w_en": "Van and tot go together."
+    }
+   ],
+   "lessen": [
+    "S15",
+    "L14",
+    "L25",
+    "P09"
+   ]
+  },
+  {
+   "id": "waar",
+   "groep": "klein",
+   "titel": "In de kast, naast het park",
+   "titel_en": "small words for place",
+   "kern": "Waar is het? In, op, onder, naast, tussen, voor, achter, bij. Waar gaat u naartoe? Naar.",
+   "kern_en": "Where is it? In, op, onder, naast, tussen, voor, achter, bij. Where are you going? Naar.",
+   "uitleg": [
+    {
+     "nl": "U bent bij de huisarts, maar u gaat naar de huisarts.",
+     "en": "You are bij de huisarts, but you go naar de huisarts."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "in",
+      "in de kast"
+     ],
+     [
+      "op",
+      "op de tafel"
+     ],
+     [
+      "onder",
+      "onder de stoel"
+     ],
+     [
+      "naast",
+      "naast het park"
+     ],
+     [
+      "tussen",
+      "tussen de bank en de winkel"
+     ],
+     [
+      "voor",
+      "voor het huis"
+     ],
+     [
+      "achter",
+      "achter het huis"
+     ],
+     [
+      "bij",
+      "bij de huisarts"
+     ],
+     [
+      "naar",
+      "naar school"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "De sleutel ligt {op} de tafel.",
+     "en": "The key is on the table."
+    },
+    {
+     "nl": "De melk staat {in} de koelkast.",
+     "en": "The milk is in the fridge."
+    },
+    {
+     "nl": "De halte is {naast} het park.",
+     "en": "The stop is next to the park."
+    },
+    {
+     "nl": "Ik ga {naar} de huisarts.",
+     "en": "I am going to the doctor."
+    }
+   ],
+   "letop": {
+    "niet": "Ik ga bij de huisarts.",
+    "zo": "Ik ga naar de huisarts."
+   },
+   "vragen": [
+    {
+     "zin": "Ik ga morgen {naar} de tandarts.",
+     "niet": [
+      "bij",
+      "in"
+     ],
+     "w": "U gaat ergens naartoe: naar.",
+     "w_en": "You are going somewhere: naar."
+    },
+    {
+     "zin": "Tom zit nu {bij} de tandarts.",
+     "niet": [
+      "naar",
+      "om"
+     ],
+     "w": "Hij is er al: bij.",
+     "w_en": "He is there already: bij."
+    },
+    {
+     "zin": "De kaas ligt {in} de koelkast.",
+     "niet": [
+      "naar",
+      "om"
+     ],
+     "w": "Een koelkast gaat open en dicht. De kaas ligt in de koelkast.",
+     "w_en": "A fridge opens and closes. The cheese is in the fridge."
+    },
+    {
+     "zin": "De bank is {tussen} de school en de winkel.",
+     "niet": [
+      "onder",
+      "naar"
+     ],
+     "w": "Aan de ene kant de school, aan de andere kant de winkel: tussen.",
+     "w_en": "The school on one side, the shop on the other: tussen."
+    },
+    {
+     "zin": "Ik woon {in} Utrecht.",
+     "niet": [
+      "op",
+      "naar"
+     ],
+     "w": "Bij een stad of een land is het in.",
+     "w_en": "With a city or a country it is in."
+    }
+   ],
+   "lessen": [
+    "P09",
+    "L10",
+    "U14"
+   ]
+  },
+  {
+   "id": "wachten-op",
+   "groep": "klein",
+   "titel": "Wachten op, bellen met",
+   "titel_en": "verbs with a fixed small word",
+   "kern": "Bij sommige werkwoorden hoort een vast klein woord. Leer ze samen: wachten op, houden van.",
+   "kern_en": "Some verbs have a fixed small word. Learn them together: wachten op, houden van.",
+   "uitleg": [
+    {
+     "nl": "Bellen kan ook zonder met: Ik bel de huisarts.",
+     "en": "Bellen also works without met: Ik bel de huisarts."
+    }
+   ],
+   "tabel": {
+    "rijen": [
+     [
+      "wachten op",
+      "Ik wacht op de bus."
+     ],
+     [
+      "houden van",
+      "Ik hou van muziek."
+     ],
+     [
+      "luisteren naar",
+      "Wij luisteren naar de docent."
+     ],
+     [
+      "kijken naar",
+      "Zij kijkt naar het nieuws."
+     ],
+     [
+      "bellen met",
+      "Hij belt met zijn moeder."
+     ],
+     [
+      "praten over",
+      "Wij praten over het feest."
+     ],
+     [
+      "denken aan",
+      "Denk aan uw pasje."
+     ],
+     [
+      "zorgen voor",
+      "Zij zorgt voor haar oma."
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Ik wacht {op} de bus.",
+     "en": "I am waiting for the bus."
+    },
+    {
+     "nl": "Ik hou {van} muziek.",
+     "en": "I love music."
+    },
+    {
+     "nl": "Zij zorgt {voor} haar oma.",
+     "en": "She takes care of her grandma."
+    },
+    {
+     "nl": "Denk {aan} uw pasje.",
+     "en": "Remember your card."
+    }
+   ],
+   "letop": {
+    "niet": "Ik wacht voor de bus.",
+    "zo": "Ik wacht op de bus."
+   },
+   "vragen": [
+    {
+     "zin": "Ik wacht {op} de trein.",
+     "niet": [
+      "voor",
+      "naar"
+     ],
+     "w": "Het is altijd: wachten op.",
+     "w_en": "It is always: wachten op."
+    },
+    {
+     "zin": "Wij luisteren {naar} de docent.",
+     "niet": [
+      "aan",
+      "op"
+     ],
+     "w": "Het is altijd: luisteren naar.",
+     "w_en": "It is always: luisteren naar."
+    },
+    {
+     "zin": "Ik hou {van} koken.",
+     "niet": [
+      "aan",
+      "met"
+     ],
+     "w": "Het is altijd: houden van.",
+     "w_en": "It is always: houden van."
+    },
+    {
+     "zin": "Denk {aan} uw identiteitsbewijs.",
+     "niet": [
+      "op",
+      "voor"
+     ],
+     "w": "Het is altijd: denken aan.",
+     "w_en": "It is always: denken aan."
+    },
+    {
+     "zin": "Zij zorgt {voor} haar kinderen.",
+     "niet": [
+      "aan",
+      "op"
+     ],
+     "w": "Het is altijd: zorgen voor.",
+     "w_en": "It is always: zorgen voor."
+    }
+   ],
+   "lessen": [
+    "P05",
+    "P07"
+   ]
+  },
+  {
+   "id": "er-is",
+   "groep": "klein",
+   "titel": "Er is, er zijn",
+   "titel_en": "there is, there are",
+   "kern": "Er is: één ding. Er zijn: meer dan één.",
+   "kern_en": "Er is: one thing. Er zijn: more than one.",
+   "uitleg": [
+    {
+     "nl": "In een vraag staat is of zijn eerst: Is er een supermarkt? Zijn er nog kaartjes?",
+     "en": "In a question is or zijn comes first: Is er een supermarkt? Zijn er nog kaartjes?"
+    },
+    {
+     "nl": "Is het er niet? Dan met geen: Er is geen les.",
+     "en": "Is it not there? Then with geen: Er is geen les."
+    }
+   ],
+   "zinnen": [
+    {
+     "nl": "{Er is} een brief voor u.",
+     "en": "There is a letter for you."
+    },
+    {
+     "nl": "{Er zijn} twee kamers vrij.",
+     "en": "There are two rooms free."
+    },
+    {
+     "nl": "{Is er} een apotheek in de buurt?",
+     "en": "Is there a pharmacy nearby?"
+    },
+    {
+     "nl": "{Er is} vandaag geen les.",
+     "en": "There is no lesson today."
+    }
+   ],
+   "letop": {
+    "niet": "Er is veel mensen.",
+    "zo": "Er zijn veel mensen."
+   },
+   "vragen": [
+    {
+     "zin": "Er {is} een probleem met de verwarming.",
+     "niet": [
+      "zijn"
+     ],
+     "w": "Eén probleem: er is.",
+     "w_en": "One problem: er is."
+    },
+    {
+     "zin": "Er {zijn} vandaag veel mensen in de winkel.",
+     "niet": [
+      "is"
+     ],
+     "w": "Veel mensen: er zijn.",
+     "w_en": "Many people: er zijn."
+    },
+    {
+     "zin": "{Is er} hier een toilet?",
+     "niet": [
+      "Er is",
+      "Zijn er"
+     ],
+     "w": "Het is een vraag over één ding: is er.",
+     "w_en": "It is a question about one thing: is er."
+    },
+    {
+     "maak": "Er zijn nog drie kaartjes.",
+     "w": "Drie kaartjes: meer dan één. Dan is het er zijn.",
+     "w_en": "Three tickets: more than one. Then it is er zijn."
+    },
+    {
+     "zin": "Er {is} morgen geen les.",
+     "niet": [
+      "zijn",
+      "heeft"
+     ],
+     "w": "Geen les: dat is één ding. Dan is het er is.",
+     "w_en": "No lesson: that is one thing. Then it is er is."
+    }
+   ],
+   "lessen": [
+    "U16",
+    "L16"
+   ]
+  },
+  {
+   "id": "u-jij",
+   "groep": "klein",
+   "titel": "U of jij",
+   "titel_en": "formal or informal",
+   "kern": "U is voor mensen die u niet goed kent: de dokter, de docent, de gemeente. Jij is voor vrienden, familie en vaak ook collega's.",
+   "kern_en": "U is for people you do not know well: the doctor, the teacher, the municipality. Jij is for friends, family and often colleagues too.",
+   "uitleg": [
+    {
+     "nl": "Kies één van de twee en blijf daarbij in de hele e-mail.",
+     "en": "Choose one of the two and keep it in the whole e-mail."
+    }
+   ],
+   "tabel": {
+    "kop": [
+     "formeel",
+     "informeel"
+    ],
+    "rijen": [
+     [
+      "u",
+      "jij, je"
+     ],
+     [
+      "uw",
+      "jouw, je"
+     ],
+     [
+      "Kunt u",
+      "Kun je"
+     ],
+     [
+      "Beste mevrouw Smit,",
+      "Hallo Anna,"
+     ],
+     [
+      "Met vriendelijke groet,",
+      "Groetjes,"
+     ]
+    ]
+   },
+   "zinnen": [
+    {
+     "nl": "Kunt {u} mij helpen?",
+     "en": "Can you help me? (formal)"
+    },
+    {
+     "nl": "Kun {je} mij helpen?",
+     "en": "Can you help me? (informal)"
+    },
+    {
+     "nl": "Is dit {uw} jas, mevrouw?",
+     "en": "Is this your coat, madam?"
+    },
+    {
+     "nl": "Is dit {jouw} jas, Tom?",
+     "en": "Is this your coat, Tom?"
+    }
+   ],
+   "vragen": [
+    {
+     "v": "U schrijft een e-mail aan de docent. Wat schrijft u?",
+     "o": [
+      "Kunt u mij helpen?",
+      "Kun je mij helpen?",
+      "Help mij!"
+     ],
+     "w": "De docent is formeel: u.",
+     "w_en": "The teacher is formal: u."
+    },
+    {
+     "v": "U schrijft een e-mail aan een vriend. Hoe begint u?",
+     "o": [
+      "Hallo Tom,",
+      "Beste meneer De Vries,",
+      "Met vriendelijke groet,"
+     ],
+     "w": "Een vriend is informeel: hallo en de voornaam.",
+     "w_en": "A friend is informal: hallo and the first name."
+    },
+    {
+     "zin": "Mevrouw, is dit {uw} tas?",
+     "niet": [
+      "jouw",
+      "je"
+     ],
+     "w": "U zegt mevrouw. Dan hoort daar uw bij.",
+     "w_en": "You say mevrouw. Then you use uw."
+    },
+    {
+     "zin": "Hoi Anna, heb {je} zaterdag tijd?",
+     "niet": [
+      "u",
+      "uw"
+     ],
+     "w": "Hoi is informeel: je.",
+     "w_en": "Hoi is informal: je."
+    },
+    {
+     "v": "U schrijft aan de gemeente. Hoe eindigt u?",
+     "o": [
+      "Met vriendelijke groet,",
+      "Groetjes,",
+      "Doei,"
+     ],
+     "w": "De gemeente is formeel: met vriendelijke groet.",
+     "w_en": "The municipality is formal: met vriendelijke groet."
+    }
+   ],
+   "lessen": [
+    "S16",
+    "S18"
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.68.1';
+  const VERSIE = '1.69.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -652,6 +652,7 @@ window.App = (() => {
     ster: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', // de sterren van het opnamescherm
     microfoon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>', // het opnamescherm van Spreken
     knm: '<path d="M3 21h18"/><path d="M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M12 3 2.5 8.5V10h19V8.5z"/>',
+    grammatica: '<rect x="2" y="8" width="5" height="8" rx="1"/><rect x="9.5" y="8" width="5" height="8" rx="1" fill="currentColor"/><rect x="17" y="8" width="5" height="8" rx="1"/>', // drie woorden van een zin, met het werkwoord op plaats 2
     pijl: '<path d="m9 18 6-6-6-6"/>',
     open: '<path d="m6 9 6 6 6-6"/>', // een pijl omlaag: er komt meer onder (Ook op het kaartje van een woord)
     mens: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -751,6 +752,7 @@ window.App = (() => {
       const regel = (naam, t, en) => [teken(t), el('span', { en }, naam)];
       kopMenu = el('div', { class: 'taalmenu kopmenu', role: 'menu' },
         el('a', { role: 'menuitem', href: WORTEL + 'profiel.html' }, regel(kan ? 'Profiel: log in' : 'Profiel', 'mens', kan ? 'profile: log in with Google' : 'profile')),
+        el('a', { role: 'menuitem', href: WORTEL + 'grammatica/index.html' }, regel('Grammatica', 'grammatica', 'grammar')),
         el('a', { role: 'menuitem', href: WORTEL + 'mijn-woorden.html' }, regel('Mijn woorden', 'bewaar', 'my words'), Mijn.tel() ? el('span', { class: 'menu-tel' }, String(Mijn.tel())) : null),
         el('a', { role: 'menuitem', href: WORTEL + 'mijn-vragen.html' }, regel('Mijn vragen', 'vlag', 'my questions'), MijnVragen.tel() ? el('span', { class: 'menu-tel' }, String(MijnVragen.tel())) : null),
         el('a', { role: 'menuitem', href: WORTEL + 'instellingen.html' }, regel('Instellingen', 'instel', 'settings')),
@@ -1083,7 +1085,8 @@ window.App = (() => {
       el('div', { class: 'feiten' }, o.feiten.map(([t, tekst, en]) => el('span', { class: 'feit', en: en || null }, teken(t), tekst))),
       o.kort ? el('p', { en: o.kort[1] }, o.kort[0]) : null,
       o.eerder ? el('p', { class: 'zacht klein' }, o.eerder) : null,
-      el('div', { class: 'knoppen' }, el('button', { class: 'knop', 'data-tel': 'toets.start', onclick: o.start }, 'Start')));
+      el('div', { class: 'knoppen' }, el('button', { class: 'knop', 'data-tel': 'toets.start', onclick: o.start }, 'Start'),
+        el('a', { class: 'knop licht', href: '../snel.html', en: 'first a quick recap' }, 'Eerst snel herhalen')));
     uitleg(vak);
     return vak;
   }
@@ -1451,6 +1454,10 @@ window.App = (() => {
       const naast = (p) => p !== '' && !p.includes('/'); // instellingen.html, profiel.html, mijn-woorden.html, mijn-vragen.html
       const diepte = (p) => (p.match(/\//g) || []).length + (p === '' || p.endsWith('/') ? 0 : 1);
       const a = pad(hier), b = pad(daar);
+      // Grammatica en Snel herhalen staan naast de lessen: van een les naar een regel, of van de uitslag van Snel herhalen naar een les, en
+      // weer terug. Maar op een overzicht (lezen/) gaat de pijl omhoog, naar de startpagina.
+      const gram = (p) => p.startsWith('grammatica/'), snel = (p) => p.endsWith('/snel.html'), overzicht = a.endsWith('/');
+      if ((gram(a) !== gram(b) && !(gram(b) && overzicht)) || ((snel(a) || snel(b)) && !overzicht)) return true;
       return naast(a) || naast(b) || diepte(b) < diepte(a);
     } catch (e) { return false; } // geen vorige pagina (document.referrer is leeg)
   }
@@ -1504,7 +1511,7 @@ window.App = (() => {
     terug = herstelTerug() || terug; // vanuit een uitslag hierheen? Dan brengt de pijl daar weer terug
     const h = el('header', { class: 'kop' },
       terug ? terugPijl(terug) : el('a', { class: 'merk-link', href: WORTEL + 'index.html', 'aria-label': NAAM + ': de startpagina' }, el('img', { class: 'merk', src: WORTEL + 'shared/icoon.svg?v=' + VERSIE, alt: '', width: 38, height: 38 })),
-      el('h1', String(titel).length > 12 ? { class: 'lang' } : {}, titel),
+      el('h1', String(titel).length > 12 ? { class: 'lang' } : /^\S{10,}$/.test(titel) ? { class: 'breed' } : {}, titel), // breed: één lang woord (Grammatica), dat past op de smalste telefoon alleen kleiner
       nav(),
       el('button', { class: 'rond deel', title: 'deel deze pagina', 'aria-label': 'deel deze pagina', onclick: () => deel() }, teken('deel')),
       meldKnop(),
@@ -1933,7 +1940,7 @@ window.App = (() => {
   }
 
   // ---------- overzicht van de vijf examens: lessen, toetsen en wat de leerling al deed (startpagina en profiel) ----------
-  const NAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM' };
+  const NAMEN = { lezen: 'Lezen', luisteren: 'Luisteren', schrijven: 'Schrijven', spreken: 'Spreken', knm: 'KNM', grammatica: 'Grammatica' }; // Grammatica is geen examen (EXAMENS), maar heeft wel een eigen overzicht
   // De lijsten met lessen en toetsen staan in shared/woorden.js (tools/bouw.py): een pagina hoeft niet te wachten en staat er meteen,
   // zonder grijze blokken. Geeft een eigen kopie, of null als dit bestand er niet bij is. pad: vanaf deze pagina, of een heel adres.
   function lijst(pad) {
@@ -1982,6 +1989,18 @@ window.App = (() => {
   const sectieKop = (map) => [
     el('span', { class: 'oogje', en: 'today' }, 'Vandaag'),
     el('h3', { class: 'sectie-naam' }, el('span', { class: 'sectie-icoon', 'aria-hidden': 'true' }, teken(map)), NAMEN[map])];
+  // bij de uitleg van een les: de regels van Grammatica die erbij horen (lessen in grammatica/regels.json). Geen regel: null
+  function gramLinks(les) {
+    const l = (lijst(WORTEL + 'grammatica/index.json') || []).filter((r) => r.lessen.includes(les));
+    return l.length ? el('p', { class: 'gramlinks' }, el('span', { class: 'zacht', en: 'more about this' }, 'Meer uitleg:'), l.map((r) => el('a', { href: `${WORTEL}grammatica/regel.html?r=${r.id}` }, r.titel))) : null;
+  }
+  // Vóór de oefenexamens op elk overzicht: nog één keer het belangrijkste (shared/snel.js), en alle regels van Grammatica bij elkaar.
+  function snelTegels(map) {
+    const r = (lees(map, {}).trainers || {}).snel, n = (lijst(WORTEL + 'snel.json') || {})[map] || 0, regels = (lijst(WORTEL + 'grammatica/index.json') || []).length;
+    return [el('a', { class: 'tegel', href: 'snel.html' }, el('b', { en: 'the most important things' }, 'Het belangrijkste'),
+      el('span', { en: r ? 'best score' : 'short questions' }, r ? `beste keer: ${r.beste} / ${r.totaal}` : `${n} korte vragen`)),
+    el('a', { class: 'tegel', href: '../grammatica/index.html' }, el('b', { en: 'grammar' }, 'Grammatica'), el('span', { en: 'all rules in one place' }, `alle ${regels} regels bij elkaar`))];
+  }
   function overzicht() {
     return Promise.all(EXAMENS.map(async (map) => {
       // lessen staan in lessons/ ; bij KNM in themes/ (elk thema = 4 stappen: woorden, weetjes, situaties, meer weetjes)
@@ -2239,6 +2258,7 @@ window.App = (() => {
     if ((m = pad.match(/^\/(lezen|luisteren|schrijven|spreken)\/les$/)) && (id = q('les', /^[LUSP]\d{2}$/, null))) pad += '/' + id;
     else if (pad === '/knm/thema' && (id = q('t', /^\d-[a-z]{2,24}$/, null))) pad += `/${id}-${q('stap', /^[a-d]$/, 'a') || 'a'}`;
     else if (/^\/(lezen|luisteren|schrijven|spreken|knm)\/toets\/toets$/.test(pad)) { pad = pad.slice(0, -6); if ((id = q('t', /^[A-Z]$/, 'A'))) pad += '/' + id; }
+    else if (pad === '/grammatica/regel' && (id = q('r', /^[a-z0-9]{2,12}(-[a-z0-9]{1,12}){0,3}$/, null))) pad += '/' + id;
     else if (pad === '/profiel' && /^#[pu]=/.test(u.hash)) pad = '/profiel/vriend';
     return pad + (u.searchParams.get('deel') === '1' ? '?utm_source=deel' : '');
   }
@@ -2950,5 +2970,5 @@ window.App = (() => {
   }
 
   return { waarom, LOKAAL, printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
-    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
+    cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, snelTegels, gramLinks, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

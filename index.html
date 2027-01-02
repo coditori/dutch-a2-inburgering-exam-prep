@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenen voor het inburgeringsexamen A2 | Taal Klim</title>
-<link rel="stylesheet" href="shared/app.css?v=792fa1cf">
-<script src="shared/thema.js?v=792fa1cf"></script>
+<link rel="stylesheet" href="shared/app.css?v=5078c1df">
+<script src="shared/thema.js?v=5078c1df"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -30,15 +30,17 @@
   <div class="examens" id="examens"></div>
   <h3 class="klaar-kop" id="klaar-kop" data-en="done" hidden>Klaar</h3>
   <div class="examens" id="klaar" hidden></div>
+  <h2 id="grammatica-kop" data-en="grammar">Grammatica</h2>
+  <div class="examens" id="grammatica"></div>
   <h2 id="woorden" data-en="your words: a ladder with 5 steps">Uw woorden: de ladder</h2>
   <p class="zacht klein uitleg" data-en="Choose a step and play: five words each time. Two right answers = known, and the step fills up. Words of the lessons you passed count for half.">Kies een trede en speel: vijf woorden per keer. Twee keer goed = gekend, en de trede loopt vol. De woorden van uw lessen tellen voor de helft mee.</p>
   <div class="treden" id="ladder"></div>
 </main>
-<script src="shared/woorden.js?v=792fa1cf"></script>
-<script src="shared/srs.js?v=792fa1cf"></script>
-<script src="shared/audio.js?v=792fa1cf"></script>
-<script src="shared/app.js?v=792fa1cf"></script>
-<script src="shared/woordspel.js?v=792fa1cf"></script>
+<script src="shared/woorden.js?v=5078c1df"></script>
+<script src="shared/srs.js?v=5078c1df"></script>
+<script src="shared/audio.js?v=5078c1df"></script>
+<script src="shared/app.js?v=5078c1df"></script>
+<script src="shared/woordspel.js?v=5078c1df"></script>
 <script>
 (async () => {
   const { el, teken } = App;
@@ -141,7 +143,7 @@
       // De hulp hier zegt ook wat "gedaan" in de ring is: in de ring zelf is daar geen plek voor.
       el('small', { class: 'ring-uitleg', en: 'done: your lessons and practice exams together' }, 'lessen + examens'))));
   // Terug op deze pagina met de pijl van de browser: zij staat er nog zoals zij was. Deed de leerling intussen iets, dan opnieuw laden.
-  const afdruk = () => { try { return Object.keys(localStorage).filter((k) => /^dutch-exam:(srs|dagen|herhaal-open|lezen|luisteren|schrijven|spreken|knm|mijn-vragen|.*-bezig)$/.test(k)).sort().map((k) => k + localStorage.getItem(k)).join('|'); } catch (e) { return ''; } }, bijOpenen = afdruk();
+  const afdruk = () => { try { return Object.keys(localStorage).filter((k) => /^dutch-exam:(srs|dagen|herhaal-open|grammatica|lezen|luisteren|schrijven|spreken|knm|mijn-vragen|.*-bezig)$/.test(k)).sort().map((k) => k + localStorage.getItem(k)).join('|'); } catch (e) { return ''; } }, bijOpenen = afdruk();
   window.addEventListener('pageshow', (e) => { if (e.persisted && afdruk() !== bijOpenen) location.reload(); });
   App.uitleg(document.getElementById('vandaag')); // de uitleg in het blauwe vak staat achter de i naast de kop
 
@@ -296,6 +298,15 @@
   document.getElementById('klaar').append(...klaarLijst.map(kaartVan));
   // leeg vak = grijze blokken die laden (app.css, skelet): zonder klare examens staat het vak dus verborgen
   document.getElementById('klaar-kop').hidden = document.getElementById('klaar').hidden = !klaarLijst.length;
+
+  // ---------- Grammatica: alle regels bij elkaar, los van de lessen (grammatica/index.html) ----------
+  const regels = App.lijst('grammatica/index.json') || [], GP = App.lees('grammatica', {}).regels || {}, nRegels = regels.filter((r) => App.lesGehaald(GP[r.id])).length;
+  document.getElementById('grammatica').append(el('article', { class: 'ex breed' },
+    el('a', { class: 'ex-link', href: 'grammatica/index.html', 'aria-label': `Grammatica: ${nRegels} van ${regels.length} regels geoefend` }, el('div', { class: 'ex-kop' },
+      el('span', { class: 'ex-icoon' }, teken('grammatica')),
+      el('span', { class: 'ex-naam' }, el('b', {}, 'Alle regels'), el('span', { class: 'klein zacht', en: 'the verb, niet or geen, de or het, the past' }, 'het werkwoord, niet of geen, de of het, vroeger')),
+      teken('pijl')),
+    el('div', { class: 'ex-stand' }, el('div', { class: 'balk' }, el('i', { style: `width:${regels.length ? Math.round(100 * nRegels / regels.length) : 0}%` })), el('span', {}, `${nRegels}/${regels.length}`)))));
 
   // ---------- de ladder (plan 6, plans/6-woorden.md): vijf treden, elk woord twee punten ----------
   // Een goed antwoord vult een punt, twee keer goed achter elkaar = gekend. Het procent = punten / (2 × woorden): de trede loopt vol

@@ -1,0 +1,333 @@
+[
+ {
+  "id": "werkwoord-nu",
+  "groep": "werkwoord",
+  "titel": "Ik werk, jij werkt, wij werken",
+  "titel_en": "the verb in the present",
+  "lessen": [
+   "S08",
+   "S01"
+  ]
+ },
+ {
+  "id": "zijn-hebben",
+  "groep": "werkwoord",
+  "titel": "Ik ben, ik heb",
+  "titel_en": "to be and to have",
+  "lessen": [
+   "L08",
+   "S05"
+  ]
+ },
+ {
+  "id": "kan-moet-wil",
+  "groep": "werkwoord",
+  "titel": "Ik kan morgen niet komen",
+  "titel_en": "can, must, want, may: the second verb goes to the end",
+  "lessen": [
+   "S11",
+   "S12"
+  ]
+ },
+ {
+  "id": "twee-delen",
+  "groep": "werkwoord",
+  "titel": "Ik neem mijn boek mee",
+  "titel_en": "verbs in two parts",
+  "lessen": [
+   "L20",
+   "S19"
+  ]
+ },
+ {
+  "id": "doe-dit",
+  "groep": "werkwoord",
+  "titel": "Bel de huisarts",
+  "titel_en": "telling someone what to do",
+  "lessen": [
+   "L11",
+   "L13",
+   "S19"
+  ]
+ },
+ {
+  "id": "zich",
+  "groep": "werkwoord",
+  "titel": "Ik meld me, u meldt zich",
+  "titel_en": "verbs with me, je, zich, ons",
+  "lessen": [
+   "L15",
+   "L24",
+   "L26"
+  ]
+ },
+ {
+  "id": "wordt",
+  "groep": "werkwoord",
+  "titel": "Het pakje wordt gebracht",
+  "titel_en": "something is done: you do not say by whom",
+  "lessen": [
+   "L17",
+   "L27"
+  ]
+ },
+ {
+  "id": "plaats-2",
+  "groep": "zin",
+  "titel": "Het werkwoord op plaats 2",
+  "titel_en": "the verb is in second position",
+  "lessen": [
+   "S08"
+  ]
+ },
+ {
+  "id": "morgen-werk-ik",
+  "groep": "zin",
+  "titel": "Morgen werk ik",
+  "titel_en": "starting with a time or a place",
+  "lessen": [
+   "S09",
+   "S15",
+   "P10"
+  ]
+ },
+ {
+  "id": "vraag",
+  "groep": "zin",
+  "titel": "Waar woont u?",
+  "titel_en": "asking a question",
+  "lessen": [
+   "S10",
+   "S04",
+   "L09",
+   "L10",
+   "P09",
+   "P11"
+  ]
+ },
+ {
+  "id": "niet-geen",
+  "groep": "zin",
+  "titel": "Niet of geen",
+  "titel_en": "not or no",
+  "lessen": [
+   "S13",
+   "L07",
+   "U13",
+   "U21"
+  ]
+ },
+ {
+  "id": "en-maar-of",
+  "groep": "zin",
+  "titel": "En, maar, of, dus",
+  "titel_en": "and, but, or, so",
+  "lessen": [
+   "L04",
+   "U21",
+   "L18"
+  ]
+ },
+ {
+  "id": "want-omdat",
+  "groep": "zin",
+  "titel": "Want en omdat",
+  "titel_en": "because: two words, two orders",
+  "lessen": [
+   "S14",
+   "P07",
+   "P11"
+  ]
+ },
+ {
+  "id": "als-dat",
+  "groep": "zin",
+  "titel": "Als het regent, blijf ik thuis",
+  "titel_en": "if, that: the verb goes to the end",
+  "lessen": [
+   "P07",
+   "P19",
+   "P20"
+  ]
+ },
+ {
+  "id": "om-te",
+  "groep": "zin",
+  "titel": "Ik bel om een afspraak te maken",
+  "titel_en": "om ... te: what for",
+  "lessen": [
+   "L29"
+  ]
+ },
+ {
+  "id": "die-dat",
+  "groep": "zin",
+  "titel": "De man die hier woont",
+  "titel_en": "who, which, that",
+  "lessen": [
+   "L37",
+   "L38"
+  ]
+ },
+ {
+  "id": "de-het",
+  "groep": "woord",
+  "titel": "De winkel, het huis",
+  "titel_en": "the: de or het",
+  "lessen": [
+   "L01",
+   "S01"
+  ]
+ },
+ {
+  "id": "deze-dit",
+  "groep": "woord",
+  "titel": "Deze jas, dit boek",
+  "titel_en": "this, these, that, those",
+  "lessen": [
+   "L22",
+   "L23"
+  ]
+ },
+ {
+  "id": "meervoud",
+  "groep": "woord",
+  "titel": "Eén boek, twee boeken",
+  "titel_en": "more than one",
+  "lessen": [
+   "L02"
+  ]
+ },
+ {
+  "id": "klein-kleine",
+  "groep": "woord",
+  "titel": "Een kleine tuin, een klein huis",
+  "titel_en": "with e or without e",
+  "lessen": [
+   "L06",
+   "L22"
+  ]
+ },
+ {
+  "id": "groter",
+  "groep": "woord",
+  "titel": "Groot, groter, het grootst",
+  "titel_en": "comparing: bigger, biggest",
+  "lessen": [
+   "P06",
+   "P15",
+   "P21"
+  ]
+ },
+ {
+  "id": "heb-gewerkt",
+  "groep": "tijd",
+  "titel": "Ik heb gewerkt",
+  "titel_en": "the past: it is done",
+  "lessen": [
+   "L28",
+   "L31"
+  ]
+ },
+ {
+  "id": "ben-gegaan",
+  "groep": "tijd",
+  "titel": "Ik ben gegaan",
+  "titel_en": "the past with ben, is, zijn",
+  "lessen": [
+   "P14"
+  ]
+ },
+ {
+  "id": "gedaan-gekocht",
+  "groep": "tijd",
+  "titel": "Gedaan, gekocht, gezien",
+  "titel_en": "past words to learn by heart",
+  "lessen": [
+   "P19",
+   "L34"
+  ]
+ },
+ {
+  "id": "was-had",
+  "groep": "tijd",
+  "titel": "Ik was, ik had",
+  "titel_en": "was, had, lived: about the past",
+  "lessen": [
+   "L38"
+  ]
+ },
+ {
+  "id": "straks",
+  "groep": "tijd",
+  "titel": "Ik ga morgen werken",
+  "titel_en": "the future: later, tomorrow",
+  "lessen": [
+   "S11",
+   "S09"
+  ]
+ },
+ {
+  "id": "ik-mij-mijn",
+  "groep": "klein",
+  "titel": "Ik, mij, mijn",
+  "titel_en": "I, me, my",
+  "lessen": [
+   "L08",
+   "S05"
+  ]
+ },
+ {
+  "id": "op-om-in",
+  "groep": "klein",
+  "titel": "Op maandag, om negen uur",
+  "titel_en": "on, at, in: small words for time",
+  "lessen": [
+   "S15",
+   "L14",
+   "L25",
+   "P09"
+  ]
+ },
+ {
+  "id": "waar",
+  "groep": "klein",
+  "titel": "In de kast, naast het park",
+  "titel_en": "small words for place",
+  "lessen": [
+   "P09",
+   "L10",
+   "U14"
+  ]
+ },
+ {
+  "id": "wachten-op",
+  "groep": "klein",
+  "titel": "Wachten op, bellen met",
+  "titel_en": "verbs with a fixed small word",
+  "lessen": [
+   "P05",
+   "P07"
+  ]
+ },
+ {
+  "id": "er-is",
+  "groep": "klein",
+  "titel": "Er is, er zijn",
+  "titel_en": "there is, there are",
+  "lessen": [
+   "U16",
+   "L16"
+  ]
+ },
+ {
+  "id": "u-jij",
+  "groep": "klein",
+  "titel": "U of jij",
+  "titel_en": "formal or informal",
+  "lessen": [
+   "S16",
+   "S18"
+  ]
+ }
+]

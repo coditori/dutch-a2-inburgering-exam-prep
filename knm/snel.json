@@ -1,0 +1,307 @@
+{
+ "items": [
+  {
+   "id": "1-gezondheid",
+   "n": "Gezondheid",
+   "n_en": "Health",
+   "t": "Ziek? Bel eerst uw huisarts. Voor een specialist in het ziekenhuis hebt u een verwijsbrief nodig.",
+   "t_en": "Ill? First call your GP. For a specialist in the hospital you need a referral letter.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Laura heeft al vier dagen pijn in haar buik.",
+    "v": "Wat moet zij eerst doen?",
+    "o": [
+     "De huisarts bellen voor een afspraak.",
+     "Naar het ziekenhuis gaan.",
+     "112 bellen."
+    ],
+    "w": "Eerst naar de huisarts. De huisarts stuurt u naar het ziekenhuis als dat nodig is.",
+    "beeld": "🤕"
+   }
+  },
+  {
+   "id": "1-gezondheid",
+   "n": "Gezondheid",
+   "n_en": "Health",
+   "t": "112 belt u alleen als er snel hulp moet komen. Hoeft de politie niet snel te komen? 0900 - 8844.",
+   "t_en": "Call 112 only when help must come fast. Do the police not have to come fast? 0900 - 8844.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "De buurman van Tim valt van de trap. Hij praat niet meer.",
+    "v": "Welk nummer belt Tim?",
+    "o": [
+     "112",
+     "0900 - 8844",
+     "Het nummer van de huisartsenpost."
+    ],
+    "w": "Is het heel erg en moet er snel hulp komen? Bel dan 112.",
+    "beeld": "🚑"
+   }
+  },
+  {
+   "id": "2-wonen",
+   "n": "Wonen",
+   "n_en": "Housing",
+   "t": "Voor een sociale huurwoning schrijft u zich in bij een woningcorporatie. Daarna tekent u een huurcontract.",
+   "t_en": "For social housing you register with a housing association. After that you sign a rental contract.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Daan mag een sociale huurwoning bekijken. Hij wil de woning graag huren.",
+    "v": "Wat moet hij tekenen?",
+    "o": [
+     "Het huurcontract.",
+     "Een koopcontract.",
+     "Een hypotheek bij de bank."
+    ],
+    "w": "Voor een huurwoning tekent u een huurcontract met de verhuurder. Een koopcontract en een hypotheek zijn voor een koophuis.",
+    "beeld": "🏘️"
+   }
+  },
+  {
+   "id": "2-wonen",
+   "n": "Wonen",
+   "n_en": "Housing",
+   "t": "Verdient u weinig? Vraag huurtoeslag aan bij Dienst Toeslagen.",
+   "t_en": "Do you earn little? Apply for rent allowance at Dienst Toeslagen.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Alex huurt een woning. Hij verdient weinig en de huur is te duur.",
+    "v": "Wat kan hij aanvragen?",
+    "o": [
+     "Huurtoeslag bij Dienst Toeslagen.",
+     "Huurtoeslag bij de gemeente.",
+     "Huurtoeslag bij de woningcorporatie."
+    ],
+    "w": "Huurtoeslag is geld van de overheid voor huurders die weinig verdienen. U vraagt het aan bij Dienst Toeslagen.",
+    "beeld": "💶"
+   }
+  },
+  {
+   "id": "3-werk",
+   "n": "Werk en inkomen",
+   "n_en": "Work and income",
+   "t": "Bruto is vóór de belasting. Netto krijgt u op uw rekening.",
+   "t_en": "Bruto is before tax. Netto is what you get in your account.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Op de loonstrook van Tom staat: bruto € 2.400.",
+    "v": "Hoeveel krijgt hij op zijn rekening?",
+    "o": [
+     "Minder dan € 2.400.",
+     "Ook € 2.400.",
+     "Meer dan € 2.400."
+    ],
+    "w": "Van het bruto loon gaat belasting af. Het netto loon is dus minder.",
+    "beeld": "🧾"
+   }
+  },
+  {
+   "id": "3-werk",
+   "n": "Werk en inkomen",
+   "n_en": "Work and income",
+   "t": "Geen werk meer? Een WW-uitkering vraagt u aan bij het UWV. U moet solliciteren.",
+   "t_en": "No job any more? You apply for a WW benefit at the UWV. You must apply for jobs.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Daan krijgt een WW-uitkering.",
+    "v": "Wat moet hij doen?",
+    "o": [
+     "Solliciteren naar werk.",
+     "Niets: hij mag thuis blijven.",
+     "Zich inschrijven bij de Kamer van Koophandel."
+    ],
+    "w": "Met een WW-uitkering bent u verplicht om werk te zoeken.",
+    "beeld": "🔎"
+   }
+  },
+  {
+   "id": "4-onderwijs",
+   "n": "Onderwijs en opvoeding",
+   "n_en": "Education and raising children",
+   "t": "Vanaf 5 jaar moet een kind naar school. De meeste kinderen gaan al met 4 jaar.",
+   "t_en": "From the age of 5 a child must go to school. Most children already go at 4.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "De dochter van Sara wordt volgende maand 5 jaar.",
+    "v": "Wat betekent dat?",
+    "o": [
+     "Zij moet naar school.",
+     "Zij mag naar school, maar het hoeft niet.",
+     "Zij moet naar de peuteropvang."
+    ],
+    "w": "De leerplicht begint als een kind 5 jaar is.",
+    "beeld": "🎒"
+   }
+  },
+  {
+   "id": "4-onderwijs",
+   "n": "Onderwijs en opvoeding",
+   "n_en": "Education and raising children",
+   "t": "Studiefinanciering vraagt u aan bij DUO, kinderbijslag bij de SVB.",
+   "t_en": "You apply for student finance at DUO, and for child benefit at the SVB.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Nina gaat studeren aan het hbo. Zij heeft weinig geld.",
+    "v": "Waar kan zij geld aanvragen om te studeren?",
+    "o": [
+     "Bij DUO.",
+     "Bij het UWV.",
+     "Bij de SVB."
+    ],
+    "w": "Studiefinanciering vraagt u aan bij DUO.",
+    "beeld": "🎓"
+   }
+  },
+  {
+   "id": "5-instanties",
+   "n": "Instanties",
+   "n_en": "Government agencies",
+   "t": "Een paspoort, een rijbewijs, een nieuw adres of de aangifte van een baby: dat regelt u bij de gemeente.",
+   "t_en": "A passport, a driving licence, a new address or registering a baby: you arrange that at the municipality.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Het paspoort van Lena is bijna niet meer geldig.",
+    "v": "Waar vraagt zij een nieuw paspoort aan?",
+    "o": [
+     "Bij de gemeente.",
+     "Bij de IND.",
+     "Bij de politie."
+    ],
+    "w": "Een paspoort, een identiteitskaart en een rijbewijs vraagt u aan bij de gemeente.",
+    "beeld": "🪪"
+   }
+  },
+  {
+   "id": "5-instanties",
+   "n": "Instanties",
+   "n_en": "Government agencies",
+   "t": "Vanaf 14 jaar moet u een identiteitsbewijs kunnen laten zien.",
+   "t_en": "From the age of 14 you must be able to show an ID.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Mila is 16 jaar. De politie vraagt in de trein om haar identiteitsbewijs.",
+    "v": "Moet zij dat laten zien?",
+    "o": [
+     "Ja, dat moet vanaf 14 jaar.",
+     "Nee, pas vanaf 18 jaar.",
+     "Alleen als haar ouders er ook zijn."
+    ],
+    "w": "De identificatieplicht is er voor iedereen vanaf 14 jaar.",
+    "beeld": "🪪"
+   }
+  },
+  {
+   "id": "6-omgangsvormen",
+   "n": "Omgangsvormen, waarden en normen",
+   "n_en": "Manners, values and norms",
+   "t": "27 april: Koningsdag. 4 mei: Dodenherdenking, twee minuten stil. 5 mei: Bevrijdingsdag.",
+   "t_en": "27 April: King's Day. 4 May: Remembrance Day, two minutes of silence. 5 May: Liberation Day.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Het is 4 mei, 20.00 uur. Daan loopt op straat.",
+    "v": "Wat doet hij?",
+    "o": [
+     "Hij is twee minuten stil.",
+     "Hij zet harde muziek aan.",
+     "Hij koopt een oranje vlag."
+    ],
+    "w": "Op 4 mei om 20.00 uur is heel Nederland twee minuten stil. Nederland denkt dan aan de doden van de oorlog.",
+    "beeld": "🕯️"
+   }
+  },
+  {
+   "id": "6-omgangsvormen",
+   "n": "Omgangsvormen, waarden en normen",
+   "n_en": "Manners, values and norms",
+   "t": "Komt u te laat of kunt u niet? Bel op tijd, ook als het maar 10 minuten is.",
+   "t_en": "Are you late or can you not come? Call in time, even if it is only 10 minutes.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Lena heeft om 14.00 uur een afspraak met een vriendin. De bus is laat: Lena komt 10 minuten te laat.",
+    "v": "Wat doet zij?",
+    "o": [
+     "Zij belt of stuurt een bericht.",
+     "Niets: 10 minuten is niet erg.",
+     "Zij gaat terug naar huis."
+    ],
+    "w": "Komt u te laat, ook maar 10 minuten? Bel dan of stuur een bericht. Dat doet u ook bij vrienden.",
+    "beeld": "⏰"
+   }
+  },
+  {
+   "id": "7-staatsinrichting",
+   "n": "Staatsinrichting en rechtsstaat",
+   "n_en": "How the state works, and the rule of law",
+   "t": "Vanaf 18 jaar mag u stemmen. Het is niet verplicht.",
+   "t_en": "From the age of 18 you may vote. It is not mandatory.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Sara is 18 jaar geworden.",
+    "v": "Wat mag zij nu?",
+    "o": [
+     "Stemmen bij de verkiezingen.",
+     "Zelf nieuwe wetten maken.",
+     "Een straf geven aan andere burgers."
+    ],
+    "w": "Elke Nederlander van 18 jaar of ouder mag stemmen.",
+    "beeld": "🗳️"
+   }
+  },
+  {
+   "id": "7-staatsinrichting",
+   "n": "Staatsinrichting en rechtsstaat",
+   "n_en": "How the state works, and the rule of law",
+   "t": "Iedereen in Nederland wordt gelijk behandeld. Discriminatie is verboden.",
+   "t_en": "Everyone in the Netherlands is treated equally. Discrimination is forbidden.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Sanne en Bram doen gelijk werk in een fabriek. Sanne krijgt minder loon, omdat zij een vrouw is.",
+    "v": "Mag dat?",
+    "o": [
+     "Nee, zij moet evenveel loon krijgen.",
+     "Ja, dat mag de baas zelf kiezen.",
+     "Ja, in een kleine fabriek."
+    ],
+    "w": "Mannen en vrouwen zijn gelijk. Een vrouw krijgt evenveel loon voor gelijk werk. Zij mag elke opleiding en elk werk kiezen, en zelf een huis hebben.",
+    "beeld": "👩‍🏭"
+   }
+  },
+  {
+   "id": "8-geschiedenis",
+   "n": "Geschiedenis en geografie",
+   "n_en": "History and geography",
+   "t": "De hoofdstad is Amsterdam, maar de regering zit in Den Haag.",
+   "t_en": "The capital is Amsterdam, but the government is in The Hague.",
+   "vraag": {
+    "soort": "kies",
+    "v": "In welke stad zit de regering?",
+    "o": [
+     "In Den Haag.",
+     "In Amsterdam.",
+     "In Rotterdam."
+    ],
+    "w": "Amsterdam is de hoofdstad, maar de regering en het parlement zitten in Den Haag.",
+    "beeld": "🏛️"
+   }
+  },
+  {
+   "id": "8-geschiedenis",
+   "n": "Geschiedenis en geografie",
+   "n_en": "History and geography",
+   "t": "De Tweede Wereldoorlog: van 10 mei 1940 tot 5 mei 1945. Anne Frank zat toen ondergedoken in Amsterdam.",
+   "t_en": "The Second World War: from 10 May 1940 to 5 May 1945. Anne Frank was in hiding in Amsterdam then.",
+   "vraag": {
+    "soort": "kies",
+    "sit": "Peter bezoekt het Anne Frank Huis in Amsterdam.",
+    "v": "Wat deed Anne Frank in dit huis?",
+    "o": [
+     "Zij zat daar ondergedoken in de oorlog.",
+     "Zij ging daar naar school.",
+     "Zij maakte daar schilderijen."
+    ],
+    "w": "Anne Frank was Joods. Zij en haar familie zaten verstopt in het Achterhuis. Daar schreef zij haar dagboek.",
+    "beeld": "📔"
+   }
+  }
+ ]
+}

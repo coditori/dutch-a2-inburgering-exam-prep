@@ -17,7 +17,7 @@ window.Account = (() => {
   // Niet: de andere instellingen, en uw eigen gegevens voor het formulier (naam, adres).
   const EXAMENS = ['lezen', 'luisteren', 'schrijven', 'spreken', 'knm'];
   const BEZIG = EXAMENS.flatMap((x) => [x + '-bezig', x + '-toets-bezig']); // per examen de les (bij KNM het thema) en het oefenexamen
-  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'mijn-vragen', 'spreken-terug', 'stem', 'tempo', 'dagen', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
+  const SLEUTELS = [...EXAMENS, 'srs', 'knm-kaarten', 'profiel', 'mijn-woorden', 'mijn-vragen', 'spreken-terug', 'stem', 'tempo', 'dagen', 'grammatica', ...BEZIG]; // stem en tempo = de gekozen verteller en zijn snelheid (shared/audio.js)
   const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const lees = (k) => { try { return localStorage.getItem(VOOR + k); } catch (e) { return null; } };
   const zet = (k, v) => { try { if (v == null) localStorage.removeItem(VOOR + k); else localStorage.setItem(VOOR + k, v); } catch (e) { /* geen opslag */ } };
@@ -134,6 +134,7 @@ window.Account = (() => {
       if (a.zwak || b.zwak) uit.zwak = nieuwste(a.zwak, b.zwak);
       return JSON.stringify(uit);
     }
+    if (sleutel === 'grammatica') return JSON.stringify(Object.assign({}, b, a, { regels: besteVan(a.regels, b.regels), trainers: besteVan(a.trainers, b.trainers) })); // per regel het beste
     if (sleutel === 'profiel') { // een naam die de leerling zelf typte (zelf) gaat voor een naam van het account; twee getypte namen: de nieuwste
       const rang = (x) => (x.naam ? (x.zelf ? 2 : 1) : 0);
       return JSON.stringify(rang(b) > rang(a) || (rang(b) === 2 && rang(a) === 2 && (b.t || 0) > (a.t || 0)) ? b : a);

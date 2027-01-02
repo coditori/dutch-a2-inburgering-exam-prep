@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema's en oefenexamens | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=792fa1cf">
-<script src="../shared/thema.js?v=792fa1cf"></script>
-<link rel="stylesheet" href="knm.css?v=792fa1cf">
+<link rel="stylesheet" href="../shared/app.css?v=5078c1df">
+<script src="../shared/thema.js?v=5078c1df"></script>
+<link rel="stylesheet" href="knm.css?v=5078c1df">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -26,18 +26,20 @@
   <h2 data-en="lessons" id="lessen">Lessen</h2>
   <p class="zacht uitleg" data-knop="Wat is KNM?" data-knop-en="what is KNM?" data-en="Knowledge of Dutch society: 8 themes. Each theme: words, facts, situations and more facts.">Kennis van de Nederlandse Maatschappij: 8 thema's. Elk thema: woorden, weetjes, situaties en meer weetjes.</p>
   <div id="themas"></div>
+  <h2 data-en="quick recap, before a practice exam" id="herhalen">Snel herhalen</h2>
+  <div class="tegels" id="snel"></div>
   <h2 data-en="practice exams: 40 questions, 45 minutes. You can do them at any time." id="examens">Oefenexamens</h2>
   <p class="zacht klein toets-info">40 vragen | 45 min</p>
   <div id="toetsen"></div>
   <p class="zacht klein uitleg" data-knop="Wanneer bent u klaar?" data-knop-en="when are you ready?" data-klaar="knm"><span data-en="Many answers are the name of an organisation. Learn those names: gemeente, SVB, UWV, DUO.">Veel antwoorden zijn de naam van een organisatie. Leer die namen: gemeente, SVB, UWV, DUO.</span></p>
   <p class="klein"><a href="https://www.inburgeren.nl/examen-doen/oefenen.jsp" target="_blank" rel="noopener">Oefenexamens van DUO</a> | <a href="bronnen.html">Bronnen van de feiten</a></p>
 </main>
-<script src="../shared/woorden.js?v=792fa1cf"></script>
-<script src="../shared/srs.js?v=792fa1cf"></script>
-<script src="../shared/audio.js?v=792fa1cf"></script>
-<script src="../shared/app.js?v=792fa1cf"></script>
-<script src="../lezen/lezen.js?v=792fa1cf"></script>
-<script src="knm.js?v=792fa1cf"></script>
+<script src="../shared/woorden.js?v=5078c1df"></script>
+<script src="../shared/srs.js?v=5078c1df"></script>
+<script src="../shared/audio.js?v=5078c1df"></script>
+<script src="../shared/app.js?v=5078c1df"></script>
+<script src="../lezen/lezen.js?v=5078c1df"></script>
+<script src="knm.js?v=5078c1df"></script>
 <script>
 (async () => {
   const { el } = App;
@@ -77,6 +79,7 @@
       return [{ titel: label, en, href: `thema.html?t=${t.id}&stap=${s}`, score: !r ? null : s === 'b' ? 'gelezen' : `${r.beste}/${r.totaal}`, klaar: KNM.gehaald(id), nu: id === eerste },
         ...TRAINERS.filter((x) => x.na === id).map(trainer)]; }),
       ...(i === 0 ? TRAINERS.filter((x) => !x.na).map(trainer) : [])] }))));
+  document.getElementById('snel').append(...App.snelTegels('knm')); // vóór een oefenexamen: nog één keer het belangrijkste
   document.getElementById('toetsen').append(App.toetsRij(toetsLijst));
   App.uitleg();
 })();

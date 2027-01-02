@@ -128,7 +128,7 @@
    ]
   },
   {
-   "intro": "Lena krijgt huurtoeslag. Zij leest informatie van de Belastingdienst.",
+   "intro": "Lena krijgt huurtoeslag. Zij leest informatie van Dienst Toeslagen.",
    "kop": "Verandert uw inkomen? Geef het door!",
    "soort": "tekst",
    "tekst": [
@@ -149,8 +149,8 @@
      ],
      "b": "Geef dat dan binnen vier weken door.",
      "b_en": "Then report that within four weeks.",
-     "w": "Lena gaat meer verdienen en dat moet de Belastingdienst binnen vier weken weten. Terugbetalen is later, en alleen bij te veel toeslag.",
-     "w_en": "Lena is going to earn more and the tax office must know that within four weeks. Paying back comes later, and only if she got too much allowance."
+     "w": "Lena gaat meer verdienen. Dat moet Dienst Toeslagen binnen vier weken weten. Terugbetalen is later, en alleen bij te veel toeslag.",
+     "w_en": "Lena is going to earn more. Dienst Toeslagen must know that within four weeks. Paying back comes later, and only if she got too much allowance."
     },
     {
      "v": "Wat gebeurt er als Lena dit te laat doorgeeft?",

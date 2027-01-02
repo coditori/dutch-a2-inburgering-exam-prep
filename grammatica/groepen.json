@@ -1,0 +1,27 @@
+[
+ {
+  "id": "werkwoord",
+  "titel": "Het werkwoord",
+  "titel_en": "the verb"
+ },
+ {
+  "id": "zin",
+  "titel": "De zin",
+  "titel_en": "the sentence: what goes where"
+ },
+ {
+  "id": "woord",
+  "titel": "De, het en een",
+  "titel_en": "the and a, one and more"
+ },
+ {
+  "id": "tijd",
+  "titel": "Vroeger en straks",
+  "titel_en": "the past and the future"
+ },
+ {
+  "id": "klein",
+  "titel": "Kleine woorden",
+  "titel_en": "small words"
+ }
+]

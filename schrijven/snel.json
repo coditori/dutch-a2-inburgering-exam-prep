@@ -1,0 +1,184 @@
+{
+ "items": [
+  {
+   "id": "S01",
+   "n": "Woorden en zinnen overschrijven",
+   "n_en": "Copying words and sentences",
+   "t": "Een zin begint met een hoofdletter en eindigt met een punt.",
+   "t_en": "A sentence starts with a capital letter and ends with a full stop.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welke zin is goed geschreven?",
+    "o": [
+     "De winkel is open.",
+     "de winkel is open.",
+     "De winkel is open"
+    ],
+    "w": "Er staat een hoofdletter aan het begin en een punt aan het einde.",
+    "w_en": "There is a capital letter at the start and a full stop at the end."
+   }
+  },
+  {
+   "id": "S09",
+   "n": "Morgen werk ik",
+   "n_en": "Tomorrow I work: time first, then the verb",
+   "t": "Begint de zin met een tijd? Dan eerst het werkwoord en dan ik: Morgen werk ik.",
+   "t_en": "Does the sentence start with a time? Then first the verb and then ik: Morgen werk ik.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welke zin is goed?",
+    "o": [
+     "Morgen werk ik niet.",
+     "Morgen ik werk niet.",
+     "Morgen niet ik werk."
+    ],
+    "w": "Morgen is plaats 1. Werk staat op plaats 2.",
+    "w_en": "Morgen is position 1. Werk is in second position."
+   }
+  },
+  {
+   "id": "S10",
+   "n": "Een vraag maken",
+   "n_en": "Making a question",
+   "t": "Een vraag begint met een vraagwoord of met het werkwoord.",
+   "t_en": "A question starts with a question word or with the verb.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welke vraag is goed?",
+    "o": [
+     "Wanneer begint de cursus?",
+     "Wanneer de cursus begint?",
+     "De cursus wanneer begint?"
+    ],
+    "w": "Na het vraagwoord komt het werkwoord: wanneer begint.",
+    "w_en": "After the question word comes the verb: wanneer begint."
+   }
+  },
+  {
+   "id": "S11",
+   "n": "Kan, moet, wil en ga",
+   "n_en": "Can, must, want and go",
+   "t": "Na kan, moet, wil en ga staat het andere werkwoord aan het einde.",
+   "t_en": "After kan, moet, wil and ga the other verb goes to the end.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welke zin is goed?",
+    "o": [
+     "Ik kan morgen niet komen.",
+     "Ik morgen kan niet komen.",
+     "Ik kan morgen niet kom."
+    ],
+    "w": "Kan staat op plaats 2. Komen staat aan het einde.",
+    "w_en": "Kan is in second position. Komen goes to the end."
+   }
+  },
+  {
+   "id": "S13",
+   "n": "Niet of geen",
+   "n_en": "Niet or geen: two words for not",
+   "t": "Een auto? Dan geen auto. Anders is het niet: Ik werk niet.",
+   "t_en": "Een auto? Then geen auto. Otherwise it is niet: Ik werk niet.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welk woord past? Ik heb vandaag ... tijd.",
+    "o": [
+     "geen",
+     "niet",
+     "nee"
+    ],
+    "w": "Bij tijd en geld is het geen.",
+    "w_en": "With time and money it is geen."
+   }
+  },
+  {
+   "id": "S14",
+   "n": "Want en omdat",
+   "n_en": "Want and omdat: two words for because",
+   "t": "Want: ik ben ziek. Omdat: ik ziek ben.",
+   "t_en": "Want: ik ben ziek. Omdat: ik ziek ben. Both mean because; only the order differs.",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welke zin is goed?",
+    "o": [
+     "Ik kom niet omdat ik ziek ben.",
+     "Ik kom niet omdat ik ben ziek.",
+     "Ik kom niet omdat ben ik ziek."
+    ],
+    "w": "Na omdat staat het werkwoord aan het einde: ben.",
+    "w_en": "After omdat the verb goes to the end: ben."
+   }
+  },
+  {
+   "id": "S15",
+   "n": "Een dag en een tijd in de zin",
+   "n_en": "A day and a time in the sentence",
+   "t": "Op maandag, om negen uur, in mei.",
+   "t_en": "On Monday (op), at nine o'clock (om), in May (in).",
+   "vraag": {
+    "soort": "kies",
+    "v": "Welk woord past? Ik heb morgen ... tien uur een afspraak.",
+    "o": [
+     "om",
+     "op",
+     "in"
+    ],
+    "w": "Hoe laat is de afspraak? Om tien uur.",
+    "w_en": "What time is the appointment? Om tien uur."
+   }
+  },
+  {
+   "id": "S16",
+   "n": "Formele e-mail: ik kan niet komen",
+   "n_en": "Formal e-mail: I cannot come",
+   "t": "Formeel: Beste mevrouw Smit, en aan het einde: Met vriendelijke groet, en dan uw naam.",
+   "t_en": "Formal: Beste mevrouw Smit, and at the end: Met vriendelijke groet, and then your name.",
+   "vraag": {
+    "soort": "kies",
+    "v": "U schrijft een e-mail aan uw docent, mevrouw Smit. Hoe begint u?",
+    "o": [
+     "Beste mevrouw Smit,",
+     "Hoi Smit,",
+     "Groetjes,"
+    ],
+    "w": "De docent is formeel: beste mevrouw en de achternaam.",
+    "w_en": "The teacher is formal: beste mevrouw and the surname."
+   }
+  },
+  {
+   "id": "S17",
+   "n": "Formele e-mail: vragen en excuses",
+   "n_en": "Formal e-mail: questions and apologies",
+   "t": "Staan er vier punten in de opdracht? Schrijf bij elk punt een zin.",
+   "t_en": "Are there four points in the task? Write a sentence for each point.",
+   "vraag": {
+    "soort": "kies",
+    "v": "De opdracht heeft vier punten. U hebt drie zinnen over drie punten. Wat doet u?",
+    "o": [
+     "Ik schrijf nog een zin over punt vier.",
+     "Ik ben klaar.",
+     "Ik begin met een nieuwe e-mail."
+    ],
+    "w": "Schrijft u niets over een punt uit de opdracht? Dan krijgt u veel minder punten.",
+    "w_en": "Do you write nothing about a point in the task? Then you lose many marks."
+   }
+  },
+  {
+   "id": "S18",
+   "n": "Informele e-mail aan een collega of vriend",
+   "n_en": "Informal e-mail to a colleague or friend",
+   "t": "Informeel: Hallo Tom, en aan het einde: Groetjes, en dan uw naam. U schrijft je en jij.",
+   "t_en": "Informal: Hallo Tom, and at the end: Groetjes, and then your name. You write je and jij.",
+   "vraag": {
+    "soort": "kies",
+    "v": "U schrijft een e-mail aan uw collega Tom. Welke zin past?",
+    "o": [
+     "Kun je zaterdag voor mij werken?",
+     "Kunt u zaterdag voor mij werken?",
+     "Beste meneer, ik wil zaterdag vrij."
+    ],
+    "w": "Een collega is informeel: kun je.",
+    "w_en": "A colleague is informal: kun je."
+   }
+  }
+ ]
+}

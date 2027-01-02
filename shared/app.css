@@ -94,6 +94,7 @@ body.gerold .kop { background: var(--vlak); box-shadow: 0 1px 0 var(--lijn), var
 .rond { display: inline-flex; align-items: center; justify-content: center; width: calc(40px * var(--schaal, 1)); height: calc(40px * var(--schaal, 1)); flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--vlak2); color: var(--tekst); font: inherit; font-size: var(--t-16); cursor: pointer; text-decoration: none; transition: background .15s, transform .1s; }
 .rond:active { transform: scale(.94); }
 @media (max-width: 560px) { .kop h1.lang { font-size: var(--t-16); line-height: 1.5; } } /* telefoon, een lange titel (een les): title medium op twee regels */
+@media (max-width: 359px) { .kop h1.breed { font-size: var(--t-16); line-height: 1.5; } }
 .kop .rond, .kop a.terug { width: calc(var(--m-tik) * var(--schaal, 1)); height: calc(var(--m-tik) * var(--schaal, 1)); background: transparent; color: var(--tekst); }
 .kop a.terug { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; flex: none; transition: background .15s; }
 .kop .rond.taal { font-size: var(--t-14); font-weight: var(--w-700); letter-spacing: .04em; }
@@ -1900,3 +1901,47 @@ body.en .knop[data-en]:has(> .icoon) { flex-flow: row wrap; column-gap: var(--s-
 
 /* Staat de oranje knop Verder er, dan is de Verder boven de balk weg: twee knoppen voor één stap laten een beginner twijfelen. De plek blijft. */
 body:has(#pagina .knop[data-en="next"]:not(:disabled):not([hidden])) .stappen-nav > .knop:last-child { visibility: hidden; }
+
+/* ---------- Snel herhalen (shared/snel.js) en Grammatica (grammatica/) ---------- */
+/* boven elke vraag: hoe ver u bent, en Stop */
+.snelkop { display: flex; align-items: center; gap: var(--s-12); }
+.snelkop .balk { flex: 1; }
+.snelkop .klein { flex: none; font-variant-numeric: tabular-nums; }
+.snelles { display: flex; align-items: baseline; gap: var(--s-8); margin: var(--s-4) 0 var(--s-12); }
+.snelles small, .kortles small { color: var(--zacht); font-size: var(--t-14); font-weight: var(--w-600); }
+.snelvraag .voorbeeld { margin: 0 0 var(--s-16); }
+.gatwoord.leeg { border-bottom: 2px solid var(--omtrek); border-radius: var(--r-4) var(--r-4) 0 0; }
+.snelzin { font-size: var(--t-22); font-weight: var(--w-600); margin: var(--s-8) 0; }
+.waarom p + p { margin-top: var(--s-8); }
+.snelbegin h2 { --k: var(--accent); display: flex; align-items: center; gap: var(--s-12); margin-top: 0; }
+#snel.tegels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* in het kort: wat u onthoudt, en eronder de les (een link) */
+.kortles { padding: var(--s-12) 0; border-top: 1px solid var(--lijn); }
+.kortles p { margin: 0; }
+.kortles > a { display: flex; align-items: center; gap: var(--s-8); min-height: var(--m-tik); margin-bottom: calc(-1 * var(--s-12)); color: var(--accent); font-size: var(--t-14); text-decoration: none; }
+.kortles > a b { min-width: 0; font-weight: var(--w-600); }
+.kortles > a .icoon { flex: none; width: calc(20px * var(--schaal, 1)); height: calc(20px * var(--schaal, 1)); color: var(--zacht); }
+#pagina > .kortlijst { background: var(--vlak); border-radius: var(--r-12); padding: 0 var(--s-16); }
+#pagina > .kortlijst > .kortles:first-child { border-top: 0; }
+/* in een les: de links naar Grammatica */
+.gramlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-16); }
+.gramlinks a { display: inline-flex; align-items: center; min-height: var(--m-tik); }
+/* een regel van Grammatica */
+.gramkop { margin-top: 0; }
+.gramkern { padding: var(--s-12) var(--s-16); border-radius: var(--r-12); background: var(--geel); font-weight: var(--w-600); }
+.gramvak { overflow-x: auto; margin: var(--s-16) 0; }
+.gramtabel { border-collapse: collapse; width: 100%; }
+.gramtabel th { text-align: start; color: var(--zacht); font-size: var(--t-14); font-weight: var(--w-600); }
+.gramtabel :is(th, td) { padding: var(--s-8) var(--s-8) var(--s-8) 0; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+@media (max-width: 380px) { .gramtabel :is(th, td) { padding-right: var(--s-4); } }
+.gramtabel td.geel { font-weight: var(--w-700); color: var(--accent); }
+.gramzin { display: flex; align-items: flex-start; gap: var(--s-12); padding: var(--s-8) 0; }
+.gramzin + .gramzin { border-top: 1px solid var(--lijn); }
+.gramzin .rond { flex: none; }
+.gramzin p { margin: 0; align-self: center; }
+.gramlessen { padding: var(--s-8) 0; }
+.letop .mis { color: var(--fout); font-weight: var(--w-700); }
+.letop .ok { color: var(--goed); font-weight: var(--w-700); }
+.letop s { color: var(--zacht); }
+.letop .rond { vertical-align: middle; }
+.ex.breed:only-child { grid-column: 1 / -1; }

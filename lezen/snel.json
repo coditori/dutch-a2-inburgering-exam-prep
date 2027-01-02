@@ -1,0 +1,227 @@
+{
+ "items": [
+  {
+   "id": "L07",
+   "n": "Niet en geen",
+   "n_en": "Not and no",
+   "t": "Zoek altijd niet en geen. Die kleine woorden veranderen het antwoord.",
+   "t_en": "Always look for niet and geen. These small words change the answer.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Tom heeft geen computer. Hij heeft een telefoon."
+    ],
+    "v": "Wat heeft Tom?",
+    "o": [
+     "een telefoon",
+     "een computer",
+     "een boek"
+    ],
+    "w": "Tom heeft geen computer. \"Geen\" betekent: die heeft hij niet.",
+    "w_en": "Tom has no computer. \"Geen\" means: he does not have one."
+   }
+  },
+  {
+   "id": "L10",
+   "n": "Wanneer, hoe laat, hoeveel",
+   "n_en": "When, what time, how much",
+   "t": "Wanneer en hoe laat: zoek een dag of een tijd. Hoeveel: zoek een getal. Niets is ook een antwoord.",
+   "t_en": "Wanneer and hoe laat: look for a day or a time. Hoeveel: look for a number. Nothing (niets) is an answer too.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "De prijs van een kaartje is drie euro. Kinderen betalen niets."
+    ],
+    "v": "Hoeveel betaalt een kind voor een kaartje?",
+    "o": [
+     "niets",
+     "drie euro",
+     "twee euro"
+    ],
+    "w": "Drie euro is niet voor kinderen. Een kind betaalt niets: € 0.",
+    "w_en": "Three euros is not for children. A child pays nothing: € 0."
+   }
+  },
+  {
+   "id": "L18",
+   "n": "Een bericht van het werk",
+   "n_en": "A message from work",
+   "t": "Niet om 9.00 uur, maar om 11.00 uur: het antwoord staat na maar.",
+   "t_en": "Not at 9.00, but at 11.00: the answer comes after maar.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "De vergadering van het team is morgen niet om 9.00 uur, maar om 11.00 uur."
+    ],
+    "v": "Hoe laat is de vergadering?",
+    "o": [
+     "om 11.00 uur",
+     "om 9.00 uur",
+     "om 3.00 uur"
+    ],
+    "w": "De tijd 9.00 uur is oud, want daar staat \"niet\" voor. Na \"maar\" staat de goede tijd: 11.00 uur.",
+    "w_en": "\"Niet\" (not) goes with 9.00. After \"maar\" (but) comes the right time: 11.00."
+   }
+  },
+  {
+   "id": "L19",
+   "n": "Openingstijden",
+   "n_en": "Opening hours",
+   "t": "Bij openingstijden zoekt u eerst de dag. Kijk dan pas naar de tijd.",
+   "t_en": "With opening hours you first look for the day. Only then look at the time.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "maandag | gesloten",
+     "dinsdag tot en met vrijdag | 10.00 - 18.00 uur",
+     "zaterdag | 10.00 - 16.00 uur"
+    ],
+    "v": "Wanneer is de bibliotheek op zaterdag open?",
+    "o": [
+     "van 10.00 tot 16.00 uur",
+     "van 10.00 tot 18.00 uur",
+     "De bibliotheek is dan gesloten."
+    ],
+    "w": "Op zaterdag gaat de bibliotheek om 16.00 uur dicht. 18.00 uur is voor dinsdag tot en met vrijdag.",
+    "w_en": "On Saturday the library closes at 16.00. 18.00 is for Tuesday to Friday."
+   }
+  },
+  {
+   "id": "L23",
+   "n": "De aanbieding",
+   "n_en": "The special offer",
+   "t": "Tot en met zaterdag: op zaterdag kan het ook nog, op zondag niet meer.",
+   "t_en": "Tot en met zaterdag: on Saturday it is still possible, on Sunday no longer.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Deze aanbiedingen zijn geldig van maandag tot en met zaterdag."
+    ],
+    "v": "Op welke dag zijn de aanbiedingen niet geldig?",
+    "o": [
+     "op zondag",
+     "op maandag",
+     "op zaterdag"
+    ],
+    "w": "De aanbiedingen beginnen op maandag en zaterdag is de laatste dag. Zondag hoort er dus niet bij.",
+    "w_en": "The offers start on Monday and Saturday is the last day. So Sunday is not included."
+   }
+  },
+  {
+   "id": "L25",
+   "n": "Een e-mail van school",
+   "n_en": "An email from school",
+   "t": "Uiterlijk 8 maart: op 8 maart mag het nog, op 9 maart is het te laat.",
+   "t_en": "Uiterlijk 8 maart: on 8 March it is still fine, on 9 March it is too late.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Op dinsdag 12 maart is de ouderavond.",
+     "U kunt een tijd kiezen op de website van de school. Doe dit uiterlijk vrijdag 8 maart."
+    ],
+    "sit": "Mevrouw Silva wil een tijd kiezen voor het gesprek.",
+    "v": "Wanneer moet zij dat uiterlijk doen?",
+    "o": [
+     "op vrijdag 8 maart",
+     "op dinsdag 12 maart",
+     "tijdens de ouderavond"
+    ],
+    "w": "\"Uiterlijk\" betekent: niet later dan die dag. Op 12 maart is de ouderavond zelf, dan is kiezen te laat.",
+    "w_en": "\"Uiterlijk\" means: not later than that day. On 12 March it is the parents' evening itself, and then it is too late to choose."
+   }
+  },
+  {
+   "id": "L29",
+   "n": "Een brief van de woningcorporatie",
+   "n_en": "A letter from the housing association",
+   "t": "Kunt u niet op die dag? Zoek in de brief wat u dan moet doen. Vaak is dat: bellen.",
+   "t_en": "Can you not make it on that day? Look in the letter what to do then. Often that is: call.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Er moet iemand van 18 jaar of ouder aanwezig zijn.",
+     "Kunt u niet op 9 april?",
+     "Bel ons dan uiterlijk maandag 8 april vóór 12.00 uur."
+    ],
+    "sit": "Mevrouw Bakker moet op 9 april werken. Haar zoon van 16 is wel thuis.",
+    "v": "Wat moet zij doen?",
+    "o": [
+     "de woningcorporatie bellen voor een nieuwe afspraak",
+     "haar zoon vragen om de deur open te doen",
+     "niets: de monteur heeft een sleutel"
+    ],
+    "w": "Haar zoon is 16 en dus te jong, want 18 jaar is nodig. Daarom moet zij een andere dag afspreken.",
+    "w_en": "Her son is 16, so he is too young, because 18 is needed. That is why she must arrange another day."
+   }
+  },
+  {
+   "id": "L30",
+   "n": "Een e-mail over de toets",
+   "n_en": "An email about the test",
+   "t": "Minstens een 6: een 6 is genoeg, een 5 niet.",
+   "t_en": "Minstens een 6: a 6 is enough, a 5 is not.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Hebt u voor elk onderdeel minstens een 6? Dan krijgt u een certificaat.",
+     "Hebt u een onderdeel niet gehaald? Dan kunt u dat onderdeel in september nog een keer doen."
+    ],
+    "sit": "Nina heeft een 7 voor lezen, een 6 voor luisteren en een 5 voor schrijven.",
+    "v": "Wat betekent dat?",
+    "o": [
+     "Zij kan schrijven in september nog een keer doen.",
+     "Zij krijgt nu een certificaat.",
+     "Zij moet alle onderdelen nog een keer doen."
+    ],
+    "w": "Voor elk onderdeel is een 6 nodig. Nina heeft een 5 voor schrijven, dus alleen dat doet zij opnieuw.",
+    "w_en": "A 6 is needed for each part. Nina has a 5 for writing, so she does only that again."
+   }
+  },
+  {
+   "id": "L34",
+   "n": "Een vacature",
+   "n_en": "A job vacancy",
+   "t": "Is het werk geschikt voor iemand? Lees alles wat de baas vraagt, ook de dagen en de tijden.",
+   "t_en": "Is the job suitable for someone? Read everything the boss asks, also the days and the times.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "- U hebt minstens één jaar ervaring in een keuken of een restaurant.",
+     "- U bent flexibel: u kunt ook 's avonds en in het weekend werken.",
+     "- Een diploma is niet nodig."
+    ],
+    "sit": "Marco heeft twee jaar in een keuken gewerkt. Hij heeft geen diploma. Hij kan niet op zaterdag en zondag werken.",
+    "v": "Is deze functie geschikt voor Marco?",
+    "o": [
+     "Nee, want hij kan niet in het weekend werken.",
+     "Nee, want hij heeft geen diploma.",
+     "Ja, want hij heeft genoeg ervaring.",
+     "Ja, want een diploma is niet nodig."
+    ],
+    "w": "Medewerkers moeten ook in het weekend kunnen werken. Dat kan Marco niet, ook al heeft hij genoeg ervaring.",
+    "w_en": "Employees must also be able to work at the weekend. Marco cannot do that, even though he has enough experience."
+   }
+  },
+  {
+   "id": "L38",
+   "n": "Een tekst uit de krant",
+   "n_en": "A text from the newspaper",
+   "t": "Behalve zondag: op alle dagen, maar niet op zondag.",
+   "t_en": "Behalve zondag: on all days, but not on Sunday.",
+   "vraag": {
+    "soort": "kies",
+    "tekst": [
+     "Gooi ze niet weg, maar breng ze naar de winkel. Dat kan elke dag behalve zondag."
+    ],
+    "v": "Op welke dag kunt u geen spullen brengen?",
+    "o": [
+     "op zondag",
+     "op zaterdag",
+     "op maandag"
+    ],
+    "w": "\"Behalve zondag\" betekent: op zondag niet. Op alle andere dagen kan het wel.",
+    "w_en": "\"Behalve zondag\" (except Sunday) means: not on Sunday. On all other days it is possible."
+   }
+  }
+ ]
+}
