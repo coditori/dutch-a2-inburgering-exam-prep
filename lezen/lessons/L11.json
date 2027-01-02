@@ -80,7 +80,9 @@
       "bij deze deur"
      ],
      "b": "De ingang is nu aan de Parkstraat.",
-     "b_en": "The entrance is now on Parkstraat."
+     "b_en": "The entrance is now on Parkstraat.",
+     "w": "Deze deur is dicht. U gaat dus naar binnen aan de Parkstraat.",
+     "w_en": "This door is closed. So you go in on Parkstraat."
     },
     {
      "v": "Wat is er met deze deur?",
@@ -90,7 +92,9 @@
       "De deur is de uitgang."
      ],
      "b": "Deze deur is dicht.",
-     "b_en": "This door is closed."
+     "b_en": "This door is closed.",
+     "w": "Dicht is niet open. U kunt hier dus niet naar binnen.",
+     "w_en": "\"Dicht\" (closed) is not open. So you cannot go in here."
     }
    ]
   },
@@ -110,7 +114,9 @@
       "fietsen"
      ],
      "b": "Honden zijn in dit park verboden.",
-     "b_en": "Dogs are not allowed in this park."
+     "b_en": "Dogs are not allowed in this park.",
+     "w": "Verboden betekent: het mag niet. Een hond mag dus niet mee.",
+     "w_en": "\"Verboden\" means: it is not allowed. So you may not bring a dog."
     },
     {
      "v": "Naar welk park kunt u gaan met een hond?",
@@ -120,7 +126,9 @@
       "het park bij de school"
      ],
      "b": "Dan kunt u naar het park bij het station gaan.",
-     "b_en": "Then you can go to the park near the station."
+     "b_en": "Then you can go to the park near the station.",
+     "w": "In dit park mogen honden niet. Bij het station mag het wel.",
+     "w_en": "Dogs are not allowed in this park. Near the station they are allowed."
     }
    ]
   },
@@ -142,7 +150,9 @@
       "U gaat naar de ingang."
      ],
      "b": "Betaal dan bij de kassa.",
-     "b_en": "Then pay at the checkout."
+     "b_en": "Then pay at the checkout.",
+     "w": "U hebt brood en melk, dus boodschappen. Die moet u eerst betalen.",
+     "w_en": "You have bread and milk, so you have shopping. You must pay for it first."
     }
    ]
   }

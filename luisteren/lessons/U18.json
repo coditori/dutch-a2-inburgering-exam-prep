@@ -24,6 +24,11 @@
     "een vader en zijn zoon",
     "twee collega's",
     "een docent en een cursist"
+   ],
+   "w": "Daan zegt \"vader\" tegen de andere man. Daan is dus zijn zoon.",
+   "w_en": "Daan says \"vader\" (father) to the other man. So Daan is his son.",
+   "regel": [
+    1
    ]
   },
   {
@@ -39,9 +44,14 @@
    ],
    "v": "Wie praten er?",
    "o": [
-    "een dokter en een zieke man",
+    "een dokter en een man met pijn",
     "een juf en een kind",
     "twee buren"
+   ],
+   "w": "De man zegt \"dokter\" tegen de vrouw, dus zij is de dokter. Hij heeft pijn.",
+   "w_en": "The man says \"dokter\" to the woman, so she is the doctor. He is in pain.",
+   "regel": [
+    1
    ]
   },
   {
@@ -60,6 +70,12 @@
     "twee collega's",
     "een moeder en haar zoon",
     "een chauffeur en een reiziger"
+   ],
+   "w": "Zij ruilen een dienst: de vrouw werkt morgen en de man zaterdag. Dat doen collega's met elkaar.",
+   "w_en": "They swap a shift: the woman works tomorrow and the man on Saturday. Colleagues do that with each other.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -78,6 +94,12 @@
     "een juf en een vader",
     "een dokter en een vader",
     "twee collega's"
+   ],
+   "w": "De man zegt \"juf\" tegen de vrouw. Zij praat over \"uw dochter\", dus hij is de vader.",
+   "w_en": "The man says \"juf\" (teacher) to the woman. She talks about \"uw dochter\" (your daughter), so he is the father.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -96,6 +118,11 @@
     "twee buren",
     "twee collega's",
     "een klant en een chauffeur"
+   ],
+   "w": "De man zegt \"buurvrouw\" tegen de vrouw, dus hij is haar buurman. Hij heeft haar pakje, maar hij is geen chauffeur.",
+   "w_en": "The man says \"buurvrouw\" (neighbour) to the woman, so he is her neighbour. He has her parcel, but he is not a driver.",
+   "regel": [
+    0
    ]
   },
   {
@@ -114,6 +141,12 @@
     "een reiziger en een chauffeur",
     "een cursist en een docent",
     "een vader en een zoon"
+   ],
+   "w": "Een reiziger vraagt waar de bus stopt. De chauffeur weet het antwoord: bij de derde halte.",
+   "w_en": "A passenger asks where the bus stops. The driver knows the answer: at the third stop.",
+   "regel": [
+    0,
+    1
    ]
   }
  ],

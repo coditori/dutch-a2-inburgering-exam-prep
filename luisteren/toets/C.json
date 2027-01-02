@@ -82,7 +82,9 @@
      ],
      "regel": [
       0
-     ]
+     ],
+     "w": "De man werkt voor de gemeente en heeft vragen over het park. Het kaartje is gratis, dus hij verkoopt niets.",
+     "w_en": "The man works for the municipality and has questions about the park. The ticket is free, so he is not selling anything."
     },
     {
      "v": "Wat gaat Lena doen?",
@@ -94,7 +96,9 @@
      "regel": [
       6,
       9
-     ]
+     ],
+     "w": "Lena heeft nu geen vijf minuten, want zij moet haar zoon halen. Vanavond vult zij de vragen thuis op internet in.",
+     "w_en": "Lena does not have five minutes now, because she has to pick up her son. This evening she fills in the questions at home on the internet."
     }
    ]
   },
@@ -152,7 +156,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "In juli begint het werk een uur vroeger, om zes uur. Om vijf uur gaat Peter van huis.",
+     "w_en": "In July work starts an hour earlier, at six o'clock. At five o'clock Peter leaves home."
     },
     {
      "v": "Waarom begint het werk in de zomer vroeger?",
@@ -163,7 +169,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Vroeg in de ochtend is het in de fabriek minder warm. De vakantie van de chef is niet de reden.",
+     "w_en": "Early in the morning it is less hot in the factory. The boss's holiday is not the reason."
     },
     {
      "v": "Aan wie moet Peter zijn vrije dagen doorgeven?",
@@ -174,7 +182,9 @@
      ],
      "regel": [
       8
-     ]
+     ],
+     "w": "De chef is op vakantie. Maria maakt de planning, dus zij moet weten wanneer Peter vrij wil zijn.",
+     "w_en": "The boss is on holiday. Maria makes the schedule, so she has to know when Peter wants to be off."
     }
    ]
   },
@@ -226,7 +236,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Dinsdag kan niet, want dan moet Sam de hele dag rijden. Daarom doet hij de toets op donderdag.",
+     "w_en": "Tuesday is not possible, because Sam has to drive all day then. So he does the test on Thursday."
     },
     {
      "v": "Wat moet Sam meenemen?",
@@ -238,7 +250,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "De docent noemt twee dingen: de pas van school en een pen. De telefoon mag juist niet mee.",
+     "w_en": "The teacher names two things: the school card and a pen. The phone is the thing he may not bring."
     }
    ]
   },
@@ -286,7 +300,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Jan wilde met de auto gaan, maar die is kapot. Daarom nemen zij de trein.",
+     "w_en": "Jan wanted to go by car, but it is broken. That is why they take the train."
     },
     {
      "v": "Hoe laat moet Emma bij het station zijn?",
@@ -298,7 +314,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Zij spreken om acht uur af. Dan kunnen zij nog koffie kopen. Om tien over acht vertrekt de trein.",
+     "w_en": "They meet at eight o'clock, so they can still buy coffee. The train leaves at ten past eight."
     },
     {
      "sit": "Emma stuurt de baas een mail.",
@@ -310,7 +328,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "De kaartjes en de auto hoeven niet in de mail. De baas wil alleen weten wanneer zij terugkomen: om zes uur.",
+     "w_en": "The tickets and the car do not have to be in the email. The boss only wants to know when they come back: at six o'clock."
     }
    ]
   },
@@ -374,7 +394,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "De grote wasmachine kost € 450. Tom koopt hem vandaag en krijgt € 50 korting. De wasmachine van € 300 is te klein.",
+     "w_en": "The large washing machine costs € 450. Tom buys it today and gets a € 50 discount. The € 300 washing machine is too small."
     },
     {
      "v": "Wanneer brengt de winkel de wasmachine?",
@@ -386,7 +408,9 @@
      ],
      "regel": [
       9
-     ]
+     ],
+     "w": "De winkel kan op donderdag of zaterdag komen. Tom kiest zaterdag, want dan is hij thuis.",
+     "w_en": "The shop can come on Thursday or Saturday. Tom chooses Saturday, because he is at home then."
     }
    ]
   },
@@ -434,7 +458,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Mila vond het verhaal van de dokter interessant. Het oefenen in groepen daarna vond zij moeilijk.",
+     "w_en": "Mila found the doctor's story interesting. The practice in groups after that she found difficult."
     },
     {
      "v": "Wanneer moet Eva haar huiswerk inleveren?",
@@ -446,7 +472,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Eerst was het vrijdag, maar dat is veranderd. Eva heeft nu het hele weekend nog en levert het maandag in.",
+     "w_en": "First it was Friday, but that has changed. Eva now still has the whole weekend and hands it in on Monday."
     }
    ]
   },
@@ -519,7 +547,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Maria zegt meteen wat haar klachten zijn: moe en hoofdpijn. De koffie komt pas later in het gesprek.",
+     "w_en": "Maria says right away what is wrong: tired and a headache. The coffee only comes later in the conversation."
     },
     {
      "v": "Hoe lang heeft Maria al last?",
@@ -530,7 +560,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Maria zegt eerst drie weken, maar dan: nee, langer. Het begon in augustus, dus al twee maanden geleden.",
+     "w_en": "Maria first says three weeks, but then: no, longer. It began in August, so two months ago already."
     },
     {
      "v": "Waar wordt het onderzoek gedaan?",
@@ -541,7 +573,9 @@
      ],
      "regel": [
       10
-     ]
+     ],
+     "w": "Maria vraagt naar het ziekenhuis, maar de dokter zegt nee. \"Hier\" betekent: in de praktijk van de huisarts.",
+     "w_en": "Maria asks about the hospital, but the doctor says no. \"Hier\" (here) means: in the doctor's practice."
     }
    ]
   },
@@ -601,7 +635,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Let op het woord \"vandaag\". Taarten maken vindt Sam het leukst, maar vandaag maakt hij brood.",
+     "w_en": "Listen for the word \"vandaag\" (today). Sam likes making cakes best, but today he makes bread."
     },
     {
      "v": "Wat vindt Sam het leukst aan zijn werk?",
@@ -612,7 +648,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Taarten maken vindt Sam heel mooi werk. \"Niet erg\" betekent niet dat hij vroeg opstaan het leukst vindt.",
+     "w_en": "Sam finds making cakes very nice work. \"Niet erg\" (not a problem) does not mean that he likes getting up early best."
     },
     {
      "v": "Hoe lang duurt de opleiding voor Sam?",
@@ -623,7 +661,9 @@
      ],
      "regel": [
       7
-     ]
+     ],
+     "w": "Meestal duurt het een jaar. Sam was al bakker in zijn eigen land, daarom is hij sneller klaar.",
+     "w_en": "It usually takes a year. Sam was already a baker in his own country, so he finishes sooner."
     }
    ]
   },
@@ -663,7 +703,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Anna is morgenochtend bij de tandarts. De sleutel ligt bij buurman Jan, en daar kan Marco hem halen.",
+     "w_en": "Anna is at the dentist's tomorrow morning. The key is with Jan, the neighbour, and Marco can get it there."
     },
     {
      "v": "Hoeveel moet meneer Smit betalen?",
@@ -674,7 +716,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Anna zegt eerst 75 euro, maar dan: nee, wacht, 85. Er zit ook een nieuwe bel op de fiets.",
+     "w_en": "Anna first says 75 euros, but then: no, wait, 85. There is also a new bell on the bike."
     }
    ]
   },
@@ -722,7 +766,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Na het woord \"want\" hoort u de reden: zeven dagen per week open. Dat is elke dag.",
+     "w_en": "After the word \"want\" (because) you hear the reason: open seven days a week. That is every day."
     },
     {
      "sit": "Anna koopt zaterdag een jas van zestig euro.",
@@ -736,7 +782,9 @@
      "regel": [
       5
      ],
-     "som": "€ 60 min € 5 korting = € 55"
+     "som": "€ 60 min € 5 korting = € 55",
+     "w": "De jas kost meer dan twintig euro, dus Anna krijgt vijf euro korting.",
+     "w_en": "The coat costs more than twenty euros, so Anna gets a discount of five euros."
     },
     {
      "v": "Waarom kunt u zaterdag niet met de auto komen?",
@@ -747,7 +795,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "De parkeerplaats gaat pas over twee weken open. Het feest is er wel, maar dat is niet de reden.",
+     "w_en": "The car park only opens in two weeks. There is a party, but that is not the reason."
     }
    ]
   }

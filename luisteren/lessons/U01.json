@@ -17,6 +17,11 @@
     "🚌",
     "🚲",
     "🏠"
+   ],
+   "w": "U hoort \"de bus\": dat is 🚌. De fiets is 🚲.",
+   "w_en": "You hear \"de bus\": that is the bus 🚌. \"De fiets\" is the bicycle 🚲.",
+   "regel": [
+    0
    ]
   },
   {
@@ -30,6 +35,11 @@
     "🏠",
     "🏪",
     "🚄"
+   ],
+   "w": "Het huis is 🏠. Daar woont u. De winkel is 🏪.",
+   "w_en": "\"Het huis\" is the house 🏠. You live there. \"De winkel\" is the shop 🏪.",
+   "regel": [
+    0
    ]
   },
   {
@@ -43,6 +53,11 @@
     "🚲",
     "🚗",
     "🚌"
+   ],
+   "w": "U hoort \"de fiets\": dat is 🚲. De auto is 🚗.",
+   "w_en": "You hear \"de fiets\": that is the bicycle 🚲. \"De auto\" is the car 🚗.",
+   "regel": [
+    0
    ]
   },
   {
@@ -56,6 +71,11 @@
     "🏪",
     "🏠",
     "🚉"
+   ],
+   "w": "De winkel is 🏪. Daar koopt u iets. Het huis is 🏠.",
+   "w_en": "\"De winkel\" is the shop 🏪. You buy something there. \"Het huis\" is the house 🏠.",
+   "regel": [
+    0
    ]
   },
   {
@@ -69,6 +89,11 @@
     "🚄",
     "🚌",
     "🚗"
+   ],
+   "w": "U hoort \"de trein\": dat is 🚄. De bus is 🚌.",
+   "w_en": "You hear \"de trein\": that is the train 🚄. \"De bus\" is the bus 🚌.",
+   "regel": [
+    0
    ]
   },
   {
@@ -82,6 +107,11 @@
     "🚉",
     "🛒",
     "🏠"
+   ],
+   "w": "Het station is 🚉. Daar stopt de trein. De supermarkt is 🛒.",
+   "w_en": "\"Het station\" is the station 🚉. The train stops there. \"De supermarkt\" is the supermarket 🛒.",
+   "regel": [
+    0
    ]
   },
   {
@@ -95,6 +125,11 @@
     "🚗",
     "🚲",
     "🚄"
+   ],
+   "w": "U hoort \"de auto\": dat is 🚗. De fiets is 🚲.",
+   "w_en": "You hear \"de auto\": that is the car 🚗. \"De fiets\" is the bicycle 🚲.",
+   "regel": [
+    0
    ]
   },
   {
@@ -108,6 +143,11 @@
     "🛒",
     "🚉",
     "🏠"
+   ],
+   "w": "De supermarkt is 🛒. Daar koopt u eten. Het station is 🚉.",
+   "w_en": "\"De supermarkt\" is the supermarket 🛒. You buy food there. \"Het station\" is the station 🚉.",
+   "regel": [
+    0
    ]
   }
  ],

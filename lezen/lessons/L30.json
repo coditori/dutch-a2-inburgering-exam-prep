@@ -111,18 +111,26 @@
       "bij de docent thuis"
      ],
      "b": "De toets is niet op school, maar op een andere locatie: het buurthuis aan de Parkstraat 10.",
-     "b_en": "The test is not at school, but at another place: the community centre at Parkstraat 10."
+     "b_en": "The test is not at school, but at another place: the community centre at Parkstraat 10.",
+     "w": "Het woord \"niet\" hoort bij de school. De toets is op een andere plaats, in het buurthuis.",
+     "w_en": "The word \"niet\" (not) goes with the school. The test is at another place, in the community centre."
     },
     {
      "sit": "Nina heeft een 7 voor lezen, een 6 voor luisteren en een 5 voor schrijven.",
      "v": "Wat betekent dat?",
      "o": [
-      "Zij doet schrijven in september nog een keer.",
+      "Zij kan schrijven in september nog een keer doen.",
       "Zij krijgt nu een certificaat.",
       "Zij moet alle onderdelen nog een keer doen."
      ],
      "b": "Dan kunt u dat onderdeel in september nog een keer doen.",
-     "b_en": "Then you can do that part again in September."
+     "b_en": "Do you have at least a 6 for each part? Did you not pass a part? Then you can do that part again in September.",
+     "w": "Voor elk onderdeel is een 6 nodig. Nina heeft een 5 voor schrijven, dus alleen dat doet zij opnieuw.",
+     "w_en": "A 6 is needed for each part. Nina has a 5 for writing, so she does only that again.",
+     "b2": [
+      "Hebt u voor elk onderdeel minstens een 6?",
+      "Hebt u een onderdeel niet gehaald?"
+     ]
     }
    ]
   },
@@ -149,7 +157,9 @@
       "tot het gesprek"
      ],
      "b": "U kunt zich inschrijven tot en met 15 augustus.",
-     "b_en": "You can register up to and including 15 August."
+     "b_en": "You can register up to and including 15 August.",
+     "w": "Na 15 augustus kan het niet meer. Op 2 september beginnen de cursussen al.",
+     "w_en": "After 15 August it is no longer possible. On 2 September the courses already start."
     },
     {
      "sit": "Daan heeft al een certificaat van niveau A1.",
@@ -159,8 +169,13 @@
       "alleen een kopie van zijn certificaat",
       "de brief van de gemeente"
      ],
-     "b": "Stuur daar dan ook een kopie van.",
-     "b_en": "Then send a copy of that too."
+     "b": "Hebt u al een certificaat? Stuur daar dan ook een kopie van.",
+     "b_en": "Send a copy of your identity document. Do you already have a certificate? Then send a copy of that too.",
+     "w": "Iedereen stuurt een kopie van het identiteitsbewijs. Daan heeft al een certificaat, dus daar stuurt hij ook een kopie van.",
+     "w_en": "Everyone sends a copy of their ID. Daan already has a certificate, so he sends a copy of that too.",
+     "b2": [
+      "Stuur een kopie van uw identiteitsbewijs mee."
+     ]
     },
     {
      "v": "Waarom is er een gesprek na de inschrijving?",
@@ -170,7 +185,9 @@
       "om de toets te maken"
      ],
      "b": "In dat gesprek kijken wij welk niveau bij u past.",
-     "b_en": "In that talk we see which level suits you."
+     "b_en": "In that talk we see which level suits you.",
+     "w": "De taalschool wil weten welk niveau bij de cursist past. Het boek zit al in de prijs van de cursus.",
+     "w_en": "The language school wants to know which level suits the student. The book is already in the price of the course."
     }
    ]
   }

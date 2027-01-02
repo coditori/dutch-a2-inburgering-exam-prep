@@ -77,7 +77,9 @@
       "🌙😴",
       "☀️😴",
       "🌙🍞"
-     ]
+     ],
+     "w": "De nacht is 🌙, niet ☀️. Slapen is 😴.",
+     "w_en": "The night (nacht) is 🌙, not ☀️. To sleep (slapen) is 😴."
     }
    ]
   },
@@ -95,7 +97,9 @@
       "🌅☕",
       "🌙☕",
       "🌅🫖"
-     ]
+     ],
+     "w": "De ochtend is 🌅, niet 🌙. De koffie is ☕, niet 🫖.",
+     "w_en": "The morning (ochtend) is 🌅, not 🌙. The coffee (koffie) is ☕, not 🫖."
     }
    ]
   },
@@ -113,7 +117,9 @@
       "8:00 🌃🍽️",
       "8:00 🌅🍽️",
       "11:00 🌃🍽️"
-     ]
+     ],
+     "w": "De avond is 🌃, de ochtend is 🌅. Acht uur is 8:00.",
+     "w_en": "The evening (avond) is 🌃, the morning (ochtend) is 🌅. Eight o'clock (acht uur) is 8:00."
     }
    ]
   },
@@ -131,7 +137,9 @@
       "🕑👴🌳",
       "🌙👴🌳",
       "🕑👵🌳"
-     ]
+     ],
+     "w": "De middag is 🕑, niet 🌙. De opa is 👴, niet 👵.",
+     "w_en": "The afternoon (middag) is 🕑, not 🌙. The grandpa (opa) is 👴, not 👵."
     }
    ]
   },
@@ -149,7 +157,9 @@
       "📅 7",
       "📅 5",
       "📅 2"
-     ]
+     ],
+     "w": "Zeven is 7. Vijf is 5 en twee is 2.",
+     "w_en": "Seven (zeven) is 7. Five (vijf) is 5 and two (twee) is 2."
     }
    ]
   }

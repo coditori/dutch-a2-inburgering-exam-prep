@@ -101,7 +101,9 @@
       "bij de lift"
      ],
      "b": "Dan zetten wij het product beneden bij de ingang.",
-     "b_en": "Then we put the product downstairs at the entrance."
+     "b_en": "Then we put the product downstairs at the entrance.",
+     "w": "De vijfde verdieping is boven de derde en er is geen lift. Daarom blijft de wasmachine beneden bij de ingang.",
+     "w_en": "The fifth floor is above the third and there is no lift. That is why the washing machine stays downstairs at the entrance."
     },
     {
      "sit": "Lisa bestelt de wasmachine op woensdag om 21.00 uur.",
@@ -113,7 +115,9 @@
       "op woensdag"
      ],
      "b": "Grote producten, bijvoorbeeld een wasmachine of een koelkast, bezorgen wij alleen op dinsdag en vrijdag.",
-     "b_en": "We deliver big products, for example a washing machine or a fridge, only on Tuesday and Friday."
+     "b_en": "We deliver big products, for example a washing machine or a fridge, only on Tuesday and Friday.",
+     "w": "Grote producten komen niet op donderdag, maar alleen op dinsdag en vrijdag. Na woensdag is vrijdag de eerste van die dagen.",
+     "w_en": "Big products do not come on Thursday, but only on Tuesday and Friday. After Wednesday, Friday is the first of those days."
     },
     {
      "sit": "Lisa heeft de wasmachine één keer gebruikt. Zij vindt de wasmachine te klein.",
@@ -125,7 +129,9 @@
       "Nee, omruilen kan alleen bij kleine producten."
      ],
      "b": "Het product moet in de doos zitten en mag niet gebruikt zijn.",
-     "b_en": "The product must be in the box and must not be used."
+     "b_en": "The product must be in the box and must not be used.",
+     "w": "Een product dat al gebruikt is, kan niet terug. Eén keer gebruiken is ook gebruiken.",
+     "w_en": "A product that has been used cannot go back. Using it once is also using it."
     }
    ]
   },
@@ -147,7 +153,9 @@
       "De bestelling staat bij de ingang."
      ],
      "b": "Daarna gaan uw spullen terug naar de winkel en moet u een nieuwe afspraak maken met de klantenservice.",
-     "b_en": "After that your things go back to the shop and you must make a new appointment with customer service."
+     "b_en": "After that your things go back to the shop and you must make a new appointment with customer service.",
+     "w": "De winkel probeert het vandaag en morgen. Lisa is twee keer niet thuis en daarna gaat alles terug naar de winkel.",
+     "w_en": "The shop tries today and tomorrow. Lisa is not at home both times, and after that everything goes back to the shop."
     },
     {
      "v": "Hoeveel kost een nieuwe afspraak voor het bezorgen?",
@@ -157,7 +165,9 @@
       "€ 4,95"
      ],
      "b": "Dat kost € 15.",
-     "b_en": "That costs € 15."
+     "b_en": "That costs € 15.",
+     "w": "\"Dat kost € 15\" gaat over de nieuwe afspraak. De € 4,95 uit de andere tekst is voor kleinere bestellingen.",
+     "w_en": "\"Dat kost € 15\" is about the new appointment. The € 4,95 in the other text is for smaller orders."
     }
    ]
   }

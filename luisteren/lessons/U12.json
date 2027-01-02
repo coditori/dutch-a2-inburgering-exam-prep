@@ -17,6 +17,11 @@
     "🌙😴",
     "☀️😴",
     "🌙🍞"
+   ],
+   "w": "De nacht is 🌙, de dag is ☀️. Slapen is 😴.",
+   "w_en": "\"De nacht\" is the night 🌙, \"de dag\" is the day ☀️. \"Slapen\" is sleeping 😴.",
+   "regel": [
+    0
    ]
   },
   {
@@ -30,6 +35,11 @@
     "🌅☕",
     "🌙☕",
     "🌅🫖"
+   ],
+   "w": "De ochtend is 🌅. De koffie is ☕, de thee is 🫖.",
+   "w_en": "\"De ochtend\" is the morning 🌅. \"De koffie\" is the coffee ☕, \"de thee\" is the tea 🫖.",
+   "regel": [
+    0
    ]
   },
   {
@@ -43,6 +53,11 @@
     "8:00 🌃🍽️",
     "8:00 🌅🍽️",
     "11:00 🌃🍽️"
+   ],
+   "w": "Acht uur is 8:00. De avond is 🌃, de ochtend is 🌅.",
+   "w_en": "Eight o'clock is 8:00. \"De avond\" is the evening 🌃, \"de ochtend\" is the morning 🌅.",
+   "regel": [
+    0
    ]
   },
   {
@@ -56,6 +71,11 @@
     "🕑👴🌳",
     "🌙👴🌳",
     "🕑👵🌳"
+   ],
+   "w": "Twee uur 🕑 is in de middag. Opa is 👴, oma is 👵.",
+   "w_en": "Two o'clock 🕑 is in the afternoon. \"Opa\" is grandfather 👴, \"oma\" is grandmother 👵.",
+   "regel": [
+    0
    ]
   },
   {
@@ -69,6 +89,11 @@
     "📅 7",
     "📅 5",
     "📅 2"
+   ],
+   "w": "\"Zeven\" is 7: van maandag tot en met zondag.",
+   "w_en": "\"Zeven\" is 7: from Monday up to and including Sunday.",
+   "regel": [
+    0
    ]
   },
   {
@@ -82,6 +107,11 @@
     "👟💰💰💰",
     "🧥💰💰💰",
     "🍞💰💰💰"
+   ],
+   "w": "De schoenen zijn 👟, de jas is 🧥. \"Duur\" betekent: veel geld 💰.",
+   "w_en": "\"De schoenen\" are the shoes 👟, \"de jas\" is the coat 🧥. \"Duur\" (expensive) means: a lot of money 💰.",
+   "regel": [
+    0
    ]
   },
   {
@@ -95,6 +125,11 @@
     "🧥",
     "👟",
     "🚲"
+   ],
+   "w": "U hoort \"jas\": dat is 🧥. De schoenen zijn 👟.",
+   "w_en": "You hear \"jas\": that is a coat 🧥. \"De schoenen\" are the shoes 👟.",
+   "regel": [
+    0
    ]
   },
   {
@@ -108,6 +143,11 @@
     "👩🛍️[[markt]]",
     "👨🛍️[[markt]]",
     "👩🛍️🚉"
+   ],
+   "w": "\"Zij\" is hier een vrouw 👩. U hoort \"markt\", niet \"station\" 🚉.",
+   "w_en": "\"Zij\" (she) is a woman here 👩. You hear \"markt\" (market), not \"station\" 🚉.",
+   "regel": [
+    0
    ]
   },
   {
@@ -121,6 +161,11 @@
     "🍞 € 2",
     "🍞 € 12",
     "🧀 € 2"
+   ],
+   "w": "\"Twee\" is € 2. \"Twaalf\" is € 12. Het brood is 🍞.",
+   "w_en": "\"Twee\" (two) is € 2. \"Twaalf\" (twelve) is € 12. \"Het brood\" is the bread 🍞.",
+   "regel": [
+    0
    ]
   },
   {
@@ -134,6 +179,11 @@
     "👨🧾💰",
     "👩🧾💰",
     "👨🚪💰"
+   ],
+   "w": "De man is 👨. Bij de kassa 🧾 betaalt hij met geld 💰.",
+   "w_en": "\"De man\" is the man 👨. At the till 🧾 he pays with money 💰.",
+   "regel": [
+    0
    ]
   }
  ],

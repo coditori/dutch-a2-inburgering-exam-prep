@@ -101,7 +101,9 @@
       "een collega een bericht sturen"
      ],
      "b": "Bel dan meteen uw leidinggevende, uiterlijk een uur vóór uw dienst begint.",
-     "b_en": "Then call your manager immediately, at the latest one hour before your shift starts."
+     "b_en": "Then call your manager immediately, at the latest one hour before your shift starts.",
+     "w": "Een uur vóór 8.00 uur is 7.00 uur. Zij moet bellen, want een bericht of een e-mail mag niet.",
+     "w_en": "One hour before 8.00 is 7.00. She must call, because a message or an email is not allowed."
     },
     {
      "sit": "Oscar is ziek geweest. Hij wil donderdag weer werken.",
@@ -112,7 +114,9 @@
       "op vrijdag"
      ],
      "b": "Meld dat dan een dag vóór u weer komt werken.",
-     "b_en": "Then tell us one day before you come back to work."
+     "b_en": "Then tell us one day before you come back to work.",
+     "w": "Hij moet het een dag eerder melden. De dag vóór donderdag is woensdag.",
+     "w_en": "He must report it one day earlier. The day before Thursday is Wednesday."
     }
    ]
   },
@@ -140,7 +144,9 @@
       "Er komen nieuwe medewerkers."
      ],
      "b": "Onze supermarkt bestaat in oktober tien jaar.",
-     "b_en": "In October our supermarket is ten years old."
+     "b_en": "In October our supermarket is ten years old.",
+     "w": "De winkel bestaat tien jaar en dat willen zij vieren. Over een verjaardag van de leidinggevende staat er niets.",
+     "w_en": "The shop is ten years old and they want to celebrate that. It says nothing about the manager's birthday."
     },
     {
      "sit": "Viktor heeft een idee voor het feest.",
@@ -151,7 +157,9 @@
       "Jan bellen"
      ],
      "b": "Schrijf het op een briefje en geef het vóór 15 september aan Lisa van het kantoor.",
-     "b_en": "Write it on a note and give it to Lisa from the office before 15 September."
+     "b_en": "Write it on a note and give it to Lisa from the office before 15 September.",
+     "w": "Ideeën gaan op een briefje naar Lisa, vóór 15 september. Tijdens het feest is het te laat.",
+     "w_en": "Ideas go to Lisa on a note, before 15 September. During the party it is too late."
     },
     {
      "v": "Tot wanneer kunnen medewerkers zich aanmelden voor het feest?",
@@ -161,7 +169,9 @@
       "tot 12 oktober"
      ],
      "b": "Dat kan tot 1 oktober.",
-     "b_en": "You can do that until 1 October."
+     "b_en": "You can do that until 1 October.",
+     "w": "De datum 15 september is voor ideeën en 12 oktober is het feest zelf. Aanmelden kan tot 1 oktober.",
+     "w_en": "The date 15 September is for ideas and 12 October is the party itself. You can sign up until 1 October."
     }
    ]
   }

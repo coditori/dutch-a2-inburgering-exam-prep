@@ -92,18 +92,22 @@
       "om 21.00 uur"
      ],
      "b": "20.15 uur | u geeft uw mening",
-     "b_en": "20.15 | you give your opinion"
+     "b_en": "20.15 | you give your opinion",
+     "w": "Bas wil alleen zijn mening geven en dat kan vanaf 20.15 uur. Om 21.00 uur is de bijeenkomst al klaar.",
+     "w_en": "Bas only wants to give his opinion and he can do that from 20.15. At 21.00 the meeting is already over."
     },
     {
      "sit": "Eva kan op 5 juni niet komen.",
      "v": "Wat kan zij doen?",
      "o": [
       "haar mening per e-mail sturen",
-      "zich aanmelden voor 12 juni",
+      "zich per e-mail aanmelden",
       "de gemeente bellen"
      ],
      "b": "Dan kunt u uw mening tot 12 juni per e-mail sturen.",
-     "b_en": "Then you can send your opinion by email until 12 June."
+     "b_en": "Then you can send your opinion by email until 12 June.",
+     "w": "Eva mag haar mening ook geven als zij niet komt: per e-mail, tot 12 juni. Aanmelden hoeft niet.",
+     "w_en": "Eva may also give her opinion if she does not come: by email, until 12 June. Signing up is not needed."
     }
    ]
   },
@@ -127,7 +131,9 @@
       "een nieuwe container"
      ],
      "b": "U krijgt van ons zakken voor het afval en warme koffie.",
-     "b_en": "We give you bags for the rubbish and hot coffee."
+     "b_en": "We give you bags for the rubbish and hot coffee.",
+     "w": "Het buurthuis geeft zakken en warme koffie. Het geld van de gemeente is het onderwerp van een andere bijeenkomst.",
+     "w_en": "The community centre gives bags and hot coffee. The money from the municipality is the subject of another meeting."
     },
     {
      "sit": "Sam wil meedoen met het schoonmaken.",
@@ -138,7 +144,9 @@
       "om 13.00 uur naar de tuin komen"
      ],
      "b": "Geef u dan vóór 10 juni op bij Marco (Parkstraat 22) of bel 06 - 555 77 88.",
-     "b_en": "Then sign up with Marco (Parkstraat 22) before 10 June or call 06 555 77 88."
+     "b_en": "Then sign up with Marco (Parkstraat 22) before 10 June or call 06 555 77 88.",
+     "w": "Wie meedoet, moet zich vóór 10 juni opgeven. Op 2 juli is een andere bijeenkomst, over geld.",
+     "w_en": "People who take part must sign up before 10 June. On 2 July there is another meeting, about money."
     },
     {
      "v": "Wat gebeurt er na het schoonmaken?",
@@ -148,7 +156,9 @@
       "Iedereen gaat meteen naar huis."
      ],
      "b": "Daarna eten wij samen soep en brood in de tuin van het buurthuis.",
-     "b_en": "After that we eat soup and bread together in the garden of the community centre."
+     "b_en": "After that we eat soup and bread together in the garden of the community centre.",
+     "w": "Het schoonmaken is om 13.00 uur klaar en dan eten zij samen. De bijeenkomst over geld is pas op 2 juli.",
+     "w_en": "The cleaning is done at 13.00 and then they eat together. The meeting about money is not until 2 July."
     }
    ]
   }

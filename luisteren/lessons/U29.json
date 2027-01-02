@@ -75,6 +75,11 @@
       "voor zes personen",
       "voor twee personen",
       "voor zeven personen"
+     ],
+     "w": "Eerst waren het zes personen, en er komen twee mensen bij. Zes en twee is acht.",
+     "w_en": "First there were six people, and two more are coming. Six and two is eight.",
+     "regel": [
+      2
      ]
     },
     {
@@ -83,6 +88,11 @@
       "om half acht",
       "om zeven uur",
       "om half zeven"
+     ],
+     "w": "Zeven uur was de oude tijd. De groep komt een half uur later, dus om half acht.",
+     "w_en": "Seven o'clock was the old time. The group comes half an hour later, so at half past seven.",
+     "regel": [
+      3
      ]
     },
     {
@@ -91,6 +101,11 @@
       "alleen als er een probleem is",
       "altijd, vandaag nog",
       "zaterdag vóór zeven uur"
+     ],
+     "w": "Bas zegt \"als dat een probleem is\". Is er geen probleem, dan hoeft Mila niet te bellen.",
+     "w_en": "Bas says \"als dat een probleem is\" (if that is a problem). If there is no problem, Mila does not have to call.",
+     "regel": [
+      4
      ]
     }
    ]
@@ -123,6 +138,11 @@
       "Er komt een nieuwe verwarming.",
       "Er zijn te weinig bezoekers.",
       "De bibliotheek verhuist naar Oost."
+     ],
+     "w": "De nieuwe verwarming is de reden dat de bibliotheek drie weken dicht is. In Oost is een andere bibliotheek.",
+     "w_en": "The new heating is the reason that the library is closed for three weeks. In Oost there is another library.",
+     "regel": [
+      1
      ]
     },
     {
@@ -131,6 +151,11 @@
       "zon en warmer",
       "regen en wind",
       "koud met sneeuw"
+     ],
+     "w": "\"Vandaag\" hoort bij regen en wind. Na \"morgen\" hoort u iets anders: zon en warmer weer.",
+     "w_en": "\"Vandaag\" (today) goes with rain and wind. After \"morgen\" (tomorrow) you hear something else: sun and warmer weather.",
+     "regel": [
+      3
      ]
     }
    ]

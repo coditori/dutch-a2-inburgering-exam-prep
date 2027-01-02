@@ -77,7 +77,9 @@
       "🍞🧀",
       "🍞🍎",
       "☕🧀"
-     ]
+     ],
+     "w": "Het brood is 🍞. De kaas is 🧀, niet 🍎.",
+     "w_en": "The bread (brood) is 🍞. The cheese (kaas) is 🧀, not 🍎."
     }
    ]
   },
@@ -95,7 +97,9 @@
       "🧒🥛",
       "🧒💧",
       "👩🥛"
-     ]
+     ],
+     "w": "Het kind is 🧒, niet 👩. De melk is 🥛, niet 💧.",
+     "w_en": "The child (kind) is 🧒, not 👩. The milk (melk) is 🥛, not 💧."
     }
    ]
   },
@@ -113,7 +117,9 @@
       "👩🫖 👨☕",
       "👩☕ 👨🫖",
       "👩🫖 👨🥛"
-     ]
+     ],
+     "w": "De thee is 🫖, voor de vrouw. De koffie is ☕, voor de man.",
+     "w_en": "The tea (thee) is 🫖, for the woman. The coffee (koffie) is ☕, for the man."
     }
    ]
   },
@@ -131,7 +137,9 @@
       "🍎🛒",
       "🍞🛒",
       "🍎🚉"
-     ]
+     ],
+     "w": "Het fruit is 🍎, niet 🍞. De supermarkt is 🛒, niet 🚉.",
+     "w_en": "The fruit is 🍎, not 🍞. The supermarket is 🛒, not 🚉."
     }
    ]
   },
@@ -149,7 +157,9 @@
       "👴💧🧀",
       "👵💧🧀",
       "👴🥛🧀"
-     ]
+     ],
+     "w": "De opa is 👴, niet 👵. Het water is 💧, niet 🥛.",
+     "w_en": "The grandpa (opa) is 👴, not 👵. The water is 💧, not 🥛."
     }
    ]
   }

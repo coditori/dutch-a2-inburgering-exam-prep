@@ -77,7 +77,9 @@
       "👶🛏️",
       "👶🪑",
       "👴🛏️"
-     ]
+     ],
+     "w": "De baby is 👶, niet 👴. Het bed is 🛏️, niet 🪑.",
+     "w_en": "The baby is 👶, not 👴. The bed is 🛏️, not 🪑."
     }
    ]
   },
@@ -95,7 +97,9 @@
       "👵🪑🌳",
       "👵🛏️🌳",
       "👵🪑[[keuken]]"
-     ]
+     ],
+     "w": "De stoel is 🪑, niet 🛏️. Oma zit in de tuin: 🌳.",
+     "w_en": "The chair (stoel) is 🪑, not 🛏️. Grandma is sitting in the garden (tuin): 🌳."
     }
    ]
   },
@@ -113,7 +117,9 @@
       "🪟✅ 🚪❌",
       "🪟❌ 🚪✅",
       "🪟✅ 🚪✅"
-     ]
+     ],
+     "w": "Open is ✅, dicht is ❌. Het raam is 🪟, de deur is 🚪.",
+     "w_en": "Open is ✅, closed (dicht) is ❌. The window (raam) is 🪟, the door (deur) is 🚪."
     }
    ]
   },
@@ -131,7 +137,9 @@
       "👨🍳[[keuken]]",
       "👨🛏️",
       "👩🍳[[keuken]]"
-     ]
+     ],
+     "w": "De man is 👨, niet 👩. Eten maken is 🍳.",
+     "w_en": "The man is 👨, not 👩. To make food (eten maken) is 🍳."
     }
    ]
   },
@@ -149,7 +157,9 @@
       "🍞[[tafel]][[kamer]]",
       "🧀[[tafel]][[kamer]]",
       "🍞[[tafel]]🌳"
-     ]
+     ],
+     "w": "Het brood is 🍞, niet 🧀. En 🌳 is de tuin, niet de kamer.",
+     "w_en": "The bread (brood) is 🍞, not 🧀. And 🌳 is the garden (tuin), not the room (kamer)."
     }
    ]
   }

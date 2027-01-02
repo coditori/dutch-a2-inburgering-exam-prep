@@ -88,7 +88,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Marco zegt dat hij een nieuwe baan heeft bij de bakker. In de supermarkt werkte hij eerst.",
+     "w_en": "Marco says that he has a new job at the baker's. He worked in the supermarket before."
     },
     {
      "v": "Hoe laat komt Marco naar het feest?",
@@ -99,7 +101,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "Tien uur in de avond is 22.00 uur. Het feest begint eerder, maar Marco moet eerst zijn broer helpen.",
+     "w_en": "Ten o'clock in the evening is 22.00. The party starts earlier, but Marco has to help his brother first."
     },
     {
      "v": "Wat vraagt Sara aan Marco?",
@@ -110,7 +114,9 @@
      ],
      "regel": [
       8
-     ]
+     ],
+     "w": "Sara heeft te weinig stoelen voor het feest. Marco helpt zijn broer met verhuizen, maar dat vraagt Sara niet.",
+     "w_en": "Sara has too few chairs for the party. Marco helps his brother move, but Sara does not ask for that."
     }
    ]
   },
@@ -162,7 +168,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Les Nederlands is één keer per week en kost niets. De cursus van twee dagen gaat over het werk.",
+     "w_en": "The Dutch lesson is once a week and costs nothing. The two-day course is about the work."
     },
     {
      "v": "Hoe kunt u bij dit bedrijf solliciteren?",
@@ -173,7 +181,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "U vult het formulier op de website in. Bellen hoeft niet, en over een brief of cv zegt Maria niets.",
+     "w_en": "You fill in the form on the website. You do not have to call, and Maria says nothing about a letter or CV."
     }
    ]
   },
@@ -261,7 +271,9 @@
      ],
      "regel": [
       10
-     ]
+     ],
+     "w": "Een andere afspraak gaat niet door, dus de monteur kan morgen toch om vier uur komen. Dat is 16.00 uur.",
+     "w_en": "Another appointment is cancelled, so the technician can come tomorrow at four o'clock after all. That is 16.00."
     },
     {
      "v": "Wat moet Viktor van Lisa doen?",
@@ -273,7 +285,9 @@
      ],
      "regel": [
       14
-     ]
+     ],
+     "w": "Er staat een kast voor de verwarming. Die moet weg, want anders kan de monteur niet goed werken. De reparatie is gratis.",
+     "w_en": "There is a cupboard in front of the heating. It has to move, or the technician cannot work well. The repair is free."
     }
    ]
   },
@@ -325,7 +339,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "De speeltuin in de Parkstraat is dicht. Tot die klaar is, spelen de kinderen in het park.",
+     "w_en": "The playground in the Parkstraat is closed. Until it is ready, the children play in the park."
     },
     {
      "v": "Hoe lang duurt het werk aan de speeltuin?",
@@ -336,7 +352,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Jan zegt eerst vier weken, maar dan kijkt hij in de brief. Daar staat zes weken.",
+     "w_en": "Jan first says four weeks, but then he looks in the letter. It says six weeks."
     }
    ]
   },
@@ -384,7 +402,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "In het oude gebouw is te weinig plek voor de dokters, niet voor auto's. Parkeren kan bij het ziekenhuis.",
+     "w_en": "In the old building there is too little room for the doctors, not for cars. You can park at the hospital."
     },
     {
      "v": "Wat moet u doen als u naar de huisartsenpost wilt?",
@@ -395,7 +415,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "Zonder afspraak komen mag niet, dus u belt altijd eerst. Over een afspraak op internet hoort u niets.",
+     "w_en": "You may not come without an appointment, so you always call first. You hear nothing about making an appointment online."
     },
     {
      "sit": "Peter gaat 's avonds met de auto naar de huisartsenpost. Hij is er een uur.",
@@ -407,7 +429,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Voor bezoekers van de huisartsenpost zijn de eerste twee uur gratis. Peter is er maar een uur.",
+     "w_en": "For visitors to the out-of-hours doctor's post the first two hours are free. Peter is there for only one hour."
     }
    ]
   },
@@ -447,7 +471,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Eerst zegt Emma tien personen. Haar broer komt ook, met zijn vrouw. Dat zijn er twee meer: twaalf.",
+     "w_en": "Emma first says ten people. Her brother is coming too, with his wife. That is two more: twelve."
     },
     {
      "v": "Waarom wil Emma om zes uur eten?",
@@ -458,7 +484,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "De moeder van Emma is oud en gaat graag vroeg naar huis. Daarom wil Emma vroeg eten.",
+     "w_en": "Emma's mother is old and likes to go home early. That is why Emma wants to eat early."
     },
     {
      "v": "Wat wil Emma weten?",
@@ -469,7 +497,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Twee personen eten geen vlees. \"Vegetarisch\" betekent: zonder vlees. Daarom vraagt Emma of het restaurant dat heeft.",
+     "w_en": "Two people do not eat meat. \"Vegetarisch\" means: without meat. That is why Emma asks if the restaurant has it."
     }
    ]
   },
@@ -542,7 +572,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Volgens de docent gaat spreken goed en is schrijven nog moeilijk. Alleen Alex zelf denkt dat spreken het moeilijkst is.",
+     "w_en": "According to the teacher, speaking goes well and writing is still difficult. Only Alex himself thinks that speaking is the hardest."
     },
     {
      "v": "Wanneer doet Alex het examen schrijven?",
@@ -553,7 +585,9 @@
      ],
      "regel": [
       9
-     ]
+     ],
+     "w": "In juni doet Alex lezen, luisteren en spreken. Met schrijven moet hij nog een maand wachten, dus tot juli.",
+     "w_en": "In June Alex does reading, listening and speaking. For writing he has to wait another month, so until July."
     }
    ]
   },
@@ -606,7 +640,9 @@
      "regel": [
       2,
       3
-     ]
+     ],
+     "w": "Het zwembad in de Parkstraat is woensdag dicht. Daarom wil Eva naar het andere zwembad. Bij de bibliotheek is alleen de bushalte.",
+     "w_en": "The pool in the Parkstraat is closed on Wednesday. So Eva wants to go to the other pool. Only the bus stop is at the library."
     },
     {
      "v": "Hoe laat wacht Eva bij de bushalte?",
@@ -618,7 +654,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Kwart over drie is 15.15 uur. Half vier is de tijd voor het zwembad, niet voor de bus.",
+     "w_en": "\"Kwart over drie\" is 15.15. \"Half vier\" (15.30) is the time for the pool, not for the bus."
     },
     {
      "v": "Wat moet Nina meenemen?",
@@ -629,7 +667,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "Nina kan bij het zwembad niet met haar pinpas betalen. Daarom neemt zij munten of briefjes mee.",
+     "w_en": "Nina cannot pay with her bank card at the pool. That is why she brings coins or notes."
     }
    ]
   },
@@ -686,7 +726,9 @@
      "regel": [
       1,
       3
-     ]
+     ],
+     "w": "Het is huiswerk. De brief moet op papier mee naar de les, niet met de e-mail en niet naar de gemeente.",
+     "w_en": "It is homework. The letter has to come to the lesson on paper, not by email and not to the municipality."
     },
     {
      "v": "Waar is de les volgende week?",
@@ -698,7 +740,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "De docent zegt eerst tweede verdieping, maar dan: nee, sorry, de derde. Lokaal vier is boven de bibliotheek, niet erin.",
+     "w_en": "The teacher first says second floor, but then: no, sorry, the third. Room four is above the library, not in it."
     }
    ]
   },
@@ -778,7 +822,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "Meester Tom vraagt elke familie om eten mee te nemen. De stoelen zetten de ouders alleen buiten, die nemen zij niet mee.",
+     "w_en": "Teacher Tom asks every family to bring food. The parents only put the chairs outside, they do not bring them."
     },
     {
      "sit": "Clara wil helpen op het feest.",
@@ -791,7 +837,9 @@
      ],
      "regel": [
       8
-     ]
+     ],
+     "w": "De andere ouders komen om twee uur, maar Clara werkt tot drie uur. Van meester Tom mag zij dan komen.",
+     "w_en": "The other parents come at two o'clock, but Clara works until three. Teacher Tom says she may come then."
     },
     {
      "v": "Hoe eindigt het feest?",
@@ -802,7 +850,9 @@
      ],
      "regel": [
       11
-     ]
+     ],
+     "w": "Let op \"aan het einde\": dan dansen alle groepen samen. De kaartjes horen ook bij het feest, maar niet bij het einde.",
+     "w_en": "Listen for \"aan het einde\" (at the end): then all groups dance together. The tickets are also part of the party, but not the end."
     }
    ]
   }

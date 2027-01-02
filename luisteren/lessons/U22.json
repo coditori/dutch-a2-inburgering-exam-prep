@@ -65,6 +65,11 @@
       "Hij heeft pijn in zijn keel en koorts.",
       "Hij wil een medicijn bestellen.",
       "Hij kan niet naar zijn afspraak komen."
+     ],
+     "w": "Meneer Bakker vertelt zijn probleem: pijn in zijn keel en koorts. Hij vraagt om een afspraak, niet om een medicijn.",
+     "w_en": "Mr Bakker tells what his problem is: a sore throat and a fever. He asks for an appointment, not for medicine.",
+     "regel": [
+      3
      ]
     },
     {
@@ -73,6 +78,11 @@
       "om tien voor half drie",
       "om kwart over elf",
       "om half drie"
+     ],
+     "w": "Om kwart over elf moet meneer Bakker werken. Tien voor half drie is goed: dat is tien minuten eerder dan half drie.",
+     "w_en": "At a quarter past eleven Mr Bakker has to work. \"Tien voor half drie\" (twenty past two) is fine: that is ten minutes before half past two.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -125,6 +135,11 @@
       "minder koffie en meer water drinken",
       "een medicijn halen bij de apotheek",
       "niet meer 's nachts werken"
+     ],
+     "w": "Van zes of zeven kopjes naar twee kopjes is minder koffie. Een medicijn krijgt mevrouw Smit nu nog niet.",
+     "w_en": "From six or seven cups to two cups is less coffee. Mrs Smit does not get any medicine yet.",
+     "regel": [
+      6
      ]
     },
     {
@@ -133,6 +148,11 @@
       "over twee weken",
       "morgen",
       "over twee dagen"
+     ],
+     "w": "De dokter zegt \"weken\", niet \"dagen\". Mevrouw Smit probeert eerst twee weken minder koffie en meer water.",
+     "w_en": "The doctor says \"weken\" (weeks), not \"dagen\" (days). Mrs Smit first tries less coffee and more water for two weeks.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -173,6 +193,11 @@
       "drie keer per dag",
       "één keer per dag",
       "drie keer per week"
+     ],
+     "w": "Oscar neemt het medicijn elke dag drie keer. \"Een week\" zegt hoe lang hij dat doet, niet hoe vaak.",
+     "w_en": "Oscar takes the medicine three times every day. \"Een week\" (a week) says how long he does that, not how often.",
+     "regel": [
+      1
      ]
     }
    ]

@@ -86,7 +86,9 @@
       "De bibliotheek is dan gesloten."
      ],
      "b": "zaterdag | 10.00 - 16.00 uur",
-     "b_en": "Saturday: 10.00 to 16.00"
+     "b_en": "Saturday: 10.00 to 16.00",
+     "w": "Op zaterdag gaat de bibliotheek om 16.00 uur dicht. 18.00 uur is voor dinsdag tot en met vrijdag.",
+     "w_en": "On Saturday the library closes at 16.00. 18.00 is for Tuesday to Friday."
     },
     {
      "v": "Voor wie is boeken lenen gratis?",
@@ -96,7 +98,9 @@
       "voor ouders"
      ],
      "b": "Boeken lenen is gratis voor kinderen tot 18 jaar.",
-     "b_en": "Borrowing books is free for children up to 18."
+     "b_en": "Borrowing books is free for children up to 18.",
+     "w": "Het bordje noemt alleen kinderen tot 18 jaar. Ouders en andere volwassenen staan er niet bij.",
+     "w_en": "The sign only names children up to 18. It does not mention parents and other adults."
     }
    ]
   },
@@ -120,7 +124,9 @@
       "tot 9.00 uur"
      ],
      "b": "zaterdag | 9.00 - 13.00 uur",
-     "b_en": "Saturday: 9.00 to 13.00"
+     "b_en": "Saturday: 9.00 to 13.00",
+     "w": "Zaterdag gaat de apotheek om 9.00 uur open en om 13.00 uur dicht. 17.30 uur is voor maandag tot en met vrijdag.",
+     "w_en": "On Saturday the pharmacy opens at 9.00 and closes at 13.00. 17.30 is for Monday to Friday."
     },
     {
      "sit": "Het is zondag. U hebt een medicijn nodig.",
@@ -131,7 +137,9 @@
       "U gaat naar de apotheek."
      ],
      "b": "Bel dan 030 - 555 09 09.",
-     "b_en": "Then call 030 555 09 09."
+     "b_en": "Then call 030 555 09 09.",
+     "w": "Op zondag is de apotheek niet open. Voor een medicijn op zondag staat er een telefoonnummer op het bordje.",
+     "w_en": "On Sunday the pharmacy is not open. For medicine on a Sunday there is a phone number on the sign."
     }
    ]
   },
@@ -154,7 +162,9 @@
       "om 9.00 uur komen"
      ],
      "b": "Een afspraak maakt u online, op onze website.",
-     "b_en": "You make an appointment online, on our website."
+     "b_en": "You make an appointment online, on our website.",
+     "w": "Het woord \"alleen\" is belangrijk: zonder afspraak kunt u niet komen. U maakt die afspraak online, niet met de telefoon.",
+     "w_en": "The word \"alleen\" (only) is important: you cannot come without an appointment. You make it online, not by phone."
     }
    ]
   }

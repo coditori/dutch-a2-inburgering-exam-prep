@@ -82,7 +82,13 @@
       "De kinderen spelen op de trap."
      ],
      "b": "Zaterdag verhuizen wij naar nummer 8, boven u.",
-     "b_en": "On Saturday we move to number 8, above you."
+     "b_en": "On Saturday we move to number 8, above you. We will carry a lot up the stairs then, because the lift is too small. That may make noise.",
+     "w": "Marco en Nina verhuizen. Zij dragen zaterdag veel over de trap en dat geeft misschien lawaai.",
+     "w_en": "Marco and Nina are moving house. On Saturday they carry a lot up the stairs, and that may make noise.",
+     "b2": [
+      "Wij dragen dan veel over de trap, want de lift is te klein.",
+      "Dat geeft misschien lawaai."
+     ]
     },
     {
      "v": "Hoe laat zijn Marco en Nina klaar?",
@@ -92,7 +98,9 @@
       "om twaalf uur"
      ],
      "b": "Om vijf uur zijn wij klaar.",
-     "b_en": "We are done at five o'clock."
+     "b_en": "We are done at five o'clock.",
+     "w": "Marco en Nina zijn klaar om vijf uur. Nummer 8 is hun nieuwe huis, geen tijd.",
+     "w_en": "Marco and Nina are done at five o'clock. Number 8 is their new home, not a time."
     }
    ]
   },
@@ -115,7 +123,9 @@
       "bij de lift"
      ],
      "b": "Het ligt bij mij, op nummer 3 beneden.",
-     "b_en": "It is at my place, at number 3 downstairs."
+     "b_en": "It is at my place, at number 3 downstairs.",
+     "w": "Peter schrijft \"bij mij\". Dat is bij hem thuis, op nummer 3 beneden.",
+     "w_en": "Peter writes \"bij mij\" (at my place). That is at his home, at number 3 downstairs."
     },
     {
      "v": "Wanneer kan de buurvrouw het pakje halen?",
@@ -125,7 +135,9 @@
       "morgen"
      ],
      "b": "U kunt het na zes uur halen.",
-     "b_en": "You can pick it up after six o'clock."
+     "b_en": "You can pick it up after six o'clock.",
+     "w": "Peter is na zes uur thuis. Vóór zes uur kan de buurvrouw het pakje dus niet halen.",
+     "w_en": "Peter is at home after six o'clock. So the neighbour cannot pick up the parcel before six."
     }
    ]
   },
@@ -147,7 +159,9 @@
       "bij de buren zetten"
      ],
      "b": "Neem uw afval dan weer mee naar huis.",
-     "b_en": "Then take your rubbish back home."
+     "b_en": "Then take your rubbish back home.",
+     "w": "De container is dicht en uw afval mag niet naast de container staan. Daarom neemt u het weer mee.",
+     "w_en": "The container is closed and your waste may not stand next to the container. That is why you take it back with you."
     }
    ]
   }

@@ -53,6 +53,12 @@
       "rekenen",
       "lezen",
       "andere kinderen helpen"
+     ],
+     "w": "\"Dat vindt zij moeilijk\" gaat over rekenen, want daar vraagt de vader naar. Lezen kan Mila heel goed.",
+     "w_en": "\"Dat vindt zij moeilijk\" (she finds that difficult) is about maths, because that is what the father asks about. Mila can read very well.",
+     "regel": [
+      3,
+      4
      ]
     },
     {
@@ -61,6 +67,11 @@
       "een boek om thuis te oefenen",
       "haar rapport",
       "een brief voor haar vader"
+     ],
+     "w": "De vader gaat thuis met Mila oefenen. Hij vraagt daarvoor een boek, en dat geeft de juf morgen mee.",
+     "w_en": "The father is going to practise with Mila at home. He asks for a book for that, and the teacher will send it home tomorrow.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -105,6 +116,11 @@
       "Haar zoon is ziek.",
       "Zij moet werken.",
       "Zij is ziek."
+     ],
+     "w": "Niet Nina zelf is ziek, maar haar zoon. Daarom kan zij vanavond niet naar de les.",
+     "w_en": "It is not Nina herself who is ill, but her son. That is why she cannot come to the lesson this evening.",
+     "regel": [
+      1
      ]
     },
     {
@@ -113,6 +129,11 @@
       "op donderdagochtend",
       "vanavond",
       "volgende week"
+     ],
+     "w": "De andere les is op donderdagochtend. \"Volgende week\" gaat over het huiswerk en vanavond kan Nina niet.",
+     "w_en": "The other lesson is on Thursday morning. \"Volgende week\" (next week) is about the homework, and this evening is exactly when Nina cannot come.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -145,6 +166,11 @@
       "op woensdag",
       "op maandag",
       "volgende maand"
+     ],
+     "w": "Op maandag is de school gesloten, dus dan is er geen toets. Na \"maar\" hoort u de goede dag: woensdag.",
+     "w_en": "On Monday the school is closed, so there is no test then. After \"maar\" (but) you hear the right day: Wednesday.",
+     "regel": [
+      2
      ]
     }
    ]

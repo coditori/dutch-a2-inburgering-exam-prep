@@ -61,7 +61,12 @@
       "Hij krijgt een nieuwe afspraak.",
       "Hij moet een e-mail sturen."
      ],
-     "b": "Dan betaalt u € 30."
+     "b": "Dan betaalt u € 30.",
+     "w": "Viktor belt pas op de dag zelf. Afzeggen moet minstens één dag eerder, dus hij is te laat en betaalt.",
+     "w_en": "Viktor only calls on the day itself. You must cancel at least one day earlier, so he is too late and pays.",
+     "b2": [
+      "Zeg uw afspraak dan minstens één dag van tevoren af."
+     ]
     },
     {
      "sit": "Het is zaterdag. De dochter van Viktor heeft veel pijn aan haar tanden.",
@@ -71,7 +76,9 @@
       "maandagochtend bellen",
       "naar de website gaan"
      ],
-     "b": "'s Avonds en in het weekend belt u een ander nummer: 030 - 555 99 00."
+     "b": "'s Avonds en in het weekend belt u een ander nummer: 030 - 555 99 00.",
+     "w": "Het is zaterdag, dus weekend. Dan belt Viktor het andere nummer. Het gewone nummer is alleen voor werkdagen.",
+     "w_en": "It is Saturday, so it is the weekend. Then Viktor calls the other number. The normal number is only for working days."
     },
     {
      "v": "Hoe kan Viktor zijn afspraak wijzigen?",
@@ -80,7 +87,9 @@
       "op de website",
       "per e-mail"
      ],
-     "b": "Dat kan alleen per telefoon."
+     "b": "Dat kan alleen per telefoon.",
+     "w": "Een afspraak maken kan op de website, maar een afspraak wijzigen niet. Let op het woord \"alleen\".",
+     "w_en": "You can make an appointment on the website, but you cannot change one there. Look at the word \"alleen\" (only)."
     }
    ]
   },
@@ -116,7 +125,9 @@
       "in deze brief",
       "van de schilders"
      ],
-     "b": "Op welke dag de schilders bij u komen, leest u in een tweede brief."
+     "b": "Op welke dag de schilders bij u komen, leest u in een tweede brief.",
+     "w": "In deze brief staat alleen wanneer het werk begint. De dag voor haar woning staat in een tweede brief.",
+     "w_en": "This letter only says when the work starts. The day for her home is in a second letter."
     },
     {
      "sit": "Mevrouw Visser moet werken op de dag dat de schilders komen.",
@@ -126,7 +137,9 @@
       "thuisblijven",
       "de buren een sleutel geven"
      ],
-     "b": "- Houd uw ramen en deuren dicht op de dag dat de schilders bij u werken. U hoeft niet thuis te zijn."
+     "b": "- Houd uw ramen en deuren dicht op de dag dat de schilders bij u werken. U hoeft niet thuis te zijn.",
+     "w": "Zij mag gaan werken, want zij hoeft niet thuis te zijn. Alleen haar ramen en deuren moeten dichtblijven.",
+     "w_en": "She can go to work, because she does not have to be at home. Only her windows and doors must stay closed."
     }
    ]
   },
@@ -159,7 +172,9 @@
       "groep 1",
       "groep 2"
      ],
-     "b": "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco"
+     "b": "groep 3 | maandag en donderdag | 19.00 - 21.30 uur | Marco",
+     "w": "Clara werkt tot 17.00 uur. Alleen groep 3 heeft les in de avond. De andere groepen hebben les als zij werkt.",
+     "w_en": "Clara works until 17.00. Only group 3 has lessons in the evening. The other groups have lessons while she is working."
     },
     {
      "sit": "Clara gaat op 22 oktober om 10.00 uur naar school.",
@@ -170,7 +185,9 @@
       "naar de les van een andere groep gaan",
       "niets, want de school is dicht"
      ],
-     "b": "U kunt van 9.00 tot 12.00 uur op de computers oefenen."
+     "b": "U kunt van 9.00 tot 12.00 uur op de computers oefenen.",
+     "w": "22 oktober is in de herfstvakantie. Dan zijn er geen lessen, maar de school is open om te oefenen.",
+     "w_en": "22 October is in the autumn holiday. There are no lessons then, but the school is open for practice."
     },
     {
      "sit": "Oscar zit in groep 1. Hij kan woensdag niet komen.",
@@ -181,7 +198,9 @@
       "een gesprek met de docent vragen",
       "de les volgende week bij een andere groep volgen"
      ],
-     "b": "Meld dat vóór de les bij uw docent."
+     "b": "Meld dat vóór de les bij uw docent.",
+     "w": "Oscar zit in groep 1 en Peter is de docent van die groep. Hij moet het vóór de les melden, niet erna.",
+     "w_en": "Oscar is in group 1 and Peter is the teacher of that group. He has to report it before the lesson, not after it."
     }
    ]
   },
@@ -212,7 +231,9 @@
       "voor alle uren van haar dienst",
       "voor de vrijdagochtend"
      ],
-     "b": "Voor de avonddienst krijgt u na 18.00 uur 25% meer loon."
+     "b": "Voor de avonddienst krijgt u na 18.00 uur 25% meer loon.",
+     "w": "Lena werkt van 15.00 tot 21.00 uur. Het extra loon begint pas om 18.00 uur, dus niet voor alle uren.",
+     "w_en": "Lena works from 15.00 to 21.00. The extra pay only starts at 18.00, so it is not for all hours."
     },
     {
      "sit": "Lena kan nooit op donderdagavond werken, omdat zij dan naar een cursus gaat.",
@@ -223,7 +244,9 @@
       "op 22 oktober met Anna praten",
       "met een collega ruilen"
      ],
-     "b": "Ik wil graag weten wie op donderdagavond kan werken. Stuur mij uiterlijk 15 oktober een e-mail. Kunt u nooit op donderdagavond? Schrijf dan ook waarom."
+     "b": "Ik wil graag weten wie op donderdagavond kan werken. Stuur mij uiterlijk 15 oktober een e-mail. Kunt u nooit op donderdagavond? Schrijf dan ook waarom.",
+     "w": "Anna wil weten wie niet kan en waarom. Lena mailt dus over haar cursus. 15 oktober is de laatste dag.",
+     "w_en": "Anna wants to know who cannot work and why. So Lena emails about her course. 15 October is the last day."
     }
    ]
   },
@@ -259,7 +282,9 @@
      "b": "Hebt u het paspoort snel nodig? Dan kan het binnen twee werkdagen. Dat kost € 53 extra.",
      "b2": [
       "volwassenen (18 jaar en ouder) | € 77,85 | 10 jaar geldig"
-     ]
+     ],
+     "w": "Alex is volwassen, dus het paspoort kost € 77,85. Hij heeft het snel nodig en betaalt daarom ook € 53 extra.",
+     "w_en": "Alex is an adult, so the passport costs € 77.85. He needs it quickly and therefore also pays € 53 extra."
     },
     {
      "sit": "De dochter van Alex is 9 jaar. Zij heeft ook een paspoort nodig.",
@@ -270,7 +295,9 @@
       "de dochter en haar twee ouders",
       "alleen de dochter"
      ],
-     "b": "Dan moet één ouder meekomen."
+     "b": "Dan moet één ouder meekomen.",
+     "w": "De dochter moet zelf meekomen. Zij is nog geen 18 jaar, dus één ouder komt mee. De andere ouder tekent thuis.",
+     "w_en": "The daughter has to come herself. She is not yet 18, so one parent comes along. The other parent signs at home."
     },
     {
      "v": "Hoe betaalt Alex voor het paspoort?",
@@ -279,7 +306,9 @@
       "online, vóór de afspraak",
       "binnen 30 dagen met een rekening"
      ],
-     "b": "- uw pinpas: u betaalt meteen bij de balie"
+     "b": "- uw pinpas: u betaalt meteen bij de balie",
+     "w": "Het woord \"meteen\" is belangrijk. Alex betaalt bij de balie als hij het paspoort aanvraagt, niet eerder en niet later.",
+     "w_en": "The word \"meteen\" (right away) is important. Alex pays at the counter when he applies for the passport, not earlier and not later."
     }
    ]
   },
@@ -318,7 +347,9 @@
       "kinderen van 4 tot en met 15 jaar | € 4,00",
       "volwassenen | € 5,50"
      ],
-     "som": "gratis + € 4,00 + € 5,50 = € 9,50"
+     "som": "gratis + € 4,00 + € 5,50 = € 9,50",
+     "w": "De zoon van 3 mag gratis naar binnen. De dochter van 10 betaalt € 4,00 en Emma betaalt € 5,50.",
+     "w_en": "The 3-year-old son gets in for free. The 10-year-old daughter pays € 4.00 and Emma pays € 5.50."
     },
     {
      "sit": "Emma wil op dinsdag om 19.30 uur gaan zwemmen. Haar dochter van 10 wil mee.",
@@ -329,7 +360,9 @@
       "Ja, maar haar dochter betaalt dan € 5,50.",
       "Nee, want het zwembad is dan gesloten."
      ],
-     "b": "zwemmen voor volwassenen | maandag tot en met vrijdag 7.00 - 9.00 uur en dinsdag 19.00 - 21.00 uur"
+     "b": "zwemmen voor volwassenen | maandag tot en met vrijdag 7.00 - 9.00 uur en dinsdag 19.00 - 21.00 uur",
+     "w": "Dinsdagavond is alleen voor volwassenen. De dochter is 10 jaar en mag dan niet, ook niet met Emma.",
+     "w_en": "Tuesday evening is only for adults. The daughter is 10 and is not allowed then, not even with Emma."
     },
     {
      "v": "Wanneer is er zwemles voor kinderen?",
@@ -338,7 +371,9 @@
       "op elke werkdag",
       "alleen in het weekend"
      ],
-     "b": "zwemles voor kinderen | woensdag en zaterdag 9.00 - 10.00 uur"
+     "b": "zwemles voor kinderen | woensdag en zaterdag 9.00 - 10.00 uur",
+     "w": "Bij zwemles staan twee dagen: woensdag en zaterdag. Woensdag is een werkdag, dus de les is niet alleen in het weekend.",
+     "w_en": "Two days are listed for swimming lessons: Wednesday and Saturday. Wednesday is a working day, so the lesson is not only at the weekend."
     }
    ]
   },
@@ -374,7 +409,9 @@
       "om 11.00 uur",
       "om 11.45 uur"
      ],
-     "b": "9.00 - 10.30 uur | kijken in de lokalen tijdens de lessen"
+     "b": "9.00 - 10.30 uur | kijken in de lokalen tijdens de lessen",
+     "w": "Marco wil de lessen zien. Dat kan tot 10.30 uur. Daarna drinken de juffen en meesters koffie met de ouders.",
+     "w_en": "Marco wants to see the lessons. That is possible until 10.30. After that the teachers have coffee with the parents."
     },
     {
      "v": "Waarom moeten ouders hun kind vóór 1 juni inschrijven?",
@@ -383,7 +420,9 @@
       "Na 1 juni is de school gesloten.",
       "Inschrijven kan alleen op de open dag."
      ],
-     "b": "Na die datum is er misschien geen plaats meer."
+     "b": "Na die datum is er misschien geen plaats meer.",
+     "w": "\"Die datum\" is 1 juni. Wie zijn kind later inschrijft, krijgt misschien geen plaats meer.",
+     "w_en": "\"Die datum\" (that date) is 1 June. Parents who register later may not get a place for their child."
     }
    ]
   },
@@ -416,7 +455,9 @@
       "een vrijwilliger vragen",
       "de dokter vragen om naar het gebouw te komen"
      ],
-     "b": "Bel dan 06 - 555 30 30."
+     "b": "Bel dan 06 - 555 30 30.",
+     "w": "De lift werkt woensdag nog niet. Twee medewerkers helpen meneer Bakker op de trap. Een vrijwilliger brengt alleen boodschappen en pakketten.",
+     "w_en": "The lift does not work yet on Wednesday. Two staff members help Mr Bakker on the stairs. A volunteer only brings shopping and parcels."
     },
     {
      "v": "Wanneer werkt de lift volgens de mededeling weer?",
@@ -425,7 +466,9 @@
       "op donderdag",
       "op woensdag"
      ],
-     "b": "Wij denken dat de lift vrijdagmiddag weer werkt."
+     "b": "Wij denken dat de lift vrijdagmiddag weer werkt.",
+     "w": "Op donderdag komt alleen het nieuwe onderdeel. De lift werkt pas een dag later, op vrijdagmiddag.",
+     "w_en": "On Thursday only the new part arrives. The lift does not work until a day later, on Friday afternoon."
     }
    ]
   },
@@ -452,7 +495,9 @@
       "De verkopers hebben werk nodig.",
       "Er is te weinig plaats om te parkeren."
      ],
-     "b": "'Veel mensen in de wijk hebben geen auto,' zegt Nina Silva van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'"
+     "b": "'Veel mensen in de wijk hebben geen auto,' zegt Nina Silva van de gemeente. 'Voor die mensen is de supermarkt ver weg. Nu kunnen zij dichtbij groente en fruit kopen.'",
+     "w": "Veel mensen hebben geen auto en de supermarkt is ver weg. Met de markt kunnen zij dichtbij eten kopen.",
+     "w_en": "Many people have no car and the supermarket is far away. With the market they can buy food nearby."
     },
     {
      "sit": "Tom parkeert zijn auto altijd op het Stationsplein.",
@@ -462,7 +507,9 @@
       "zaterdag vóór 9.00 uur",
       "zaterdag na 16.00 uur"
      ],
-     "b": "Staat uw auto er vrijdagavond na 22.00 uur nog?"
+     "b": "Staat uw auto er vrijdagavond na 22.00 uur nog?",
+     "w": "Vanaf vrijdagavond 22.00 uur laat de gemeente auto's wegslepen. Zaterdagochtend is dus te laat.",
+     "w_en": "From Friday evening at 22.00 the municipality has cars towed away. So Saturday morning is too late."
     },
     {
      "sit": "Sara wil op zaterdag 18 mei kleren verkopen op de markt.",
@@ -474,7 +521,9 @@
       "vrijdag vóór 22.00 uur een plaats kiezen"
      ],
      "b": "Aanmelden kan bij de gemeente, uiterlijk op de woensdag vóór de markt.",
-     "som": "De woensdag vóór zaterdag 18 mei is 15 mei"
+     "som": "De woensdag vóór zaterdag 18 mei is 15 mei",
+     "w": "\"Uiterlijk op de woensdag\" betekent: woensdag is de laatste dag. Vrijdag 17 mei is te laat.",
+     "w_en": "\"Uiterlijk op de woensdag\" means: Wednesday is the last day. Friday 17 May is too late."
     }
    ]
   },
@@ -503,7 +552,9 @@
       "het melden bij de politie",
       "het geld overmaken"
      ],
-     "b": "Zoek dan eerst op internet wat andere klanten over de winkel schrijven."
+     "b": "Zoek dan eerst op internet wat andere klanten over de winkel schrijven.",
+     "w": "Daan kent de winkel niet, dus hij leest eerst over de winkel. De klantenservice en de politie zijn voor later, bij problemen.",
+     "w_en": "Daan does not know the shop, so he first reads about it. Customer service and the police are for later, if there are problems."
     },
     {
      "sit": "Daan heeft betaald, maar hij krijgt de telefoon niet. Drie weken geleden heeft hij de klantenservice gemaild. Hij heeft nog geen antwoord gekregen.",
@@ -513,7 +564,9 @@
       "nog twee weken wachten",
       "opnieuw een e-mail sturen"
      ],
-     "b": "Krijgt u binnen twee weken geen antwoord? Meld het dan bij de politie."
+     "b": "Krijgt u binnen twee weken geen antwoord? Meld het dan bij de politie.",
+     "w": "De winkel heeft twee weken om te antwoorden. Daan wacht al drie weken, dus nu meldt hij het bij de politie.",
+     "w_en": "The shop has two weeks to answer. Daan has already waited three weeks, so now he reports it to the police."
     }
    ]
   }

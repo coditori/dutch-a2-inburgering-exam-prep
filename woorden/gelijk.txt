@@ -696,3 +696,31 @@ vinden ; zien
 vinden ; zoeken
 ophalen ; verkrijgen
 betrekken ; innemen
+
+# ---------- trede 6: hele samengestelde woorden ----------
+de bankpas ; de betaalpas ; de pinpas
+het oefenexamen ; het inburgeringsexamen
+de huurtoeslag ; de zorgtoeslag ; de kinderopvangtoeslag ; de toeslag
+de sportvereniging ; de voetbalvereniging ; de vereniging ; het sportcentrum
+de sportkleren ; de gymkleren ; de zwemkleding
+de schoolvakantie ; de zomervakantie ; de herfstvakantie ; de kerstvakantie ; de meivakantie ; de vakantieperiode ; de vakantie
+de huisartsenpraktijk ; de tandartspraktijk ; de praktijk ; de wachtkamer
+het energiebedrijf ; het waterbedrijf ; de energieleverancier
+het huurcontract ; het koopcontract ; het contract
+de salarisstrook ; het loon / het salaris
+de spoedafspraak ; de afspraak
+de snelbus ; de stopbus ; de bus
+de Havenweg ; de Marktstraat ; de Stationsweg ; de straat
+dichtdoen ; dichthouden
+autorijden ; rijden ; de rijles
+de bushalte ; de halte
+versturen ; sturen
+de jaarrekening ; de jaarafrekening
+uitdoen ; uitzetten
+terugbrengen ; teruggeven ; terugsturen ; terugbetalen
+het schoolboek ; het cursusboek ; het boek
+de verzekeringsbank ; de bank
+de bezoeker ; de gast
+de werkschoen ; de werkkleding
+het lesgeld ; de ouderbijdrage
+de regenjas ; de winterjas ; de jas

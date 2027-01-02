@@ -62,6 +62,11 @@
       "Hij wil zijn nieuwe adres doorgeven.",
       "Hij wil een paspoort aanvragen.",
       "Hij zoekt een woning."
+     ],
+     "w": "Marco is verhuisd, dus hij heeft al een nieuwe woning. De gemeente moet nu zijn nieuwe adres weten.",
+     "w_en": "Marco has moved, so he already has a new home. Now the municipality needs to know his new address.",
+     "regel": [
+      1
      ]
     },
     {
@@ -70,6 +75,12 @@
       "een kopie van het huurcontract sturen",
       "terugkomen met zijn identiteitsbewijs",
       "een nieuwe afspraak maken"
+     ],
+     "w": "Het huurcontract ligt nog thuis. Marco hoeft niet terug te komen: hij mag een kopie per e-mail sturen.",
+     "w_en": "The rental contract is still at home. Marco does not have to come back: he may send a copy by email.",
+     "regel": [
+      6,
+      8
      ]
     }
    ]
@@ -114,6 +125,11 @@
       "Het papier wordt deze week op donderdag opgehaald.",
       "Emma heeft de container te laat buiten gezet.",
       "De container is niet van Emma."
+     ],
+     "w": "Deze week komt de gemeente niet op dinsdag, maar op donderdag. Emma heeft de brief daarover niet gelezen.",
+     "w_en": "This week the municipality does not come on Tuesday, but on Thursday. Emma did not read the letter about that.",
+     "regel": [
+      4
      ]
     },
     {
@@ -122,6 +138,11 @@
       "vóór half acht",
       "vóór half negen",
       "na acht uur"
+     ],
+     "w": "\"Vóór half acht\" betekent dat de container er om half acht al moet staan. Na acht uur is dus te laat.",
+     "w_en": "\"Vóór half acht\" (before half past seven) means that the container must already be there at half past seven. So after eight o'clock is too late.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -158,6 +179,11 @@
       "om elf uur",
       "om negen uur",
       "om twintig over elf"
+     ],
+     "w": "Het woord \"niet\" hoort bij negen uur. Na \"maar\" hoort u de nieuwe tijd: elf uur.",
+     "w_en": "The word \"niet\" (not) goes with nine o'clock. After \"maar\" (but) you hear the new time: eleven o'clock.",
+     "regel": [
+      2
      ]
     }
    ]

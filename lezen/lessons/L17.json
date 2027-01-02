@@ -88,7 +88,9 @@
       "om 4.00 uur"
      ],
      "b": "De volgende trein vertrekt om 8.45 uur van spoor 4.",
-     "b_en": "The next train leaves at 8.45 from platform 4."
+     "b_en": "The next train leaves at 8.45 from platform 4.",
+     "w": "De trein van 8.15 uur rijdt niet. Daarom is de trein van 8.45 uur de volgende.",
+     "w_en": "The 8.15 train is not running. That is why the 8.45 train is the next one."
     },
     {
      "v": "Van welk spoor vertrekt de trein?",
@@ -98,7 +100,9 @@
       "spoor 15"
      ],
      "b": "De volgende trein vertrekt om 8.45 uur van spoor 4.",
-     "b_en": "The next train leaves at 8.45 from platform 4."
+     "b_en": "The next train leaves at 8.45 from platform 4.",
+     "w": "Achter het woord \"spoor\" staat 4. De 8 en de 15 komen uit de tijd 8.15 uur.",
+     "w_en": "After the word \"spoor\" (platform) it says 4. The 8 and the 15 come from the time 8.15."
     }
    ]
   },
@@ -120,7 +124,9 @@
       "Het weer is slecht."
      ],
      "b": "Er wordt aan de weg gewerkt.",
-     "b_en": "They are working on the road."
+     "b_en": "They are working on the road.",
+     "w": "Mensen werken aan de weg en daardoor is de bus later. Over het weer schrijft Viktor niets.",
+     "w_en": "People are working on the road, and that makes the bus late. Viktor writes nothing about the weather."
     },
     {
      "v": "Hoe laat komt Viktor ongeveer?",
@@ -130,7 +136,9 @@
       "om vier uur"
      ],
      "b": "Ik ben er ongeveer om half vier.",
-     "b_en": "I will be there at about half past three."
+     "b_en": "I will be there at about half past three.",
+     "w": "Half vier is 3.30 uur. Het kwartier is de vertraging van de bus, niet de tijd.",
+     "w_en": "\"Half vier\" is 3.30. The quarter of an hour (kwartier) is the delay of the bus, not the time."
     }
    ]
   },
@@ -152,7 +160,12 @@
       "wachten op bus 12"
      ],
      "b": "Dan moet u overstappen bij halte Stationsstraat.",
-     "b_en": "Then you must change buses at the Stationsstraat stop."
+     "b_en": "Then you must change buses at the Stationsstraat stop. Take bus 7 there.",
+     "w": "Voor het zwembad hebt u bus 7 nodig. \"Overstappen\" betekent: u gaat van bus 12 naar bus 7.",
+     "w_en": "For the swimming pool you need bus 7. \"Overstappen\" means: you change from bus 12 to bus 7.",
+     "b2": [
+      "Neem daar bus 7."
+     ]
     }
    ]
   }

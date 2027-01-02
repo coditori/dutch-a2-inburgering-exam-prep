@@ -102,7 +102,9 @@
       "€ 4"
      ],
      "b": "Weekend | alleen zaterdag en zondag | € 15",
-     "b_en": "Weekend | only Saturday and Sunday | € 15"
+     "b_en": "Weekend | only Saturday and Sunday | € 15",
+     "w": "Daan wil alleen in het weekend sporten, dus het abonnement Weekend is genoeg. De € 32 is voor elke dag.",
+     "w_en": "Daan only wants to do sport at the weekend, so the membership Weekend is enough. The € 32 is for every day."
     },
     {
      "sit": "Mila heeft het abonnement Ochtend. Zij wil op woensdag om 10.00 uur meedoen met een groepsles.",
@@ -113,7 +115,9 @@
       "€ 19"
      ],
      "b": "Bij elk abonnement kunt u gratis meedoen met de groepslessen.",
-     "b_en": "With every membership you can join the group classes for free."
+     "b_en": "With every membership you can join the group classes for free.",
+     "w": "Een groepsles is gratis bij elk abonnement, dus ook bij Ochtend. De € 4 is alleen voor zwemles.",
+     "w_en": "A group class is free with every membership, so also with Ochtend. The € 4 is only for swimming lessons."
     },
     {
      "sit": "Daan zegt zijn abonnement op 25 maart op.",
@@ -125,7 +129,13 @@
       "Hij kan niet meer opzeggen."
      ],
      "b": "Dan betaalt u nog één maand.",
-     "b_en": "Then you pay for one more month."
+     "b_en": "Do that by the 20th of the month at the latest. Do you cancel later? Then you pay for one more month.",
+     "w": "25 maart is later dan dag 20, dus te laat voor maart. Daarom betaalt Daan nog één maand: april.",
+     "w_en": "25 March is later than day 20, so it is too late for March. That is why Daan pays for one more month: April.",
+     "b2": [
+      "Doe dat uiterlijk op dag 20 van de maand.",
+      "Zegt u later op?"
+     ]
     }
    ]
   },
@@ -148,7 +158,9 @@
       "de lessen in het weekend"
      ],
      "b": "De zwemlessen voor kinderen gaan in deze week niet door.",
-     "b_en": "The swimming lessons for children are cancelled this week."
+     "b_en": "The swimming lessons for children are cancelled this week.",
+     "w": "De zwemlessen zijn in het zwembad en dat is dicht. De andere groepslessen gaan wel door.",
+     "w_en": "The swimming lessons are in the pool and that is closed. The other group classes do go on."
     },
     {
      "v": "Waarom moeten bezoekers hun telefoon thuis laten?",
@@ -158,7 +170,9 @@
       "De kleedkamers zijn dicht."
      ],
      "b": "Er zijn misschien niet genoeg kasten.",
-     "b_en": "Maybe there are not enough lockers."
+     "b_en": "Maybe there are not enough lockers.",
+     "w": "Het woord \"dus\" hoort bij de kasten: er zijn er misschien te weinig. De kleedkamers zijn wel open, maar druk.",
+     "w_en": "The word \"dus\" (so) goes with the lockers: there may be too few. The changing rooms are open, but busy."
     }
    ]
   }

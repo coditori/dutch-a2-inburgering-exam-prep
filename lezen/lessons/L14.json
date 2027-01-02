@@ -85,7 +85,9 @@
       "geld voor de bus"
      ],
      "b": "Zij nemen een tas met zwemkleding mee.",
-     "b_en": "They bring a bag with swimwear."
+     "b_en": "They bring a bag with swimwear.",
+     "w": "De kinderen gaan zwemmen en hebben zwemkleding nodig. Over geld voor de bus staat er niets.",
+     "w_en": "The children are going swimming and need swimwear. It says nothing about money for the bus."
     },
     {
      "v": "Hoe laat vertrekt de bus?",
@@ -95,7 +97,9 @@
       "om half negen"
      ],
      "b": "De bus vertrekt om negen uur.",
-     "b_en": "The bus leaves at nine o'clock."
+     "b_en": "The bus leaves at nine o'clock.",
+     "w": "\"Vertrekken\" betekent: weggaan. De bus gaat om negen uur weg.",
+     "w_en": "\"Vertrekken\" means: to leave. The bus leaves at nine o'clock."
     }
    ]
   },
@@ -117,7 +121,9 @@
       "buiten"
      ],
      "b": "Vanaf maandag is de gym in lokaal 12.",
-     "b_en": "From Monday, gym is in room 12."
+     "b_en": "From Monday, gym is in room 12.",
+     "w": "Vanaf maandag is lokaal 4 dicht. De gym is dan in lokaal 12.",
+     "w_en": "From Monday, room 4 is closed. Gym is then in room 12."
     },
     {
      "v": "Wat nemen de kinderen mee voor de gym?",
@@ -127,7 +133,9 @@
       "eten"
      ],
      "b": "Neem extra schoenen mee voor de gym.",
-     "b_en": "Bring extra shoes for gym."
+     "b_en": "Bring extra shoes for gym.",
+     "w": "\"Extra\" hoort bij de schoenen, niet bij een tas. Over eten staat er niets.",
+     "w_en": "\"Extra\" goes with the shoes, not with a bag. It says nothing about food."
     }
    ]
   },
@@ -150,7 +158,9 @@
       "Mevrouw Smit moet de juf bellen."
      ],
      "b": "Kunt u het eten naar school brengen?",
-     "b_en": "Can you bring the food to school?"
+     "b_en": "Can you bring the food to school?",
+     "w": "Bas heeft geen eten in zijn tas. \"Kunt u het eten brengen?\" is een vraag aan mevrouw Smit.",
+     "w_en": "Bas has no food in his bag. \"Can you bring the food?\" is a question to Mrs Smit."
     }
    ]
   }

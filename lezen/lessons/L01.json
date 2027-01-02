@@ -77,7 +77,9 @@
       "🚌",
       "🚲",
       "🏠"
-     ]
+     ],
+     "w": "De bus is 🚌. De fiets is 🚲.",
+     "w_en": "The bus is 🚌. The bike (fiets) is 🚲."
     }
    ]
   },
@@ -95,7 +97,9 @@
       "🏠",
       "🏪",
       "🚄"
-     ]
+     ],
+     "w": "Het huis is 🏠. De winkel is 🏪.",
+     "w_en": "The house (huis) is 🏠. The shop (winkel) is 🏪."
     }
    ]
   },
@@ -113,7 +117,9 @@
       "🚲🏪",
       "🚗🏪",
       "🚲🚉"
-     ]
+     ],
+     "w": "De fiets is 🚲, niet 🚗. De winkel is 🏪, niet 🚉.",
+     "w_en": "The bike (fiets) is 🚲, not 🚗. The shop (winkel) is 🏪, not 🚉."
     }
    ]
   },
@@ -131,7 +137,9 @@
       "🚄🚉",
       "🚌🚉",
       "🚄🏠"
-     ]
+     ],
+     "w": "De trein is 🚄, niet 🚌. Het station is 🚉.",
+     "w_en": "The train (trein) is 🚄, not 🚌. The station is 🚉."
     }
    ]
   },
@@ -149,7 +157,9 @@
       "🛒",
       "🚉",
       "🚗"
-     ]
+     ],
+     "w": "De supermarkt is 🛒. Daar koopt u eten.",
+     "w_en": "The supermarket is 🛒. You buy food there."
     }
    ]
   }

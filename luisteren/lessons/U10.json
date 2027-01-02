@@ -17,6 +17,11 @@
     "🚌",
     "🚲",
     "🏠"
+   ],
+   "w": "De zin gaat over de bus 🚌, niet over de fiets 🚲.",
+   "w_en": "The sentence is about the bus 🚌, not about the bicycle 🚲.",
+   "regel": [
+    0
    ]
   },
   {
@@ -30,6 +35,11 @@
     "🏠",
     "🏪",
     "🚄"
+   ],
+   "w": "U hoort \"huis\" 🏠. In een huis woont u, in een winkel 🏪 niet.",
+   "w_en": "You hear \"huis\" 🏠. You live in a house, not in a shop 🏪.",
+   "regel": [
+    0
    ]
   },
   {
@@ -43,6 +53,11 @@
     "🚲🏪",
     "🚗🏪",
     "🚲🚉"
+   ],
+   "w": "Zij gaat met de fiets 🚲, niet met de auto. De winkel is 🏪.",
+   "w_en": "She goes by bicycle 🚲, not by car. \"De winkel\" is the shop 🏪.",
+   "regel": [
+    0
    ]
   },
   {
@@ -56,6 +71,11 @@
     "🚄🚉",
     "🚌🚉",
     "🚄🏠"
+   ],
+   "w": "U hoort twee dingen: de trein 🚄 en het station 🚉.",
+   "w_en": "You hear two things: the train 🚄 and the station 🚉.",
+   "regel": [
+    0
    ]
   },
   {
@@ -69,6 +89,11 @@
     "🛒",
     "🚉",
     "🚗"
+   ],
+   "w": "Eten koopt u in de supermarkt 🛒. Het station is 🚉.",
+   "w_en": "You buy food in the supermarket 🛒. \"Het station\" is the station 🚉.",
+   "regel": [
+    0
    ]
   },
   {
@@ -82,6 +107,11 @@
     "👶😴",
     "👴😴",
     "👶🚌"
+   ],
+   "w": "U hoort \"baby\" 👶 en \"slaapt\" 😴. De opa is 👴.",
+   "w_en": "You hear \"baby\" 👶 and \"slaapt\" (sleeps) 😴. \"De opa\" is the grandfather 👴.",
+   "regel": [
+    0
    ]
   },
   {
@@ -95,6 +125,11 @@
     "👵🚌",
     "👴🚌",
     "👵🚄"
+   ],
+   "w": "Oma is 👵, opa is 👴. Oma zit in de bus 🚌.",
+   "w_en": "\"Oma\" is grandmother 👵, \"opa\" is grandfather 👴. Grandmother is sitting in the bus 🚌.",
+   "regel": [
+    0
    ]
   },
   {
@@ -108,6 +143,11 @@
     "👩🏠",
     "👨🏠",
     "👩🏪"
+   ],
+   "w": "U hoort \"vrouw\" 👩 en \"huis\" 🏠. Daar woont zij.",
+   "w_en": "You hear \"vrouw\" (woman) 👩 and \"huis\" (house) 🏠. That is where she lives.",
+   "regel": [
+    0
    ]
   },
   {
@@ -121,6 +161,11 @@
     "👨👧🏪",
     "👩👧🏪",
     "👨👧🚉"
+   ],
+   "w": "De vader 👨 is een man. Hij loopt naar de winkel 🏪.",
+   "w_en": "\"De vader\" 👨, the father, is a man. He is walking to the shop 🏪.",
+   "regel": [
+    0
    ]
   },
   {
@@ -134,6 +179,11 @@
     "👴👨🚄",
     "👵👨🚄",
     "👴👨🚌"
+   ],
+   "w": "Opa is 👴, oma is 👵. De twee mannen wachten op de trein 🚄.",
+   "w_en": "\"Opa\" is grandfather 👴, \"oma\" is grandmother 👵. The two men are waiting for the train 🚄.",
+   "regel": [
+    0
    ]
   }
  ],

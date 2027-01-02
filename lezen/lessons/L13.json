@@ -86,7 +86,9 @@
       "bij oma"
      ],
      "b": "Je eten staat in de koelkast.",
-     "b_en": "Your food is in the fridge."
+     "b_en": "Your food is in the fridge.",
+     "w": "De moeder schrijft dat het eten in de koelkast staat. Op de tafel ligt het briefje, niet het eten.",
+     "w_en": "The mother writes that the food is in the fridge. The note is on the table, not the food."
     },
     {
      "v": "Wat moet Daan meenemen als hij naar buiten gaat?",
@@ -96,7 +98,9 @@
       "zijn telefoon"
      ],
      "b": "Vergeet je sleutel niet als je naar buiten gaat!",
-     "b_en": "Do not forget your key when you go out!"
+     "b_en": "Do not forget your key when you go out!",
+     "w": "De moeder schrijft: vergeet je sleutel niet. Dat betekent: neem je sleutel mee.",
+     "w_en": "The mother writes: do not forget your key. That means: take your key with you."
     }
    ]
   },
@@ -119,7 +123,9 @@
       "alleen de familie"
      ],
      "b": "Iedereen mag komen, ook de kinderen.",
-     "b_en": "Everyone may come, the children too."
+     "b_en": "Everyone may come, the children too.",
+     "w": "Het briefje is voor de buren. \"Iedereen\" betekent: alle buren, niet alleen de kinderen en niet alleen de familie.",
+     "w_en": "The note is for the neighbours. \"Iedereen\" (everyone) means: all the neighbours, not only the children and not only the family."
     },
     {
      "v": "Waar is het feest?",
@@ -129,7 +135,9 @@
       "in het park"
      ],
      "b": "Het feest begint om drie uur in de tuin.",
-     "b_en": "The party starts at three o'clock in the garden."
+     "b_en": "The party starts at three o'clock in the garden.",
+     "w": "\"In de tuin\" zegt waar het feest is. \"Om drie uur\" zegt hoe laat het begint.",
+     "w_en": "\"In de tuin\" says where the party is. \"Om drie uur\" says what time it starts."
     }
    ]
   },
@@ -151,7 +159,9 @@
       "Sam"
      ],
      "b": "Misschien heeft Eva een andere sleutel van het huis.",
-     "b_en": "Maybe Eva has another key to the house."
+     "b_en": "Maybe Eva has another key to the house.",
+     "w": "Nina heeft alleen de sleutel van de auto. Zij schrijft dat Eva misschien een sleutel van het huis heeft.",
+     "w_en": "Nina only has the car key. She writes that Eva may have a key to the house."
     }
    ]
   }

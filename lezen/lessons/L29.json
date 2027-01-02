@@ -94,7 +94,13 @@
       "niets: de monteur heeft een sleutel"
      ],
      "b": "Er moet iemand van 18 jaar of ouder aanwezig zijn.",
-     "b_en": "Someone aged 18 or older must be present."
+     "b_en": "Someone aged 18 or older must be present. Is 9 April not possible for you? Then call us by Monday 8 April before 12.00.",
+     "w": "Haar zoon is 16 en dus te jong, want 18 jaar is nodig. Daarom moet zij een andere dag afspreken.",
+     "w_en": "Her son is 16, so he is too young, because 18 is needed. That is why she must arrange another day.",
+     "b2": [
+      "Kunt u niet op 9 april?",
+      "Bel ons dan uiterlijk maandag 8 april vóór 12.00 uur."
+     ]
     },
     {
      "v": "Hoeveel betaalt mevrouw Bakker voor de reparatie als zij thuis is?",
@@ -104,7 +110,9 @@
       "€ 9"
      ],
      "b": "De reparatie duurt ongeveer een uur en is gratis.",
-     "b_en": "The repair takes about an hour and is free."
+     "b_en": "The repair takes about an hour and is free.",
+     "w": "De reparatie is gratis. De € 25 betaalt zij alleen als er niemand van 18 jaar of ouder thuis is.",
+     "w_en": "The repair is free. She only pays the € 25 if nobody aged 18 or older is at home."
     }
    ]
   },
@@ -136,7 +144,9 @@
       "op dinsdag of donderdag"
      ],
      "b": "Dan komt de monteur binnen één dag.",
-     "b_en": "Then the repairman comes within one day."
+     "b_en": "Then the repairman comes within one day.",
+     "w": "In januari is het winter. Dan komt de monteur voor de verwarming binnen één dag, niet binnen twee weken.",
+     "w_en": "In January it is winter. Then the repairman comes for the heating within one day, not within two weeks."
     },
     {
      "sit": "Emma heeft haar sleutel verloren.",
@@ -147,7 +157,12 @@
       "de monteur"
      ],
      "b": "een nieuwe sleutel laten maken als u uw sleutel verliest",
-     "b_en": "having a new key made if you lose your key"
+     "b_en": "You do this yourself: having a new key made if you lose your key.",
+     "w": "Een nieuwe sleutel staat in de lijst \"Dit doet u zelf\". De woningcorporatie en de monteur doen dit dus niet.",
+     "w_en": "A new key is in the list \"Dit doet u zelf\" (you do this yourself). So the housing association and the repairman do not do this.",
+     "b2": [
+      "# Dit doet u zelf"
+     ]
     },
     {
      "v": "Hoe vaak is er een spreekuur?",
@@ -157,7 +172,9 @@
       "één keer per maand"
      ],
      "b": "twee keer per week",
-     "b_en": "twice a week"
+     "b_en": "twice a week",
+     "w": "Het spreekuur is op dinsdag en op donderdag. Dat zijn twee dagen in de week.",
+     "w_en": "The consultation hour is on Tuesday and on Thursday. Those are two days a week."
     }
    ]
   }

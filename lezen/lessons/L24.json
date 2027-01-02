@@ -93,7 +93,9 @@
       "Nederlands praten"
      ],
      "b": "woensdag | koken voor volwassenen | 17.00 - 19.30 uur | € 4,00",
-     "b_en": "Wednesday | cooking for adults | 17.00 to 19.30 | € 4,00"
+     "b_en": "Wednesday | cooking for adults | 17.00 to 19.30 | € 4,00",
+     "w": "In het rooster staat koken achter woensdag. Sport is op donderdag en Nederlands praten is op dinsdag.",
+     "w_en": "In the timetable cooking is next to Wednesday. Sport is on Thursday and speaking Dutch is on Tuesday."
     },
     {
      "v": "Hoeveel kost sport voor vrouwen?",
@@ -103,7 +105,9 @@
       "Het is gratis."
      ],
      "b": "donderdag | sport voor vrouwen | 9.30 - 10.30 uur | € 2,00",
-     "b_en": "Thursday | sport for women | 9.30 to 10.30 | € 2,00"
+     "b_en": "Thursday | sport for women | 9.30 to 10.30 | € 2,00",
+     "w": "In de rij van sport voor vrouwen staat € 2,00. De € 4,00 is voor koken.",
+     "w_en": "In the row of sport for women it says € 2,00. The € 4,00 is for cooking."
     },
     {
      "v": "Voor welke activiteit moet u zich aanmelden?",
@@ -113,7 +117,9 @@
       "voor Nederlands praten"
      ],
      "b": "Voor koken moet u zich aanmelden bij de balie.",
-     "b_en": "For cooking you must sign up at the desk."
+     "b_en": "For cooking you must sign up at the desk.",
+     "w": "Aanmelden moet alleen voor koken. Bij de andere activiteiten, ook bij Nederlands praten, hoeft dat niet.",
+     "w_en": "You only have to sign up for cooking. For the other activities, also for speaking Dutch, you do not have to."
     }
    ]
   },
@@ -136,7 +142,9 @@
       "docenten"
      ],
      "b": "Het buurthuis zoekt vrijwilligers voor verschillende activiteiten.",
-     "b_en": "The community centre is looking for volunteers for different activities."
+     "b_en": "The community centre is looking for volunteers for different activities.",
+     "w": "Vrijwilligers helpen bij een activiteit en deelnemers doen mee. Hier zoekt het buurthuis mensen die helpen.",
+     "w_en": "Volunteers help with an activity and participants take part. Here the community centre is looking for people who help."
     },
     {
      "v": "Hoeveel tijd hebt u nodig?",
@@ -146,7 +154,9 @@
       "elke dinsdag de hele dag"
      ],
      "b": "Hebt u een paar uur per week tijd?",
-     "b_en": "Do you have a few hours a week?"
+     "b_en": "Do you have a few hours a week?",
+     "w": "\"Per week\" is niet \"per dag\". Dinsdag is alleen de dag om meer te horen.",
+     "w_en": "\"Per week\" is not \"per dag\" (per day). Tuesday is only the day to hear more."
     }
    ]
   }

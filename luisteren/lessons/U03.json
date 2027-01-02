@@ -17,6 +17,11 @@
     "🛏️",
     "🪑",
     "🚪"
+   ],
+   "w": "Het bed is 🛏️. Daar slaapt u in. De stoel is 🪑.",
+   "w_en": "\"Het bed\" is the bed 🛏️. You sleep in it. \"De stoel\" is the chair 🪑.",
+   "regel": [
+    0
    ]
   },
   {
@@ -30,6 +35,11 @@
     "🪑",
     "🛏️",
     "🪟"
+   ],
+   "w": "De stoel is 🪑. Daar zit u op. Het bed is 🛏️.",
+   "w_en": "\"De stoel\" is the chair 🪑. You sit on it. \"Het bed\" is the bed 🛏️.",
+   "regel": [
+    0
    ]
   },
   {
@@ -43,6 +53,11 @@
     "🚪",
     "🪟",
     "🌳"
+   ],
+   "w": "U hoort \"de deur\": dat is 🚪. Het raam is 🪟.",
+   "w_en": "You hear \"de deur\": that is the door 🚪. \"Het raam\" is the window 🪟.",
+   "regel": [
+    0
    ]
   },
   {
@@ -56,6 +71,11 @@
     "🪟",
     "🚪",
     "[[keuken]]"
+   ],
+   "w": "U hoort \"het raam\": dat is 🪟. De deur is 🚪.",
+   "w_en": "You hear \"het raam\": that is the window 🪟. \"De deur\" is the door 🚪.",
+   "regel": [
+    0
    ]
   },
   {
@@ -69,6 +89,11 @@
     "[[keuken]]",
     "🛏️",
     "🌳"
+   ],
+   "w": "In de keuken maakt u eten. De tuin 🌳 is buiten.",
+   "w_en": "\"De keuken\" is the kitchen: you make food there. \"De tuin\" 🌳, the garden, is outside.",
+   "regel": [
+    0
    ]
   },
   {
@@ -82,6 +107,11 @@
     "🌳",
     "[[keuken]]",
     "🚪"
+   ],
+   "w": "De tuin 🌳 is buiten, bij het huis. De keuken is binnen.",
+   "w_en": "\"De tuin\" 🌳, the garden, is outside, next to the house. \"De keuken\", the kitchen, is inside.",
+   "regel": [
+    0
    ]
   },
   {
@@ -95,6 +125,11 @@
     "🌙",
     "🌅",
     "☀️"
+   ],
+   "w": "In de nacht 🌙 is het donker. De ochtend is 🌅.",
+   "w_en": "\"De nacht\" is the night 🌙: it is dark then. \"De ochtend\" is the morning 🌅.",
+   "regel": [
+    0
    ]
   },
   {
@@ -108,6 +143,11 @@
     "🌅",
     "🌙",
     "🌃"
+   ],
+   "w": "De ochtend 🌅 is het begin van de dag. De nacht is 🌙.",
+   "w_en": "\"De ochtend\", the morning 🌅, is the start of the day. \"De nacht\" is the night 🌙.",
+   "regel": [
+    0
    ]
   }
  ],

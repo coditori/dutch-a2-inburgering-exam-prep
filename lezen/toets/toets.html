@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lezen: toets | Taal Klim</title>
-<link rel="stylesheet" href="../../shared/app.css?v=7d64be55">
-<script src="../../shared/thema.js?v=7d64be55"></script>
+<link rel="stylesheet" href="../../shared/app.css?v=475f03df">
+<script src="../../shared/thema.js?v=475f03df"></script>
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -21,11 +21,11 @@
 </head>
 <body>
 <div id="pagina"><main><p class="zacht">Even wachten...</p></main></div>
-<script src="../../shared/woorden.js?v=7d64be55"></script>
-<script src="../../shared/srs.js?v=7d64be55"></script>
-<script src="../../shared/audio.js?v=7d64be55"></script>
-<script src="../../shared/app.js?v=7d64be55"></script>
-<script src="../lezen.js?v=7d64be55"></script>
+<script src="../../shared/woorden.js?v=475f03df"></script>
+<script src="../../shared/srs.js?v=475f03df"></script>
+<script src="../../shared/audio.js?v=475f03df"></script>
+<script src="../../shared/app.js?v=475f03df"></script>
+<script src="../lezen.js?v=475f03df"></script>
 <script>
 // Toets in examen-indeling, zoals de oefenexamens van DUO: tekst links, één vraag rechts, 65 minuten, uitslag pas aan het einde.
 // De klok waarschuwt bij nog 15 en nog 1 minuut; u kunt een vraag markeren; getallen, tijden en dagen staan op volgorde.
@@ -173,7 +173,7 @@
       vak.append(el('div', { class: 'examen kijk' }, links, rechts));
       Lezen.tekst(links, toets.teksten[q.ti], {});
       Lezen.vraag(rechts, q.v, { volgorde: stand.volgorde[i], gekozen: stand.antwoorden[i], toonGoed: true });
-      if (q.v.w) rechts.append(el('div', { class: 'waarom' }, el('b', {}, 'Waarom?'), ' ', App.woorden(q.v.w)));
+      rechts.append(App.waarom({ zin: Lezen.bewijs(toets.teksten[q.ti], q.v), w: q.v.w, wEn: q.v.w_en }) || '');
       if (q.v.som) rechts.append(App.somRegel(q.v.som));
       Lezen.markeer(links, q.v.b, false, q.v.b2);
     });

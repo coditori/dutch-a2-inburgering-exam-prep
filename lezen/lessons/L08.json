@@ -83,7 +83,9 @@
       "in Rotterdam"
      ],
      "b": "Ik woon in Utrecht.",
-     "b_en": "I live in Utrecht."
+     "b_en": "I live in Utrecht.",
+     "w": "Sara zegt zelf waar zij woont: in Utrecht.",
+     "w_en": "Sara herself says where she lives: in Utrecht."
     }
    ]
   },
@@ -104,7 +106,9 @@
       "Stationsstraat 21"
      ],
      "b": "Hij woont in de Stationsstraat, op nummer 12.",
-     "b_en": "He lives on Stationsstraat, at number 12."
+     "b_en": "He lives on Stationsstraat, at number 12.",
+     "w": "\"Niet\" hoort bij de Parkstraat. Zijn straat is de Stationsstraat, nummer 12.",
+     "w_en": "\"Niet\" (not) goes with Parkstraat. His street is Stationsstraat, number 12."
     }
    ]
   },
@@ -118,14 +122,16 @@
    ],
    "vragen": [
     {
-     "v": "Uit welk land komt mevrouw Jansen?",
+     "v": "Uit wat voor land komt mevrouw Jansen?",
      "o": [
       "uit een warm land",
       "uit Nederland",
       "uit een koud land"
      ],
      "b": "Zij komt uit een warm land.",
-     "b_en": "She is from a warm country."
+     "b_en": "She is from a warm country.",
+     "w": "Mevrouw Jansen komt niet uit Nederland. Haar land is warm, niet koud.",
+     "w_en": "Mrs Jansen is not from the Netherlands. Her country is warm, not cold."
     }
    ]
   },
@@ -146,7 +152,12 @@
       "oud en klein"
      ],
      "b": "Het is er altijd druk.",
-     "b_en": "It is always busy there."
+     "b_en": "Amsterdam is a big city. It is always busy there.",
+     "w": "De stad is groot, niet klein. Druk is niet rustig.",
+     "w_en": "The city is big, not small. Busy (druk) is not quiet (rustig).",
+     "b2": [
+      "Amsterdam is een grote stad."
+     ]
     }
    ]
   },
@@ -167,7 +178,9 @@
       "meneer Bakker"
      ],
      "b": "Mevrouw Jansen weet het nummer.",
-     "b_en": "Mrs Jansen knows the number."
+     "b_en": "Mrs Jansen knows the number.",
+     "w": "\"Ik\" weet het nummer niet. Mevrouw Jansen weet het wel.",
+     "w_en": "\"Ik\" (I) does not know the number. Mrs Jansen does know it."
     }
    ]
   }

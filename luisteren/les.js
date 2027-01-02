@@ -12,7 +12,7 @@
 
   const woorden = les.woorden || [];
   const nieuw = new Set(woorden.map((w) => App.lemmaNr(w.nl)).filter((n) => n >= 0));
-  const items = les.items.map((it) => Object.assign({}, it, { vragen: it.vragen || [{ v: it.v, o: it.o, typ: it.typ }] }));
+  const items = les.items.map((it) => Object.assign({}, it, { vragen: it.vragen || [{ v: it.v, o: it.o, typ: it.typ, w: it.w, w_en: it.w_en, regel: it.regel }] }));
   const vragen = items.flatMap((it, ii) => it.vragen.map((v) => ({ ii, v })));
   const dictee = les.dictee || [];
   const stappen = [
@@ -87,6 +87,7 @@
       kijk.append(el('h3', { style: 'margin-top:var(--s-16)', en: 'look: the text' }, 'Kijk: de tekst'),
         el('p', { class: 'zacht klein', en: 'Play again and read along. Tap a word for help.' }, 'Luister nog een keer en lees mee. Tik op een woord voor hulp.'),
         Luister.speler(it.regels, { opRegel: tr.opRegel, opTijd: tr.opTijd }), tr.vak);
+      for (const r of it.vragen[it.vragen.length - 1].regel || []) if (tr.vak.children[r]) tr.vak.children[r].classList.add('antwoord'); // geel: daar hoorde u het antwoord op de laatste vraag
     }
     function toonVraag(k) {
       onder.textContent = '';
@@ -103,6 +104,10 @@
         const opnieuw = goed ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); });
         onder.textContent = '';
         onder.append(el('p', { class: 'uitslag ' + (goed ? 'goed' : 'fout'), en: goed ? 'right' : v.typ ? 'not right' : 'Not right. The right answer is green.' }, goed ? '✔ Goed!' : '✘ Niet goed. ' + (v.typ ? 'Het goede antwoord: ' + v.typ : 'Het goede antwoord is groen.')));
+        // waarom: wat u hoorde (met een knop om die zin nog een keer te horen) en wat dat met de vraag te maken heeft
+        // goed geantwoord en gaat de pagina vanzelf verder (Instellingen)? Dan geen uitleg: er is geen tijd om hem te lezen
+        const waarom = v.w && !(goed && nieuwAntwoord && App.instellingen().door) ? App.waarom({ hoor: true, zin: (v.regel || []).map((r) => it.regels[r].t).join(' '), speel: () => Luister.speel((v.regel || []).map((r) => it.regels[r])), w: v.w, wEn: v.w_en, nieuw }) : null;
+        if (waarom) onder.append(waarom);
         // na de laatste vraag staat de tekst er meteen onder, met één knop Verder die echt verder gaat (en Probeer opnieuw blijft staan).
         // Vroeger bracht de eerste Verder alleen de tekst, op dezelfde vraag, en was "Niet goed" weg (Selam, 24 december 2026).
         if (laatste && !(stand.geteld && volg >= it.vragen.length)) {

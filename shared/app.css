@@ -1076,6 +1076,7 @@ a.mw-bron { color: var(--accent); }
   .kaart .ladder.voortgang .knop { white-space: nowrap; padding-inline: var(--s-12); }
 }
 @media (max-width: 380px) { .opties.beelden .optie { min-width: 80px; } }
+@media (max-width: 480px) { .optie.beeld.vier { font-size: min(var(--t-57), 12.5vw); } }
 
 /* eigen tekeningen tussen de emoji (shared/plaatjes/, in een les geschreven als [[keuken]]): even groot als een emoji */
 .plaatje { display: inline-block; height: 1.15em; width: 1.15em; vertical-align: -0.2em; }
@@ -1271,7 +1272,11 @@ a.ps-rij > .icoon { width: 18px; height: 18px; color: var(--zacht); }
 .kijk-pijl:disabled { opacity: .35; }
 .kijk-vak .examen.kijk { padding: 0; max-width: none; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } /* de tekst krijgt de meeste ruimte */
 .kijk-vak .examen.kijk > section { min-height: 0; padding: var(--s-16); box-shadow: none; }
-.kijk-vak .waarom { background: var(--geel); color: var(--tekst); border-radius: var(--r-12); padding: var(--s-12) var(--s-16); margin-top: var(--s-12); }
+/* waarom is dit het goede antwoord (App.waarom): de zin uit de tekst en een korte uitleg, vlak onder de antwoorden */
+.waarom { margin: var(--s-12) 0; padding: var(--s-12) var(--s-16); border-radius: var(--r-12); background: var(--geel); color: var(--tekst); }
+.waarom p { margin: 0; } .waarom p + p { margin-top: var(--s-8); }
+.waarom q { quotes: none; font-style: italic; } .waarom-hulp:empty::after { margin-inline-start: 0; }
+.waarom .rond { width: calc(32px * var(--schaal, 1)); height: calc(32px * var(--schaal, 1)); background: var(--vlak); vertical-align: middle; }
 .kijk-vak .kijk-thema { margin: 0 0 var(--s-8); }
 .kijk-vak .kplaat .met-foto img { max-height: 30vh; width: auto; max-width: 100%; object-fit: cover; } /* KNM: de vraag en de antwoorden staan dan ook op het eerste scherm */
 /* telefoon: eerst de vraag met het goede antwoord, dan de tekst (Lezen) of het fragment (Luisteren) */

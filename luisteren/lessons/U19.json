@@ -22,6 +22,11 @@
     "een jas",
     "schoenen",
     "een tas"
+   ],
+   "w": "Na \"ik zoek\" hoort u wat de man wil: een warme jas. Over schoenen of een tas zegt hij niets.",
+   "w_en": "After \"ik zoek\" (I am looking for) you hear what the man wants: a warm coat. He says nothing about shoes or a bag.",
+   "regel": [
+    1
    ]
   },
   {
@@ -40,6 +45,11 @@
     "thee zonder melk",
     "koffie met melk",
     "thee met melk"
+   ],
+   "w": "De vrouw kiest thee, geen koffie. \"Zonder melk\" betekent dat er geen melk in de thee komt.",
+   "w_en": "The woman chooses tea, not coffee. \"Zonder melk\" (without milk) means that no milk goes into the tea.",
+   "regel": [
+    1
    ]
   },
   {
@@ -58,6 +68,11 @@
     "voor de zoon van de vrouw",
     "voor de vrouw",
     "voor de man"
+   ],
+   "w": "De vrouw maakt de afspraak, maar niet voor zichzelf. Zij zegt \"voor mijn zoon\".",
+   "w_en": "The woman makes the appointment, but not for herself. She says \"voor mijn zoon\" (for my son).",
+   "regel": [
+    0
    ]
   },
   {
@@ -76,6 +91,11 @@
     "met geld",
     "met de pinpas",
     "Hij betaalt niet."
+   ],
+   "w": "De vrouw zegt nee tegen de pinpas. \"Alleen geld\" betekent dat de man met munten of briefjes moet betalen.",
+   "w_en": "The woman says no to the bank card. \"Alleen geld\" (only cash) means that the man must pay with coins or notes.",
+   "regel": [
+    1
    ]
   },
   {
@@ -94,6 +114,11 @@
     "twee euro",
     "vier euro",
     "één euro"
+   ],
+   "w": "Twee euro is de prijs voor de twee kilo samen. Het is dus niet twee euro per kilo.",
+   "w_en": "Two euros is the price for the two kilos together. So it is not two euros per kilo.",
+   "regel": [
+    1
    ]
   },
   {
@@ -112,6 +137,11 @@
     "de bibliotheek",
     "de tweede straat",
     "een halte"
+   ],
+   "w": "Na \"ik zoek\" hoort u de plaats: de bibliotheek. De tweede straat is alleen een deel van de weg.",
+   "w_en": "After \"ik zoek\" (I am looking for) you hear the place: the library. The second street is only part of the way there.",
+   "regel": [
+    0
    ]
   }
  ],

@@ -84,7 +84,9 @@
       "Zij wil naar een feest van Eva."
      ],
      "b": "Wil jij met mij ruilen?",
-     "b_en": "Will you swap with me?"
+     "b_en": "Will you swap with me?",
+     "w": "\"Ruilen\" betekent: Eva werkt zaterdag en Lisa werkt zondag. Het feest is van de dochter van Lisa, niet van Eva.",
+     "w_en": "\"Ruilen\" (to swap) means: Eva works on Saturday and Lisa works on Sunday. The party is Lisa's daughter's, not Eva's."
     },
     {
      "v": "Wanneer wil Lisa werken?",
@@ -94,7 +96,9 @@
       "op maandag"
      ],
      "b": "Dan werk ik zondag.",
-     "b_en": "Then I work on Sunday."
+     "b_en": "Then I work on Sunday.",
+     "w": "Op zaterdag heeft haar dochter een feest. Daarom wil Lisa liever zondag werken.",
+     "w_en": "On Saturday her daughter has a party. That is why Lisa would rather work on Sunday."
     }
    ]
   },
@@ -116,7 +120,9 @@
       "om 3.00 uur"
      ],
      "b": "De vergadering van het team is morgen niet om 9.00 uur, maar om 11.00 uur.",
-     "b_en": "The team meeting tomorrow is not at 9.00, but at 11.00."
+     "b_en": "The team meeting tomorrow is not at 9.00, but at 11.00.",
+     "w": "\"Niet\" hoort bij 9.00 uur. Na \"maar\" staat de goede tijd: 11.00 uur.",
+     "w_en": "\"Niet\" (not) goes with 9.00. After \"maar\" (but) comes the right time: 11.00."
     },
     {
      "v": "Waar is de vergadering?",
@@ -126,7 +132,9 @@
       "in de keuken"
      ],
      "b": "Wij zitten in kamer 3, naast het kantoor van de baas.",
-     "b_en": "We are in room 3, next to the boss's office."
+     "b_en": "We are in room 3, next to the boss's office.",
+     "w": "Kamer 3 is naast het kantoor van de baas. \"Naast\" betekent: niet in het kantoor.",
+     "w_en": "Room 3 is next to the boss's office. \"Naast\" (next to) means: not in the office."
     }
    ]
   },
@@ -147,7 +155,9 @@
       "het rooster meenemen"
      ],
      "b": "Bel dan vóór vrijdag de baas.",
-     "b_en": "Then call the boss before Friday."
+     "b_en": "Then call the boss before Friday.",
+     "w": "Bij \"een dag niet werken\" staat: bel de baas. Over een collega bellen staat er niets.",
+     "w_en": "For \"a day you cannot work\" it says: call the boss. It says nothing about calling a colleague."
     }
    ]
   }

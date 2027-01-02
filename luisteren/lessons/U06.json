@@ -18,6 +18,11 @@
     "3.00",
     "2.00",
     "13.30"
+   ],
+   "w": "U hoort \"drie uur\". Dat is precies 3.00. \"Half twee\" is 13.30.",
+   "w_en": "You hear \"drie uur\", three o'clock. That is exactly 3.00. \"Half twee\" is 13.30.",
+   "regel": [
+    0
    ]
   },
   {
@@ -32,6 +37,11 @@
     "3.30",
     "4.30",
     "4.00"
+   ],
+   "w": "\"Half vier\" is een half uur vóór vier uur, dus 3.30.",
+   "w_en": "\"Half vier\" is half an hour before four o'clock, so 3.30.",
+   "regel": [
+    0
    ]
   },
   {
@@ -46,6 +56,11 @@
     "2.45",
     "3.15",
     "3.45"
+   ],
+   "w": "Een kwartier vóór drie uur is 2.45. \"Kwart over drie\" is 3.15.",
+   "w_en": "A quarter of an hour before three o'clock is 2.45. \"Kwart over drie\" is 3.15.",
+   "regel": [
+    0
    ]
   },
   {
@@ -60,6 +75,11 @@
     "9.15",
     "8.45",
     "9.45"
+   ],
+   "w": "\"Over\" betekent hier: later. Een kwartier na negen uur is 9.15.",
+   "w_en": "\"Over\" means later here. A quarter of an hour after nine o'clock is 9.15.",
+   "regel": [
+    0
    ]
   },
   {
@@ -74,6 +94,11 @@
     "8.10",
     "7.50",
     "10.08"
+   ],
+   "w": "Eerst hoort u de minuten (tien), dan het uur (acht): 8.10.",
+   "w_en": "First you hear the minutes (ten), then the hour (eight): 8.10.",
+   "regel": [
+    0
    ]
   },
   {
@@ -88,6 +113,11 @@
     "11.50",
     "12.10",
     "10.12"
+   ],
+   "w": "\"Voor\" betekent hier: eerder. Tien minuten vóór twaalf uur is 11.50.",
+   "w_en": "\"Voor\" means earlier here. Ten minutes before twelve o'clock is 11.50.",
+   "regel": [
+    0
    ]
   },
   {
@@ -102,6 +132,11 @@
     "5.25",
     "5.35",
     "6.25"
+   ],
+   "w": "\"Half zes\" is 5.30. Vijf minuten eerder is het 5.25.",
+   "w_en": "\"Half zes\" is 5.30. Five minutes earlier it is 5.25.",
+   "regel": [
+    0
    ]
   },
   {
@@ -116,6 +151,11 @@
     "1.35",
     "2.35",
     "1.25"
+   ],
+   "w": "\"Half twee\" is 1.30. Vijf minuten later is het 1.35.",
+   "w_en": "\"Half twee\" is 1.30. Five minutes later it is 1.35.",
+   "regel": [
+    0
    ]
   }
  ],

@@ -35,6 +35,12 @@
     "Nee, zij is ziek.",
     "Ja, zij werkt vandaag.",
     "Ja, maar zij is laat."
+   ],
+   "w": "U hoort \"niet\": Anna werkt vandaag dus niet. De reden is dat zij ziek is.",
+   "w_en": "You hear \"niet\" (not): so Anna is not working today. The reason is that she is ill.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -53,6 +59,11 @@
     "een telefoon",
     "een computer",
     "een boek"
+   ],
+   "w": "Het woord \"geen\" hoort bij de computer: die heeft Tom niet. Een telefoon heeft hij wel.",
+   "w_en": "The word \"geen\" (no) goes with the computer: Tom does not have one. He does have a phone.",
+   "regel": [
+    1
    ]
   },
   {
@@ -71,6 +82,11 @@
     "thuis",
     "op school",
     "bij de dokter"
+   ],
+   "w": "\"Niet op school\" betekent dat de kinderen ergens anders zijn. In de tweede zin hoort u waar: thuis.",
+   "w_en": "\"Niet op school\" means that the children are somewhere else. In the second sentence you hear where: at home.",
+   "regel": [
+    1
    ]
   },
   {
@@ -89,6 +105,11 @@
     "Ik lees een boek.",
     "Ik ga naar de les.",
     "Ik ga naar het werk."
+   ],
+   "w": "Er is vandaag geen les. In de tweede zin hoort u wat er wel gebeurt: een boek lezen.",
+   "w_en": "There is no lesson today. In the second sentence you hear what does happen: reading a book.",
+   "regel": [
+    1
    ]
   },
   {
@@ -107,6 +128,11 @@
     "morgen om negen uur",
     "vandaag om negen uur",
     "vandaag en morgen niet"
+   ],
+   "w": "Vandaag is de dokter er niet, dus \"vandaag\" is fout. Hij komt morgen, om negen uur.",
+   "w_en": "The doctor is not there today, so \"today\" is wrong. He comes tomorrow, at nine o'clock.",
+   "regel": [
+    1
    ]
   },
   {
@@ -125,6 +151,11 @@
     "in Utrecht",
     "in Amsterdam",
     "in Rotterdam"
+   ],
+   "w": "Na \"ik woon in\" hoort u de stad: Utrecht. Over Amsterdam en Rotterdam zegt Sara niets.",
+   "w_en": "After \"ik woon in\" (I live in) you hear the city: Utrecht. Sara says nothing about Amsterdam or Rotterdam.",
+   "regel": [
+    1
    ]
   },
   {
@@ -143,6 +174,11 @@
     "Stationsstraat 12",
     "Parkstraat 12",
     "Stationsstraat 21"
+   ],
+   "w": "Meneer Bakker woont niet in de Parkstraat, maar in de Stationsstraat. Het nummer is twaalf: 12 en niet 21.",
+   "w_en": "Mr Bakker does not live in the Parkstraat, but in the Stationsstraat. The number is twelve: 12 and not 21.",
+   "regel": [
+    1
    ]
   },
   {
@@ -161,6 +197,11 @@
     "uit een warm land",
     "uit Nederland",
     "uit een koud land"
+   ],
+   "w": "\"Niet\" hoort bij Nederland, dus dat is fout. Mevrouw Jansen komt uit een land waar het warm is.",
+   "w_en": "\"Niet\" (not) goes with the Netherlands, so that is wrong. Mrs Jansen comes from a country where it is warm.",
+   "regel": [
+    1
    ]
   },
   {
@@ -179,6 +220,12 @@
     "groot en druk",
     "klein en rustig",
     "oud en klein"
+   ],
+   "w": "\"Druk\" betekent dat er veel mensen zijn. Amsterdam is groot en druk, dus niet klein en rustig.",
+   "w_en": "\"Druk\" (busy) means that there are many people. Amsterdam is big and busy, so not small and quiet.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -197,6 +244,11 @@
     "mevrouw Jansen",
     "ik",
     "meneer Bakker"
+   ],
+   "w": "De persoon die praat, weet het nummer niet. Mevrouw Jansen weet het wel.",
+   "w_en": "The person who is speaking does not know the number. Mrs Jansen does know it.",
+   "regel": [
+    1
    ]
   }
  ],

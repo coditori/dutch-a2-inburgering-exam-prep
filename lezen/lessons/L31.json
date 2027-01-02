@@ -104,7 +104,9 @@
       "€ 15 extra betalen"
      ],
      "b": "Dan hoeft u niets te doen.",
-     "b_en": "Then you do not have to do anything."
+     "b_en": "Then you do not have to do anything.",
+     "w": "Hij heeft al betaald, dus hij hoeft niets te doen. De € 15 is voor mensen die niet op tijd betalen.",
+     "w_en": "He has already paid, so he does not have to do anything. The € 15 is for people who do not pay on time."
     },
     {
      "sit": "Meneer Smit kan niet € 138,50 in één keer betalen.",
@@ -115,7 +117,13 @@
       "kiezen voor automatisch betalen"
      ],
      "b": "U kunt dan betalen in drie termijnen.",
-     "b_en": "Then you can pay in three instalments."
+     "b_en": "Can you not pay the amount at once? Then call us. You can then pay in three instalments.",
+     "w": "Hij belt en mag dan in drie keer betalen. De 14 dagen zijn om te betalen, niet om te wachten.",
+     "w_en": "He calls and may then pay in three parts. The 14 days are for paying, not for waiting.",
+     "b2": [
+      "Kunt u het bedrag niet in één keer betalen?",
+      "Bel ons dan."
+     ]
     }
    ]
   },
@@ -140,7 +148,9 @@
       "de toeslag meteen terugbetalen"
      ],
      "b": "Geef dat dan binnen vier weken door.",
-     "b_en": "Then report that within four weeks."
+     "b_en": "Then report that within four weeks.",
+     "w": "Lena gaat meer verdienen en dat moet de Belastingdienst binnen vier weken weten. Terugbetalen is later, en alleen bij te veel toeslag.",
+     "w_en": "Lena is going to earn more and the tax office must know that within four weeks. Paying back comes later, and only if she got too much allowance."
     },
     {
      "v": "Wat gebeurt er als Lena dit te laat doorgeeft?",
@@ -150,7 +160,9 @@
       "Zij krijgt nooit meer toeslag."
      ],
      "b": "Dat geld moet u later terugbetalen.",
-     "b_en": "You must pay that money back later."
+     "b_en": "You must pay that money back later.",
+     "w": "Lena krijgt dan misschien te veel toeslag en moet dat geld later teruggeven. Over een boete staat er niets.",
+     "w_en": "Lena may then get too much allowance and must give that money back later. It says nothing about a fine."
     },
     {
      "v": "Wie kan Lena helpen?",
@@ -160,7 +172,9 @@
       "de huisarts"
      ],
      "b": "Een vrijwilliger helpt u daar.",
-     "b_en": "A volunteer helps you there."
+     "b_en": "A volunteer helps you there.",
+     "w": "Bij het spreekuur in de bibliotheek helpt een vrijwilliger. Over een werkgever of de huisarts staat er niets.",
+     "w_en": "At the consultation hour in the library a volunteer helps. It says nothing about an employer or the family doctor."
     }
    ]
   }

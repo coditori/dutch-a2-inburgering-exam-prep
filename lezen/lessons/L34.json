@@ -101,7 +101,9 @@
       "Ja, want een diploma is niet nodig."
      ],
      "b": "U bent flexibel: u kunt ook 's avonds en in het weekend werken.",
-     "b_en": "You are flexible: you can also work in the evening and at the weekend."
+     "b_en": "You are flexible: you can also work in the evening and at the weekend.",
+     "w": "Medewerkers moeten ook in het weekend kunnen werken. Dat kan Marco niet, ook al heeft hij genoeg ervaring.",
+     "w_en": "Employees must also be able to work at the weekend. Marco cannot do that, even though he has enough experience."
     },
     {
      "v": "Wat krijgt een nieuwe medewerker na zes maanden?",
@@ -109,10 +111,12 @@
       "misschien een contract voor een jaar",
       "altijd een contract voor een jaar",
       "meer loon",
-      "gratis eten"
+      "een diploma"
      ],
      "b": "Na zes maanden is er een kans op een contract voor een jaar.",
-     "b_en": "After six months there is a chance of a contract for one year."
+     "b_en": "After six months there is a chance of a contract for one year.",
+     "w": "\"Kans\" betekent: misschien. Het contract voor een jaar komt dus niet altijd.",
+     "w_en": "\"Kans\" (chance) means: maybe, it is not certain. So the contract for a year does not always come."
     },
     {
      "sit": "Marco heeft een vraag over de vacature. Het is dinsdag 15.00 uur.",
@@ -123,7 +127,9 @@
       "wachten tot 30 april"
      ],
      "b": "(alleen 's ochtends)",
-     "b_en": "(only in the morning)"
+     "b_en": "(only in the morning)",
+     "w": "Bellen kan alleen in de ochtend en het is nu al 15.00 uur. Daarom moet Marco tot morgen wachten.",
+     "w_en": "Calling is only possible in the morning and it is already 15.00 now. That is why Marco must wait until tomorrow."
     }
    ]
   },
@@ -151,7 +157,9 @@
       "met het team van vijf personen"
      ],
      "b": "U praat met Maria Smit en met Tom, de leidinggevende van de keuken.",
-     "b_en": "You talk with Maria Smit and with Tom, the kitchen manager."
+     "b_en": "You talk with Maria Smit and with Tom, the kitchen manager.",
+     "w": "In de e-mail staan twee mensen: Maria Smit en Tom. Over het hele team staat er niets.",
+     "w_en": "The email names two people: Maria Smit and Tom. It says nothing about the whole team."
     },
     {
      "sit": "Marco heeft geen diploma.",
@@ -162,7 +170,9 @@
       "niets"
      ],
      "b": "Dan is alleen uw identiteitsbewijs genoeg.",
-     "b_en": "Then only your ID is enough."
+     "b_en": "Then only your ID is enough.",
+     "w": "Zonder diploma is het identiteitsbewijs genoeg. Maria Smit vraagt niet om een kopie van zijn cv.",
+     "w_en": "Without a diploma the ID is enough. Maria Smit does not ask for a copy of his cv."
     }
    ]
   }

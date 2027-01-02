@@ -94,7 +94,9 @@
       "€ 9,00"
      ],
      "b": "kip met rijst | € 11,00",
-     "b_en": "chicken with rice | € 11,00"
+     "b_en": "chicken with rice | € 11,00",
+     "w": "In het menu staat € 11,00 achter kip met rijst. € 13,50 is voor de vis en € 9,00 is voor de salade.",
+     "w_en": "In the menu it says € 11,00 after chicken with rice. € 13,50 is for the fish and € 9,00 is for the salad."
     },
     {
      "sit": "Anna eet geen vlees en geen vis.",
@@ -105,7 +107,9 @@
       "vis met groente"
      ],
      "b": "salade met kaas (vegetarisch) | € 9,00",
-     "b_en": "salad with cheese (vegetarian) | € 9,00"
+     "b_en": "salad with cheese (vegetarian) | € 9,00",
+     "w": "De salade is vegetarisch: zonder vlees en zonder vis. Kip is vlees, dus dat kan Anna niet kiezen.",
+     "w_en": "The salad is vegetarian: without meat and without fish. Chicken is meat, so Anna cannot choose that."
     },
     {
      "v": "Wat is gratis?",
@@ -115,7 +119,9 @@
       "koffie"
      ],
      "b": "glas water | gratis",
-     "b_en": "glass of water | free"
+     "b_en": "glass of water | free",
+     "w": "Bij een glas water staat \"gratis\". Bij de soep en de koffie staat een prijs.",
+     "w_en": "For a glass of water it says \"gratis\" (free). The soup and the coffee have a price."
     }
    ]
   },
@@ -137,7 +143,9 @@
       "een glas melk"
      ],
      "b": "Kinderen tot 6 jaar krijgen een gratis toetje.",
-     "b_en": "Children up to 6 years old get a free dessert."
+     "b_en": "Children up to 6 years old get a free dessert.",
+     "w": "Bij \"kinderen tot 6 jaar\" staat een gratis toetje. Over soep of melk staat er niets.",
+     "w_en": "For \"children up to 6\" it says a free dessert. It says nothing about soup or milk."
     },
     {
      "v": "Hoe kunt u betalen?",
@@ -147,7 +155,9 @@
       "met geld of met de pinpas"
      ],
      "b": "Betalen kan alleen met de pinpas.",
-     "b_en": "You can only pay by bank card."
+     "b_en": "You can only pay by bank card.",
+     "w": "Het woord \"alleen\" betekent hier: geen andere manier. Met geld betalen kan dus niet.",
+     "w_en": "The word \"alleen\" (only) means here: no other way. So you cannot pay with cash."
     }
    ]
   }

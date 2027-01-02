@@ -80,7 +80,12 @@
       "slecht"
      ],
      "b": "Het is mooi weer vandaag.",
-     "b_en": "The weather is nice today."
+     "b_en": "The weather is nice today. The sun is warm.",
+     "w": "Mooi weer is niet slecht. De zon is warm, niet koud.",
+     "w_en": "Nice weather is not bad weather. The sun is warm, not cold.",
+     "b2": [
+      "De zon is warm."
+     ]
     }
    ]
   },
@@ -101,7 +106,9 @@
       "omdat de bus gratis is"
      ],
      "b": "Morgen komt er veel regen.",
-     "b_en": "Tomorrow there will be a lot of rain."
+     "b_en": "Tomorrow there will be a lot of rain.",
+     "w": "Het woord \"daarom\" hoort bij de regen: dat is de reden.",
+     "w_en": "The word \"daarom\" (that is why) goes with the rain: that is the reason."
     }
    ]
   },
@@ -122,7 +129,9 @@
       "de tijd"
      ],
      "b": "Hij weet het antwoord niet.",
-     "b_en": "He does not know the answer."
+     "b_en": "He does not know the answer.",
+     "w": "Tom heeft de vraag wel. Het antwoord weet hij niet.",
+     "w_en": "Tom does have the question. He does not know the answer."
     }
    ]
   },
@@ -143,7 +152,9 @@
       "in de stad"
      ],
      "b": "Het is bij Sara thuis.",
-     "b_en": "It is at Sara's home."
+     "b_en": "It is at Sara's home.",
+     "w": "\"Bij Sara thuis\" zegt waar. \"Om acht uur\" zegt wanneer.",
+     "w_en": "\"Bij Sara thuis\" says where. \"Om acht uur\" says when."
     }
    ]
   },
@@ -164,7 +175,9 @@
       "op maandag"
      ],
      "b": "Wij hebben in de vakantie veel tijd.",
-     "b_en": "In the holidays we have a lot of time."
+     "b_en": "In the holidays we have a lot of time.",
+     "w": "In de vakantie is er veel tijd. Over maandag staat er niets.",
+     "w_en": "In the holidays there is a lot of time. It says nothing about Monday."
     }
    ]
   }

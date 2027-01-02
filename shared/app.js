@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.67.0';
+  const VERSIE = '1.68.0';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -500,6 +500,19 @@ window.App = (() => {
     if (!en) return null;
     const tekst = el('span', { class: 'vertaling', hulp: en, hidden: !hulpAan() });
     return el('div', { class: 'vertaal-rij' }, vertaalKnop(tekst), tekst);
+  }
+  // ---------- waarom is dit het goede antwoord? Een geel vak vlak onder de antwoorden, bij Lezen, Luisteren en KNM ----------
+  // o = { zin, zinEn, w, wEn, hoor, speel, nieuw } (alles mag weg)
+  //   zin = de plek in de tekst die het zegt, of wat u hoorde (hoor: true). Op een telefoon staat de tekst zelf vaak niet meer in beeld.
+  //   w = de uitleg in een of twee korte zinnen; zinEn en wEn = de hulp daarbij; speel() = die zin nog een keer horen
+  // "# " (een kop), "- " (een lijst) en " | " (een tabel) horen bij de opmaak van de tekst, niet bij de zin.
+  function waarom(o) {
+    if (!o.zin && !o.w) return null;
+    const schoon = (o.zin || '').split('\n').map((r) => r.replace(/^# (.*)$/, '$1:').replace(/^- /, '').replace(/ \| /g, ', ')).join(' ');
+    return el('div', { class: 'waarom' },
+      o.zin ? el('p', {}, el('b', { en: o.hoor ? 'you heard' : 'in the text' }, o.hoor ? 'U hoorde:' : 'In de tekst:'), ' ', el('q', {}, woorden(schoon, o.nieuw)), ' ',
+        o.speel ? luisterKnop(o.speel, 'luister naar deze zin') : null, o.zinEn ? el('span', { class: 'waarom-hulp', en: o.zinEn }) : null) : null,
+      o.w ? el('p', {}, el('b', { en: 'why' }, 'Waarom?'), ' ', woorden(o.w, o.nieuw), o.wEn ? el('span', { class: 'waarom-hulp', en: o.wEn }) : null) : null);
   }
   function bewaarKnop(woord, metTekst, bron) {
     const nr = lijstNr(woord);
@@ -2936,6 +2949,6 @@ window.App = (() => {
     return { af: Math.min(af, nodig), nodig, kans: stappen.length ? stappen[stappen.length - 1] : null };
   }
 
-  return { LOKAAL, printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
+  return { waarom, LOKAAL, printKnop, uitlegVan, kaartBeeld, kaartBetekenis, NAAM, VERSIE, W, lees, schrijf, herlaad, opruimen, kaal, el, teken, Mijn, MAX_NOTITIE, lidwoord, metLidwoord, delen, delenRegel, luisterKnop, vertaalKnop, vertaling, bewaarKnop, kopieerKnop, afbreek, nogNodig, volgendeOranje, hulp, hulptaal, hulpAan, kiesHulp, zetHulp, confetti, geluidStand, log, zoek, betekenis, context, kiesRegel, lemmaNr, regelKaarten, opLadder, woordStand, punten, niveau, opfrissen, woordAntwoord, woordGekend, woordPunt, herhaalLijst, herhaalOpen, herhaalTekst, lesWoorden, woorden, kop, bestaatNiet, tredeStand, schud, sluitPop, instellingen, WORTEL, EXAMENS,
     cijfer, cijferBlok, cijferDeel, cijferVan, besteDeel, nodigVoor, somRegel, KANS_TEKST, telDag, kansBalk, kentAntwoorden, klaarKnop, duoOefen: () => (hulpAan() ? DUO_OEFEN_EN : DUO_OEFEN), volgorde, telwoord, examenKlok, toetsStand, toetsBezig, bezigTeken, halfToets, halfToetsKnop, herstelPlan, metPlan, nogOpen, uitslagRaster, inBeeld, volumeKnop, vlagKnop, overzichtKnop, reeksSpeler, voorLaad, stopReeks, MijnVragen, bewaarVraagKnop, bewaarVragenRij, perSoort, zwaksteRij, oefenDoel, KNM_THEMA, zetZwak, pogingSleutel, pogingVan, herstelKaart, herstelNaToets, zwakTaak, herstelZet, leerWoorden, klaarStand, KLAAR_TEKST, KLAAR_DUO, toetsDeel, naToets, vraagSoort, foto, medaille, medailleTeken, slaagBalk, vier, lesVoortgang, klaarProcent, Dagen, aanmoediging, sectieKop, lesPlan, toetsRij, uitleg, lijst, json, haal, account, inloggen, overzicht, profielNu, profielRij, profielUit, schoneNaam, deel, deelLink, thema, zetThema, tekst, zetTekst, tekstKeuze, isDonker, toast, goed, balk, vraagKnoppen, foutKnoppen, opnieuwKnop, vrijTot, lesGehaald, sprong, bladert, alGehaald, bevestig, toetsBegin, eerderTekst, halfLes, verderLes, stapTeken, wis, tel, micFout, telAan, zetTellen, meldSchoon, meldProbleem };
 })();

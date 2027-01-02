@@ -91,7 +91,9 @@
       "€ 1,25"
      ],
      "b": "appels | 1 kilo | € 1,49",
-     "b_en": "apples | 1 kilo | € 1,49"
+     "b_en": "apples | 1 kilo | € 1,49",
+     "w": "In de folder staat € 1,49 achter de appels. € 1,99 is voor de aardappelen en € 1,25 is voor het brood.",
+     "w_en": "In the leaflet it says € 1,49 after the apples. € 1,99 is for the potatoes and € 1,25 is for the bread."
     },
     {
      "v": "Hoeveel flessen water krijgt u voor € 2,40?",
@@ -101,7 +103,9 @@
       "1 fles"
      ],
      "b": "water | 6 flessen | € 2,40",
-     "b_en": "water | 6 bottles | € 2,40"
+     "b_en": "water | 6 bottles | € 2,40",
+     "w": "Bij water staan 6 flessen voor € 2,40. De 2 staat bij andere producten, zoals melk.",
+     "w_en": "For water it says 6 bottles for € 2,40. The 2 is with other products, such as milk."
     },
     {
      "v": "Op welke dag zijn de aanbiedingen niet geldig?",
@@ -111,7 +115,9 @@
       "op zaterdag"
      ],
      "b": "Deze aanbiedingen zijn geldig van maandag tot en met zaterdag.",
-     "b_en": "These offers are valid from Monday to Saturday."
+     "b_en": "These offers are valid from Monday to Saturday.",
+     "w": "De aanbiedingen beginnen op maandag en zaterdag is de laatste dag. Zondag hoort er dus niet bij.",
+     "w_en": "The offers start on Monday and Saturday is the last day. So Sunday is not included."
     }
    ]
   },
@@ -134,7 +140,9 @@
       "50%"
      ],
      "b": "Deze week krijgt u 20% korting op alle jassen.",
-     "b_en": "This week you get 20% discount on all coats."
+     "b_en": "This week you get 20% discount on all coats.",
+     "w": "U krijgt 20% als u één jas koopt. De 30% is alleen voor mensen die twee jassen kopen.",
+     "w_en": "You get 20% if you buy one coat. The 30% is only for people who buy two coats."
     },
     {
      "v": "Wat moet u meenemen naar de winkel?",
@@ -144,7 +152,9 @@
       "een oude jas"
      ],
      "b": "Neem deze folder mee naar de winkel.",
-     "b_en": "Take this leaflet with you to the shop."
+     "b_en": "Take this leaflet with you to the shop.",
+     "w": "Zonder de folder krijgt u geen korting. Over een bon of een oude jas staat er niets.",
+     "w_en": "Without the leaflet you get no discount. It says nothing about a receipt or an old coat."
     }
    ]
   }

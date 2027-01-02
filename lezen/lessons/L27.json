@@ -89,7 +89,9 @@
       "in de Lindelaan"
      ],
      "b": "U kunt uw auto tijdelijk gratis parkeren bij het zwembad.",
-     "b_en": "You can temporarily park your car for free at the swimming pool."
+     "b_en": "You can temporarily park your car for free at the swimming pool.",
+     "w": "De Lindelaan is dicht, daarom mag hij bij het zwembad parkeren. De Parkstraat is de plek voor de containers.",
+     "w_en": "Lindelaan is closed, so he may park at the swimming pool. Parkstraat is the place for the containers."
     },
     {
      "v": "Waarom werkt de gemeente aan de weg?",
@@ -99,7 +101,9 @@
       "Er komt een plaats voor containers."
      ],
      "b": "De straat wordt veiliger voor kinderen op de fiets.",
-     "b_en": "The street will be safer for children on bikes."
+     "b_en": "The street will be safer for children on bikes.",
+     "w": "De gemeente wil de straat veiliger maken voor kinderen op de fiets. Het zwembad is alleen de plek om te parkeren.",
+     "w_en": "The municipality wants to make the street safer for children on bikes. The swimming pool is only the place to park."
     }
    ]
   },
@@ -128,7 +132,9 @@
       "glas"
      ],
      "b": "plastic | zak voor plastic | elke maandag",
-     "b_en": "plastic | bag for plastic | every Monday"
+     "b_en": "plastic | bag for plastic | every Monday",
+     "w": "Achter plastic staat \"elke maandag\". Papier is op dinsdag en glas brengt u zelf weg.",
+     "w_en": "After plastic it says \"elke maandag\" (every Monday). Paper is on Tuesday and you take glass away yourself."
     },
     {
      "v": "Waar krijgt u zakken voor plastic?",
@@ -138,7 +144,9 @@
       "van de buren"
      ],
      "b": "U kunt ze halen in het gemeentehuis en in de bibliotheek.",
-     "b_en": "You can get them at the town hall and at the library."
+     "b_en": "You can get them at the town hall and at the library.",
+     "w": "Op twee plaatsen kunt u gratis zakken halen: het gemeentehuis en de bibliotheek. Bij de supermarkt staat de container voor glas.",
+     "w_en": "You can get free bags at two places: the town hall and the library. The container for glass is at the supermarket."
     },
     {
      "sit": "Marco wil zijn container op dinsdagavond al buiten zetten voor woensdag.",
@@ -149,7 +157,9 @@
       "Ja, maar alleen na 19.30 uur."
      ],
      "b": "Niet op de avond vóór de dag van het ophalen: dat is verboden.",
-     "b_en": "Not on the evening before collection day: that is not allowed."
+     "b_en": "Not on the evening before collection day: that is not allowed.",
+     "w": "Het ophalen is op woensdag. Dinsdagavond is de avond daarvoor, en dan mag het niet.",
+     "w_en": "The collection is on Wednesday. Tuesday evening is the evening before, and then it is not allowed."
     }
    ]
   }

@@ -1072,3 +1072,171 @@ alleen | | niets of niemand anders
 zo | | net ... groot als ik
 gelukkig | | blij; fijn dat het goed gaat
 het moment | | een tijd: nu of straks
+
+# ---------- trede 6: hele samengestelde woorden ----------
+het achterhuis | | deel achter een huis
+de Afsluitdijk | | lange dijk door de zee
+het afvalpunt | | plek voor oud afval
+de automaat | | apparaat dat iets verkoopt
+autorijden | | op weg met de auto
+de autoverzekering | | betaalt bij schade aan auto
+de bankpas | | kaartje van de bank
+de bankrekening | | hier staat uw geld
+de bedenktijd | | u mag nog nee zeggen
+de belastingaangifte | | zeggen wat u verdient
+het beroepsonderwijs | | school voor een beroep
+de betaalpas | | kaartje om te betalen
+Bevrijdingsdag | | feest op 5 mei
+de bezoeker | | iemand die komt kijken
+de bezorgdienst | | brengt pakjes naar uw huis
+het busbedrijf | | bedrijf met bussen
+de bushalte | | hier op de bus wachten
+de computercursus | | lessen over de computer
+het computerlokaal | | kamer op school met computers
+het cursusboek | | boek voor de les
+daardoor | | dat is de reden
+het dagboek | | schrijven over elke dag
+het dagdeel | | een ochtend of een middag
+dichtdoen | | niet meer open
+dichthouden | | niet open laten gaan
+de dierentuin | | park met wilde dieren
+Dodenherdenking | | stil zijn op 4 mei
+het drinkwater | | schoon water uit de kraan
+het energiebedrijf | | bedrijf voor gas en stroom
+het energiecontract | | afspraken over gas en stroom
+de fietsenkamer | | kamer voor de fiets
+de gast | | iemand op bezoek
+Gelderland | | provincie, niet aan zee
+de groepsles | | les voor meer mensen
+de gymkleren | | kleren voor sport op school
+de handschoen | | voor uw handen
+de herfstvakantie | | week vrij in oktober
+de hogeschool | | school voor het hbo
+de hoofdkraan | | al het water uit
+de hoofdstad | | belangrijkste stad
+de huisartsenpraktijk | | hier werkt uw dokter
+het huisbezoek | | dokter komt bij u thuis
+het huurcontract | | papier over een woning huren
+de huurtoeslag | | geld van overheid voor huur
+het inburgeringsexamen | | examen over taal en Nederland
+de jaarrekening | | betalen voor een heel jaar
+kapotmaken | | het werkt niet meer
+de keelpijn | | uw hals doet zeer
+de kerstvakantie | | vrij van school in december
+het kiesrecht | | u mag stemmen
+de kinderafdeling | | ziekenhuis: plek voor kinderen
+de kinderopvangtoeslag | | geld van overheid voor opvang
+de kinderrechter | | beslist over kinderen
+klaarleggen | | neerleggen voor straks
+klaarmaken | | zorgen dat het af is
+de kledingwinkel | | winkel voor een jas
+de koffieochtend | | samen koffie drinken
+Koningsdag | | feest op 27 april
+het koopcontract | | papier over een huis kopen
+de koophandel | | kopen en verkopen
+het koophuis | | woning die u koopt
+Leergeld | | helpt kinderen zonder veel geld
+het lesgeld | | geld voor de school
+de loonbelasting | | deel van loon naar overheid
+meekomen | | samen ergens heen gaan
+meepraten | | ook uw mening zeggen
+de meivakantie | | vrij van school in mei
+morgenavond | | volgende dag, 20.00 uur
+morgenmiddag | | volgende dag, 15.00 uur
+morgenochtend | | volgende dag, 9.00 uur
+het oefenexamen | | examen dat niet echt telt
+het onderhoudscontract | | bedrijf controleert elk jaar apparaat
+de ouderbijdrage | | vader of moeder betaalt school
+de oudere | | iemand van 70 jaar
+het oudergesprek | | vader of moeder op school
+overdag | | niet in de nacht
+overnemen | | werk van een ander doen
+overschrijven | | nog een keer hetzelfde schrijven
+de parkeerplaats | | plek voor een auto
+de plank | | hier staan spullen op
+het praktijkonderwijs | | school: leren door te doen
+de proefles | | eerste les om te kijken
+het provinciehuis | | gebouw van een provincie
+de rechtbank | | hier beslist de rechter
+de regenjas | | voor nat weer
+het reisproduct | | korting voor bus en trein
+de reisverzekering | | betaalt bij problemen op vakantie
+Rembrandt | | schilder van vroeger
+het restafval | | afval zonder papier en glas
+het Rijksmuseum | | museum met oude schilderijen
+de rijles | | een auto leren rijden
+de salarisstrook | | papier: dit verdient u
+samenwonen | | met twee in één huis
+de schooldag | | dag met les
+het schooljaar | | augustus tot en met juli
+het schoolkind | | jongen of meisje met les
+de schoolreis | | met school een dag weg
+de schooltas | | tas voor een leerling
+de schoolvakantie | | weken zonder les
+het schoonmaakbedrijf | | maakt kantoren schoon
+Slachtofferhulp | | hulp na misdaad of ongeluk
+de snelbus | | bus die weinig stopt
+het speelgoed | | kinderen spelen hiermee
+de spoedafspraak | | vandaag nog naar de dokter
+het sportcentrum | | gebouw om te sporten
+de sportkleren | | kleren om in te sporten
+de sportvereniging | | club om te sporten
+het staatshoofd | | de koning, in Nederland
+de stempas | | papier om te stemmen
+de stopbus | | stopt bij elke halte
+het storingsnummer | | bellen als gas niet werkt
+de tandartspraktijk | | dokter voor uw tanden
+de tandartsverzekering | | betaalt deel voor uw tanden
+de teamleider | | baas van een groepje
+het telefoongesprek | | praten met wie u belt
+terugbellen | | later zelf bellen
+terugbetalen | | geleend geld weer geven
+terugbrengen | | weer naar de winkel brengen
+teruggeven | | weer aan de eigenaar geven
+terugkrijgen | | weer van u
+terugsturen | | met post weer naar winkel
+thuisblijven | | niet naar buiten gaan
+de thuiszorg | | hulp in uw eigen huis
+het treinkaartje | | om met trein te reizen
+de vacaturebank | | website om werk te zoeken
+de vakantieperiode | | dan zijn veel mensen vrij
+verbeteren | | een fout weghalen
+de verdachte | | politie denkt: hij deed het
+het verhaal | | vertellen wat er gebeurde
+de verkeersregel | | wat mag op straat
+verstopt | | waar niemand u ziet
+versturen | | weg met de post
+het vervoer | | bus, trein of auto
+de verzekeringsbank | | betaalt de kinderbijslag
+de voetbalvereniging | | club om te voetballen
+voorbij | | het is klaar
+het voorjaar | | maart, april en mei
+voorlezen | | hardop lezen voor een kind
+het vraagwoord | | wie, wat, waar
+de wachtkamer | | zitten tot de dokter roept
+het wachtwoord | | geheim woord voor de computer
+het waterbedrijf | | zorgt voor water
+weghalen | | het is er niet meer
+de werkdag | | maandag tot en met vrijdag
+de werkkleding | | kleren op het werk
+de werkschoen | | draagt u op het werk
+de werktijd | | bijvoorbeeld 9.00 tot 17.00 uur
+het westen | | op de kaart links
+de wethouder | | werkt met de burgemeester
+het winkelcentrum | | veel winkels bij elkaar
+de winterjas | | warm, voor de winter
+het woordenboek | | zoeken wat iets betekent
+Zeeland | | provincie aan de zee
+het zomerfeest | | feest in juli
+de zomervakantie | | zes weken vrij van school
+de zorgkosten | | geld voor dokter en medicijnen
+de zorgtoeslag | | geld van overheid voor zorgverzekering
+de zwemkleding | | kleren voor het zwembad
+de maandagmiddag | | maandag, 15.00 uur
+de dinsdagmiddag | | dinsdag, 15.00 uur
+de woensdagmiddag | | woensdag, 15.00 uur
+de donderdagmiddag | | donderdag, 15.00 uur
+de vrijdagmiddag | | vrijdag, 15.00 uur
+de zaterdagmiddag | | zaterdag, 15.00 uur
+de zondagmiddag | | zondag, 15.00 uur
+de zaterdagnacht | | zaterdag, 3.00 uur

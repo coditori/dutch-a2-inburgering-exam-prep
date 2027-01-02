@@ -35,6 +35,12 @@
     "mooi en warm",
     "koud",
     "slecht"
+   ],
+   "w": "Het is mooi weer, dus niet slecht. De zon is warm, dus het is ook niet koud.",
+   "w_en": "The weather is nice, so not bad. The sun is warm, so it is not cold either.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -53,6 +59,12 @@
     "omdat er regen komt",
     "omdat de fiets oud is",
     "omdat de bus gratis is"
+   ],
+   "w": "\"Daarom\" hoort bij de eerste zin: er komt veel regen. Over een oude fiets of een gratis bus hoort u niets.",
+   "w_en": "\"Daarom\" (that is why) points to the sentence before it: a lot of rain is coming. You hear nothing about an old bicycle or a free bus.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -71,6 +83,11 @@
     "het antwoord",
     "de vraag",
     "de tijd"
+   ],
+   "w": "Tom heeft een vraag, dus de vraag kent hij wel. Het antwoord weet hij niet.",
+   "w_en": "Tom has a question, so he does know the question. He does not know the answer.",
+   "regel": [
+    1
    ]
   },
   {
@@ -89,6 +106,11 @@
     "bij Sara thuis",
     "op school",
     "in de stad"
+   ],
+   "w": "De vraag is \"waar\". \"Morgen om acht uur\" zegt wanneer het feest is, \"bij Sara thuis\" zegt waar.",
+   "w_en": "The question is \"where\". \"Morgen om acht uur\" (tomorrow at eight) says when the party is, \"bij Sara thuis\" (at Sara's home) says where.",
+   "regel": [
+    1
    ]
   },
   {
@@ -107,6 +129,11 @@
     "in de vakantie",
     "in de nacht",
     "op maandag"
+   ],
+   "w": "Bij \"veel tijd\" hoort u \"in de vakantie\". Over de nacht of over maandag hoort u niets.",
+   "w_en": "With \"veel tijd\" (a lot of time) you hear \"in de vakantie\" (in the holidays). You hear nothing about the night or about Monday.",
+   "regel": [
+    0
    ]
   },
   {
@@ -121,6 +148,11 @@
     "om tien uur",
     "om twee uur",
     "om half tien"
+   ],
+   "w": "U hoort \"tien uur\". \"Half tien\" is een half uur eerder en \"twee uur\" hoort u niet.",
+   "w_en": "You hear \"tien uur\" (ten o'clock). \"Half tien\" is half an hour earlier and you do not hear \"twee uur\" (two o'clock).",
+   "regel": [
+    0
    ]
   },
   {
@@ -139,6 +171,11 @@
     "naast het park",
     "in het centrum",
     "naast het station"
+   ],
+   "w": "De halte zelf is naast het park. Het centrum is de plek waar de bus naartoe gaat.",
+   "w_en": "The stop itself is next to the park. The centre is the place where the bus goes.",
+   "regel": [
+    0
    ]
   },
   {
@@ -157,6 +194,11 @@
     "niets",
     "drie euro",
     "twee euro"
+   ],
+   "w": "Een kaartje kost drie euro, maar niet voor kinderen. \"Niets\" betekent: nul euro.",
+   "w_en": "A ticket costs three euros, but not for children. \"Niets\" (nothing) means zero euros.",
+   "regel": [
+    1
    ]
   },
   {
@@ -179,6 +221,12 @@
     "links",
     "rechts",
     "naast de school"
+   ],
+   "w": "Het woord \"daar\" gaat over links. Rechts is niet de supermarkt, maar de school.",
+   "w_en": "The word \"daar\" (there) is about the left. On the right is not the supermarket but the school.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -197,6 +245,11 @@
     "Anna",
     "Tom",
     "Sara"
+   ],
+   "w": "Nu krijgt Tom het boek van Sara. Morgen geeft hij het aan Anna, dus dan heeft Anna het.",
+   "w_en": "Now Tom gets the book from Sara. Tomorrow he gives it to Anna, so then Anna has it.",
+   "regel": [
+    1
    ]
   }
  ],

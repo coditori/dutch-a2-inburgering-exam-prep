@@ -72,6 +72,12 @@
       "op donderdag",
       "op dinsdag",
       "op woensdag"
+     ],
+     "w": "Dinsdag heeft Eva les en woensdag moet Tom werken. Op donderdag kan Eva, en Tom ook.",
+     "w_en": "On Tuesday Eva has a lesson and on Wednesday Tom has to work. On Thursday they can both come.",
+     "regel": [
+      3,
+      4
      ]
     },
     {
@@ -80,6 +86,11 @@
       "bij Tom thuis",
       "bij Eva thuis",
       "in een restaurant"
+     ],
+     "w": "Eva noemt eerst haar eigen huis, maar Tom zegt nee. Hij kookt zelf, dus Eva komt naar hem.",
+     "w_en": "Eva first suggests her own house, but Tom says no. He is cooking himself, so Eva comes to his place.",
+     "regel": [
+      5
      ]
     },
     {
@@ -89,6 +100,11 @@
       "om zes uur",
       "om negen uur",
       "om half zes"
+     ],
+     "w": "Tom noemt eerst zes uur, maar dan heeft zijn zoon sport. Daarom kiest hij een andere tijd: half zeven.",
+     "w_en": "Tom first says six o'clock, but his son has sport then. That is why he chooses another time: half past six.",
+     "regel": [
+      7
      ]
     }
    ]
@@ -125,6 +141,11 @@
       "De afspraak van morgen gaat niet door.",
       "Daan is zijn afspraak vergeten.",
       "Daan moet nog betalen."
+     ],
+     "w": "De tandarts is morgen ziek. \"Verzetten\" betekent dat de afspraak naar een andere dag of tijd gaat.",
+     "w_en": "The dentist is ill tomorrow. \"Verzetten\" (moving) means that the appointment goes to another day or time.",
+     "regel": [
+      1
      ]
     },
     {
@@ -135,6 +156,12 @@
       "maandag om half tien",
       "morgen om half tien",
       "vandaag om vijf uur"
+     ],
+     "w": "Belt Daan niet terug, dan moet hij op vrijdag komen. De tijd voor vrijdag is twee uur.",
+     "w_en": "If Daan does not call back, he must come on Friday. The time for Friday is two o'clock.",
+     "regel": [
+      2,
+      4
      ]
     }
    ]

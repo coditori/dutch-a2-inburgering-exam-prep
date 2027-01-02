@@ -52,6 +52,11 @@
       "Hij is ziek.",
       "Hij heeft geen tijd.",
       "Hij moet werken."
+     ],
+     "w": "Tom zegt eerst dat hij ziek is. Daarom komt hij niet. Over werk of tijd zegt hij niets.",
+     "w_en": "Tom first says that he is ill. That is why he is not coming. He says nothing about work or time.",
+     "regel": [
+      1
      ]
     },
     {
@@ -60,6 +65,11 @@
       "Tom bellen",
       "naar Tom gaan",
       "een bericht sturen"
+     ],
+     "w": "Tom vraagt of Sara hem morgen wil bellen. Een bericht sturen is iets anders dan bellen.",
+     "w_en": "Tom asks if Sara will call him tomorrow. Sending a message is not the same as calling.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -95,6 +105,11 @@
       "koffie drinken",
       "naar de markt gaan",
       "naar het centrum lopen"
+     ],
+     "w": "Het woord \"eerst\" hoort bij koffie drinken. Naar het centrum lopen zij pas \"daarna\".",
+     "w_en": "The word \"eerst\" (first) goes with drinking coffee. They only walk to the centre \"daarna\" (after that).",
+     "regel": [
+      2
      ]
     },
     {
@@ -103,6 +118,11 @@
       "Zij lopen.",
       "met de bus",
       "met de fiets"
+     ],
+     "w": "Zij \"lopen\" naar het centrum. Zij gaan dus niet met de bus en niet met de fiets.",
+     "w_en": "They walk (\"lopen\") to the centre. That is on foot, so not by bus and not by bicycle.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -134,6 +154,11 @@
       "bij het station",
       "bij de halte",
       "thuis"
+     ],
+     "w": "Lisa vraagt of Emma bij het station wil wachten. Zij praat wel over de bus, maar niet over de halte.",
+     "w_en": "Lisa asks if Emma will wait at the station. She does talk about the bus, but not about the bus stop.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -169,6 +194,11 @@
       "in de koelkast",
       "op de tafel",
       "bij oma"
+     ],
+     "w": "Op de tafel ligt het briefje, niet het eten. Zijn moeder zegt dat het eten in de koelkast staat.",
+     "w_en": "The note is on the table, not the food. His mother says that the food is in the fridge.",
+     "regel": [
+      2
      ]
     },
     {
@@ -177,6 +207,11 @@
       "zijn sleutel",
       "zijn eten",
       "zijn telefoon"
+     ],
+     "w": "\"Vergeet je sleutel niet\" betekent: neem je sleutel mee. Over een telefoon zegt zijn moeder niets.",
+     "w_en": "\"Vergeet je sleutel niet\" (do not forget your key) means: take your key with you. His mother says nothing about a phone.",
+     "regel": [
+      3
      ]
     }
    ]
@@ -212,6 +247,11 @@
       "Mevrouw Smit moet eten naar school brengen.",
       "Bas moet naar huis komen.",
       "Mevrouw Smit moet de juf bellen."
+     ],
+     "w": "Bas heeft geen eten in zijn tas. Daarom vraagt de juf of mevrouw Smit het naar school kan brengen.",
+     "w_en": "Bas has no food in his bag. That is why the teacher asks if Mrs Smit can bring it to school.",
+     "regel": [
+      3
      ]
     }
    ]

@@ -59,7 +59,9 @@
      "b2": [
       "Halen kan tussen 16.30 en 18.00 uur."
      ],
-     "som": "18.00 tot 18.30 uur is 2 kwartier. 2 keer € 10 = € 20"
+     "som": "18.00 tot 18.30 uur is 2 kwartier. 2 keer € 10 = € 20",
+     "w": "Halen kan tot 18.00 uur. De vader is een half uur te laat. Dat is 2 keer een kwartier van € 10.",
+     "w_en": "Pick-up is possible until 18.00. The father is half an hour late. That is 2 quarters of an hour at € 10 each."
     },
     {
      "sit": "De oma van Mila haalt haar vandaag op.",
@@ -69,7 +71,9 @@
       "een brief van de ouders",
       "€ 10"
      ],
-     "b": "De persoon die uw kind ophaalt, moet een identiteitsbewijs meenemen."
+     "b": "De persoon die uw kind ophaalt, moet een identiteitsbewijs meenemen.",
+     "w": "Iemand anders haalt Mila op: haar oma. Dan wil de kinderopvang een identiteitsbewijs zien. Anders mag Mila niet mee.",
+     "w_en": "Someone else picks Mila up: her grandmother. Then the daycare wants to see an identity document. Without it, Mila cannot go with her."
     },
     {
      "sit": "Mila heeft koorts.",
@@ -79,7 +83,9 @@
       "Zij brengen Mila na 9.00 uur.",
       "Zij bellen eerst en brengen Mila dan."
      ],
-     "b": "Meld dat vóór 8.30 uur."
+     "b": "Meld dat vóór 8.30 uur.",
+     "w": "Mila is ziek en mag niet komen. Eerst bellen en dan brengen is voor ouders die later zijn, niet bij koorts.",
+     "w_en": "Mila is ill and may not come. Calling first and then bringing the child is for parents who are late, not for a fever."
     }
    ]
   },
@@ -111,7 +117,9 @@
       "14 mei"
      ],
      "b": "U kunt uw verhuizing doorgeven vanaf vier weken vóór de verhuizing tot uiterlijk vijf dagen na de verhuizing.",
-     "som": "10 mei en 5 dagen = 15 mei"
+     "som": "10 mei en 5 dagen = 15 mei",
+     "w": "De tijd stopt vijf dagen na de verhuizing. Oscar verhuist op 10 mei, dus 15 mei is de laatste dag.",
+     "w_en": "The time ends five days after the move. Oscar moves on 10 May, so 15 May is the last day."
     },
     {
      "sit": "Oscar gaat bij zijn broer wonen.",
@@ -121,7 +129,9 @@
       "een nieuw huurcontract",
       "een brief van de Belastingdienst"
      ],
-     "b": "Dan hebt u ook een brief nodig van de persoon die er al woont."
+     "b": "Dan hebt u ook een brief nodig van de persoon die er al woont.",
+     "w": "De broer woont al in het huis. Hij moet in een brief schrijven dat Oscar er mag wonen.",
+     "w_en": "The brother already lives in the house. He has to write in a letter that Oscar may live there."
     },
     {
      "v": "Wie krijgt het nieuwe adres van de gemeente?",
@@ -131,7 +141,9 @@
       "de werkgever",
       "de bank"
      ],
-     "b": "De gemeente geeft uw nieuwe adres door aan de Belastingdienst."
+     "b": "De gemeente geeft uw nieuwe adres door aan de Belastingdienst.",
+     "w": "De gemeente geeft het adres alleen aan de Belastingdienst. Aan uw huisarts, werkgever en bank moet u zelf een bericht sturen.",
+     "w_en": "The municipality gives the address only to the tax office. You have to send a message to your doctor, employer and bank yourself."
     }
    ]
   },
@@ -166,7 +178,9 @@
      "b2": [
       "M = middagdienst: 13.00 - 18.00 uur"
      ],
-     "som": "donderdag = M. M begint om 13.00 uur"
+     "som": "donderdag = M. M begint om 13.00 uur",
+     "w": "Bij Sara staat op donderdag een M. De M is de middagdienst en die begint om 13.00 uur.",
+     "w_en": "Sara has an M on Thursday. The M is the afternoon shift and it starts at 13.00."
     },
     {
      "sit": "Sara wil op dinsdag vrij zijn. Zij zoekt een collega om mee te ruilen.",
@@ -177,7 +191,12 @@
       "met Viktor",
       "met niemand"
      ],
-     "b": "Tom | M | vrij | O | O | A | O"
+     "b": "Tom | M | vrij | O | O | A | O",
+     "w": "Ruilen mag alleen met een collega die dan vrij is. Op dinsdag is alleen Tom vrij. Lena en Viktor werken die dag.",
+     "w_en": "Swapping is only allowed with a colleague who is off then. On Tuesday only Tom is off. Lena and Viktor work that day.",
+     "b2": [
+      "Dat mag alleen met een collega die op die dag vrij is."
+     ]
     },
     {
      "v": "Wie krijgen in week 23 € 2 extra per uur?",
@@ -187,7 +206,9 @@
       "Sara en Tom",
       "alle vier de medewerkers"
      ],
-     "b": "Op zaterdag krijgt u € 2 extra per uur."
+     "b": "Op zaterdag krijgt u € 2 extra per uur.",
+     "w": "De € 2 extra is voor werken op zaterdag. Tom, Lena en Viktor werken dan. Sara is op zaterdag vrij.",
+     "w_en": "The extra € 2 is for working on Saturday. Tom, Lena and Viktor work then. Sara is off on Saturday."
     }
    ]
   },
@@ -215,7 +236,9 @@
       "in de kast",
       "bij de receptie"
      ],
-     "b": "Nu zie ik dat de sleutel van de kast met de computers nog in mijn tas zit."
+     "b": "Nu zie ik dat de sleutel van de kast met de computers nog in mijn tas zit.",
+     "w": "Nina schrijft \"in mijn tas\". De sleutel is van de kast, maar hij ligt nu niet in de kast.",
+     "w_en": "Nina writes \"in mijn tas\" (in my bag). The key belongs to the cupboard, but it is not in the cupboard now."
     },
     {
      "sit": "Peter is vanavond niet thuis.",
@@ -226,7 +249,9 @@
       "in de kast met de computers",
       "bij Lisa"
      ],
-     "b": "Als dat niet kan, leg ik de sleutel morgen vroeg bij de receptie."
+     "b": "Als dat niet kan, leg ik de sleutel morgen vroeg bij de receptie.",
+     "w": "Nina wil de sleutel vanavond brengen. Peter is dan niet thuis, dus zij legt hem morgen vroeg bij de receptie.",
+     "w_en": "Nina wants to bring the key this evening. Peter is not at home then, so she puts it at the reception early tomorrow."
     }
    ]
   },
@@ -259,7 +284,9 @@
       "op dinsdag om 12.00 uur",
       "op woensdag na 15.00 uur"
      ],
-     "b": "Dan kunt u de medicijnen de volgende werkdag na 15.00 uur ophalen."
+     "b": "Dan kunt u de medicijnen de volgende werkdag na 15.00 uur ophalen.",
+     "w": "Zij bestelt op maandag vóór 12.00 uur. De volgende werkdag is dinsdag, en dan zijn de medicijnen na 15.00 uur klaar.",
+     "w_en": "She orders on Monday before 12.00. The next working day is Tuesday, and then the medicines are ready after 15.00."
     },
     {
      "sit": "Het is zaterdagavond. Mevrouw Bakker wil medicijnen bestellen.",
@@ -269,7 +296,9 @@
       "per telefoon",
       "aan de balie"
      ],
-     "b": "- online, op onze website: dag en nacht"
+     "b": "- online, op onze website: dag en nacht",
+     "w": "De website werkt dag en nacht. Bellen kan alleen op werkdagen tussen 9.00 en 12.00 uur, niet op zaterdagavond.",
+     "w_en": "The website works day and night. Calling is only possible on working days between 9.00 and 12.00, not on Saturday evening."
     }
    ]
   },
@@ -298,7 +327,9 @@
       "stoelen",
       "muziek"
      ],
-     "b": "Iedereen neemt iets te eten mee voor ongeveer vier personen."
+     "b": "Iedereen neemt iets te eten mee voor ongeveer vier personen.",
+     "w": "De buren nemen zelf eten mee. Voor drinken, tafels en stoelen zorgen Eva en Marco.",
+     "w_en": "The neighbours bring food themselves. Eva and Marco take care of drinks, tables and chairs."
     },
     {
      "sit": "Meneer Smit en zijn vrouw komen met hun twee kinderen naar het feest.",
@@ -313,7 +344,9 @@
      "b2": [
       "Kinderen betalen niets."
      ],
-     "som": "2 volwassenen: 2 keer € 5 = € 10"
+     "som": "2 volwassenen: 2 keer € 5 = € 10",
+     "w": "Meneer Smit en zijn vrouw betalen elk € 5. Voor de twee kinderen betalen zij niets.",
+     "w_en": "Mr Smit and his wife each pay € 5. They pay nothing for the two children."
     },
     {
      "sit": "Lena woont in de Lindelaan. Zij heeft op 21 juni om 14.00 uur haar auto nodig.",
@@ -326,7 +359,9 @@
      "b": "Parkeer uw auto dus op tijd in een andere straat.",
      "b2": [
       "De straat is die dag vanaf 12.00 uur dicht voor auto's."
-     ]
+     ],
+     "w": "Vanaf 12.00 uur is de straat dicht voor auto's. Staat de auto ergens anders? Dan kan Lena om 14.00 uur wegrijden.",
+     "w_en": "From 12.00 the street is closed to cars. Is the car somewhere else? Then Lena can drive off at 14.00."
     }
    ]
   },
@@ -356,7 +391,9 @@
       "vandaag om 17.00 uur",
       "morgen om 10.00 uur"
      ],
-     "b": "nieuwe remmen | € 45 | na twee werkdagen"
+     "b": "nieuwe remmen | € 45 | na twee werkdagen",
+     "w": "In de tabel staat bij nieuwe remmen: na twee werkdagen. Alleen een kleine reparatie is dezelfde dag om 17.00 uur klaar.",
+     "w_en": "The table says for new brakes: after two working days. Only a small repair is ready the same day at 17.00."
     },
     {
      "v": "Wanneer kan een klant gratis een fiets lenen?",
@@ -366,7 +403,9 @@
       "alleen als hij vóór 10.00 uur komt",
       "als hij € 35 betaalt"
      ],
-     "b": "U kunt gratis een fiets van ons lenen als de reparatie langer dan één dag duurt."
+     "b": "U kunt gratis een fiets van ons lenen als de reparatie langer dan één dag duurt.",
+     "w": "Lenen kan alleen bij een lange reparatie. Een nieuwe band is dezelfde dag klaar. Dan krijgt u dus geen fiets.",
+     "w_en": "Borrowing is only possible with a long repair. A new tyre is ready the same day. So then you do not get a bike."
     }
    ]
   },
@@ -401,7 +440,9 @@
       "om 8.45 uur",
       "om 9.00 uur"
      ],
-     "b": "De kinderen moeten er om 8.30 uur zijn."
+     "b": "De kinderen moeten er om 8.30 uur zijn.",
+     "w": "De kinderen moeten een kwartier vóór de bus op school zijn. Om 8.45 uur vertrekt de bus.",
+     "w_en": "The children must be at school a quarter of an hour before the bus. The bus leaves at 8.45."
     },
     {
      "sit": "De zoon van meneer Silva kan niet zwemmen.",
@@ -412,7 +453,9 @@
       "Zijn vader moet meegaan.",
       "Hij moet eerst zwemles nemen."
      ],
-     "b": "Uw kind mag dan niet in het water, maar speelt op het strand."
+     "b": "Uw kind mag dan niet in het water, maar speelt op het strand.",
+     "w": "De school vraagt niet om zwemles. De zoon gaat gewoon mee en speelt op het strand, niet in het water.",
+     "w_en": "The school does not ask for swimming lessons. The son simply comes along and plays on the beach, not in the water."
     }
    ]
   },
@@ -443,7 +486,9 @@
       "over zes weken",
       "vandaag"
      ],
-     "b": "Dan kunt u het één keer drie weken langer houden."
+     "b": "Dan kunt u het één keer drie weken langer houden.",
+     "w": "Niemand wacht op het boek, dus Clara mag verlengen. Zij krijgt drie weken extra. De eerste drie weken zijn al voorbij.",
+     "w_en": "Nobody is waiting for the book, so Clara may renew it. She gets three extra weeks. The first three weeks are already over."
     },
     {
      "sit": "De zoon van Clara is 12 jaar. Hij brengt twee boeken drie dagen te laat terug.",
@@ -458,7 +503,9 @@
      "b2": [
       "Dan betaalt u € 0,20 per boek per dag."
      ],
-     "som": "2 boeken, 3 dagen: 6 keer € 0,10 = € 0,60"
+     "som": "2 boeken, 3 dagen: 6 keer € 0,10 = € 0,60",
+     "w": "Kinderen betalen € 0,10, niet € 0,20. Het zijn twee boeken en elk boek is drie dagen te laat.",
+     "w_en": "Children pay € 0.10, not € 0.20. There are two books and each book is three days late."
     },
     {
      "sit": "Clara wil vandaag twee uur op een computer werken.",
@@ -473,7 +520,9 @@
      "b2": [
       "Met uw pasje mag u een computer een uur per dag gratis gebruiken."
      ],
-     "som": "1 uur gratis, 1 uur betalen: 2 keer een half uur = € 2"
+     "som": "1 uur gratis, 1 uur betalen: 2 keer een half uur = € 2",
+     "w": "Het eerste uur is gratis. Het tweede uur kost twee keer € 1, want € 1 is voor een half uur.",
+     "w_en": "The first hour is free. The second hour costs two times € 1, because € 1 is for half an hour."
     }
    ]
   },
@@ -504,7 +553,9 @@
       "tien minuten later komen",
       "een collega vragen"
      ],
-     "b": "Rijd of fiets dan een dag vóór het gesprek al een keer naar het adres."
+     "b": "Rijd of fiets dan een dag vóór het gesprek al een keer naar het adres.",
+     "w": "Marco weet de weg niet. Gaat hij een dag eerder kijken? Dan kent hij de route en komt hij op tijd.",
+     "w_en": "Marco does not know the way. Does he go and look a day earlier? Then he knows the route and arrives on time."
     },
     {
      "sit": "Marco heeft twee weken na het gesprek nog niets gehoord.",
@@ -514,7 +565,9 @@
       "nog een week wachten",
       "opnieuw solliciteren"
      ],
-     "b": "Dan mag u het bedrijf bellen."
+     "b": "Dan mag u het bedrijf bellen.",
+     "w": "Meestal komt het antwoord binnen een week. Marco wacht nu al twee weken, dus hij mag zelf bellen.",
+     "w_en": "The answer usually comes within a week. Marco has already waited two weeks, so he may call himself."
     }
    ]
   }

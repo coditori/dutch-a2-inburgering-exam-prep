@@ -22,6 +22,11 @@
     "een fiets",
     "een kaartje voor de bus",
     "tijd"
+   ],
+   "w": "Het woord \"geen\" hoort bij fiets. Met de bus gaat de vrouw altijd.",
+   "w_en": "The word \"geen\" (no) goes with the bicycle. The woman does go by bus, always.",
+   "regel": [
+    1
    ]
   },
   {
@@ -40,6 +45,11 @@
     "Hij moet werken.",
     "Hij is ziek.",
     "Hij heeft al gegeten."
+   ],
+   "w": "De man moet tot tien uur werken, dus vanavond kan hij niet. Hij zegt niet dat hij ziek is.",
+   "w_en": "The man has to work until ten o'clock, so he cannot come this evening. He does not say that he is ill.",
+   "regel": [
+    1
    ]
   },
   {
@@ -58,6 +68,11 @@
     "de assistente",
     "de huisarts",
     "niemand"
+   ],
+   "w": "\"Niet\" gaat over de huisarts. Na \"maar\" hoort u wie wel kan helpen: de assistente.",
+   "w_en": "\"Niet\" (not) is about the GP. After \"maar\" (but) you hear who can help the man: the assistant.",
+   "regel": [
+    1
    ]
   },
   {
@@ -76,6 +91,11 @@
     "vis",
     "kip",
     "kip en vis"
+   ],
+   "w": "De man wil kip, maar die is er vandaag niet. De vrouw vraagt of hij vis wil, dus die is er wel.",
+   "w_en": "The man wants chicken, but there is none today. The woman asks if he would like fish, so they do have that.",
+   "regel": [
+    1
    ]
   },
   {
@@ -94,6 +114,11 @@
     "'s middags",
     "'s ochtends",
     "morgen niet"
+   ],
+   "w": "\"Niet\" hoort bij de ochtend en \"wel\" bij de middag. In de middag is het zwembad dus open.",
+   "w_en": "\"Niet\" (not) goes with the morning and \"wel\" (it is) with the afternoon. So the swimming pool is open in the afternoon.",
+   "regel": [
+    1
    ]
   },
   {
@@ -112,6 +137,11 @@
     "met de trein",
     "met de auto",
     "met zijn broer"
+   ],
+   "w": "De auto is bij zijn broer, dus die kan de man niet nemen. Daarom gaat hij met de trein.",
+   "w_en": "The car is with his brother, so the man cannot take it. That is why he goes by train.",
+   "regel": [
+    1
    ]
   }
  ],

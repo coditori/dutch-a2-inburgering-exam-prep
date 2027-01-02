@@ -86,7 +86,9 @@
       "U gaat naar de huisarts."
      ],
      "b": "Meld u eerst bij de assistente aan de balie.",
-     "b_en": "First report to the assistant at the desk."
+     "b_en": "First report to the assistant at the desk.",
+     "w": "Het woord \"eerst\" hoort bij de assistente. Naar de wachtkamer gaat u daarna.",
+     "w_en": "The word \"eerst\" (first) goes with the assistant. You go to the waiting room after that."
     },
     {
      "v": "Waar is de assistente?",
@@ -96,7 +98,9 @@
       "buiten bij de deur"
      ],
      "b": "Meld u eerst bij de assistente aan de balie.",
-     "b_en": "First report to the assistant at the desk."
+     "b_en": "First report to the assistant at the desk.",
+     "w": "Bij de balie vindt u de assistente. In de wachtkamer wacht u pas daarna.",
+     "w_en": "You find the assistant at the desk. Only after that do you wait in the waiting room."
     }
    ]
   },
@@ -118,7 +122,9 @@
       "na 17.00 uur"
      ],
      "b": "Elke ochtend van 8.00 tot 9.00 uur.",
-     "b_en": "Every morning from 8.00 to 9.00."
+     "b_en": "Every morning from 8.00 to 9.00.",
+     "w": "\"Spreekuur zonder afspraak\" is in de ochtend. Na 17.00 uur is de praktijk gesloten, dus dan kunt u niet komen.",
+     "w_en": "\"Spreekuur zonder afspraak\" (consultation hour without an appointment) is in the morning. After 17.00 the practice is closed, so you cannot come then."
     },
     {
      "sit": "Het is twee uur in de middag. U hebt veel pijn.",
@@ -129,7 +135,9 @@
       "U komt na 17.00 uur."
      ],
      "b": "Bel dan de assistente: 030 - 555 01 23.",
-     "b_en": "Then call the assistant: 030 555 01 23."
+     "b_en": "Then call the assistant: 030 555 01 23.",
+     "w": "Het is nu middag, dus er is geen spreekuur meer. Bij veel pijn belt u de assistente.",
+     "w_en": "It is afternoon now, so the consultation hour is over. If you have a lot of pain, you call the assistant."
     }
    ]
   },
@@ -151,7 +159,9 @@
       "een bericht sturen"
      ],
      "b": "Bel dan vandaag vóór 16.00 uur de praktijk.",
-     "b_en": "Then call the practice today before 16.00."
+     "b_en": "Then call the practice today before 16.00.",
+     "w": "Hij moet vandaag bellen. Morgen om 10.15 uur is de afspraak zelf, dan is het te laat.",
+     "w_en": "He must call today. Tomorrow at 10.15 is the appointment itself, and then it is too late."
     }
    ]
   }

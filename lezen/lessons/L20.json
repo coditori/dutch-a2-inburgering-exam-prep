@@ -88,7 +88,9 @@
       "Peter en Clara"
      ],
      "b": "woensdag | 9.00 - 11.30 uur | 5 | Clara",
-     "b_en": "Wednesday | 9.00 to 11.30 | 5 | Clara"
+     "b_en": "Wednesday | 9.00 to 11.30 | 5 | Clara",
+     "w": "In het rooster staat bij woensdag de naam Clara. Peter geeft les op maandag en vrijdag.",
+     "w_en": "In the timetable the name Clara is next to Wednesday. Peter teaches on Monday and Friday."
     },
     {
      "v": "Wanneer is de les in de middag?",
@@ -98,7 +100,9 @@
       "op woensdag"
      ],
      "b": "vrijdag | 13.00 - 15.00 uur | 2 | Peter",
-     "b_en": "Friday | 13.00 to 15.00 | 2 | Peter"
+     "b_en": "Friday | 13.00 to 15.00 | 2 | Peter",
+     "w": "Vrijdag begint de les om 13.00 uur, dus in de middag. De andere lessen zijn in de ochtend.",
+     "w_en": "On Friday the lesson starts at 13.00, so in the afternoon. The other lessons are in the morning."
     },
     {
      "v": "Wat doen de cursisten op vrijdag?",
@@ -108,7 +112,9 @@
       "Zij hebben geen les."
      ],
      "b": "Op vrijdag maakt u een toets op de computer.",
-     "b_en": "On Friday you take a test on the computer."
+     "b_en": "On Friday you take a test on the computer.",
+     "w": "Er is op vrijdag wel les. De cursisten maken dan een toets op de computer.",
+     "w_en": "There is a lesson on Friday. The students then take a test on the computer."
     }
    ]
   },
@@ -131,7 +137,9 @@
       "de les van woensdag"
      ],
      "b": "De les van maandag gaat niet door.",
-     "b_en": "The lesson on Monday is cancelled."
+     "b_en": "The lesson on Monday is cancelled.",
+     "w": "\"Niet doorgaan\" betekent: er is geen les. De les van vrijdag gaat wel door, met een andere docent.",
+     "w_en": "\"Niet doorgaan\" means: there is no lesson. The lesson on Friday does go on, with another teacher."
     },
     {
      "v": "Wat doen de cursisten thuis?",
@@ -141,7 +149,9 @@
       "de docent bellen"
      ],
      "b": "Maak thuis het huiswerk van les 6.",
-     "b_en": "Do the homework for lesson 6 at home."
+     "b_en": "Do the homework for lesson 6 at home.",
+     "w": "Het woord \"thuis\" hoort bij het huiswerk van les 6. Over de docent bellen staat er niets.",
+     "w_en": "The word \"thuis\" (at home) goes with the homework for lesson 6. It says nothing about calling the teacher."
     }
    ]
   }

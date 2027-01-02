@@ -80,7 +80,9 @@
       "om half tien"
      ],
      "b": "om tien uur",
-     "b_en": "at ten o'clock"
+     "b_en": "at ten o'clock",
+     "w": "Tien uur is 10.00 uur. Half tien is 9.30 uur.",
+     "w_en": "\"Tien uur\" is 10.00. \"Half tien\" is 9.30."
     }
    ]
   },
@@ -101,7 +103,9 @@
       "naast het station"
      ],
      "b": "De halte is naast het park.",
-     "b_en": "The bus stop is next to the park."
+     "b_en": "The bus stop is next to the park.",
+     "w": "De bus gaat naar het centrum. De halte is bij het park.",
+     "w_en": "The bus goes to the centre. The bus stop is by the park."
     }
    ]
   },
@@ -122,7 +126,9 @@
       "twee euro"
      ],
      "b": "Kinderen betalen niets.",
-     "b_en": "Children pay nothing."
+     "b_en": "Children pay nothing.",
+     "w": "Drie euro is niet voor kinderen. Een kind betaalt niets: € 0.",
+     "w_en": "Three euros is not for children. A child pays nothing: € 0."
     }
    ]
   },
@@ -143,7 +149,12 @@
       "naast de school"
      ],
      "b": "U gaat hier naar links.",
-     "b_en": "Here you go left."
+     "b_en": "Here you go left. The supermarket is there.",
+     "w": "\"Daar\" betekent hier: links. Rechts is de school.",
+     "w_en": "Here \"daar\" (there) means: on the left. The school is on the right.",
+     "b2": [
+      "Daar is de supermarkt."
+     ]
     }
    ]
   },
@@ -164,7 +175,9 @@
       "Sara"
      ],
      "b": "Tom geeft het morgen aan Anna.",
-     "b_en": "Tom gives it to Anna tomorrow."
+     "b_en": "Tom gives it to Anna tomorrow.",
+     "w": "Eerst krijgt Tom het boek. Morgen geeft hij het aan Anna.",
+     "w_en": "First Tom gets the book. Tomorrow he gives it to Anna."
     }
    ]
   }

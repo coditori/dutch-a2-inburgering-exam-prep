@@ -56,6 +56,11 @@
       "bij Peter op nummer 3",
       "bij de buurvrouw boven",
       "bij de lift"
+     ],
+     "w": "\"Bij mij\" betekent: bij Peter, want het briefje is van hem. Hij woont beneden, op nummer 3.",
+     "w_en": "\"Bij mij\" (at my place) means at Peter's, because the note is from him. He lives downstairs, at number 3.",
+     "regel": [
+      2
      ]
     },
     {
@@ -64,6 +69,11 @@
       "na zes uur",
       "vóór zes uur",
       "morgen"
+     ],
+     "w": "Peter is pas na zes uur thuis. Vóór die tijd kan de buurvrouw het pakje niet halen.",
+     "w_en": "Peter is only at home after six o'clock. Before that time the neighbour cannot collect the parcel.",
+     "regel": [
+      3
      ]
     }
    ]
@@ -95,6 +105,11 @@
       "Er wordt aan de weg gewerkt.",
       "De chauffeur is ziek.",
       "Het weer is slecht."
+     ],
+     "w": "Mensen werken aan de weg, daarom is de bus later. Over de chauffeur of het weer zegt Viktor niets.",
+     "w_en": "People are working on the road, so the bus is late. Viktor says nothing about the driver or the weather.",
+     "regel": [
+      1
      ]
     },
     {
@@ -103,6 +118,11 @@
       "om half vier",
       "om kwart over drie",
       "om vier uur"
+     ],
+     "w": "Viktor zegt dat hij er om half vier is. Het kwartier is de vertraging, niet hoe laat hij er is.",
+     "w_en": "Viktor says that he will be there at half past three. The quarter of an hour is the delay, not the time on the clock.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -134,6 +154,11 @@
       "Zij wil een dienst ruilen.",
       "Zij wil vrij op zondag.",
       "Zij wil naar een feest van Eva."
+     ],
+     "w": "Ruilen betekent: Eva werkt op zaterdag en Lisa op zondag. Lisa wil zondag dus niet vrij.",
+     "w_en": "Swapping means: Eva works on Saturday and Lisa on Sunday. So Lisa does not want Sunday off.",
+     "regel": [
+      2
      ]
     },
     {
@@ -142,6 +167,11 @@
       "op zondag",
       "op zaterdag",
       "op maandag"
+     ],
+     "w": "Zaterdag heeft haar dochter een feest. Daarom wil Lisa dan vrij zijn en op zondag werken.",
+     "w_en": "On Saturday her daughter has a party. That is why Lisa wants to be free then and work on Sunday.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -173,6 +203,11 @@
       "Eva",
       "Nina",
       "Sam"
+     ],
+     "w": "Nina heeft alleen de sleutel van de auto. Voor de sleutel van het huis noemt zij Eva.",
+     "w_en": "Nina only has the key of the car. For the key of the house she mentions Eva.",
+     "regel": [
+      2
      ]
     }
    ]
@@ -208,6 +243,11 @@
       "alle buren en hun kinderen",
       "alleen de kinderen",
       "alleen de familie"
+     ],
+     "w": "\"Iedereen\" betekent hier: alle buren. De kinderen mogen ook komen, maar niet alleen de kinderen.",
+     "w_en": "\"Iedereen\" (everyone) means all the neighbours here. \"Ook de kinderen\" means that the children come too, not that only they may come.",
+     "regel": [
+      2
      ]
     },
     {
@@ -216,6 +256,11 @@
       "in de tuin",
       "in de straat",
       "in het park"
+     ],
+     "w": "De vraag is \"waar\". \"Om drie uur\" is de tijd en \"in de tuin\" is de plaats.",
+     "w_en": "The question is \"where\". \"Om drie uur\" is the time and \"in de tuin\" (in the garden) is the place.",
+     "regel": [
+      3
      ]
     }
    ]

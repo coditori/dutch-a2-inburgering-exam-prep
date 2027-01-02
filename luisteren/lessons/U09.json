@@ -49,6 +49,11 @@
     "Stationsstraat 16",
     "Stationsstraat 60",
     "Stationsstraat 6"
+   ],
+   "w": "U hoort \"zestien\". Dat is 16. \"Zestig\" is 60.",
+   "w_en": "You hear \"zestien\". That is 16. \"Zestig\" is 60.",
+   "regel": [
+    0
    ]
   },
   {
@@ -63,6 +68,11 @@
     "Parkstraat 28",
     "Parkstraat 82",
     "Parkstraat 18"
+   ],
+   "w": "In het Nederlands zegt u eerst de acht, dan twintig: 28.",
+   "w_en": "In Dutch you say the eight first, then twenty: 28.",
+   "regel": [
+    0
    ]
   },
   {
@@ -77,6 +87,11 @@
     "nummer 40",
     "nummer 14",
     "nummer 44"
+   ],
+   "w": "\"Niet\" hoort bij veertien (14). Het goede nummer is veertig (40).",
+   "w_en": "\"Niet\" (not) goes with \"veertien\" (14). The right number is \"veertig\" (40).",
+   "regel": [
+    0
    ]
   }
  ],

@@ -103,14 +103,15 @@
       Lezen.markeer(tekstDoel, null);
       if (al != null) na(al);
       function na(keuze, nieuwAntwoord) {
-        Lezen.markeer(tekstDoel, v.b, nieuwAntwoord); // een nieuw antwoord: niet naar de gele zin springen, de uitslag komt in beeld (hieronder)
+        Lezen.markeer(tekstDoel, v.b, nieuwAntwoord, v.b2); // een nieuw antwoord: niet naar de gele zin springen, de uitslag komt in beeld (hieronder)
         onder.textContent = '';
         const knop = el('button', { class: 'knop', en: 'next', onclick: () => toonVraag(daarna(k)) }, 'Verder');
         onder.append(...[
           el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
-          v.b ? el('p', { class: 'zacht klein', en: 'The yellow sentence in the text holds the answer.' }, 'Het antwoord staat in de gele zin.') : null,
-          // de gele zin (of de zin bij het plaatje) in de taal van de hulp: zo snapt de leerling waarom dit het antwoord is
-          App.vertaling(v.b_en || (t.tekst_en || []).filter(Boolean).join(' ')),
+          // waarom: de gele zin nog een keer, hier bij de antwoorden, en wat die met de vraag te maken heeft
+          // goed geantwoord en gaat de pagina vanzelf verder (Instellingen)? Dan geen uitleg: er is geen tijd om hem te lezen
+          keuze === 0 && nieuwAntwoord && App.instellingen().door ? null : App.waarom({ zin: Lezen.bewijs(t, v), zinEn: v.b_en, w: v.w, wEn: v.w_en, nieuw }),
+          v.b ? null : App.vertaling((t.tekst_en || []).filter(Boolean).join(' ')), // een plaatje kiezen bij een zin: wat de zin betekent
           el('div', { class: 'knoppen' }, knop,
             keuze === 0 ? null : App.opnieuwKnop(() => { stand.antwoorden[nr] = null; bewaar(); balk(); toonVraag(k); }))].filter(Boolean));
         if (nieuwAntwoord) Lezen.inBeeld(onder, tekstDoel.querySelector('.zin.hl')); // op een telefoon stonden Niet goed en Verder onder het scherm

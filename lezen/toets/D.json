@@ -62,7 +62,9 @@
       "Zij moet € 45 betalen.",
       "Zij moet een nieuwe dokter kiezen."
      ],
-     "b": "Daarom hebben wij uw afspraak verzet."
+     "b": "Daarom hebben wij uw afspraak verzet.",
+     "w": "De dokter is op 4 maart afwezig. \"Verzet\" betekent: de afspraak is nu op een andere dag.",
+     "w_en": "The doctor is away on 4 March. \"Verzet\" means: the appointment is now on another day."
     },
     {
      "sit": "Mevrouw Rossi kan op 13 maart niet komen. Zij wil de afdeling bellen.",
@@ -76,7 +78,9 @@
      "b": "Dat kan op werkdagen tussen 8.30 en 12.00 uur.",
      "b2": [
       "Bel dan uiterlijk maandag 10 maart naar de afdeling: 030 - 555 30 30."
-     ]
+     ],
+     "w": "Bellen kan op werkdagen in de ochtend, tot en met 10 maart. Vrijdag 7 maart om 9.00 uur is dus goed.",
+     "w_en": "Calling is possible on working days in the morning, up to and including 10 March. So Friday 7 March at 9.00 is fine."
     },
     {
      "v": "Hoe laat moet mevrouw Rossi op 13 maart in het ziekenhuis zijn?",
@@ -89,7 +93,9 @@
      "b2": [
       "tijd | 10.40 uur"
      ],
-     "som": "10.40 uur, een kwartier eerder = 10.25 uur"
+     "som": "10.40 uur, een kwartier eerder = 10.25 uur",
+     "w": "Haar afspraak is om 10.40 uur. Zij moet een kwartier eerder komen, want zij vult eerst een formulier in.",
+     "w_en": "Her appointment is at 10.40. She has to come a quarter of an hour earlier, because she fills in a form first."
     }
    ]
   },
@@ -120,7 +126,9 @@
       "€ 40",
       "€ 5"
      ],
-     "b": "Daarna betaalt u € 20 per keer."
+     "b": "Daarna betaalt u € 20 per keer.",
+     "w": "Ophalen is twee keer per jaar gratis. Dit is voor meneer Bos de derde keer, dus hij moet betalen.",
+     "w_en": "Collection is free twice a year. For Mr Bos this is the third time, so he has to pay."
     },
     {
      "sit": "Lena heeft een kapotte wasmachine. Zij koopt geen nieuwe wasmachine.",
@@ -130,7 +138,9 @@
       "de wasmachine buiten naast de weg zetten",
       "de gemeente bellen voor een afspraak"
      ],
-     "b": "U kunt deze spullen ook zelf naar het afvalpunt aan de Havenweg brengen."
+     "b": "U kunt deze spullen ook zelf naar het afvalpunt aan de Havenweg brengen.",
+     "w": "De gemeente haalt geen wasmachines op. De winkel helpt alleen als Lena een nieuwe koopt. Dus brengt zij hem zelf weg.",
+     "w_en": "The municipality does not collect washing machines. The shop only helps if Lena buys a new one. So she takes it away herself."
     }
    ]
   },
@@ -161,7 +171,9 @@
       "€ 8,90",
       "€ 15"
      ],
-     "b": "2 tot 4 jaar | de hele dag | € 9,80"
+     "b": "2 tot 4 jaar | de hele dag | € 9,80",
+     "w": "De dochter is 3 jaar. Dat is tussen 2 en 4 jaar, dus Clara betaalt € 9,80.",
+     "w_en": "The daughter is 3 years old. That is between 2 and 4 years, so Clara pays € 9.80."
     },
     {
      "sit": "De zoon van Clara is 7 jaar. Het is schoolvakantie.",
@@ -171,7 +183,9 @@
       "alleen na school",
       "alleen in de ochtend"
      ],
-     "b": "In de schoolvakanties kunnen schoolkinderen de hele dag komen."
+     "b": "In de schoolvakanties kunnen schoolkinderen de hele dag komen.",
+     "w": "\"Na school\" is voor gewone schoolweken. Nu is het vakantie, en dan mogen schoolkinderen de hele dag komen.",
+     "w_en": "\"Na school\" (after school) is for normal school weeks. Now it is a holiday, and then schoolchildren may come all day."
     },
     {
      "v": "Wat moeten ouders zelf meenemen?",
@@ -181,7 +195,9 @@
       "drinken voor schoolkinderen",
       "niets"
      ],
-     "b": "Alleen eten voor baby's neemt u zelf mee."
+     "b": "Alleen eten voor baby's neemt u zelf mee.",
+     "w": "De Zon geeft eten en drinken aan de kinderen. Alleen voor een baby moeten ouders zelf eten meenemen.",
+     "w_en": "De Zon gives the children food and drinks. Only for a baby do parents have to bring food themselves."
     }
    ]
   },
@@ -211,7 +227,9 @@
       "om 9.00 uur bij het kantoor zijn",
       "het restaurant bellen"
      ],
-     "b": "Stuur mij dan vóór 13 juni een bericht."
+     "b": "Stuur mij dan vóór 13 juni een bericht.",
+     "w": "Om 9.00 uur vertrekt de bus, maar daar gaat Jeroen niet mee. Sanne wil dat vooraf weten.",
+     "w_en": "The bus leaves at 9.00, but Jeroen is not going on it. Sanne wants to know that in advance."
     },
     {
      "sit": "Jeroen eet geen vlees. Hij laat dat aan Sanne weten.",
@@ -222,7 +240,9 @@
       "de baas",
       "niemand"
      ],
-     "b": "Dan bel ik het restaurant."
+     "b": "Dan bel ik het restaurant.",
+     "w": "Sanne schrijft de e-mail. Het woord \"ik\" in de zin over het restaurant is dus Sanne, niet Jeroen.",
+     "w_en": "Sanne writes the email. So the word \"ik\" (I) in the sentence about the restaurant is Sanne, not Jeroen."
     }
    ]
   },
@@ -252,7 +272,9 @@
       "eerst thuis een cv maken en dan terugkomen",
       "wachten tot het uitzendbureau belt"
      ],
-     "b": "Wij helpen u er een te maken."
+     "b": "Wij helpen u er een te maken.",
+     "w": "Het uitzendbureau helpt mensen zonder cv. Viktor hoeft dus niet eerst thuis een cv te maken.",
+     "w_en": "The employment agency helps people without a CV. So Viktor does not have to make a CV at home first."
     },
     {
      "sit": "Viktor heeft van het uitzendbureau werk in een fabriek gekregen. Hij wordt ziek.",
@@ -263,7 +285,9 @@
       "alleen de fabriek",
       "de huisarts"
      ],
-     "b": "Meld dat dan vóór 9.00 uur bij ons én bij het bedrijf."
+     "b": "Meld dat dan vóór 9.00 uur bij ons én bij het bedrijf.",
+     "w": "\"Bij ons én bij het bedrijf\" betekent: bij allebei. \"Ons\" is het uitzendbureau en het bedrijf is de fabriek.",
+     "w_en": "\"Bij ons én bij het bedrijf\" means: to both. \"Ons\" (us) is the employment agency and the company is the factory."
     },
     {
      "sit": "Viktor wil op dinsdag om 16.00 uur naar het kantoor gaan.",
@@ -273,7 +297,9 @@
       "Ja, een afspraak is altijd nodig.",
       "Nee, maar het kantoor is dan gesloten."
      ],
-     "b": "Een afspraak maken is alleen nodig op donderdagavond."
+     "b": "Een afspraak maken is alleen nodig op donderdagavond.",
+     "w": "Viktor gaat op dinsdag, niet op donderdagavond. Het kantoor is dan open tot 17.00 uur, dus 16.00 uur is goed.",
+     "w_en": "Viktor goes on Tuesday, not on Thursday evening. The office is open until 17.00 then, so 16.00 is fine."
     }
    ]
   },
@@ -303,7 +329,9 @@
       "de snelbus",
       "geen bus: hij kan met de trein"
      ],
-     "b": "Stopbus | Utrecht | alle haltes tot Gouda | één keer per uur"
+     "b": "Stopbus | Utrecht | alle haltes tot Gouda | één keer per uur",
+     "w": "De stopbus stopt bij alle haltes, dus ook in Woerden. De snelbus gaat alleen naar Gouda. Treinen rijden er die dag niet.",
+     "w_en": "The stopbus stops at all stops, so also in Woerden. The snelbus only goes to Gouda. There are no trains that day."
     },
     {
      "v": "Wat moet een reiziger met een treinkaartje doen?",
@@ -313,7 +341,9 @@
       "het kaartje omruilen bij de balie",
       "€ 2 extra betalen"
      ],
-     "b": "Uw treinkaartje is ook geldig in de bus."
+     "b": "Uw treinkaartje is ook geldig in de bus.",
+     "w": "Het kaartje voor de trein is ook goed voor de bus. De reiziger hoeft dus niets te kopen of te betalen.",
+     "w_en": "The train ticket is also good for the bus. So the traveller does not have to buy or pay anything."
     },
     {
      "sit": "Mila wil haar gewone fiets meenemen van Utrecht naar Gouda.",
@@ -323,7 +353,9 @@
       "Ja, in de snelbus mag een fiets mee.",
       "Ja, maar zij betaalt extra."
      ],
-     "b": "In de bus is geen plaats voor fietsen."
+     "b": "In de bus is geen plaats voor fietsen.",
+     "w": "Op 10 april rijden er bussen, geen treinen. In de bus mag alleen een vouwfiets mee, en Mila heeft een gewone fiets.",
+     "w_en": "On 10 April there are buses, not trains. Only a folding bike may go on the bus, and Mila has a normal bike."
     }
    ]
   },
@@ -358,7 +390,9 @@
      "b": "Dan moet u vanaf juli zelf het nieuwe bedrag overmaken.",
      "b2": [
       "Vanaf 1 juli is dat € 662,40 per maand."
-     ]
+     ],
+     "w": "Vanaf juli geldt de nieuwe huur. Meneer De Boer betaalt niet automatisch, dus hij moet zelf het hogere bedrag overmaken.",
+     "w_en": "The new rent applies from July. Mr De Boer does not pay automatically, so he has to transfer the higher amount himself."
     },
     {
      "sit": "Meneer De Boer is het niet eens met de nieuwe huur.",
@@ -368,7 +402,9 @@
       "in juli bellen",
       "de huurtoeslag stoppen"
      ],
-     "b": "Stuur ons dan vóór 1 juli een brief."
+     "b": "Stuur ons dan vóór 1 juli een brief.",
+     "w": "Bellen is voor vragen. Wie het niet eens is met de huur, moet schrijven. In juli is dat te laat.",
+     "w_en": "Calling is for questions. If you do not agree with the rent, you have to write. In July that is too late."
     }
    ]
   },
@@ -408,7 +444,9 @@
      "b2": [
       "Voor de lunch betaalt u € 3 per persoon."
      ],
-     "som": "Nina € 3, haar zoon van 8 niets = € 3"
+     "som": "Nina € 3, haar zoon van 8 niets = € 3",
+     "w": "De zoon is 8 jaar, dus zijn lunch is gratis. Alleen Nina betaalt € 3. Meedoen kost niets.",
+     "w_en": "The son is 8, so his lunch is free. Only Nina pays € 3. Taking part costs nothing."
     },
     {
      "v": "Wat krijgt Nina van de organisatie?",
@@ -417,7 +455,9 @@
       "oude kleren",
       "goede schoenen"
      ],
-     "b": "U krijgt van ons zakken en handschoenen."
+     "b": "U krijgt van ons zakken en handschoenen.",
+     "w": "Voor oude kleren en goede schoenen moet Nina zelf zorgen. Zij krijgt wel zakken en handschoenen.",
+     "w_en": "Nina has to arrange old clothes and good shoes herself. She does get bags and gloves."
     },
     {
      "sit": "De groep van Nina ziet een oude kast in het park.",
@@ -428,7 +468,9 @@
       "de kast naast de weg zetten",
       "maandag met de kast terugkomen"
      ],
-     "b": "Laat het dan staan en bel de organisatie"
+     "b": "Laat het dan staan en bel de organisatie",
+     "w": "Een kast is een zwaar ding. De groep mag hem niet meenemen, want de gemeente haalt hem op maandag op.",
+     "w_en": "A cupboard is a heavy thing. The group should not take it along, because the municipality collects it on Monday."
     }
    ]
   },
@@ -455,7 +497,9 @@
       "Nee, want zij is geen docent.",
       "Ja, maar zij moet eerst een cursus betalen."
      ],
-     "b": "U moet wel goed Nederlands spreken en minstens 18 jaar zijn."
+     "b": "U moet wel goed Nederlands spreken en minstens 18 jaar zijn.",
+     "w": "Een vrijwilliger moet minstens 18 jaar zijn. Eva is 17 jaar, dus goed Nederlands spreken is niet genoeg.",
+     "w_en": "A volunteer has to be at least 18. Eva is 17, so speaking good Dutch is not enough."
     },
     {
      "v": "Wat betaalt de bibliotheek voor de vrijwilligers?",
@@ -464,7 +508,9 @@
       "loon voor twintig weken",
       "boeken voor thuis"
      ],
-     "b": "Voor het werk krijgt u geen geld, maar de bibliotheek betaalt wel uw kosten voor de bus of de trein."
+     "b": "Voor het werk krijgt u geen geld, maar de bibliotheek betaalt wel uw kosten voor de bus of de trein.",
+     "w": "De vrijwilliger krijgt geen geld voor het werk, dus geen loon. De bibliotheek betaalt alleen de reis.",
+     "w_en": "The volunteer gets no money for the work, so no wage. The library only pays for the travel."
     }
    ]
   },
@@ -495,7 +541,9 @@
       "op zijn telefoon kijken",
       "een medicijn nemen"
      ],
-     "b": "Sta op en doe iets rustigs in een andere kamer."
+     "b": "Sta op en doe iets rustigs in een andere kamer.",
+     "w": "Drie kwartier is langer dan een half uur. Dan moet Tom niet in bed blijven liggen.",
+     "w_en": "Three quarters of an hour is longer than half an hour. Then Tom should not stay in bed."
     },
     {
      "sit": "Tom volgt alle tips al twee weken. Hij slaapt nog steeds slecht.",
@@ -506,7 +554,9 @@
       "medicijnen kopen bij de apotheek",
       "stoppen met sporten"
      ],
-     "b": "Slaapt u na vier weken nog steeds slecht?"
+     "b": "Slaapt u na vier weken nog steeds slecht?",
+     "w": "Tom gaat pas na vier weken naar de huisarts. Er zijn twee weken voorbij, dus hij gaat nog twee weken door.",
+     "w_en": "Tom only goes to the doctor after four weeks. Two weeks have passed, so he goes on for two more weeks."
     }
    ]
   }

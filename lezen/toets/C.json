@@ -68,7 +68,9 @@
       "112 bellen",
       "wachten tot morgen"
      ],
-     "b": "U kunt niet zonder afspraak komen."
+     "b": "U kunt niet zonder afspraak komen.",
+     "w": "Zonder afspraak kan Viktor niet komen, dus hij moet eerst bellen. 112 belt u alleen als uw leven in gevaar is.",
+     "w_en": "Viktor cannot come without an appointment, so he must call first. You only call 112 if your life is in danger."
     },
     {
      "sit": "Het is woensdag 10.00 uur. Lena heeft pijn in haar buik.",
@@ -78,7 +80,9 @@
       "Ja, de huisartsenpost is de hele dag open.",
       "Ja, maar alleen met een afspraak."
      ],
-     "b": "maandag tot en met vrijdag | van 17.00 uur tot 8.00 uur de volgende ochtend"
+     "b": "maandag tot en met vrijdag | van 17.00 uur tot 8.00 uur de volgende ochtend",
+     "w": "Op woensdag gaat de huisartsenpost pas om 17.00 uur open. Om 10.00 uur belt Lena gewoon haar eigen huisarts.",
+     "w_en": "On Wednesday the out-of-hours doctor's post only opens at 17.00. At 10.00 Lena simply calls her own doctor."
     },
     {
      "v": "Wat betaalt u voor een bezoek aan de huisartsenpost?",
@@ -87,7 +91,9 @@
       "€ 30",
       "een deel van de kosten"
      ],
-     "b": "U betaalt daarvoor zelf niets."
+     "b": "U betaalt daarvoor zelf niets.",
+     "w": "Uw zorgverzekering betaalt het bezoek. Alleen de medicijnen van de apotheek moet u soms zelf betalen.",
+     "w_en": "Your health insurance pays for the visit. Only the medicines from the pharmacy you sometimes have to pay for yourself."
     }
    ]
   },
@@ -119,7 +125,9 @@
       "Nee, de hele dag niet.",
       "Ja, maar het water is bruin."
      ],
-     "b": "Dit geldt voor alle woningen in de Lindelaan met de nummers 1 tot en met 40."
+     "b": "Dit geldt voor alle woningen in de Lindelaan met de nummers 1 tot en met 40.",
+     "w": "De werkzaamheden zijn voor de nummers 1 tot en met 40. Nummer 52 hoort daar niet bij, dus de zus heeft water.",
+     "w_en": "The work is for numbers 1 up to and including 40. Number 52 is not one of them, so the sister has water."
     },
     {
      "v": "Wat gebeurt er als het op 14 mei heel slecht weer is?",
@@ -129,7 +137,9 @@
       "De werkzaamheden gaan toch door.",
       "Het waterbedrijf belt alle bewoners."
      ],
-     "b": "Dan komen wij op donderdag 16 mei."
+     "b": "Dan komen wij op donderdag 16 mei.",
+     "w": "Bij slecht weer komt het waterbedrijf twee dagen later. De bewoners krijgen daarover geen nieuwe brief.",
+     "w_en": "In bad weather the water company comes two days later. The residents do not get a new letter about it."
     }
    ]
   },
@@ -161,7 +171,9 @@
       "Nee, want zij heeft geen ervaring.",
       "Ja, maar zij moet eerst een cursus doen."
      ],
-     "b": "- U kunt minstens één ochtend per week, van 9.00 tot 12.30 uur."
+     "b": "- U kunt minstens één ochtend per week, van 9.00 tot 12.30 uur.",
+     "w": "\"Minstens één ochtend\" is genoeg, dus alleen donderdag is goed. Ervaring is niet nodig.",
+     "w_en": "\"Minstens één ochtend\" (at least one morning) is enough, so only Thursday is fine. Experience is not needed."
     },
     {
      "v": "Wat krijgt een vrijwilliger voor het werk?",
@@ -170,7 +182,9 @@
       "een loon van € 5 per uur",
       "een gratis kaartje voor de bus"
      ],
-     "b": "U krijgt geen loon, maar wel € 5 per ochtend voor uw kosten voor de bus of de tram."
+     "b": "U krijgt geen loon, maar wel € 5 per ochtend voor uw kosten voor de bus of de tram.",
+     "w": "Een vrijwilliger krijgt geen loon. De € 5 is per ochtend, niet per uur, en is voor de bus of de tram.",
+     "w_en": "A volunteer does not get a wage. The € 5 is per morning, not per hour, and is for the bus or the tram."
     }
    ]
   },
@@ -201,7 +215,9 @@
       "elk uur",
       "helemaal niet"
      ],
-     "b": "Zwembad | elk kwartier | elk half uur"
+     "b": "Zwembad | elk kwartier | elk half uur",
+     "w": "10 september is na 2 september, dus de nieuwe tijden gelden. Elk kwartier was de oude tijd.",
+     "w_en": "10 September is after 2 September, so the new times apply. Every quarter of an hour was the old time."
     },
     {
      "sit": "Nina moet op zondag 15 september naar het ziekenhuis. Zij reist met bus 8.",
@@ -212,7 +228,9 @@
       "met bus 8",
       "met een andere bus die zij moet betalen"
      ],
-     "b": "Op zaterdag en zondag is het ongeveer tien minuten lopen van halte Markt naar het ziekenhuis."
+     "b": "Op zaterdag en zondag is het ongeveer tien minuten lopen van halte Markt naar het ziekenhuis.",
+     "w": "Het is zondag. De kleine gratis bus rijdt alleen op werkdagen. Nina moet dus tien minuten lopen.",
+     "w_en": "It is Sunday. The small free bus only runs on working days. So Nina has to walk for ten minutes."
     },
     {
      "v": "Hoe laat vertrekt de laatste bus 8 nu, vóór 2 september, van het station?",
@@ -225,7 +243,9 @@
      "b2": [
       "De laatste bus 8 vertrekt vanaf 2 september om 23.00 uur van het station."
      ],
-     "som": "23.00 uur is een uur eerder dan 24.00 uur"
+     "som": "23.00 uur is een uur eerder dan 24.00 uur",
+     "w": "Vanaf 2 september gaat de laatste bus een uur eerder, om 23.00 uur. Nu gaat hij dus nog een uur later.",
+     "w_en": "From 2 September the last bus goes an hour earlier, at 23.00. So now it still goes an hour later."
     }
    ]
   },
@@ -258,7 +278,9 @@
       "het oefenexamen opnieuw maken op school",
       "een e-mail sturen naar Maria"
      ],
-     "b": "Kom dan ook op dinsdag van 18.00 tot 19.00 uur naar de extra les in lokaal 3."
+     "b": "Kom dan ook op dinsdag van 18.00 tot 19.00 uur naar de extra les in lokaal 3.",
+     "w": "Oscar heeft 13 antwoorden goed. Dat is minder dan 15, dus hij moet naar de extra les op dinsdag.",
+     "w_en": "Oscar has 13 correct answers. That is fewer than 15, so he has to go to the extra lesson on Tuesday."
     },
     {
      "v": "Hoe vaak moeten de cursisten een oefenexamen maken?",
@@ -267,7 +289,9 @@
       "vier keer per week",
       "één keer per maand"
      ],
-     "b": "Maak elke week één oefenexamen."
+     "b": "Maak elke week één oefenexamen.",
+     "w": "Er zijn vier oefenexamens voor vier weken. Dat is één per week, niet vier per week.",
+     "w_en": "There are four practice exams for four weeks. That is one per week, not four per week."
     },
     {
      "sit": "Lisa heeft thuis geen computer.",
@@ -277,7 +301,9 @@
       "op dinsdag van 18.00 tot 19.00 uur",
       "donderdag in de les"
      ],
-     "b": "Elke woensdagmiddag is het computerlokaal van de school open van 13.00 tot 17.00 uur."
+     "b": "Elke woensdagmiddag is het computerlokaal van de school open van 13.00 tot 17.00 uur.",
+     "w": "Lisa heeft een computer nodig en het computerlokaal is op woensdagmiddag open. Op dinsdag en donderdag is er les.",
+     "w_en": "Lisa needs a computer and the computer room is open on Wednesday afternoon. On Tuesday and Thursday there are lessons."
     }
    ]
   },
@@ -306,7 +332,9 @@
       "op dinsdagavond",
       "alleen in de schoolvakanties"
      ],
-     "b": "elke donderdag van 19.00 tot 20.30 uur"
+     "b": "elke donderdag van 19.00 tot 20.30 uur",
+     "w": "Mila werkt tot 17.00 uur, dus alleen een avond is goed. Op dinsdag is het Taalcafé in de ochtend.",
+     "w_en": "Mila works until 17.00, so only an evening is good. On Tuesday the language café is in the morning."
     },
     {
      "sit": "Sam wil zonder groep naar het Taalcafé komen. Hij is geen lid van de bibliotheek.",
@@ -317,7 +345,9 @@
       "Hij stuurt een e-mail.",
       "Hij moet € 1 betalen bij de ingang."
      ],
-     "b": "Aanmelden is niet nodig, behalve als u met een groep van meer dan vijf personen komt."
+     "b": "Aanmelden is niet nodig, behalve als u met een groep van meer dan vijf personen komt.",
+     "w": "Sam komt alleen en niet met een grote groep. Hij hoeft zich niet aan te melden en hoeft geen lid te zijn.",
+     "w_en": "Sam comes alone and not with a large group. He does not have to sign up and does not have to be a member."
     }
    ]
   },
@@ -349,7 +379,9 @@
      "b2": [
       "Prijs: € 120."
      ],
-     "som": "€ 120 + € 15 = € 135"
+     "som": "€ 120 + € 15 = € 135",
+     "w": "De tafel met de vier stoelen kost € 120. Tom brengt alles naar Peter, en dat kost € 15 extra.",
+     "w_en": "The table with the four chairs costs € 120. Tom brings everything to Peter, and that costs € 15 extra."
     },
     {
      "sit": "Peter wil de wasmachine van Emma kopen. Hij werkt elke zaterdag.",
@@ -359,7 +391,9 @@
       "op zaterdag",
       "op een werkdag na 18.00 uur"
      ],
-     "b": "Ophalen in Rotterdam, alleen op zaterdag of zondag."
+     "b": "Ophalen in Rotterdam, alleen op zaterdag of zondag.",
+     "w": "Ophalen kan alleen in het weekend. Op zaterdag werkt Peter, dus alleen zondag blijft over.",
+     "w_en": "Pick-up is only possible at the weekend. Peter works on Saturday, so only Sunday is left."
     },
     {
      "v": "Waarom moet u met twee personen komen voor de koelkast?",
@@ -369,7 +403,9 @@
       "omdat Anna niet thuis is",
       "omdat de koelkast dan goedkoper is"
      ],
-     "b": "Wij wonen op de vierde verdieping en er is geen lift."
+     "b": "Wij wonen op de vierde verdieping en er is geen lift.",
+     "w": "Zonder lift moet de koelkast over de trap naar beneden, vanaf de vierde verdieping. Daarvoor zijn twee personen nodig.",
+     "w_en": "Without a lift the fridge has to go down the stairs, from the fourth floor. Two people are needed for that."
     }
    ]
   },
@@ -411,7 +447,9 @@
      "b2": [
       "volwassenen | € 210"
      ],
-     "som": "€ 210 + € 10 = € 220"
+     "som": "€ 210 + € 10 = € 220",
+     "w": "Alex is volwassen, dus hij betaalt € 210. In termijnen betalen kost € 10 extra per jaar, niet per termijn.",
+     "w_en": "Alex is an adult, so he pays € 210. Paying in instalments costs € 10 extra per year, not per instalment."
     },
     {
      "sit": "Alex wil eerst weten of hij voetballen leuk vindt.",
@@ -421,7 +459,9 @@
       "een maand gratis lid worden",
       "op dinsdag komen kijken zonder mee te doen"
      ],
-     "b": "U mag twee keer gratis meedoen met een training."
+     "b": "U mag twee keer gratis meedoen met een training.",
+     "w": "Alex hoeft nog geen lid te worden. Hij mag eerst twee trainingen meedoen zonder te betalen.",
+     "w_en": "Alex does not have to become a member yet. He may first join two training sessions without paying."
     }
    ]
   },
@@ -455,7 +495,9 @@
       "555 bellen",
       "wachten tot de pauze"
      ],
-     "b": "Probeer het niet zelf te repareren, maar meld het meteen bij uw leidinggevende."
+     "b": "Probeer het niet zelf te repareren, maar meld het meteen bij uw leidinggevende.",
+     "w": "\"Melden\" betekent hier: vertellen. Marco mag de machine niet zelf repareren. Het nummer 555 is voor een ongeluk.",
+     "w_en": "\"Melden\" means \"tell\" here. Marco may not repair the machine himself. The number 555 is for an accident."
     },
     {
      "v": "Wie maakt de werkschoenen schoon?",
@@ -464,7 +506,9 @@
       "het bedrijf, elke week",
       "de leidinggevende"
      ],
-     "b": "De schoenen maakt u zelf schoon."
+     "b": "De schoenen maakt u zelf schoon.",
+     "w": "\"Zelf\" betekent: de medewerker doet het, niet het bedrijf. Het bedrijf wast alleen de jassen, elke week.",
+     "w_en": "\"Zelf\" (yourself) means: the employee does it, not the company. The company only washes the jackets, every week."
     }
    ]
   },
@@ -494,7 +538,9 @@
       "een groot pak kopen",
       "na 18.00 uur naar de supermarkt gaan"
      ],
-     "b": "- Koop groente en fruit op de markt, het liefst laat in de middag."
+     "b": "- Koop groente en fruit op de markt, het liefst laat in de middag.",
+     "w": "Op de markt zijn groente en fruit laat in de middag goedkoper. De korting na 18.00 uur is voor brood en vlees.",
+     "w_en": "At the market vegetables and fruit are cheaper late in the afternoon. The discount after 18.00 is for bread and meat."
     },
     {
      "v": "Waar staan de dure producten vaak?",
@@ -503,7 +549,9 @@
       "op de onderste planken",
       "bij de kassa"
      ],
-     "b": "De dure producten staan vaak hoger."
+     "b": "De dure producten staan vaak hoger.",
+     "w": "De dure producten staan \"hoger\", dus op de hoge planken. Op de onderste planken kijkt u voor goedkope producten.",
+     "w_en": "The expensive products are \"hoger\" (higher), so on the high shelves. You look on the bottom shelves for cheap products."
     },
     {
      "sit": "Eva koopt om 19.00 uur vlees met 35% korting.",
@@ -514,7 +562,9 @@
       "binnen een week",
       "Dat staat niet in de tekst."
      ],
-     "b": "Die producten moet u wel dezelfde dag of de volgende dag opeten."
+     "b": "Die producten moet u wel dezelfde dag of de volgende dag opeten.",
+     "w": "Eva mag het vlees vandaag of morgen eten. \"Uiterlijk\" vraagt naar de laatste dag, dus de volgende dag.",
+     "w_en": "Eva may eat the meat today or tomorrow. \"Uiterlijk\" (at the latest) asks for the last day, so the next day."
     }
    ]
   }

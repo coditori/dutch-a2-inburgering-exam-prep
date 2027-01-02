@@ -80,7 +80,9 @@
       "Ja, maar zij is laat."
      ],
      "b": "Anna gaat vandaag niet naar het werk.",
-     "b_en": "Anna is not going to work today."
+     "b_en": "Anna is not going to work today.",
+     "w": "Let op \"niet\". Anna is ziek, dus zij werkt vandaag niet.",
+     "w_en": "Look at the word \"niet\" (not). Anna is ill, so she is not working today."
     }
    ]
   },
@@ -101,7 +103,9 @@
       "een boek"
      ],
      "b": "Hij heeft een telefoon.",
-     "b_en": "He has a phone."
+     "b_en": "He has a phone.",
+     "w": "Tom heeft geen computer. \"Geen\" betekent: die heeft hij niet.",
+     "w_en": "Tom has no computer. \"Geen\" means: he does not have one."
     }
    ]
   },
@@ -122,7 +126,9 @@
       "bij de dokter"
      ],
      "b": "Zij zijn thuis.",
-     "b_en": "They are at home."
+     "b_en": "They are at home.",
+     "w": "Let op \"niet\". De kinderen zijn thuis en niet op school.",
+     "w_en": "Look at the word \"niet\" (not). The children are at home and not at school."
     }
    ]
   },
@@ -143,7 +149,9 @@
       "Ik ga naar het werk."
      ],
      "b": "Ik lees thuis een boek.",
-     "b_en": "I read a book at home."
+     "b_en": "I read a book at home.",
+     "w": "Er is geen les, dus ik blijf thuis en lees een boek.",
+     "w_en": "There is no lesson, so I stay at home and read a book."
     }
    ]
   },
@@ -164,7 +172,9 @@
       "vandaag en morgen niet"
      ],
      "b": "Morgen is hij er om negen uur.",
-     "b_en": "Tomorrow he is there at nine o'clock."
+     "b_en": "Tomorrow he is there at nine o'clock.",
+     "w": "Vandaag is de dokter er niet. Morgen is hij er wel.",
+     "w_en": "Today the doctor is not there. Tomorrow he is there."
     }
    ]
   }

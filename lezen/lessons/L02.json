@@ -80,7 +80,9 @@
       "👶😴",
       "👴😴",
       "👶🚌"
-     ]
+     ],
+     "w": "De baby is 👶, niet 👴. Slapen is 😴.",
+     "w_en": "The baby is 👶, not 👴. To sleep (slapen) is 😴."
     }
    ]
   },
@@ -98,7 +100,9 @@
       "👵🚌",
       "👴🚌",
       "👵🚄"
-     ]
+     ],
+     "w": "De oma is 👵, de opa is 👴. De bus is 🚌.",
+     "w_en": "The grandma (oma) is 👵, the grandpa (opa) is 👴. The bus is 🚌."
     }
    ]
   },
@@ -116,7 +120,9 @@
       "👩🏠",
       "👨🏠",
       "👩🏪"
-     ]
+     ],
+     "w": "De vrouw is 👩, niet 👨. Het huis is 🏠, niet 🏪.",
+     "w_en": "The woman (vrouw) is 👩, not 👨. The house (huis) is 🏠, not 🏪."
     }
    ]
   },
@@ -134,7 +140,9 @@
       "👨👧🏪",
       "👩👧🏪",
       "👨👧🚉"
-     ]
+     ],
+     "w": "De vader is 👨, niet 👩. De winkel is 🏪, niet 🚉.",
+     "w_en": "The father (vader) is 👨, not 👩. The shop (winkel) is 🏪, not 🚉."
     }
    ]
   },
@@ -152,7 +160,9 @@
       "👴👨🚄",
       "👵👨🚄",
       "👴👨🚌"
-     ]
+     ],
+     "w": "De opa is 👴, de oma is 👵. De trein is 🚄.",
+     "w_en": "The grandpa (opa) is 👴, the grandma (oma) is 👵. The train (trein) is 🚄."
     }
    ]
   }

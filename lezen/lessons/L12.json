@@ -84,7 +84,9 @@
       "Hij moet werken."
      ],
      "b": "Ik ben ziek.",
-     "b_en": "I am ill."
+     "b_en": "I am ill.",
+     "w": "Tom schrijft zelf: ik ben ziek. Over werk staat er niets.",
+     "w_en": "Tom writes it himself: I am ill. It says nothing about work."
     },
     {
      "v": "Wat moet Sara morgen doen?",
@@ -94,7 +96,9 @@
       "een bericht sturen"
      ],
      "b": "Wil je mij morgen even bellen?",
-     "b_en": "Can you call me tomorrow?"
+     "b_en": "Can you call me tomorrow?",
+     "w": "Tom vraagt: wil je mij bellen? Bellen is geen bericht sturen.",
+     "w_en": "Tom asks: can you call me? Calling is not sending a message."
     }
    ]
   },
@@ -117,7 +121,9 @@
       "naar het centrum lopen"
      ],
      "b": "Eerst drinken wij koffie bij mij thuis.",
-     "b_en": "First we drink coffee at my home."
+     "b_en": "First we drink coffee at my home.",
+     "w": "\"Eerst\" hoort bij koffie. \"Daarna\" lopen zij naar het centrum.",
+     "w_en": "\"Eerst\" (first) goes with coffee. \"Daarna\" (after that) they walk to the centre."
     },
     {
      "v": "Hoe gaan zij naar het centrum?",
@@ -127,7 +133,9 @@
       "met de fiets"
      ],
      "b": "Daarna lopen wij naar het centrum.",
-     "b_en": "After that we walk to the town centre."
+     "b_en": "After that we walk to the town centre.",
+     "w": "Oscar schrijft \"lopen\". Over een bus of fiets staat er niets.",
+     "w_en": "Oscar writes \"lopen\" (to walk). It says nothing about a bus or a bike."
     }
    ]
   },
@@ -149,7 +157,9 @@
       "thuis"
      ],
      "b": "Wacht je even op mij bij het station?",
-     "b_en": "Can you wait for me at the station?"
+     "b_en": "Can you wait for me at the station?",
+     "w": "Lisa noemt het station. Zij schrijft niets over een halte.",
+     "w_en": "Lisa names the station. She writes nothing about a bus stop."
     }
    ]
   }

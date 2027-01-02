@@ -89,7 +89,9 @@
       "De winkel betaalt Emma voor de kast."
      ],
      "b": "Zij nemen alleen spullen mee die niet kapot zijn.",
-     "b_en": "They only take things that are not broken."
+     "b_en": "They only take things that are not broken.",
+     "w": "De deur is kapot en de winkel neemt alleen spullen mee die nog goed zijn. Gratis ophalen kan dus niet.",
+     "w_en": "The door is broken and the shop only takes things that are still good. So they cannot collect it for free."
     },
     {
      "v": "Op welke dag kunt u geen spullen brengen?",
@@ -99,7 +101,9 @@
       "op maandag"
      ],
      "b": "Dat kan elke dag behalve zondag.",
-     "b_en": "You can do that every day except Sunday."
+     "b_en": "You can do that every day except Sunday.",
+     "w": "\"Behalve zondag\" betekent: op zondag niet. Op alle andere dagen kan het wel.",
+     "w_en": "\"Behalve zondag\" (except Sunday) means: not on Sunday. On all other days it is possible."
     },
     {
      "v": "Wat doet de winkel met het geld?",
@@ -110,7 +114,12 @@
       "alles aan de eigenaar geven"
      ],
      "b": "Wat er daarna over is, gaat naar de speeltuin in de wijk.",
-     "b_en": "What is left after that goes to the playground in the neighbourhood."
+     "b_en": "From the money the shop earns, the owner Bas Visser pays the rent of the shop. What is left after that goes to the playground in the neighbourhood.",
+     "w": "Eerst betaalt Bas de huur van de winkel. De rest van het geld gaat naar de speeltuin, niet naar hem.",
+     "w_en": "First Bas pays the rent of the shop. The rest of the money goes to the playground, not to him.",
+     "b2": [
+      "Van het geld dat de winkel verdient, betaalt eigenaar Bas Visser de huur van de winkel."
+     ]
     }
    ]
   },
@@ -133,17 +142,21 @@
       "precies vier"
      ],
      "b": "Wij zoeken nog minstens twee personen.",
-     "b_en": "We are still looking for at least two people."
+     "b_en": "We are still looking for at least two people.",
+     "w": "\"Minstens\" betekent: twee of meer. \"Maximaal\" betekent: niet meer dan twee, en dat schrijft Bas niet.",
+     "w_en": "\"Minstens\" (at least) means: two or more. \"Maximaal\" means: not more than two, and Bas does not write that."
     },
     {
-     "v": "Hoe laat begint de winkel op andere dagen?",
+     "v": "Hoe laat beginnen zij op andere dagen?",
      "o": [
       "om 10.00 uur",
       "om 9.00 uur",
       "om 8.00 uur"
      ],
      "b": "Zaterdag beginnen wij om 9.00 uur, een uur vroeger dan op andere dagen.",
-     "b_en": "On Saturday we start at 9.00, one hour earlier than on other days."
+     "b_en": "On Saturday we start at 9.00, one hour earlier than on other days.",
+     "w": "Zaterdag is 9.00 uur een uur vroeger dan anders. Een uur later dan 9.00 uur is 10.00 uur.",
+     "w_en": "On Saturday, 9.00 is an hour earlier than usual. One hour later than 9.00 is 10.00."
     }
    ]
   }

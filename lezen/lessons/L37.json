@@ -98,7 +98,9 @@
       "een fiets kopen"
      ],
      "b": "Loop de eerste week elke dag tien minuten.",
-     "b_en": "In the first week, walk ten minutes every day."
+     "b_en": "In the first week, walk ten minutes every day.",
+     "w": "Er staat: begin rustig, met tien minuten lopen per dag. Naar de huisarts hoeft Peter niet, want hij is gezond.",
+     "w_en": "It says: start slowly, with ten minutes of walking a day. Peter does not have to see the doctor, because he is healthy."
     },
     {
      "sit": "Anna werkt de hele dag op een kantoor, op een stoel.",
@@ -109,7 +111,9 @@
       "elke dag gaan zwemmen"
      ],
      "b": "Sta dan elk half uur kort op en loop even naar een andere plaats.",
-     "b_en": "Then stand up briefly every half hour and walk to another place for a moment."
+     "b_en": "Then stand up briefly every half hour and walk to another place for a moment.",
+     "w": "Anna zit veel op haar werk. Deze tip is voor mensen die veel zitten: vaak even opstaan.",
+     "w_en": "Anna sits a lot at work. This tip is for people who sit a lot: stand up often for a moment."
     },
     {
      "v": "Wanneer moet iemand eerst advies vragen aan de huisarts?",
@@ -120,7 +124,13 @@
       "altijd"
      ],
      "b": "Vraag dan eerst advies aan uw huisarts.",
-     "b_en": "Then ask your family doctor for advice first."
+     "b_en": "Does it hurt when you move? Or have you been ill for a long time? Then ask your family doctor for advice first.",
+     "w": "Het advies van de huisarts is nodig bij pijn of na een lange ziekte. Voor andere mensen staat dat er niet.",
+     "w_en": "The doctor's advice is needed if you have pain or after a long illness. It does not say that for other people.",
+     "b2": [
+      "Hebt u pijn bij het bewegen?",
+      "Of bent u lang ziek geweest?"
+     ]
     }
    ]
   },
@@ -142,7 +152,9 @@
       "een uur"
      ],
      "b": "Wij vertrekken om 12.15 uur bij de receptie en zijn om 12.45 uur terug.",
-     "b_en": "We leave from the reception at 12.15 and are back at 12.45."
+     "b_en": "We leave from the reception at 12.15 and are back at 12.45.",
+     "w": "Het wandelen is van 12.15 uur tot 12.45 uur. Dat is 30 minuten, dus een half uur.",
+     "w_en": "The walk is from 12.15 to 12.45. That is 30 minutes, so half an hour."
     },
     {
      "v": "Wanneer gaat het wandelen niet door?",
@@ -152,7 +164,9 @@
       "als er weinig mensen zijn"
      ],
      "b": "Bij regen gaat het wandelen niet door.",
-     "b_en": "If it rains, the walk is cancelled."
+     "b_en": "If it rains, the walk is cancelled.",
+     "w": "\"Bij regen\" betekent: als het regent. Op donderdag wandelen zij wel.",
+     "w_en": "\"Bij regen\" means: when it rains. Thursday is a day when they do walk."
     }
    ]
   }

@@ -68,6 +68,11 @@
       "Haar maat is er niet.",
       "De jas is te duur.",
       "Zij vindt de jas niet mooi."
+     ],
+     "w": "Clara heeft maat achtendertig, maar deze jas is maat veertig. Een kleinere jas is er nu niet.",
+     "w_en": "Clara is size thirty-eight, but this coat is size forty. There is no smaller coat now.",
+     "regel": [
+      4
      ]
     },
     {
@@ -76,6 +81,12 @@
       "negenenvijftig euro",
       "negenenveertig euro",
       "tien euro"
+     ],
+     "w": "De korting van tien euro is er alleen tot en met zaterdag. Dinsdag betaalt Clara dus de hele prijs.",
+     "w_en": "The discount of ten euros is only there until Saturday. So on Tuesday Clara pays the full price.",
+     "regel": [
+      6,
+      8
      ]
     }
    ]
@@ -120,6 +131,11 @@
       "Zijn wasmachine is nog niet bezorgd.",
       "Zijn wasmachine is kapot.",
       "Hij wil een wasmachine bestellen."
+     ],
+     "w": "Peter heeft de wasmachine vorige week al besteld. \"Nog niet bezorgd\" betekent dat de machine nog niet bij hem thuis is.",
+     "w_en": "Peter already ordered the washing machine last week. \"Nog niet bezorgd\" (not delivered yet) means that the machine is not at his home yet.",
+     "regel": [
+      1
      ]
     },
     {
@@ -128,6 +144,12 @@
       "morgen na drie uur",
       "morgen om twee uur",
       "volgende week"
+     ],
+     "w": "Twee uur is te vroeg, want Peter is pas om drie uur thuis. Daarom wordt het na drie uur.",
+     "w_en": "Two o'clock is too early, because Peter is only at home at three. That is why it will be after three o'clock.",
+     "regel": [
+      4,
+      6
      ]
     }
    ]
@@ -160,6 +182,11 @@
       "naar de kassa gaan",
       "twee broden kopen",
       "tot zes uur wachten"
+     ],
+     "w": "De supermarkt gaat bijna dicht, dus de klanten moeten nu betalen. Zes uur is de tijd van morgen.",
+     "w_en": "The supermarket is about to close, so the customers must pay now. Six o'clock is the time for tomorrow.",
+     "regel": [
+      1
      ]
     }
    ]

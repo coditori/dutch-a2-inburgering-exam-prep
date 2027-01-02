@@ -80,7 +80,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Alex is verhuisd. Het huurcontract en het identiteitsbewijs heeft hij alleen nodig om het adres door te geven.",
+     "w_en": "Alex has moved. He only needs the rental contract and the identity document to report the address."
     },
     {
      "v": "Wat moet Alex nog laten zien?",
@@ -91,7 +93,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Alex heeft zijn identiteitsbewijs wel bij zich, maar zijn huurcontract niet. De brief van de woningcorporatie is niet genoeg.",
+     "w_en": "Alex has his identity document with him, but not his rental contract. The letter from the housing association is not enough."
     },
     {
      "sit": "Alex wil morgen niet lang wachten bij de balie.",
@@ -104,7 +108,9 @@
      ],
      "regel": [
       9
-     ]
+     ],
+     "w": "Met een afspraak hoeft Alex niet te wachten, en die maakt hij op de website. Vanmiddag is de balie dicht.",
+     "w_en": "With an appointment Alex does not have to wait, and he makes it on the website. This afternoon the counter is closed."
     }
    ]
   },
@@ -162,7 +168,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Eerst gaat Marco naar de buren. Alleen als zij er ook niet zijn, neemt hij het pakje weer mee.",
+     "w_en": "First Marco goes to the neighbours. Only if they are not there either does he take the parcel back."
     },
     {
      "v": "Hoe lang duurt de cursus?",
@@ -173,7 +181,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "De cursus is twee dagen op kantoor en één dag met een collega op de weg. Samen zijn dat drie dagen.",
+     "w_en": "The course is two days at the office and one day on the road with a colleague. Together that is three days."
     },
     {
      "sit": "Marco heeft op de weg een probleem met zijn bus.",
@@ -186,7 +196,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "Het filmpje zegt: bel niet naar het kantoor. Voor problemen op de weg is er de teamleider.",
+     "w_en": "The film says: do not call the office. For problems on the road there is the team leader."
     }
    ]
   },
@@ -232,7 +244,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Lisa zegt: loop naar links. Daar is de Stationsstraat met het kantoor. Een andere bus is niet nodig.",
+     "w_en": "Lisa says: walk to the left. The Stationsstraat with the office is there. Another bus is not needed."
     },
     {
      "sit": "Oscar gaat met de auto.",
@@ -244,7 +258,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Voor het kantoor mag Oscar niet parkeren. Achter de bibliotheek is een parkeerplaats en die is gratis.",
+     "w_en": "Oscar may not park in front of the office. Behind the library there is a car park and it is free."
     },
     {
      "sit": "Oscar is in het nieuwe kantoor.",
@@ -256,7 +272,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "Lisa zegt eerst de eerste verdieping. Dan zegt zij sorry en noemt zij de goede verdieping: de tweede.",
+     "w_en": "Lisa first says the first floor. Then she says sorry and names the right floor: the second."
     }
    ]
   },
@@ -301,7 +319,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Een jas mag niet in de keuken. De kast van Daan is in de kleedkamer, en die is naast de trap.",
+     "w_en": "A coat is not allowed in the kitchen. Daan's locker is in the changing room, and that is next to the stairs."
     },
     {
      "sit": "De melk is op.",
@@ -314,7 +334,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "De chef noemt eerst een briefje, maar zegt dan \"nee\". Daan moet het gewoon zeggen en de chef bestelt nieuwe melk.",
+     "w_en": "The chef first mentions a note, but then says \"nee\" (no). Daan just has to say it, and the chef orders new milk."
     }
    ]
   },
@@ -370,7 +392,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Kinderdagverblijf De Zon is de plek van Nina. De buitenschoolse opvang bij de basisschool is de plek van Lena.",
+     "w_en": "Day nursery De Zon is Nina's place. The after-school care at the primary school is Lena's place."
     },
     {
      "v": "Wat moet Nina snel doen?",
@@ -382,7 +406,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "Het formulier duurt soms vier weken, daarom moet Nina het nu aanvragen. De veertig euro betaalt de school.",
+     "w_en": "The form sometimes takes four weeks, so Nina has to apply for it now. The school pays the forty euros."
     },
     {
      "v": "Hoeveel moet Nina betalen voor het formulier?",
@@ -393,7 +419,9 @@
      ],
      "regel": [
       6
-     ]
+     ],
+     "w": "Het formulier kost meestal veertig euro, maar de school betaalt dat voor Nina en Lena.",
+     "w_en": "The form usually costs forty euros, but the school pays that for Nina and Lena."
     }
    ]
   },
@@ -441,7 +469,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "De kapotte bus staat op de weg naar Amsterdam. De regen en de werkzaamheden zijn op andere plekken.",
+     "w_en": "The broken-down bus is on the road to Amsterdam. The rain and the roadworks are in other places."
     },
     {
      "sit": "Clara moet vanochtend met de trein van Utrecht naar Amsterdam.",
@@ -454,7 +484,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Bij de trein is een storing tot twaalf uur. Daarom rijden er extra bussen naar Amsterdam. Tien uur is dus te vroeg.",
+     "w_en": "There is a problem with the trains until twelve o'clock. So there are extra buses to Amsterdam. Ten o'clock is therefore too early."
     },
     {
      "v": "Tot hoe laat duurt de storing?",
@@ -465,7 +497,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "Eerst was het tien uur. Na \"maar nu\" hoort u de nieuwe tijd: twaalf uur.",
+     "w_en": "First it was ten o'clock. After \"maar nu\" (but now) you hear the new time: twelve o'clock."
     }
    ]
   },
@@ -515,7 +549,9 @@
      ],
      "regel": [
       1
-     ]
+     ],
+     "w": "Terugbrengen doet de klant bij de balie, niet bij de kassa. Anna roepen is alleen nodig bij een briefje van honderd euro.",
+     "w_en": "The customer returns things at the desk, not at the till. Calling Anna is only needed for a hundred euro note."
     },
     {
      "sit": "Er staan zes klanten bij de kassa van Lisa.",
@@ -527,7 +563,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Zes klanten is meer dan vijf, dus Lisa belt. Dan komt er een collega bij een andere kassa.",
+     "w_en": "Six customers is more than five, so Lisa calls. Then a colleague comes to another till."
     },
     {
      "v": "Hoe laat heeft Lisa vandaag pauze?",
@@ -538,7 +576,9 @@
      ],
      "regel": [
       5
-     ]
+     ],
+     "w": "Normaal is de pauze om twaalf uur. Vandaag is het later, want Sam is ziek. Half een is 12.30 uur.",
+     "w_en": "Normally the break is at twelve o'clock. Today it is later, because Sam is ill. \"Half een\" is 12.30."
     }
    ]
   },
@@ -579,7 +619,9 @@
      ],
      "regel": [
       2
-     ]
+     ],
+     "w": "Dinsdag gaat niet door, want Bas moet naar het ziekenhuis. Donderdag is het lokaal vol. Dus wordt het woensdag.",
+     "w_en": "There is no lesson on Tuesday, because Bas has to go to the hospital. On Thursday the room is full. So it will be Wednesday."
     },
     {
      "v": "Welke opdracht maakt Clara thuis?",
@@ -591,7 +633,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Opdracht 12 en 13 maakt Clara samen met de groep in de les. Alleen opdracht 14 is voor thuis.",
+     "w_en": "Clara does exercises 12 and 13 together with the group in the lesson. Only exercise 14 is for home."
     }
    ]
   },
@@ -634,7 +678,9 @@
      "regel": [
       1
      ],
-     "som": "3 dagen: de eerste gratis, dan 2 keer € 1 = € 2"
+     "som": "3 dagen: de eerste gratis, dan 2 keer € 1 = € 2",
+     "w": "De eerste 24 uur zijn gratis. Dat is één dag. Daarna betaalt Viktor nog twee dagen, één euro per dag.",
+     "w_en": "The first 24 hours are free. That is one day. After that Viktor pays for two more days, one euro per day."
     },
     {
      "v": "Wat gebeurt er met een fiets voor het station?",
@@ -645,7 +691,9 @@
      ],
      "regel": [
       3
-     ]
+     ],
+     "w": "Voor het station mogen geen fietsen meer staan. Daarom haalt de gemeente ze weg. Terugkrijgen kost twintig euro.",
+     "w_en": "Bikes may no longer stand in front of the station. So the municipality takes them away. Getting one back costs twenty euros."
     },
     {
      "v": "Wanneer kunt u hulp krijgen bij de balie?",
@@ -656,7 +704,9 @@
      ],
      "regel": [
       4
-     ]
+     ],
+     "w": "De stalling is dag en nacht open, maar er is niet altijd een medewerker. Twaalf uur 's nachts is 24.00 uur.",
+     "w_en": "The bike parking is open day and night, but there is not always a staff member. Twelve o'clock at night is 24.00."
     }
    ]
   }

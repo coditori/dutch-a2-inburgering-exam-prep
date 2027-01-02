@@ -1,6 +1,7 @@
 # WOORDEN - gedeelde lijst voor alle 5 examens (0 -> A2)
 # Formaat:  trede | nederlands | engels | thema | (extra vormen, als de vorm niet volgens de regel gaat)
 # trede 0 = ken je al   1 = bouwstenen   2 = dagelijks leven   3 = examenthema's   4 = examentaal   5 = alleen in de examenteksten (niet op de ladder)
+# trede 6 = heel samengesteld woord waarvan u de delen al kent: bushalte (niet op de ladder)
 # Werkwoorden: zie werkwoorden-a2.tsv (466 stuks, trede 1 = 46 eerst leren)
 # Zelfstandige naamwoorden altijd MET de/het leren.
 # Dit is de startlijst (ca. 400). Doel bij A2: ca. 1000-1200 woorden herkennen.
@@ -1048,3 +1049,245 @@
 3 | het wijkteam | neighbourhood support team | instanties | wijkteams
 3 | maatschappelijk | social (het maatschappelijk werk: social work) | instanties
 3 | het kopje | cup | eten
+
+# ---------- TREDE 6: samengestelde woorden uit de lessen en examens ----------
+# huurtoeslag, bushalte, terugbetalen: het kaartje liet alleen de delen zien (de huur, de toeslag), niet wat het hele woord betekent.
+# Soms klopten de delen ook niet (automaat = auto + maat). Met een eigen regel staat de betekenis van het hele woord er (1.68.0).
+# Niet op de ladder. Voor de controle (tools/controleer.py) blijft het een woord dat u uit de delen begrijpt: bus + halte.
+6 | aanzetten | to encourage (someone to do something) / to switch on | algemeen | aangezet
+6 | het achterhuis | annex behind a house (where Anne Frank hid) | geschiedenis | achterhuizen
+6 | de Afsluitdijk | Afsluitdijk (long dam in the north) | geschiedenis
+6 | het afvalpunt | recycling centre | wonen | afvalpunten
+6 | de automaat | machine (for bottles, tickets, drinks) | winkelen | automaten
+6 | autorijden | to drive a car | vervoer | autogereden
+6 | de autoverzekering | car insurance | instanties | autoverzekeringen
+6 | de avonddienst | evening shift | werk | avonddiensten
+6 | de bankpas | bank card | instanties | bankpassen
+6 | de bankrekening | bank account | instanties | bankrekeningen
+6 | de bedenktijd | time to change your mind | instanties
+6 | de belastingaangifte | tax return | instanties | belastingaangiften belastingaangiftes
+6 | het beroepsonderwijs | vocational education | onderwijs
+6 | de betaalpas | payment card | instanties | betaalpassen
+6 | Bevrijdingsdag | Liberation Day (5 May) | geschiedenis
+6 | de bezoeker | visitor | algemeen | bezoekers
+6 | de bezorgdienst | delivery service | winkelen | bezorgdiensten
+6 | de brievenbus | letterbox / postbox | wonen | brievenbussen
+6 | het buitenland | abroad / foreign countries | algemeen
+6 | het busbedrijf | bus company | vervoer | busbedrijven
+6 | de buschauffeur | bus driver | werk | buschauffeurs
+6 | de bushalte | bus stop | vervoer | bushaltes
+6 | de computercursus | computer course | onderwijs | computercursussen
+6 | het computerlokaal | computer room | onderwijs | computerlokalen
+6 | het cursusboek | course book | onderwijs | cursusboeken
+6 | daaraan | of that / to that | algemeen
+6 | daarbij | with that | algemeen
+6 | daarboven | above that | algemeen
+6 | daardoor | because of that | algemeen
+6 | daarmee | with that | algemeen
+6 | daarover | about that | algemeen
+6 | daarvoor | for that / before that | algemeen
+6 | het dagboek | diary | vrije tijd | dagboeken
+6 | het dagdeel | part of the day (morning or afternoon) | algemeen | dagdelen
+6 | dichtdoen | to close | algemeen | dichtdoet dichtgedaan
+6 | dichthouden | to keep closed | algemeen | dichthoudt dichtgehouden
+6 | de dierentuin | zoo | vrije tijd | dierentuinen
+6 | Dodenherdenking | Remembrance Day (4 May) | geschiedenis
+6 | driehonderd | three hundred | getal
+6 | vierhonderd | four hundred | getal
+6 | honderdtien | one hundred and ten | getal
+6 | honderdtwintig | one hundred and twenty | getal
+6 | honderdvijftig | one hundred and fifty | getal
+6 | tienduizend | ten thousand | getal
+6 | twaalfduizend | twelve thousand | getal
+6 | zeventiende | seventeenth | getal
+6 | het drinkwater | drinking water | wonen
+6 | het energiebedrijf | energy company | wonen | energiebedrijven
+6 | het energiecontract | energy contract | wonen | energiecontracten
+6 | evenveel | just as much / just as many | algemeen
+6 | de fietsenkamer | bicycle room | wonen | fietsenkamers
+6 | de fietsenmaker | bicycle repairer | werk | fietsenmakers
+6 | de fietsenwinkel | bicycle shop | winkelen | fietsenwinkels
+6 | de gast | guest | algemeen | gasten
+6 | Gelderland | Gelderland (province) | geschiedenis
+6 | de groepsles | group class | vrije tijd | groepslessen
+6 | de gymkleren | sports clothes for school | onderwijs
+6 | de handschoen | glove | algemeen | handschoenen
+6 | de Havenweg | Havenweg (name of a street) | vervoer
+6 | de Marktstraat | Marktstraat (name of a street) | vervoer
+6 | de Stationsweg | Stationsweg (name of a street) | vervoer
+6 | de herfstvakantie | autumn holiday | onderwijs | herfstvakanties
+6 | hiervoor | for this / before this | algemeen
+6 | de hogeschool | university of applied sciences (hbo) | onderwijs | hogescholen
+6 | de hoofdkraan | main water tap | wonen | hoofdkranen
+6 | de hoofdstad | capital city | algemeen | hoofdsteden
+6 | hoogstens | at most | algemeen
+6 | de huisartsenpraktijk | GP practice | gezondheid | huisartsenpraktijken
+6 | het huisbezoek | home visit | gezondheid | huisbezoeken
+6 | het huishouden | household / housework | wonen | huishoudens
+6 | het huurcontract | rental contract | wonen | huurcontracten
+6 | de huurtoeslag | rent allowance (money from the government for your rent) | instanties
+6 | het inburgeringsexamen | civic integration exam | onderwijs | inburgeringsexamens
+6 | de jaarrekening | yearly bill | wonen | jaarrekeningen
+6 | de jongere | young person | algemeen | jongeren
+6 | kapotmaken | to break (something) | algemeen | kapotmaakt kapotgemaakt
+6 | de keelpijn | sore throat | gezondheid
+6 | de kerstvakantie | Christmas holiday | onderwijs | kerstvakanties
+6 | het kiesrecht | right to vote | instanties
+6 | de kilometer | kilometre | algemeen | kilometers
+6 | de kinderafdeling | children's ward | gezondheid | kinderafdelingen
+6 | de kinderopvangtoeslag | childcare allowance (money from the government) | instanties
+6 | de kinderrechter | judge for children | instanties | kinderrechters
+6 | klaarleggen | to put ready | algemeen | klaarlegt klaargelegd
+6 | klaarmaken | to prepare | algemeen | klaarmaakt klaargemaakt
+6 | de kledingwinkel | clothes shop | winkelen | kledingwinkels
+6 | de koffieochtend | coffee morning | vrije tijd | koffieochtenden koffie-ochtend
+6 | Koningsdag | King's Day (27 April) | geschiedenis
+6 | het koopcontract | purchase contract | wonen | koopcontracten
+6 | de koophandel | trade (Kamer van Koophandel: Chamber of Commerce) | instanties
+6 | het koophuis | house that you own | wonen | koophuizen
+6 | langsbrengen | to drop off | algemeen | langsbrengt langsgebracht
+6 | de leeftijd | age | algemeen | leeftijden
+6 | Leergeld | Leergeld (foundation that helps children when parents have little money) | onderwijs
+6 | het lesgeld | tuition fee | onderwijs
+6 | lesgeven | to teach | onderwijs | lesgeeft lesgegeven
+6 | het levensgevaar | danger of death | gezondheid
+6 | de loonbelasting | wage tax | werk
+6 | het maandbedrag | monthly amount | instanties | maandbedragen
+6 | meekomen | to come along | algemeen | meekomt meegekomen
+6 | meelopen | to walk along | algemeen | meeloopt meegelopen
+6 | meepraten | to have a say | algemeen | meepraat meegepraat
+6 | de meivakantie | May holiday | onderwijs | meivakanties
+6 | de middagdienst | afternoon shift | werk | middagdiensten
+6 | morgenavond | tomorrow evening | tijd
+6 | morgenmiddag | tomorrow afternoon | tijd
+6 | morgenochtend | tomorrow morning | tijd
+6 | de Nachtwacht | The Night Watch (painting by Rembrandt) | geschiedenis
+6 | de ochtenddienst | morning shift | werk | ochtenddiensten
+6 | het oefenexamen | practice exam | onderwijs | oefenexamens
+6 | het onderhoudscontract | maintenance contract | wonen | onderhoudscontracten
+6 | de ouderbijdrage | parents' contribution (to a school) | onderwijs | ouderbijdragen
+6 | de oudere | older person | algemeen | ouderen
+6 | het oudergesprek | meeting between parents and teacher | onderwijs | oudergesprekken
+6 | overdag | during the day | tijd
+6 | overnemen | to take over | werk | overneemt overgenomen
+6 | overschrijven | to copy (in writing) | onderwijs | overschrijft overgeschreven
+6 | de parkeerplaats | parking space / car park | vervoer | parkeerplaatsen
+6 | de plank | shelf | winkelen | planken
+6 | het praktijkonderwijs | practical secondary school | onderwijs
+6 | de proefles | trial lesson | vrije tijd | proeflessen
+6 | het provinciehuis | building of the provincial government | instanties | provinciehuizen
+6 | de rechtbank | court | instanties | rechtbanken
+6 | de regenjas | raincoat | algemeen | regenjassen
+6 | het reisproduct | travel product (on your public transport card) | vervoer | reisproducten
+6 | de reisverzekering | travel insurance | instanties | reisverzekeringen
+6 | Rembrandt | Rembrandt (Dutch painter, 1606 to 1669) | geschiedenis
+6 | het restafval | general waste | wonen
+6 | het rijexamen | driving test | vervoer | rijexamens
+6 | het Rijksmuseum | Rijksmuseum (museum in Amsterdam) | geschiedenis
+6 | de rijles | driving lesson | vervoer | rijlessen
+6 | de salarisstrook | payslip | werk | salarisstroken
+6 | samenwonen | to live together | wonen | samenwoont samengewoond
+6 | het schoolboek | schoolbook | onderwijs | schoolboeken
+6 | de schooldag | school day | onderwijs | schooldagen
+6 | het schooljaar | school year | onderwijs | schooljaren
+6 | het schoolkind | schoolchild | onderwijs | schoolkinderen
+6 | de schoolreis | school trip | onderwijs | schoolreizen
+6 | de schooltas | school bag | onderwijs | schooltassen
+6 | de schoolvakantie | school holiday | onderwijs | schoolvakanties
+6 | het schoonmaakbedrijf | cleaning company | werk | schoonmaakbedrijven
+6 | Slachtofferhulp | Victim Support (organisation) | instanties
+6 | de snelbus | express bus | vervoer | snelbussen
+6 | het speelgoed | toys | winkelen
+6 | de spoedafspraak | urgent appointment | gezondheid | spoedafspraken
+6 | het sportcentrum | sports centre | vrije tijd | sportcentra sportcentrums
+6 | de sportkleren | sports clothes | vrije tijd
+6 | de sportvereniging | sports club | vrije tijd | sportverenigingen
+6 | het staatshoofd | head of state | instanties | staatshoofden
+6 | de stempas | voting card | instanties | stempassen
+6 | de stopbus | bus that stops at every stop | vervoer | stopbussen
+6 | het storingsnummer | telephone number for faults | wonen | storingsnummers
+6 | de taalschool | language school | onderwijs | taalscholen
+6 | de tandartspraktijk | dental practice | gezondheid | tandartspraktijken
+6 | de tandartsverzekering | dental insurance | gezondheid | tandartsverzekeringen
+6 | de teamleider | team leader | werk | teamleiders
+6 | het telefoongesprek | phone call | algemeen | telefoongesprekken
+6 | terugbellen | to call back | algemeen | terugbelt teruggebeld
+6 | terugbetalen | to pay back | instanties | terugbetaalt terugbetaald
+6 | terugbrengen | to bring back | winkelen | terugbrengt teruggebracht
+6 | teruggeven | to give back | algemeen | teruggeeft teruggegeven
+6 | terugkrijgen | to get back | algemeen | terugkrijgt teruggekregen
+6 | terugsturen | to send back | winkelen | terugstuurt teruggestuurd
+6 | thuisblijven | to stay at home | algemeen | thuisblijft thuisgebleven
+6 | de thuiszorg | home care | gezondheid
+6 | het treinkaartje | train ticket | vervoer | treinkaartjes
+6 | uitdoen | to switch off / to take off (clothes) | algemeen | uitdoet uitgedaan
+6 | uitzetten | to switch off | algemeen | uitgezet
+6 | de vacaturebank | job site | werk | vacaturebanken
+6 | het vakantiegeld | holiday pay | werk
+6 | de vakantieperiode | holiday period | algemeen | vakantieperiodes vakantieperioden
+6 | vanavond | this evening | tijd
+6 | vanmiddag | this afternoon | tijd
+6 | vanochtend | this morning | tijd
+6 | vanzelf | by itself | algemeen
+6 | verbeteren | to improve / to correct | algemeen | verbetert verbeterd verbeterde
+6 | de verdachte | suspect | instanties | verdachten
+6 | het verhaal | story | vrije tijd | verhalen
+6 | de verkeersregel | traffic rule | vervoer | verkeersregels
+6 | verstopt | hidden / blocked | algemeen
+6 | versturen | to send | algemeen | verstuurt verstuurd verstuurde
+6 | het vervoer | transport | vervoer
+6 | de verzekeringsbank | insurance bank (SVB: pays AOW and child benefit) | instanties
+6 | de voetbalvereniging | football club | vrije tijd | voetbalverenigingen
+6 | voorbij | over / past | algemeen
+6 | voordat | before | algemeen
+6 | het voorjaar | spring (season) | tijd
+6 | voorlezen | to read aloud | vrije tijd | voorleest voorgelezen
+6 | het vraagwoord | question word | onderwijs | vraagwoorden
+6 | waarmee | with what / with which | algemeen
+6 | waarvan | of what / of which | algemeen
+6 | waarvoor | for what / what for | algemeen
+6 | de wachtkamer | waiting room | gezondheid | wachtkamers
+6 | het wachtwoord | password | algemeen | wachtwoorden
+6 | de wastafel | washbasin | wonen | wastafels
+6 | het waterbedrijf | water company | wonen | waterbedrijven
+6 | weghalen | to remove | algemeen | weghaalt weggehaald
+6 | welkom | welcome | groeten
+6 | de werkdag | working day | werk | werkdagen
+6 | de werkkleding | work clothes | werk
+6 | de werkschoen | work shoe | werk | werkschoenen
+6 | de werktijd | working hours | werk | werktijden
+6 | het westen | the west | algemeen
+6 | de wethouder | member of the municipal executive | instanties | wethouders
+6 | het winkelcentrum | shopping centre | winkelen | winkelcentra winkelcentrums
+6 | de winterjas | winter coat | algemeen | winterjassen
+6 | het woordenboek | dictionary | onderwijs | woordenboeken
+6 | Zeeland | Zeeland (province) | geschiedenis
+6 | de ziekte | illness | gezondheid | ziektes ziekten
+6 | het zomerfeest | summer party | vrije tijd | zomerfeesten
+6 | de zomervakantie | summer holiday | onderwijs | zomervakanties
+6 | de zorgkosten | healthcare costs | gezondheid
+6 | de zorgtoeslag | healthcare allowance (money from the government for your health insurance) | instanties
+6 | de zwemkleding | swimwear | vrije tijd
+6 | de zwemles | swimming lesson | vrije tijd | zwemlessen
+6 | de maandagochtend | Monday morning | tijd
+6 | de maandagmiddag | Monday afternoon | tijd
+6 | de maandagavond | Monday evening | tijd
+6 | de dinsdagochtend | Tuesday morning | tijd
+6 | de dinsdagmiddag | Tuesday afternoon | tijd
+6 | de dinsdagavond | Tuesday evening | tijd
+6 | de woensdagochtend | Wednesday morning | tijd
+6 | de woensdagmiddag | Wednesday afternoon | tijd
+6 | de woensdagavond | Wednesday evening | tijd
+6 | de donderdagochtend | Thursday morning | tijd
+6 | de donderdagmiddag | Thursday afternoon | tijd
+6 | de donderdagavond | Thursday evening | tijd
+6 | de vrijdagochtend | Friday morning | tijd
+6 | de vrijdagmiddag | Friday afternoon | tijd
+6 | de vrijdagavond | Friday evening | tijd
+6 | de zaterdagochtend | Saturday morning | tijd
+6 | de zaterdagmiddag | Saturday afternoon | tijd
+6 | de zaterdagavond | Saturday evening | tijd
+6 | de zaterdagnacht | Saturday night | tijd
+6 | de zondagochtend | Sunday morning | tijd
+6 | de zondagmiddag | Sunday afternoon | tijd
+6 | de zondagavond | Sunday evening | tijd

@@ -89,7 +89,9 @@
       "👟💰💰💰",
       "🧥💰💰💰",
       "🍞💰💰💰"
-     ]
+     ],
+     "w": "De schoenen zijn 👟. De jas is 🧥 en het brood is 🍞.",
+     "w_en": "The shoes (schoenen) are 👟. The coat (jas) is 🧥 and the bread (brood) is 🍞."
     }
    ]
   },
@@ -107,7 +109,9 @@
       "🧥",
       "👟",
       "🚲"
-     ]
+     ],
+     "w": "De jas is 🧥. De schoenen zijn 👟, de fiets is 🚲.",
+     "w_en": "The coat (jas) is 🧥. The shoes (schoenen) are 👟, the bike (fiets) is 🚲."
     }
    ]
   },
@@ -125,7 +129,9 @@
       "👩🛍️[[markt]]",
       "👨🛍️[[markt]]",
       "👩🛍️🚉"
-     ]
+     ],
+     "w": "Zij is een vrouw: 👩. De markt is niet het station 🚉.",
+     "w_en": "She (zij) is a woman: 👩. The market (markt) is not the station 🚉."
     }
    ]
   },
@@ -143,7 +149,9 @@
       "🍞 € 2",
       "🍞 € 12",
       "🧀 € 2"
-     ]
+     ],
+     "w": "Het brood is 🍞, niet 🧀. Twee euro is € 2, niet € 12.",
+     "w_en": "The bread (brood) is 🍞, not 🧀. Two euros (twee euro) is € 2, not € 12."
     }
    ]
   },
@@ -161,7 +169,9 @@
       "👨🧾💰",
       "👩🧾💰",
       "👨🚪💰"
-     ]
+     ],
+     "w": "De man is 👨, niet 👩. De kassa is 🧾, niet 🚪.",
+     "w_en": "The man is 👨, not 👩. The checkout (kassa) is 🧾, not 🚪."
     }
    ]
   }

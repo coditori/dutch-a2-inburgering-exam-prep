@@ -24,6 +24,12 @@
     "in de winkel",
     "bij de huisarts",
     "in de bus"
+   ],
+   "w": "De man vraagt om brood en melk en hoort dan de prijs. Dat gebeurt in een winkel.",
+   "w_en": "The man asks for bread and milk and then hears the price. That happens in a shop.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -42,6 +48,12 @@
     "bij de huisarts",
     "op school",
     "op het station"
+   ],
+   "w": "De vrouw heeft een afspraak met de huisarts. In de wachtkamer wacht zij tot de huisarts tijd heeft.",
+   "w_en": "The woman has an appointment with the GP. In the waiting room she waits until the GP has time.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -60,6 +72,11 @@
     "bij de halte",
     "in de supermarkt",
     "in het zwembad"
+   ],
+   "w": "\"Is dit de bus?\" vraagt u als u bij de bus staat. Bussen stoppen bij een halte.",
+   "w_en": "You ask \"Is this the bus?\" when you are standing by the bus. Buses stop at a bus stop.",
+   "regel": [
+    0
    ]
   },
   {
@@ -78,6 +95,11 @@
     "in een restaurant",
     "in de bibliotheek",
     "bij de apotheek"
+   ],
+   "w": "Op een menu staat wat u kunt eten en drinken. Dat krijgt u in een restaurant.",
+   "w_en": "A menu says what you can eat and drink. You get one in a restaurant.",
+   "regel": [
+    0
    ]
   },
   {
@@ -96,6 +118,12 @@
     "in de bibliotheek",
     "in de kledingwinkel",
     "op het werk"
+   ],
+   "w": "\"Lenen\" is niet kopen: het boek moet over drie weken terug. Boeken lenen doet u in de bibliotheek.",
+   "w_en": "\"Lenen\" (borrowing) is not buying: the book must be back in three weeks. You borrow books in the library.",
+   "regel": [
+    0,
+    1
    ]
   },
   {
@@ -114,6 +142,12 @@
     "op het station",
     "in het park",
     "in het buurthuis"
+   ],
+   "w": "U hoort \"kaartje\", \"trein\" en \"spoor\". Op het station vertrekken de treinen van een spoor.",
+   "w_en": "You hear \"kaartje\" (ticket), \"trein\" (train) and \"spoor\" (platform). At the station the trains leave from a platform.",
+   "regel": [
+    0,
+    1
    ]
   }
  ],

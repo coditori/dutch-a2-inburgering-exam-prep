@@ -24,6 +24,11 @@
     "om half negen",
     "om half vier",
     "om negen uur"
+   ],
+   "w": "\"Half negen\" is de tijd. \"Vier\" is het nummer van het lokaal, niet de tijd.",
+   "w_en": "\"Half negen\" (half past eight) is the time. \"Vier\" (four) is the number of the classroom, not the time.",
+   "regel": [
+    1
    ]
   },
   {
@@ -42,6 +47,11 @@
     "op zondag",
     "op zaterdag",
     "op maandag"
+   ],
+   "w": "De man zegt nee. De winkel is alleen open van maandag tot en met zaterdag, dus op zondag is hij dicht.",
+   "w_en": "The man says no. The shop is only open from Monday up to and including Saturday, so on Sunday it is closed.",
+   "regel": [
+    1
    ]
   },
   {
@@ -60,6 +70,11 @@
     "over tien minuten",
     "over twee minuten",
     "De bus komt niet."
+   ],
+   "w": "De bus is een beetje later, maar hij komt wel. U hoort \"tien minuten\", niet \"twee minuten\".",
+   "w_en": "The bus is a little late, but it is coming. You hear \"tien minuten\" (ten minutes), not \"twee minuten\" (two minutes).",
+   "regel": [
+    1
    ]
   },
   {
@@ -78,6 +93,11 @@
     "op woensdag",
     "op dinsdag",
     "op dinsdag en woensdag"
+   ],
+   "w": "Dinsdag werkt de vrouw, dus dan kan zij niet komen. Het woord \"wel\" hoort bij woensdag.",
+   "w_en": "On Tuesday the woman works, so she cannot come then. The word \"wel\" (she can) goes with Wednesday.",
+   "regel": [
+    1
    ]
   },
   {
@@ -96,6 +116,11 @@
     "om kwart over twee",
     "om kwart voor twee",
     "om half twee"
+   ],
+   "w": "\"Kwart over twee\" is een kwartier na twee uur. \"Kwart voor twee\" is een kwartier vóór twee uur.",
+   "w_en": "\"Kwart over twee\" is a quarter of an hour after two o'clock. \"Kwart voor twee\" is a quarter of an hour before two o'clock.",
+   "regel": [
+    1
    ]
   },
   {
@@ -114,6 +139,11 @@
     "op vijftien mei",
     "op vijf mei",
     "op acht mei"
+   ],
+   "w": "De vrouw zegt nee tegen vijf mei. Het is vijftien mei, en acht uur is de tijd, niet de dag.",
+   "w_en": "The woman says no to the fifth of May. It is the fifteenth of May, and eight o'clock is the time, not the day.",
+   "regel": [
+    1
    ]
   }
  ],

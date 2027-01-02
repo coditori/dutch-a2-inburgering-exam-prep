@@ -97,7 +97,9 @@
       "tijdens de ouderavond"
      ],
      "b": "Doe dit uiterlijk vrijdag 8 maart.",
-     "b_en": "Do this by Friday 8 March at the latest."
+     "b_en": "Do this by Friday 8 March at the latest.",
+     "w": "\"Uiterlijk\" betekent: niet later dan die dag. Op 12 maart is de ouderavond zelf, dan is kiezen te laat.",
+     "w_en": "\"Uiterlijk\" means: not later than that day. On 12 March it is the parents' evening itself, and then it is too late to choose."
     },
     {
      "v": "Wat doet de juf op de ouderavond?",
@@ -107,7 +109,9 @@
       "Zij geeft les aan de ouders."
      ],
      "b": "De juf bespreekt het rapport met u.",
-     "b_en": "The teacher talks with you about the school report."
+     "b_en": "The teacher talks with you about the school report.",
+     "w": "De juf praat met de ouders over het rapport. De kinderen spelen dan in lokaal 2, bij een vrijwilliger.",
+     "w_en": "The teacher talks with the parents about the school report. The children then play in room 2, with a volunteer."
     }
    ]
   },
@@ -136,7 +140,9 @@
       "een pasje aanvragen"
      ],
      "b": "Stuur dan vandaag of morgen een e-mail naar de juf.",
-     "b_en": "Then send the teacher an email today or tomorrow."
+     "b_en": "Then send the teacher an email today or tomorrow.",
+     "w": "Ouders die mee kunnen, sturen de juf een e-mail. Een pasje vraagt de juf aan, niet de vader.",
+     "w_en": "Parents who can come along send the teacher an email. The teacher applies for a library card, not the father."
     },
     {
      "sit": "Mila heeft geen pasje van de bibliotheek.",
@@ -147,7 +153,9 @@
       "de bibliotheek"
      ],
      "b": "Dan vraagt zij een pasje voor uw kind aan.",
-     "b_en": "Then she applies for a library card for your child."
+     "b_en": "Then she applies for a library card for your child.",
+     "w": "De ouders vertellen alleen dat er geen pasje is. Daarna vraagt de juf het pasje aan.",
+     "w_en": "The parents only say that there is no card. After that the teacher applies for the card."
     },
     {
      "v": "Hoe gaat de groep naar de bibliotheek?",
@@ -157,7 +165,9 @@
       "met de auto's van de ouders"
      ],
      "b": "Wij gaan lopen.",
-     "b_en": "We are going on foot."
+     "b_en": "We are going on foot.",
+     "w": "\"Wij gaan lopen\" betekent: zonder bus en zonder auto. Het is ongeveer een kwartier lopen.",
+     "w_en": "\"Wij gaan lopen\" means: without a bus and without a car. It is about a quarter of an hour on foot."
     }
    ]
   }

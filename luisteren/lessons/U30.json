@@ -51,6 +51,11 @@
       "om zeven uur",
       "om half zeven",
       "om tien over zeven"
+     ],
+     "w": "Het werk begint om zeven uur, maar Viktor moet er tien minuten eerder zijn. Hij moet eerst zijn werkkleding aandoen.",
+     "w_en": "Work starts at seven o'clock, but Viktor must be there ten minutes earlier. He has to put on his work clothes first.",
+     "regel": [
+      1
      ]
     },
     {
@@ -59,6 +64,11 @@
       "bij de receptie",
       "in de kleedkamer",
       "van zijn leidinggevende"
+     ],
+     "w": "In de kleedkamer staat de kast. De sleutel krijgt Viktor op een andere plek: bij de receptie.",
+     "w_en": "The locker is in the changing room. Viktor gets the key in another place: at the reception.",
+     "regel": [
+      3
      ]
     },
     {
@@ -68,6 +78,11 @@
       "zijn leidinggevende bellen vóór half zeven",
       "een bericht sturen vóór zeven uur",
       "de receptie bellen"
+     ],
+     "w": "Een bericht is niet goed: Viktor moet bellen. Dat moet vóór half zeven, niet pas vóór zeven uur.",
+     "w_en": "A message is not enough: Viktor must call. He must do that before half past six, not just before seven o'clock.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -117,6 +132,12 @@
       "op zaterdag",
       "op zondag om vijf uur",
       "Zij gaan niet."
+     ],
+     "w": "Zaterdag gaat het regenen. Zondag komt de moeder pas om vijf uur, dus in de ochtend kunnen zij naar het strand.",
+     "w_en": "It is going to rain on Saturday. On Sunday the mother only comes at five o'clock, so they can go to the beach in the morning.",
+     "regel": [
+      1,
+      4
      ]
     },
     {
@@ -125,6 +146,11 @@
       "met de trein",
       "met de auto",
       "met de bus"
+     ],
+     "w": "Met de auto moeten zij veel betalen voor het parkeren. Daarom kiezen zij de trein.",
+     "w_en": "By car they have to pay a lot for parking. That is why they choose the train.",
+     "regel": [
+      6
      ]
     }
    ]

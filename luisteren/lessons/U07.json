@@ -18,6 +18,11 @@
     "dinsdag",
     "donderdag",
     "maandag"
+   ],
+   "w": "U hoort \"dinsdag\", de dag na maandag. \"Donderdag\" komt twee dagen later.",
+   "w_en": "You hear \"dinsdag\" (Tuesday), the day after Monday. \"Donderdag\" (Thursday) comes two days later.",
+   "regel": [
+    0
    ]
   },
   {
@@ -32,6 +37,11 @@
     "zaterdag om negen uur",
     "zondag om negen uur",
     "zaterdag om tien uur"
+   ],
+   "w": "De dag is zaterdag, niet zondag. De tijd is negen uur.",
+   "w_en": "The day is Saturday, not Sunday. The time is nine o'clock.",
+   "regel": [
+    0
    ]
   },
   {
@@ -46,6 +56,11 @@
     "zaterdag en zondag",
     "maandag en vrijdag",
     "woensdag"
+   ],
+   "w": "Het werk is van maandag tot vrijdag. Zaterdag en zondag zijn vrij.",
+   "w_en": "The work is from Monday to Friday. Saturday and Sunday are free.",
+   "regel": [
+    0
    ]
   },
   {
@@ -60,6 +75,11 @@
     "morgen om half tien",
     "vandaag om half tien",
     "morgen om half elf"
+   ],
+   "w": "Morgen is de dag na vandaag. Half tien is 9.30.",
+   "w_en": "\"Morgen\" (tomorrow) is the day after today. \"Half tien\" is 9.30.",
+   "regel": [
+    0
    ]
   },
   {
@@ -74,6 +94,11 @@
     "op zaterdag",
     "op vrijdag",
     "op vrijdag en zaterdag"
+   ],
+   "w": "\"Niet\" hoort bij vrijdag. Na \"maar\" hoort u de goede dag: zaterdag.",
+   "w_en": "\"Niet\" (not) goes with Friday. After \"maar\" (but) you hear the right day: Saturday.",
+   "regel": [
+    0
    ]
   },
   {
@@ -88,6 +113,11 @@
     "op zondag",
     "op maandag",
     "op zaterdag"
+   ],
+   "w": "\"Dicht\" betekent: niet open. U hoort de dag \"zondag\".",
+   "w_en": "\"Dicht\" means closed, not open. You hear the day \"zondag\" (Sunday).",
+   "regel": [
+    0
    ]
   }
  ],

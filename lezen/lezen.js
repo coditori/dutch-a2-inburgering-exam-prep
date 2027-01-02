@@ -66,6 +66,12 @@ window.Lezen = (() => {
     if (raak[0] && !stil) raak[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  // het bewijs bij een vraag, als een tekst voor App.waarom: v.b2 (nog meer plekken) en v.b, in de volgorde waarin ze in de tekst staan
+  function bewijs(t, v) {
+    const hele = [t.kop || '', ...(t.tekst || [])].join('\n');
+    return [...(v.b2 || []), v.b].filter(Boolean).sort((a, b) => hele.indexOf(a) - hele.indexOf(b)).join('\n');
+  }
+
   // Na een antwoord: de uitslag en de knop Verder in beeld (op een telefoon stonden ze onder het scherm).
   // Telt de kop bovenaan en een vaste knoppenbalk onderaan mee, net als toonUitslag in schrijven/schrijven.js.
   // ook (mag weg): iets erboven dat er liefst ook op staat (de gele zin), als het samen op het scherm past; anders wint e.
@@ -113,7 +119,8 @@ window.Lezen = (() => {
     const knoppen = volgorde.map((nr, plek) => {
       // een antwoord zonder letters maar ook zonder plaatje (een telefoonnummer, een prijs, een tijd): groot, maar niet zo groot als een emoji
       const getal = plaatjes && !/\p{Extended_Pictographic}|\[\[/u.test(v.o[nr]);
-      const k = el('button', { class: 'optie' + (plaatjes ? ' beeld' : '') + (getal ? ' getal' : ''), type: 'button' },
+      const vier = plaatjes && !getal && [...v.o[nr].replace(/\[\[[a-z-]+\]\]/g, 'x').replace(/[\s\u200D\uFE0F]/g, '')].length >= 4; // vier plaatjes passen op een smalle telefoon alleen als ze kleiner zijn
+      const k = el('button', { class: 'optie' + (plaatjes ? ' beeld' : '') + (getal ? ' getal' : '') + (vier ? ' vier' : ''), type: 'button' },
         plaatjes ? v.o[nr] : [el('span', { class: 'l' }, LETTERS[plek]), el('span', {}, v.o[nr])]);
       k.addEventListener('click', () => kies(nr));
       rij.append(k);
@@ -197,5 +204,5 @@ window.Lezen = (() => {
       el('div', { class: 'knoppen' }, el('button', { class: 'knop', en: 'start', onclick: begin }, 'Start'))));
   }
 
-  return { P, bewaar, gehaald, isOpen, naLes, json, tekst, markeer, inBeeld, vraag, ronde, LETTERS };
+  return { P, bewaar, gehaald, isOpen, naLes, json, tekst, markeer, bewijs, inBeeld, vraag, ronde, LETTERS };
 })();

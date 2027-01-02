@@ -106,7 +106,9 @@
       "de hele nacht"
      ],
      "b": "Ook dan moet de muziek om 24.00 uur uit.",
-     "b_en": "Even then the music must be off at 24.00."
+     "b_en": "Even then the music must be off at 24.00.",
+     "w": "Bij een feest is er een andere tijd: 24.00 uur. De regel van 22.00 uur is voor gewone avonden.",
+     "w_en": "For a party there is another time: 24.00. The 22.00 rule is for normal evenings."
     },
     {
      "sit": "De fiets van Tom staat bij de ingang. De woningcorporatie neemt de fiets mee.",
@@ -117,7 +119,9 @@
       "een nieuwe fiets kopen"
      ],
      "b": "U kunt de fiets ophalen op ons kantoor en u betaalt € 20.",
-     "b_en": "You can pick up the bike at our office and you pay € 20."
+     "b_en": "You can pick up the bike at our office and you pay € 20.",
+     "w": "De fiets is nu op het kantoor, niet in de fietsenkamer. Tom krijgt hem terug als hij € 20 betaalt.",
+     "w_en": "The bike is now at the office, not in the bike room. Tom gets it back if he pays € 20."
     },
     {
      "sit": "De buren van Eva maken elke nacht lawaai.",
@@ -129,7 +133,9 @@
       "een brief schrijven"
      ],
      "b": "Praat dan gewoon eerst met elkaar.",
-     "b_en": "Then just talk to each other first."
+     "b_en": "Then just talk to each other first.",
+     "w": "Het woord \"eerst\" hoort bij praten. Het kantoor bellen is pas voor later, als praten niet helpt.",
+     "w_en": "The word \"eerst\" (first) goes with talking. Calling the office is only for later, if talking does not help."
     }
    ]
   },
@@ -152,7 +158,9 @@
       "om 8.00 uur"
      ],
      "b": "De monteur begint om 8.00 uur op de vierde verdieping en werkt naar beneden.",
-     "b_en": "The repairman starts at 8.00 on the fourth floor and works his way down."
+     "b_en": "The repairman starts at 8.00 on the fourth floor and works his way down.",
+     "w": "De monteur werkt van boven naar beneden. De eerste verdieping is lager dan de vierde, dus daar komt hij later.",
+     "w_en": "The repairman works from top to bottom. The first floor is lower than the fourth, so he comes there later."
     },
     {
      "sit": "Nina moet op 6 november werken.",
@@ -163,7 +171,9 @@
       "de monteur vragen om 's avonds te komen"
      ],
      "b": "U hoeft niet thuis te zijn, als u vóór 6 november een sleutel aan de buren of aan ons kantoor geeft.",
-     "b_en": "You do not have to be at home if you give a key to the neighbours or to our office before 6 November."
+     "b_en": "You do not have to be at home if you give a key to the neighbours or to our office before 6 November.",
+     "w": "Met een sleutel kan de monteur naar binnen, ook als Nina werkt. De € 30 is voor mensen die geen sleutel geven.",
+     "w_en": "With a key the repairman can go in, even when Nina is at work. The € 30 is for people who do not give a key."
     }
    ]
   }

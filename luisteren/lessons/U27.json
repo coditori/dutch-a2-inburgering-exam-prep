@@ -56,6 +56,11 @@
       "Zij geeft een feest.",
       "De buurman maakt lawaai.",
       "Zij gaat verhuizen."
+     ],
+     "w": "Lisa geeft een feest en er komt misschien lawaai. Dat lawaai komt dus van haar feest, niet van de buurman.",
+     "w_en": "Lisa is giving a party and there may be some noise. So that noise comes from her party, not from the neighbour.",
+     "regel": [
+      2
      ]
     },
     {
@@ -64,6 +69,12 @@
       "naar het feest komen",
       "vroeg slapen",
       "de muziek uitdoen"
+     ],
+     "w": "Lisa zegt dat de buurman ook mag komen, en dat vindt hij leuk. Lang slapen doet hij pas op zondag.",
+     "w_en": "Lisa says that the neighbour may come too, and he likes that. He will only sleep late on Sunday.",
+     "regel": [
+      6,
+      7
      ]
     }
    ]
@@ -112,6 +123,11 @@
       "eerst met de trein en dan met de bus",
       "alleen met de trein",
       "alleen met de bus"
+     ],
+     "w": "Alex neemt de trein tot Amersfoort. \"Overstappen\" betekent dat hij daar de bus neemt.",
+     "w_en": "Alex takes the train as far as Amersfoort. \"Overstappen\" (changing) means that he goes on by bus from there.",
+     "regel": [
+      3
      ]
     },
     {
@@ -120,6 +136,12 @@
       "niets: het kaartje is ook geldig in de bus",
       "een nieuw kaartje kopen",
       "het kaartje ruilen"
+     ],
+     "w": "\"Geldig\" betekent dat Alex het kaartje kan gebruiken. Dat kan ook in de bus, dus een nieuw kaartje is niet nodig.",
+     "w_en": "\"Geldig\" (valid) means that Alex can use the ticket. He can use it on the bus too, so he does not need a new ticket.",
+     "regel": [
+      4,
+      5
      ]
     }
    ]
@@ -152,6 +174,11 @@
       "ongeveer een kwartier",
       "ongeveer een half uur",
       "ongeveer een uur"
+     ],
+     "w": "Een kwartier is vijftien minuten. Een half uur is twee keer zo lang, en dat hoort u niet.",
+     "w_en": "\"Een kwartier\" is fifteen minutes. Half an hour is twice as long, and you do not hear that.",
+     "regel": [
+      0
      ]
     }
    ]

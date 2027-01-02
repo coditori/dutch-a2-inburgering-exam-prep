@@ -59,6 +59,11 @@
       "Zij moet naar de tandarts.",
       "Zij gaat op vakantie.",
       "Zij is ziek."
+     ],
+     "w": "Sara heeft vrijdag een afspraak bij de tandarts. Daarvoor vraagt zij vrij, niet voor een vakantie.",
+     "w_en": "Sara has an appointment at the dentist on Friday. She asks for time off for that, not for a holiday.",
+     "regel": [
+      2
      ]
     },
     {
@@ -67,6 +72,11 @@
       "Sara werkt vrijdag alleen in de ochtend.",
       "Sara is vrijdag de hele dag vrij.",
       "Sara ruilt met een collega."
+     ],
+     "w": "Sara werkt vrijdag wel, maar alleen van acht tot twaalf. In de middag kan zij naar de tandarts.",
+     "w_en": "Sara does work on Friday, but only from eight to twelve. In the afternoon she can go to the dentist.",
+     "regel": [
+      5
      ]
     }
    ]
@@ -111,6 +121,11 @@
       "van Lisa",
       "van Marco",
       "van de baas"
+     ],
+     "w": "Marco vertelt over de sleutel, maar hij geeft hem niet. De sleutel komt van Lisa.",
+     "w_en": "Marco tells Tom about the key, but he does not give it. The key comes from Lisa.",
+     "regel": [
+      4
      ]
     },
     {
@@ -119,6 +134,11 @@
       "om acht uur",
       "om half acht",
       "om half een"
+     ],
+     "w": "Op andere dagen begint het werk om half acht. Na \"maar\" hoort u de tijd voor maandag: acht uur.",
+     "w_en": "On other days work starts at half past seven. After \"maar\" (but) you hear the time for Monday: eight o'clock.",
+     "regel": [
+      6
      ]
     }
    ]
@@ -155,6 +175,11 @@
       "Peter vandaag vóór zes uur bellen",
       "morgen om tien uur beginnen",
       "Mila bellen"
+     ],
+     "w": "Lena moet \"mij\" bellen: dat is Peter, niet Mila. Tien uur is het einde van de avonddienst.",
+     "w_en": "Lena must call \"mij\" (me): that is Peter, not Mila. Ten o'clock is the end of the evening shift.",
+     "regel": [
+      3
      ]
     }
    ]

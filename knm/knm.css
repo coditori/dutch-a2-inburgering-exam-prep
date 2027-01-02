@@ -4,7 +4,6 @@
 .weetje .vraagtekst { font-size: var(--t-22); font-weight: var(--w-700); }
 .weetje .weetje-sit { margin: 0 0 var(--s-8); font-size: var(--t-16); } /* de kaart van een examenvraag: eerst wat er gebeurt, dan de vraag */
 .weetje .antwoord { font-size: var(--t-16); margin-top: var(--s-16); padding: var(--s-16); background: var(--accent-zacht); color: var(--op-accent-zacht); border-radius: var(--rond); }
-.waarom { background: var(--geel); color: var(--tekst); border-radius: var(--rond); padding: var(--s-12) var(--s-16); margin-top: var(--s-12); }
 .stapjes { display: flex; gap: var(--s-8); margin-top: var(--s-12); flex-wrap: wrap; }
 .stapje { flex: 1; min-width: 86px; text-align: center; padding: var(--s-8) var(--s-8); border-radius: var(--r-12); text-decoration: none; color: var(--tekst); font-size: var(--t-14); font-weight: var(--w-400); background: var(--vlak2); transition: background .15s; }
 @media (hover: hover) { .stapje:hover { background: var(--lijn); } }
@@ -26,7 +25,7 @@
 .toetsvak { max-width: 760px; margin: 0 auto; padding: var(--s-16) var(--s-16) 100px; }
 @media (max-width: 560px) { .kplaat { font-size: var(--t-45); } .weetje { min-height: 180px; } .stapje { min-width: 70px; min-height: 40px; display: flex; align-items: center; justify-content: center; } }
 /* kleine telefoon: de vier stappen van een thema in twee rijen van twee */
-@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: var(--t-36); } .waarom { padding: var(--s-12) var(--s-12); } }
+@media (max-width: 380px) { .stapje { min-width: calc(50% - 4px); } .kplaat { font-size: var(--t-36); } }
 .speelt { outline: 3px solid var(--hoofd); outline-offset: 3px; border-radius: var(--r-12); }
 /* de vraag van een KNM-toets zoals bij DUO: links de foto, luisteren en de vraag; rechts de drie antwoorden */
 .knm-examen > section { min-height: 0; }

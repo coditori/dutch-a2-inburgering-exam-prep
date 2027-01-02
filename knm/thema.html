@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KNM: thema | Taal Klim</title>
-<link rel="stylesheet" href="../shared/app.css?v=7d64be55">
-<script src="../shared/thema.js?v=7d64be55"></script>
-<link rel="stylesheet" href="knm.css?v=7d64be55">
+<link rel="stylesheet" href="../shared/app.css?v=475f03df">
+<script src="../shared/thema.js?v=475f03df"></script>
+<link rel="stylesheet" href="knm.css?v=475f03df">
 <meta name="description" content="Gratis oefenen voor het inburgeringsexamen A2: lessen vanaf nul en oefenexamens met een klok. Lezen, Luisteren, Schrijven, Spreken en KNM.">
 <meta property="og:site_name" content="Taal Klim">
 <meta property="og:type" content="website">
@@ -25,13 +25,13 @@
   <div class="stappen" id="stappen"></div>
   <div id="pagina"><p class="zacht">Even wachten...</p></div>
 </main>
-<script src="../shared/woorden.js?v=7d64be55"></script>
-<script src="../shared/srs.js?v=7d64be55"></script>
-<script src="../shared/audio.js?v=7d64be55"></script>
-<script src="../shared/app.js?v=7d64be55"></script>
-<script src="../shared/woordspel.js?v=7d64be55"></script>
-<script src="../lezen/lezen.js?v=7d64be55"></script>
-<script src="knm.js?v=7d64be55"></script>
+<script src="../shared/woorden.js?v=475f03df"></script>
+<script src="../shared/srs.js?v=475f03df"></script>
+<script src="../shared/audio.js?v=475f03df"></script>
+<script src="../shared/app.js?v=475f03df"></script>
+<script src="../shared/woordspel.js?v=475f03df"></script>
+<script src="../lezen/lezen.js?v=475f03df"></script>
+<script src="knm.js?v=475f03df"></script>
 <script>
 // Eén sjabloon voor alle thema's: thema.html?t=1-gezondheid&stap=a (Woorden) | b (Weetjes) | c (Situaties) | d (Meer weetjes)
 (async () => {
@@ -236,8 +236,9 @@
       const uitslag = (keuze, nieuwAntwoord) => {
         const knop = el('button', { class: 'knop', en: 'next', onclick: verder }, 'Verder');
         onder.append(el('p', { class: 'uitslag ' + (keuze === 0 ? 'goed' : 'fout'), en: keuze === 0 ? 'right' : 'Not right. The right answer is green.' }, keuze === 0 ? '✔ Goed!' : '✘ Niet goed. Het goede antwoord is groen.'),
-          el('div', { class: 'waarom' }, el('b', { en: 'why' }, 'Waarom?'), ' ', App.woorden(s.w, nieuw)),
+          App.waarom({ w: s.w, nieuw }),
           el('div', { class: 'knoppen' }, knop));
+        if (nieuwAntwoord) Lezen.inBeeld(onder); // op een telefoon stond Verder onder het scherm
         if (nieuwAntwoord && keuze === 0) App.goed(knop);
       };
       const blok = Lezen.vraag(vraagDoel, s, { nieuw, volgorde: al && al.volgorde, gekozen: al ? al.keuze : undefined, toonGoed: !!al,
