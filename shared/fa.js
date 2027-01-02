@@ -4030,7 +4030,6 @@ window.FA = {
 "Type the price like 3,50": "قیمت را به این شکل تایپ کنید: 3,50",
 "type the sentence": "جمله را تایپ کنید",
 "Type the time like 2.45": "ساعت را به این شکل تایپ کنید: 2.45",
-"type your name first": "اول نامتان را بنویسید",
 "Typing and tiles count when right the first time. A writing task counts when the check is all green without looking at the model.": "تایپ کردن و چیدن کلمه‌ها وقتی حساب می‌شود که بار اول درست باشد. یک تکلیف نوشتن وقتی حساب می‌شود که بدون نگاه کردن به نمونه، همه موارد بررسی سبز باشد.",
 "tyre": "لاستیک چرخ",
 "U hoort één woord. Twee woorden lijken op elkaar. Welk woord hoort u?": "یک کلمه می‌شنوید. دو کلمه شبیه هم هستند. کدام کلمه را می‌شنوید؟",
@@ -4812,7 +4811,7 @@ window.FA = {
 "Your mark, and how many more points you need for a 6.0.": "نمرهٔ شما، و این‌که برای نمرهٔ 6,0 چند امتیاز دیگر لازم دارید.",
 "Your mark, and how many more right answers you need for a 6.0.": "نمرهٔ شما، و این‌که برای نمرهٔ 6,0 چند جواب درست دیگر لازم دارید.",
 "Your name and your address": "نام و آدرس شما",
-"Your name stays in this browser. Friends see this card only when you send them the link, and only marks of 6.0 and higher. The link shows the card of today: after more lessons, share it again.": "نام شما در همین مرورگر می‌ماند. دوستان فقط وقتی این کارت را می‌بینند که لینک را برایشان بفرستید. لینک کارت امروز را نشان می‌دهد: بعد از درس‌های بیشتر، دوباره آن را بفرستید. فقط نمره‌های ۶٫۰ و بالاتر دیده می‌شود.",
+"Friends see this card only when you send them the link, and only marks of 6.0 and higher. The link shows the card of today: after more lessons, share it again.": "دوستان فقط وقتی این کارت را می‌بینند که لینک را برایشان بفرستید. لینک کارت امروز را نشان می‌دهد: بعد از درس‌های بیشتر، دوباره آن را بفرستید. فقط نمره‌های ۶٫۰ و بالاتر دیده می‌شود.",
 "your name under the closing": "نام شما زیر پایان نامه",
 "Your neighbour is lying on the ground and no longer talks.": "همسایه‌تان روی زمین افتاده و دیگر حرف نمی‌زند.",
 "Your neighbours have had a baby. What do they often send? A birth card. You can send a card back, or visit the baby: first make an appointment and bring a small present.": "همسایه‌های شما نوزادی به دنیا آورده‌اند. معمولاً چه می‌فرستند؟ کارت اعلام تولد. شما می‌توانید یک کارت در جواب بفرستید، یا به دیدن نوزاد بروید: اول قرار بگذارید و یک هدیه کوچک ببرید.",
@@ -5344,5 +5343,6 @@ window.FA = {
 "short questions": "سؤال‌های کوتاه",
 "The most important things, with one short question each.": "مهم‌ترین نکته‌ها، هر کدام با یک سؤال کوتاه.",
 "in short: read it through": "خلاصه: یک بار بخوانید",
-"quick recap of the most important rules": "مرور سریع مهم‌ترین قاعده‌ها"
+"quick recap of the most important rules": "مرور سریع مهم‌ترین قاعده‌ها",
+"for the civic integration exam A2": "برای امتحان شهروندی A2"
 };

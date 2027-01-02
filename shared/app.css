@@ -606,9 +606,6 @@ main > p.uitleg:not(.uitleg-tekst) { display: none; } /* wordt een i (App.uitleg
 .pcijfer { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 46px; padding: var(--s-4) var(--s-8); border-radius: var(--r-12); background: var(--goed-zacht); line-height: 1.15; }
 .pcijfer b { font-size: var(--t-16); font-weight: var(--w-700); font-variant-numeric: tabular-nums; } .pcijfer span { font-size: var(--t-12); color: var(--zacht); }
 .pkaart-voet { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--s-16); padding: var(--s-12) var(--s-16); border-top: 1px solid var(--lijn); background: var(--vlak2); color: var(--zacht); font-size: var(--t-14); }
-.pnaam { display: flex; gap: var(--s-12); flex-wrap: wrap; align-items: center; }
-.pnaam input { flex: 1 1 200px; min-width: 0; min-height: var(--m-veld); padding: var(--s-8) var(--s-16); font: inherit; border: 1px solid var(--omtrek); border-radius: var(--r-rond); background: var(--vlak); color: var(--tekst); }
-.pnaam .knop { min-height: 48px; }
 @media (max-width: 560px) {
   .pkaart { border-radius: var(--r-28); } .pkaart-kop { padding: var(--s-16); gap: var(--s-12); } .avatar { width: 52px; height: 52px; font-size: var(--t-24); }
   /* het rondje van de profielkaart: alleen het getal, dus dat mag wat groter */
@@ -700,7 +697,6 @@ html { scroll-behavior: smooth; }
 a.ring { color: inherit; text-decoration: none; border-radius: 50%; transition: transform .2s; }
 @media (hover: hover) { a.ring:hover { transform: scale(1.05); } }
 .merk-link { display: flex; flex: none; border-radius: var(--r-12); }
-.pkaart-kop.kan { cursor: text; }
 .pkaart-voet a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: var(--s-8) 0; margin: calc(-1 * var(--s-8)) 0; }
 /* ---------- startpagina: de trap (vijf treden die omhoog gaan) en het spel van vijf woorden ---------- */
 .trap { display: flex; align-items: flex-end; gap: var(--s-8); height: 190px; padding: var(--s-24) var(--s-16) 0; }
@@ -1039,8 +1035,6 @@ a.mw-bron { color: var(--accent); }
   .acc > div:first-of-type { flex: 1 1 0; }
   .acc > .knoppen { flex: 1 1 100%; }
   /* profiel: het naamveld en de knop Delen even breed */
-  .pnaam { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-12); }
-  .pnaam > .knop { width: 100%; } .pnaam input { flex: none; width: 100%; }
   /* de drie getallen op de startpagina: de tekst eronder past op twee regels */
   .cijfers span { font-size: var(--t-12); overflow-wrap: normal; }
 }

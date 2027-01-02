@@ -276,11 +276,11 @@ window.Account = (() => {
         if (v != null && ruim) { try { v = ruim(v); } catch (e) { /* laat het samengevoegde staan */ } }
         if (v != null) samen[k] = v;
       }
-      // De naam op de kaart. Typte de leerling zelf een naam (profiel.html zet dan zelf: true), dan blijft die altijd.
-      // Anders is het de voornaam van dit account. "van" onthoudt van welk account de naam kwam; een naam zonder "zelf" en van een
-      // ander account (of van vroeger, of van het demo-account) wordt dus vervangen.
-      const pr = json(samen.profiel, {});
-      if (g.naam && !(pr.naam && pr.zelf) && pr.van !== g.uid) samen.profiel = JSON.stringify({ naam: g.naam.split(' ')[0].slice(0, 30), van: g.uid });
+      // De naam op de kaart is de voornaam van het account; zonder Google is er geen naam. "van" onthoudt van welk account de naam kwam: een
+      // naam van een ander account wordt dus vervangen. Zelf een naam typen kon tot 1.69.0 (zelf: true). Stond die al bij dit account, dan
+      // blijft hij: misschien koos de leerling hem omdat vrienden de echte naam niet hoeven te zien.
+      const pr = json(samen.profiel, {}), oud = json(daar.profiel, {});
+      if (!(oud.naam && oud.zelf) && (g.naam ? pr.van !== g.uid : pr.naam)) samen.profiel = JSON.stringify(g.naam ? { naam: g.naam.split(' ')[0].slice(0, 30), van: g.uid } : {});
       const anders = afdruk(samen) !== afdruk(hier);
       for (const k of SLEUTELS) if (samen[k] !== hier[k]) zet(k, samen[k]);
       const kaart = window.App.profielRij(await window.App.profielNu());

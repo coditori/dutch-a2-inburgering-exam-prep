@@ -3,7 +3,7 @@
 window.App = (() => {
   // De versie van de site (onder aan elke pagina). Niet met de hand veranderen: de CI verhoogt haar bij elke pull request (tools/versie.py).
   const NAAM = window.SITE_NAAM || ''; // de naam van de site staat op één plek: shared/thema.js
-  const VERSIE = '1.69.0';
+  const VERSIE = '1.69.1';
   const W = window.WOORDEN || { lijst: [], vormen: {} };
   const TOKEN = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
 
@@ -1699,7 +1699,7 @@ window.App = (() => {
   const heel = (x, max) => Math.max(0, Math.min(max, Math.round(Number(x)) || 0));
   async function profielNu() {
     const stand = tredeStand();
-    return { naam: schoneNaam((ruw('profiel', {}) || {}).naam), dag: window.SRS.vandaag(),
+    return { naam: account().gebruiker ? schoneNaam((ruw('profiel', {}) || {}).naam) : '', dag: window.SRS.vandaag(), // de naam komt van het inloggen (shared/account.js)
       woorden: stand.reduce((s, t) => s + t.bekend, 0), woordenTotaal: stand.reduce((s, t) => s + t.totaal, 0),
       examens: (await overzicht()).map((x) => ({ n: x.n, gedaan: x.gedaan, cijfers: x.toetsen.filter((t) => t.beste != null).map((t) => [t.id, honderd(t.beste)]) })) };
   }
@@ -2214,7 +2214,7 @@ window.App = (() => {
     'plaatje.open': ['les', 'toets'], 'tekst.kopie': ['eigen', 'voorbeeld', 'ai'],
     'woorden.zoek': [], 'woorden.filter': ['alle', 'de', 'het', 'notitie', 'az', 'vertaling'], 'woorden.meer': [], 'woorden.notitie': [], 'woorden.oefen': [],
     'vragen.oefen': ['alle', 'een', ...EXAMENS], 'vragen.weg': [],
-    'profiel.deel': ['link', 'account'], 'profiel.naam': [],
+    'profiel.deel': ['link', 'account'],
     'instel.examens': [], 'instel.door': ['aan', 'uit'], 'instel.opnieuw': ['vak', 'herhalen', 'alles'], 'instel.bestand': ['bewaar', 'lees'],
     'probleem.meld': ['werkt-niet', 'fout-tekst', 'geluid', 'anders'],
   };
